@@ -30,12 +30,14 @@ One of the accepted document types.
 
 ## Accepted document type
 A kind of document Redline will analyse: a client contract, a vendor or supplier contract, an
-employment offer or non-compete, or a lease. Terms of service are not an accepted document type.
+employment offer or non-compete, a lease, or terms of service (accepted since 2026-12-04,
+CONTEXT.md D12). Every accepted type is checked only against the reader's switched-on red lines.
 
 ## Take-it-or-leave-it document
 A document the reader can sign or walk away from but cannot negotiate: a gym membership, a
-subscription agreement, terms of service. Redline does not serve readers holding one, because a
-counter-offer has no one to receive it.
+subscription agreement, terms of service. Redline does not serve readers holding a membership or
+subscription, because a counter-offer has no one to receive it. Terms of service are the
+exception: they are accepted (CONTEXT.md D12).
 
 ## Red line
 A term the reader will not accept in a contract. The reader keeps an editable list of them, and

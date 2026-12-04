@@ -114,3 +114,58 @@ sentence. The same gap applies to flag statements and counter-offers (T7).
   shows both. A schema and UI change.
 - **C. Tighten the prompt** to answer only from the cited sentence. Cheap, but it relies on the
   model following instructions, which the trust rules try not to depend on.
+
+## Q10. Claude Code setup cleanup (2026-12-04) — Resolved
+
+**Resolved 2026-12-04: the owner chose "clean up everything" and auto mode as the default.**
+
+A `/doctor` health check of the Claude Code setup used for this build. It scanned the last 50
+sessions across all projects (2026-11-03 to 2026-12-04). The install, settings files, agent
+definitions and hooks were all healthy, and Claude Code was on the latest version (2.1.336).
+Background auto-updates are off by the owner's choice, so run `claude update` now and then. The
+findings were about extensions that load into every session.
+
+- **A. Clean up everything (recommended default, chosen).**
+  - Claude in Chrome off by default (`claudeInChromeDefaultEnabled: false` in `~/.claude.json`).
+    /usage put it at 18% of usage, and its instructions load into every session (about 1.1k est.
+    tokens) whether or not a browser is needed. Start with `claude --chrome` for browser checks
+    such as the intake tests on `/check`.
+  - The `no-ai-slop` skill turned off (`skillOverrides` in `~/.claude/settings.json`). It had never
+    been used, and the humanizer skill, which CLAUDE.md requires for copy, does the same job.
+  - The `skill-creator@claude-plugins-official` plugin turned off (`enabledPlugins` in
+    `~/.claude/settings.json`). One use in the window, and it duplicates the built-in
+    `anthropic-skills:skill-creator`.
+  - The Claude Docs connector disabled for this project through `/mcp`. It loaded its full tool
+    descriptions into every session (about 600 est. tokens) and wasn't called once in 31 days. This
+    project keeps its documents as repo files, so it had nothing to do here. Other projects still
+    have it.
+  - The stale line "No application code exists yet." removed from CLAUDE.md. The app is built.
+- **B. Pick some of the changes.**
+- **C. Keep everything.**
+
+**Separate permission decision, chosen:** auto mode is the default permission mode
+(`permissions.defaultMode: "auto"` in `~/.claude/settings.json`, so it applies to every project).
+A safety checker approves routine actions instead of asking each time. If auto mode isn't
+available, Claude Code falls back to normal prompts and says so. No commands were pre-approved:
+only 5 commands were blocked in 50 sessions, and none was a repeated read-only command.
+
+**Not changed:** the built-in `claude-api` skill, which /usage put at 16% of usage, can't be
+edited from here. Watch it with `/context`.
+
+**To undo:** delete the `skillOverrides` entry and the `defaultMode` key, set the skill-creator
+entry back to `true` (or use `/plugin`), set `claudeInChromeDefaultEnabled` back to `true`, and
+re-enable Claude Docs through `/mcp`.
+
+## Q11. Counter-offers for terms of service (2026-12-04)
+
+Terms of service are now accepted (CONTEXT.md D12) and get the same analysis as every other
+document, which includes a drafted counter-offer under each flag. PRD section 7 and D2 said a
+counter-offer to a take-it-or-leave-it document has no one to receive it. Redline does not
+detect the document type, so it cannot treat terms of service differently without adding a check.
+
+- **A. Leave counter-offers as they are (recommended default, in place now).** No new check. A
+  reader can still use the wording to ask, or to decide whether to walk away.
+- **B. Let the reader mark a document as terms of service** at the confirm step, and hide
+  counter-offers for it. A small UI and schema change.
+- **C. Add a document-type check** and hide counter-offers when it says terms of service. Rejected
+  in D12 for refusals; the same costs apply here.

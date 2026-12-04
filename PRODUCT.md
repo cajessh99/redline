@@ -22,8 +22,9 @@ lawyer, and can still say no. Every default, example, and sentence is written fo
 offer letter or non-compete, a renter with a lease, a small-business owner with a vendor or
 supplier contract. The veteran freelancer is welcome but is not who the words are written for.
 
-**Not served:** consumers holding a gym membership, subscription, or terms of service
-(take-it-or-leave-it documents; PRD.md section 7).
+**Not served:** consumers holding a gym membership or subscription (take-it-or-leave-it
+documents; PRD.md section 7). Terms of service are accepted and checked only against the
+reader's red lines (CONTEXT.md D12).
 
 What they do today instead: paste the contract into a general chatbot, use a free brand-name
 review tool (Rocket Lawyer, LegalZoom), sign unread, or pay a lawyer.

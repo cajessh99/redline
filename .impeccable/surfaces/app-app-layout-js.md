@@ -35,7 +35,7 @@ for the landing page; DESIGN.md records it once written.
    counts per tier; upload action at the top; an empty library prompts a first upload.
 
 ## States that must be designed
-Empty library; extracted-text preview; refusal (scanned, unsupported format, terms of service);
+Empty library; extracted-text preview; refusal (scanned, unsupported format);
 analysis running; model failure with no partial result; result with flags; result that is a full
 receipt; question with no answer in the document; red line switched off; deleting a document.
 

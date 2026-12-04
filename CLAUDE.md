@@ -2,7 +2,7 @@
 
 Web app: a user uploads a client contract, vendor or supplier contract, employment offer or
 non-compete, or lease and gets a plain English summary of the clauses that could hurt them.
-Terms of service are not accepted (see PRD.md, section 7). No application code exists yet.
+Terms of service are accepted and checked only against the user's red lines (CONTEXT.md D12).
 
 ## Capabilities (the complete scope)
 - Clauses that could hurt the user, ranked by severity, each showing its exact source sentence
