@@ -39,5 +39,8 @@ export default defineConfig({
   test: {
     include: ["tests/**/*.test.ts"],
     environment: "node",
+    // The intake tests load the real pdf.js and mammoth on first use. With every test file starting
+    // at once, that load alone has run past the 5 s default and failed a test that reads correctly.
+    testTimeout: 20_000,
   },
 });
