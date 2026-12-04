@@ -201,8 +201,8 @@ Numbered after the developer stories so that earlier story numbers, which ticket
 64. As a visitor who is not signed in, I want the first page I land on to tell me what Redline
     does with a contract I have not signed yet, so that I can decide whether to use it.
 65. As a visitor, I want to see which document types Redline accepts and that it does not take
-    scanned documents or terms of service, so that I do not sign up for something that cannot
-    read my document.
+    scanned documents, so that I do not sign up for something that cannot read my document.
+    (Terms of service moved to the accepted types on 2026-12-04, CONTEXT.md D12.)
 66. As a visitor, I want to be told that every flag shows the exact sentence it came from, so
     that I know how Redline differs from pasting the contract into a chatbot.
 67. As a visitor, I want to reach sign-up and sign-in from the landing page, so that I can start
@@ -236,8 +236,10 @@ Numbered after the developer stories so that earlier story numbers, which ticket
   what source sentences are checked against. The three are the same string so that "exact
   match" means exactly one thing.
 - Redline does not try to detect the document type. The accepted document types are a product
-  statement, not a classifier. Terms of service are not detected and refused; they are simply not
-  offered or designed for.
+  statement, not a classifier. Since 2026-12-04 terms of service are an accepted type (CONTEXT.md
+  D12). Memberships and subscriptions are not detected and refused; they are simply not offered
+  or designed for. The landing page, the check page and every result say that Redline checks
+  only the reader's switched-on red lines (PRD section 3, item 10).
 
 ### Party selection
 
@@ -318,8 +320,9 @@ Numbered after the developer stories so that earlier story numbers, which ticket
   which carries the upload action and whose empty state prompts a first upload. Until the
   library exists, signed-in readers are sent to a placeholder page; the library ticket switches
   the redirect over. The page links to the sign-up and sign-in flow from story 52.
-- Content is limited to what PRD section 3 and PRODUCT.md support: what Redline does, the four
-  accepted document types, the refusals (scanned documents, terms of service), the
+- Content is limited to what PRD section 3 and PRODUCT.md support: what Redline does, the five
+  accepted document types (terms of service added 2026-12-04), the refusal (scanned documents),
+  the scope statement (PRD section 3, item 10), the
   source-sentence guarantee, and the not-legal-advice line from story 55. No testimonials,
   customer or user counts, accuracy figures, or pricing, because none exist. No accuracy claim
   until the PRD section 4 tests have been run. No pricing test (CONTEXT.md D11).
@@ -371,7 +374,8 @@ Numbered after the developer stories so that earlier story numbers, which ticket
 ## Out of Scope
 
 - Payments, billing, OCR for scanned documents, sharing documents between readers (CLAUDE.md).
-- Terms of service, memberships, subscriptions, and notice-window reminders (PRD section 7).
+- Memberships, subscriptions, and notice-window reminders (PRD section 7). Terms of service left
+  this list on 2026-12-04 (CONTEXT.md D12).
 - Any danger analysis beyond the enabled red lines. Any "unusual" or "standard" judgment. Any
   jurisdiction-aware statement. Numeric risk scores, confidence values, or a "check this" bucket.
 - Inferring the reader's party or assuming they are the weaker side.

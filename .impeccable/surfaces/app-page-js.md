@@ -24,8 +24,9 @@ Ticket 13; PRD section 3 item 9; spec stories 64–69; CONTEXT.md D11.
   verbatim in the flag.
 - The five default red lines (PRD section 5) by name. A receipt line ("the document does not
   mention this") shown beside the flags.
-- Limits, stated plainly: the four accepted document types; no scanned or photographed documents;
-  no terms of service; not legal advice and no claim about the law where the reader lives; no
+- Limits, stated plainly: the five accepted document types, terms of service among them; no
+  scanned or photographed documents; Redline checks only the reader's switched-on red lines; not
+  legal advice and no claim about the law where the reader lives; no
   verdict on whether to sign.
 - Never: prices, customers, testimonials, counts, accuracy figures. Banned words per PRODUCT.md.
 

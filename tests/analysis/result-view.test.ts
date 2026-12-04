@@ -18,6 +18,7 @@ import { analyse, type Flag, type ReceiptLine } from "../../lib/analysis/analyse
 import { RUN_ERROR_MESSAGES } from "../../lib/analysis/run.ts";
 import { parseCheckedRedLines, parseStoredFlags, parseStoredReceipt } from "../../lib/analysis/stored.ts";
 import { findBannedWord } from "../../lib/copy/banned-words.ts";
+import { SCOPE_STATEMENT } from "../../lib/copy/scope.ts";
 import { INTAKE_REFUSAL_MESSAGES } from "../../lib/intake/text-file.ts";
 import { defaultEnabledRedLines } from "../../lib/red-lines/defaults.ts";
 import { analysisPayload, fakeModel, loadContract, sidecarPayload } from "../support/fake-model.ts";
@@ -230,6 +231,7 @@ describe("ResultView", () => {
     for (const [result, storedText] of cases) {
       const html = render(result.flags, result.receipt, storedText);
       expect(readerText(html)).toContain(PROOF_STATEMENT);
+      expect(readerText(html)).toContain(SCOPE_STATEMENT);
       const own = redlineCopy(html, quoted(result));
       expect(findBannedWord(own), own).toBeNull();
       expect(own).not.toMatch(/\bno issues\b/i);
@@ -317,6 +319,7 @@ describe("check flow copy", () => {
   it("uses no banned word in the intake screen, refusals or errors", () => {
     const intake = readerText(renderToStaticMarkup(createElement(CheckFlow, { accountsOpen: true })));
     expect(intake).toContain("Check a contract");
+    expect(intake).toContain(SCOPE_STATEMENT);
     for (const copy of [intake, ...Object.values(INTAKE_REFUSAL_MESSAGES), ...Object.values(RUN_ERROR_MESSAGES)]) {
       expect(findBannedWord(copy), copy).toBeNull();
     }

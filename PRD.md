@@ -1,6 +1,7 @@
 # Redline: product brief
 
-Date: 2026-11-13, updated 2026-11-19 (landing page added to Section 3). Owner: Jessica Hill.
+Date: 2026-11-13, updated 2026-11-19 (landing page added to Section 3) and 2026-12-04 (terms of
+service accepted, scope statement added to Section 3). Owner: Jessica Hill.
 Status: first version, decisions settled in `CONTEXT.md`.
 Vocabulary in `GLOSSARY.md`. Technical constraints in `CLAUDE.md`. Research in `research/`.
 
@@ -24,8 +25,10 @@ defaults, and nothing is tuned for them:
 The veteran freelancer who signs twenty contracts a year and has their own templates is welcome
 and is not who the words are written for.
 
-One reader is named as not served: a consumer holding a gym membership, a subscription
-agreement, or a website's terms of service. Section 7 says why.
+One reader is named as not served: a consumer holding a gym membership or a subscription
+agreement. Section 7 says why. Terms of service were in this group until 2026-12-04. They are now
+an accepted document type, checked against the reader's red lines like any other document
+(`CONTEXT.md` D12).
 
 **What the primary reader does today instead.** The research gives four substitutes, in rough
 order of how often they appear:
@@ -92,7 +95,8 @@ Nothing beyond this list is in the first version.
    parsed in the browser and only the extracted text is stored. A scanned document, meaning one
    with no extractable text layer, is rejected with a message that says why. Accepted document
    types: a client contract, a vendor or supplier contract, an employment offer or non-compete,
-   a lease.
+   a lease, terms of service. Terms of service get the same analysis as the others: only the
+   reader's switched-on red lines are checked, and nothing else (item 10).
 2. **Asks which party the reader is.** Before analysis, Redline shows the party names it found
    in the text (for example "Client" and "Contractor") and the reader picks theirs. If no names
    are found, the reader types their role. Redline never infers it. Everything downstream is
@@ -117,12 +121,17 @@ Nothing beyond this list is in the first version.
    reopenable, deletable. One reader's library is theirs alone.
 9. **Has a landing page that says what Redline does and leads to sign-up.** Added 2026-11-19 by
    the owner. A signed-out visitor sees what Redline does, the accepted document types, what it
-   does not take (scanned documents, terms of service), that every flag shows the exact
-   sentence it came from, and that Redline is not legal advice. A signed-in reader goes straight
+   does not take (scanned documents), what it reviews on the reader's behalf (item 10), that
+   every flag shows the exact sentence it came from, and that Redline is not legal advice. A signed-in reader goes straight
    to the library, which carries the upload action. The page claims nothing this brief does not
    support: no testimonials, user counts, accuracy figures, or pricing, and no accuracy claim
    until the Section 4 tests have been run. Page views are counted with Vercel's built-in,
    cookieless analytics only (`CONTEXT.md` D11).
+10. **Says what it reviews on the reader's behalf.** Added 2026-12-04 by the owner. The landing
+    page, the check page and every result say that Redline checks the document only against the
+    red lines the reader has switched on, and that a clause matching none of them is not flagged.
+    The sentence is worded the same in all three places and kept in one place in code
+    (`lib/copy/scope.ts`) (`CONTEXT.md` D12).
 
 ## 4. What good looks like
 
@@ -272,9 +281,9 @@ reach, which gives up the word "business."
 return. Worse off: the veteran, who finds the plain English explanations slow and would prefer a
 scan.
 
-**Consumers with memberships, subscriptions, and terms of service are not served.** Chose against
-the loudest pain in the research and a document type CLAUDE.md originally listed. Worse off: the
-gym member and the subscriber, who are the people in three of the four strongest pain quotes.
+**Consumers with memberships and subscriptions are not served.** Chose against the loudest pain
+in the research. Worse off: the gym member and the subscriber, who are the people in three of the
+four strongest pain quotes. Terms of service left this group on 2026-12-04 (`CONTEXT.md` D12).
 
 **Red lines are the whole rulebook.** Chose against a general danger analysis with red lines
 layered on top. Worse off: the reader who deletes a red line and is not flagged on it, and the
@@ -309,9 +318,9 @@ reader, by one click per upload.
 - **OCR for scanned documents.** A citation is worthless when the text it points at was misread.
   Scans are rejected with a clear message.
 - **Sharing a document between users.** Not needed to prove the analysis.
-- **Terms of service, memberships, subscriptions.** Take-it-or-leave-it documents. A
-  counter-offer has no one to receive it, and the harm the research found there is a missed
-  deadline.
+- **Memberships and subscriptions.** Take-it-or-leave-it documents. A counter-offer has no one
+  to receive it, and the harm the research found there is a missed deadline. Redline does not
+  detect the document type, so these are not refused; they are not designed or tested for.
 - **Notice-window reminders.** The fix for the renter's $14,000 loss. It is a different product
   and it would make the renter the primary reader.
 - **A general danger analysis beyond the red lines.** Every flag must trace to a rule the reader

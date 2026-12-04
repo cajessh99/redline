@@ -7,6 +7,7 @@ import { findPartyCandidates } from "../../lib/intake/parties.ts";
 import { CONTRACT_FILE_ACCEPT } from "../../lib/intake/formats.ts";
 import { INTAKE_REFUSAL_MESSAGES, normalisePastedText } from "../../lib/intake/text-file.ts";
 import { checkTitle, MAX_TITLE_CHARS, suggestTitle } from "../../lib/intake/title.ts";
+import { SCOPE_STATEMENT } from "../../lib/copy/scope.ts";
 import { CheckError } from "../analysis/check-error.tsx";
 import { QuestionBox } from "../analysis/question-box.tsx";
 import { ReadingDesk } from "../analysis/reading-desk.tsx";
@@ -289,6 +290,7 @@ export function CheckFlow({ accountsOpen, signedIn = false }: Props) {
           Choose a PDF, Word (.docx) or .txt file, or paste the contract&apos;s text. Your file stays
           on your computer. Redline sends only the text.
         </p>
+        <p className="check-lead">{SCOPE_STATEMENT}</p>
       </div>
       <div className="check-sheet check-intake">
         {stage.refusal ? (

@@ -2,6 +2,7 @@ import Link from "next/link";
 import FlaggedPage from "./flagged-page";
 import LandingAnalytics from "./landing-analytics";
 import { defaultRedLines, flags, receipt } from "./sample";
+import { SCOPE_STATEMENT } from "../lib/copy/scope.ts";
 
 export default function Landing() {
   return (
@@ -29,7 +30,7 @@ export default function Landing() {
             </Link>
             <p className="types">
               Reads client contracts, vendor and supplier contracts, employment offers and
-              non-competes, and leases.
+              non-competes, leases, and terms of service.
             </p>
           </div>
           <div className="desk">
@@ -94,6 +95,7 @@ export default function Landing() {
                 <li>Vendor and supplier contracts</li>
                 <li>Employment offers and non-competes</li>
                 <li>Leases</li>
+                <li>Terms of service</li>
               </ul>
             </div>
             <div>
@@ -103,13 +105,10 @@ export default function Landing() {
                   Scanned or photographed documents. A sentence Redline can&apos;t read exactly, it
                   can&apos;t quote exactly.
                 </li>
-                <li>
-                  Terms of service and memberships. There&apos;s no one on the other side to take a
-                  counter-offer.
-                </li>
               </ul>
             </div>
           </div>
+          <p className="legal scope-statement">{SCOPE_STATEMENT}</p>
           <p className="legal">
             Redline isn&apos;t legal advice. It reports what your contract says. It doesn&apos;t say
             what the law allows where you live, or whether you should sign.

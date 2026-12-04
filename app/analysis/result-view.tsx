@@ -1,6 +1,7 @@
 import type { Flag, ReceiptLine } from "../../lib/analysis/analyse.ts";
 import type { CheckedRedLine } from "../../lib/analysis/run.ts";
 import { isVerbatimAt } from "../../lib/analysis/stored.ts";
+import { SCOPE_STATEMENT } from "../../lib/copy/scope.ts";
 import { CopyButton } from "./copy-button.tsx";
 import { SourceLink } from "./source-links.tsx";
 import { flagOriginId, receiptOriginId, type CitedSource } from "./source-jump.ts";
@@ -201,6 +202,7 @@ export function ResultView({ storedText, party, flags, receipt, checkedRedLines 
         </>
       ) : null}
 
+      <p className="proof-statement">{SCOPE_STATEMENT}</p>
       <p className="proof-statement">{PROOF_STATEMENT}</p>
       <p className="legal result-legal">{LEGAL_STATEMENT}</p>
     </section>

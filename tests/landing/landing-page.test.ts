@@ -6,6 +6,7 @@ import Landing from "../../app/page.js";
 import { metadata } from "../../app/layout.js";
 import { clauses, flags, parties } from "../../app/sample.js";
 import { findBannedWord } from "../../lib/copy/banned-words.ts";
+import { SCOPE_STATEMENT } from "../../lib/copy/scope.ts";
 
 const html = renderToStaticMarkup(createElement(Landing));
 
@@ -45,21 +46,27 @@ describe("landing page", () => {
     expect(html).toMatch(/<a[^>]*href="\/sign-in"[^>]*>Sign in<\/a>/);
   });
 
-  it("names the four accepted document types", () => {
+  it("names the five accepted document types", () => {
     for (const type of [
       "Client contracts",
       "Vendor and supplier contracts",
       "Employment offers and non-competes",
       "Leases",
+      "Terms of service",
     ]) {
       expect(text).toContain(type);
     }
   });
 
-  it("says scanned documents and terms of service are not accepted", () => {
+  it("says scanned documents are not accepted, and no longer says terms of service are refused", () => {
     expect(text).toContain("Won't read");
     expect(text).toMatch(/Scanned or photographed documents\./);
-    expect(text).toMatch(/Terms of service and memberships\./);
+    expect(text).not.toMatch(/Terms of service and memberships/);
+  });
+
+  it("says Redline checks only against the reader's switched-on red lines", () => {
+    expect(text).toContain(SCOPE_STATEMENT);
+    expect(findBannedWord(SCOPE_STATEMENT)).toBeNull();
   });
 
   it("says every flag quotes the sentence it came from", () => {

@@ -141,6 +141,22 @@ Rejected: a pricing test on the page (research/summary.md suggests one; payments
 scope); third-party analytics and cookies.
 Given up: the first version having no public surface at all, and a small amount of scope.
 
+### D12. Terms of service are accepted and checked only against the reader's red lines (2026-12-04)
+Changes D2 for terms of service; memberships and subscriptions stay as D2 left them. Decided by
+the owner after the skeptical-reader test (`FINDINGS.md` finding 1): the landing page said
+Redline "won't read" terms of service, but the spec never built a refusal (Redline does not
+detect the document type), so terms of service were analysed and saved anyway. The owner chose
+to make the product statement match what it does instead of adding a document-type check.
+Terms of service are now an accepted document type. They get the same analysis as every other
+document: only the red lines the reader has switched on are checked. Every place a reader starts
+or finishes a check says so in one sentence (PRD section 3, item 10), so no one reads a receipt
+as a review of the whole document.
+Rejected: a code check that refuses text headed "Terms of Service" (catches only labelled
+documents, and the copy would still overclaim); a model classifier that refuses non-accepted
+types (a model call per check, and it can refuse a real contract).
+Given up: the D2 reasoning that a counter-offer to a take-it-or-leave-it document has no one to
+receive it. Counter-offers are still drafted for terms of service (QUESTIONS.md Q11).
+
 ## Round 1: who this is for (settled: D1, D2, D3)
 
 Segments the research surfaced:

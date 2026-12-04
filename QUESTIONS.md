@@ -155,3 +155,17 @@ edited from here. Watch it with `/context`.
 **To undo:** delete the `skillOverrides` entry and the `defaultMode` key, set the skill-creator
 entry back to `true` (or use `/plugin`), set `claudeInChromeDefaultEnabled` back to `true`, and
 re-enable Claude Docs through `/mcp`.
+
+## Q11. Counter-offers for terms of service (2026-12-04)
+
+Terms of service are now accepted (CONTEXT.md D12) and get the same analysis as every other
+document, which includes a drafted counter-offer under each flag. PRD section 7 and D2 said a
+counter-offer to a take-it-or-leave-it document has no one to receive it. Redline does not
+detect the document type, so it cannot treat terms of service differently without adding a check.
+
+- **A. Leave counter-offers as they are (recommended default, in place now).** No new check. A
+  reader can still use the wording to ask, or to decide whether to walk away.
+- **B. Let the reader mark a document as terms of service** at the confirm step, and hide
+  counter-offers for it. A small UI and schema change.
+- **C. Add a document-type check** and hide counter-offers when it says terms of service. Rejected
+  in D12 for refusals; the same costs apply here.
