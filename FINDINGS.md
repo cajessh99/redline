@@ -10,6 +10,11 @@ Findings are ordered most serious first. "Misleads a reader" ranks above "stops 
 
 ## 1. Terms of service and non-contract text are analysed and saved instead of refused
 
+**Status: fixed (2026-12-05).** Resolved by owner decision CONTEXT.md D12, commit c362ddc: terms of
+service are now an accepted type, and the landing page, check page and every result say only the
+reader's switched-on red lines are checked. D12 rejected adding a document-type refusal, so no
+code change and no test; the product statement now matches what the product does.
+
 **Steps**
 1. Open https://redline-seven-beta.vercel.app and choose "Check a contract".
 2. Paste: "PhotoShare Terms of Service. By creating an account on the PhotoShare website, you
