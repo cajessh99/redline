@@ -3,6 +3,7 @@ import { rulebookFor } from "../../../lib/analysis/rulebook.ts";
 import { supabaseAnalysisStore } from "../../../lib/server/analysis-store.ts";
 import { readerEnabledRedLines } from "../../../lib/server/red-line-store.ts";
 import { serverModelClient } from "../../../lib/server/model.ts";
+import { takeModelCall } from "../../../lib/server/rate-limit.ts";
 import { createSupabaseServerClient } from "../../../lib/supabase/server.ts";
 
 // One model call can take up to 120 s and a regeneration adds a second, so allow both.
@@ -28,13 +29,17 @@ export async function POST(request: Request): Promise<Response> {
   const supabase = await createSupabaseServerClient();
   let store = null;
   let loadReaderRedLines = null;
+  let readerId: string | null = null;
   if (supabase) {
     const { data, error } = await supabase.auth.getUser();
     if (!error && data.user) {
+      readerId = data.user.id;
       store = supabaseAnalysisStore(supabase);
       loadReaderRedLines = () => readerEnabledRedLines(supabase);
     }
   }
+  const limited = await takeModelCall(request, supabase, readerId, (m) => console.error(`[analyse] ${m}`));
+  if (limited) return limited;
   const rulebook = await rulebookFor(loadReaderRedLines);
   if (!rulebook.ok) {
     console.error(`[analyse] loading red lines failed: ${rulebook.error}`);

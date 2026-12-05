@@ -2,6 +2,7 @@ import { askAboutStoredDocument, ASK_ERROR_MESSAGES } from "../../../../../lib/a
 import { isDocumentId } from "../../../../../lib/documents/library.ts";
 import { serverModelClient } from "../../../../../lib/server/model.ts";
 import { supabaseQuestionStore } from "../../../../../lib/server/question-store.ts";
+import { takeModelCall } from "../../../../../lib/server/rate-limit.ts";
 import { createSupabaseServerClient } from "../../../../../lib/supabase/server.ts";
 
 // One model call can take up to 120 s and a regeneration adds a second, so allow both.
@@ -34,6 +35,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   } catch {
     return refuse(400, "bad_request", ASK_ERROR_MESSAGES.bad_request);
   }
+
+  const limited = await takeModelCall(request, supabase, data.user.id, (m) => console.error(`[questions] ${m}`));
+  if (limited) return limited;
 
   const outcome = await askAboutStoredDocument(id, body, {
     model: serverModelClient(),

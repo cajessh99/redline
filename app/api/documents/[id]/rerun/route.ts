@@ -4,6 +4,7 @@ import type { RedLine } from "../../../../../lib/red-lines/defaults.ts";
 import { supabaseDocumentStore } from "../../../../../lib/server/analysis-store.ts";
 import { readerEnabledRedLines } from "../../../../../lib/server/red-line-store.ts";
 import { serverModelClient } from "../../../../../lib/server/model.ts";
+import { takeModelCall } from "../../../../../lib/server/rate-limit.ts";
 import { createSupabaseServerClient } from "../../../../../lib/supabase/server.ts";
 
 // One model call can take up to 120 s and a regeneration adds a second, so allow both.
@@ -21,7 +22,7 @@ function refuse(status: number, code: string, message: string): Response {
  * enabled red lines now, and stores a new analysis with its own snapshot. Earlier analyses stay.
  * A model failure stores nothing.
  */
-export async function POST(_request: Request, { params }: { params: Promise<{ id: string }> }): Promise<Response> {
+export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }): Promise<Response> {
   const { id } = await params;
 
   const supabase = await createSupabaseServerClient();
@@ -30,6 +31,9 @@ export async function POST(_request: Request, { params }: { params: Promise<{ id
   if (error || !data.user) return refuse(401, "signed_out", SIGNED_OUT);
 
   if (!isDocumentId(id)) return refuse(404, "not_found", RERUN_ERROR_MESSAGES.not_found);
+
+  const limited = await takeModelCall(request, supabase, data.user.id, (m) => console.error(`[rerun] ${m}`));
+  if (limited) return limited;
 
   let redLines: RedLine[];
   try {

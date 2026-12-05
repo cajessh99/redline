@@ -1,4 +1,6 @@
 import { askAboutUnsavedText, ASK_ERROR_MESSAGES } from "../../../lib/analysis/ask.ts";
+import { takeModelCall } from "../../../lib/server/rate-limit.ts";
+import { createSupabaseServerClient } from "../../../lib/supabase/server.ts";
 import { serverModelClient } from "../../../lib/server/model.ts";
 
 // One model call can take up to 120 s and a regeneration adds a second, so allow both.
@@ -20,6 +22,15 @@ export async function POST(request: Request): Promise<Response> {
       { status: 400 },
     );
   }
+
+  const supabase = await createSupabaseServerClient();
+  let readerId: string | null = null;
+  if (supabase) {
+    const { data, error } = await supabase.auth.getUser();
+    if (!error && data.user) readerId = data.user.id;
+  }
+  const limited = await takeModelCall(request, supabase, readerId, (m) => console.error(`[questions] ${m}`));
+  if (limited) return limited;
 
   const outcome = await askAboutUnsavedText(body, {
     model: serverModelClient(),
