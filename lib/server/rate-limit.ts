@@ -1,6 +1,6 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { bucketFor, clientIp, LIMIT_REACHED_MESSAGE } from "../limits/model-calls.ts";
+import { bucketFor, clientIp, limitReachedMessage, secondsUntilReset } from "../limits/model-calls.ts";
 
 /**
  * The secret that keys rate-limit buckets: RATE_LIMIT_SECRET, or the OpenRouter key when that is
@@ -32,9 +32,10 @@ export async function takeModelCall(
     return null;
   }
   if (data === false) {
+    const secondsLeft = secondsUntilReset(new Date());
     return Response.json(
-      { ok: false, error: { code: "rate_limited", message: LIMIT_REACHED_MESSAGE } },
-      { status: 429, headers: { "Retry-After": "3600" } },
+      { ok: false, error: { code: "rate_limited", message: limitReachedMessage(secondsLeft) } },
+      { status: 429, headers: { "Retry-After": String(secondsLeft) } },
     );
   }
   return null;

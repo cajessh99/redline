@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bucketFor, clientIp, LIMIT_REACHED_MESSAGE } from "../../lib/limits/model-calls.ts";
+import { bucketFor, clientIp, limitReachedMessage, secondsUntilReset } from "../../lib/limits/model-calls.ts";
 import { findBannedWord } from "../../lib/copy/banned-words.ts";
 
 describe("clientIp", () => {
@@ -25,6 +25,20 @@ describe("bucketFor", () => {
   });
 });
 
-it("the limit message uses no banned word", () => {
-  expect(findBannedWord(LIMIT_REACHED_MESSAGE)).toBeNull();
+describe("the limit message", () => {
+  it("counts down to the next top of the hour", () => {
+    expect(secondsUntilReset(new Date("2026-12-05T18:37:00Z"))).toBe(23 * 60);
+    expect(secondsUntilReset(new Date("2026-12-05T18:59:59.500Z"))).toBe(1);
+    expect(secondsUntilReset(new Date("2026-12-05T18:00:00Z"))).toBe(3600);
+  });
+
+  it("says how many minutes are left", () => {
+    expect(limitReachedMessage(23 * 60)).toBe("More Redline evaluations available in 23 minutes.");
+    expect(limitReachedMessage(30)).toBe("More Redline evaluations available in 1 minute.");
+    expect(limitReachedMessage(3600)).toBe("More Redline evaluations available in an hour.");
+  });
+
+  it("uses no banned word", () => {
+    for (const s of [1, 60, 1380, 3600]) expect(findBannedWord(limitReachedMessage(s))).toBeNull();
+  });
 });

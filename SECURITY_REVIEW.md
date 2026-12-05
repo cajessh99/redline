@@ -48,7 +48,7 @@ model requests per bucket per hour. All five model routes take a call before doi
 work: signed-out callers are counted by IP, signed-in readers by account. Bucket keys are an
 HMAC of the IP or reader id with a server-only secret (`RATE_LIMIT_SECRET`, falling back to the
 OpenRouter key), so someone holding the public anon key cannot compute and use up another
-person's bucket. Over the limit, the route answers 429 with a plain message. If Supabase is not
+person's bucket. Over the limit, the route answers 429 with "More Redline evaluations available in N minutes" (Jessica's wording), counting down to the next top of the hour, and a matching `Retry-After` header. If Supabase is not
 configured, or the count fails, the call goes through and the failure is logged; the spend cap
 is the backstop.
 
@@ -111,4 +111,5 @@ uploaded it. No cross-user exposure was found. No action.
 | --- | --- | --- |
 | 2026-12-05 | 54f9445 | Created the review branch and this log. First-pass findings F1 to F4. No app code changed. |
 | 2026-12-05 | 57a8c0b | F1: hourly per-IP and per-account limit on all model routes (migration 0008, `lib/limits/model-calls.ts`, `lib/server/rate-limit.ts`), with tests. Supabase README lists the new migration and `RATE_LIMIT_SECRET`. |
-| 2026-12-05 | (this commit) | F1: recorded that the OpenRouter spend cap is set. |
+| 2026-12-05 | 2e39d2e | F1: recorded that the OpenRouter spend cap is set. |
+| 2026-12-05 | (this commit) | F1: limit message now reads "More Redline evaluations available in N minutes", with the real minutes left; `Retry-After` matches. |
