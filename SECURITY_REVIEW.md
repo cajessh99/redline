@@ -41,6 +41,8 @@ Recommended: 3 now, then 1 or 2.
 **Decision (Jessica, 2026-12-05):** spend cap on the OpenRouter key now (Jessica, in the OpenRouter
 dashboard), plus a per-IP rate limit kept in Supabase, so no new dependency.
 
+**Spend cap:** set on the OpenRouter key by Jessica, 2026-12-05.
+
 **Fix:** migration `0008_model_call_limits.sql` adds `take_model_call(bucket)`, which allows 30
 model requests per bucket per hour. All five model routes take a call before doing any model
 work: signed-out callers are counted by IP, signed-in readers by account. Bucket keys are an
@@ -108,4 +110,5 @@ uploaded it. No cross-user exposure was found. No action.
 | Date | Commit | Change |
 | --- | --- | --- |
 | 2026-12-05 | 54f9445 | Created the review branch and this log. First-pass findings F1 to F4. No app code changed. |
-| 2026-12-05 | (this commit) | F1: hourly per-IP and per-account limit on all model routes (migration 0008, `lib/limits/model-calls.ts`, `lib/server/rate-limit.ts`), with tests. Supabase README lists the new migration and `RATE_LIMIT_SECRET`. |
+| 2026-12-05 | 57a8c0b | F1: hourly per-IP and per-account limit on all model routes (migration 0008, `lib/limits/model-calls.ts`, `lib/server/rate-limit.ts`), with tests. Supabase README lists the new migration and `RATE_LIMIT_SECRET`. |
+| 2026-12-05 | (this commit) | F1: recorded that the OpenRouter spend cap is set. |
