@@ -3,6 +3,7 @@ import type { RedLine } from "../../../../../lib/red-lines/defaults.ts";
 import { supabaseDocumentStore } from "../../../../../lib/server/analysis-store.ts";
 import { readerEnabledRedLines } from "../../../../../lib/server/red-line-store.ts";
 import { serverModelClient } from "../../../../../lib/server/model.ts";
+import { takeModelCall } from "../../../../../lib/server/rate-limit.ts";
 import { createSupabaseServerClient } from "../../../../../lib/supabase/server.ts";
 
 // One model call can take up to 120 s and a regeneration adds a second, so allow both.
@@ -37,6 +38,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   } catch {
     return refuse(400, "bad_request", RERUN_ERROR_MESSAGES.bad_request);
   }
+
+  const limited = await takeModelCall(request, supabase, data.user.id, (m) => console.error(`[rerun] ${m}`));
+  if (limited) return limited;
 
   let redLines: RedLine[];
   try {

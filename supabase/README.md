@@ -23,6 +23,9 @@ the `service_role` key. Restart `npm run dev` after changing `.env.local`.
 
 If you deploy (e.g. Vercel), add the same two variables in the host's environment settings.
 
+Optional, server-side only: `RATE_LIMIT_SECRET`, any long random string. It keys the hourly
+limit on model calls. Without it the OpenRouter key is used for that.
+
 ## 2. Run the migrations, in order
 
 Open **SQL Editor** in the Supabase dashboard. Paste and run each file in
@@ -35,6 +38,7 @@ Open **SQL Editor** in the Supabase dashboard. Paste and run each file in
 5. `0005_restore_red_lines.sql`
 6. `0006_library.sql`
 7. `0007_questions.sql`
+8. `0008_model_call_limits.sql`, the hourly limit on checks and questions
 
 Each one should finish with "Success. No rows returned." If one errors, stop and fix it
 before running the next — later files depend on earlier ones.

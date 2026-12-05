@@ -18,7 +18,7 @@ change last. Nothing in this branch changes app behaviour until the change log b
 
 Severity is for this app as deployed (public repo, public sign-up, paid model calls).
 
-### F1. Signed-out visitors can make paid model calls with no limit (High, open)
+### F1. Signed-out visitors can make paid model calls with no limit (High, fixed pending migration)
 
 `app/api/analyse/route.ts` and `app/api/questions/route.ts` accept requests from anyone, signed
 in or not, and each request makes one or two OpenRouter calls on the project's key. Document text
@@ -37,6 +37,26 @@ behaviour and needs a decision. Options:
    worth doing whatever else is chosen.
 
 Recommended: 3 now, then 1 or 2.
+
+**Decision (Jessica, 2026-12-05):** spend cap on the OpenRouter key now (Jessica, in the OpenRouter
+dashboard), plus a per-IP rate limit kept in Supabase, so no new dependency.
+
+**Fix:** migration `0008_model_call_limits.sql` adds `take_model_call(bucket)`, which allows 30
+model requests per bucket per hour. All five model routes take a call before doing any model
+work: signed-out callers are counted by IP, signed-in readers by account. Bucket keys are an
+HMAC of the IP or reader id with a server-only secret (`RATE_LIMIT_SECRET`, falling back to the
+OpenRouter key), so someone holding the public anon key cannot compute and use up another
+person's bucket. Over the limit, the route answers 429 with a plain message. If Supabase is not
+configured, or the count fails, the call goes through and the failure is logged; the spend cap
+is the backstop.
+
+Known limits of the fix: anyone with the anon key can call `take_model_call` with made-up bucket
+names and add rows; rows older than a day are deleted on every call, so the table stays small
+unless that is done at volume. The limit (30 per hour) is a starting guess and lives in the
+migration and `lib/limits/model-calls.ts`.
+
+To finish: run `0008_model_call_limits.sql` in the Supabase SQL editor. Until then the
+routes log a failed count and carry on, so nothing breaks.
 
 ### F2. Sign-up confirmation link is built from request headers (Low, config check)
 
@@ -87,4 +107,5 @@ uploaded it. No cross-user exposure was found. No action.
 
 | Date | Commit | Change |
 | --- | --- | --- |
-| 2026-12-05 | (this commit) | Created the review branch and this log. First-pass findings F1 to F4. No app code changed. |
+| 2026-12-05 | 54f9445 | Created the review branch and this log. First-pass findings F1 to F4. No app code changed. |
+| 2026-12-05 | (this commit) | F1: hourly per-IP and per-account limit on all model routes (migration 0008, `lib/limits/model-calls.ts`, `lib/server/rate-limit.ts`), with tests. Supabase README lists the new migration and `RATE_LIMIT_SECRET`. |
