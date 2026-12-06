@@ -41,7 +41,10 @@ lines need an account, so a visitor can analyse a document without signing up.
 - **B. Send the action straight to the check page** and ask for an account only when the reader
   wants to save.
 
-## Q4. The receipt's "does not mention this" rests on the model alone (2026-11-20)
+## Q4. The receipt's "does not mention this" rests on the model alone (2026-11-20) — Resolved
+
+**Resolved 2026-12-05 by D13:** the owner chose to downgrade the claim, not add a keyword pass.
+The line now reads "Redline found no sentence about this." The text below is the original question.
 
 The spec already says this (Further Notes). Raised again because nothing in code can verify an
 absence, and T4 has zero tolerance. Options: **A. Ship as specced and test by hand in T4
@@ -155,6 +158,36 @@ edited from here. Watch it with `/context`.
 **To undo:** delete the `skillOverrides` entry and the `defaultMode` key, set the skill-creator
 entry back to `true` (or use `/plugin`), set `claudeInChromeDefaultEnabled` back to `true`, and
 re-enable Claude Docs through `/mcp`.
+
+## Q12. Where signed-in readers see the privacy notice (2026-12-05)
+
+The no-account check asks for a ticked box (PRD section 9). Signed-in readers upload from the
+library and are asked nothing. The notice also needs to say their text is stored.
+
+- **A. Ask once at sign-up, with a link to PRD section 9 as a plain-language page (recommended
+  default).** One click, keeps the upload path short.
+- **B. Show the same box at every upload**, signed in or not. Consistent, adds a click each time.
+- **C. Leave it** and rely on the landing page. Weakest for a product that handles contracts.
+
+Also open: the OpenRouter logging setting and a "delete my account" action (PRD section 9).
+
+## Q13. Where text recognition loads its files from (2026-12-05)
+
+`tesseract.js` fetches its WebAssembly core from a public CDN (jsDelivr) and its English language
+data from its default host the first time a reader chooses "Read it anyway". The contract is not
+sent anywhere, but the page runs code and data from a third party, which the PDF reader avoids on
+purpose (`lib/intake/pdf.ts`). Not yet checked against a Content Security Policy, since the app
+sets none.
+
+- **A. Self-host both files from `public/` (recommended default before real users).** Copy the
+  core files from `tesseract.js-core` and the English data into the app and set `corePath` and
+  `langPath`. Adds a few megabytes to the repo. The language file is a separate download from
+  the tessdata project (or the `@tesseract.js-data/eng` package), so it needs your OK first.
+- **B. Keep the defaults for the demo** and say so in PRD section 9.
+
+Also note: the build test used the repo's scanned fixture, which is a coarse bitmap font, and
+recognition got many letters wrong. Run it on two or three real phone scans before trusting the
+quality (PRD T10).
 
 ## Q11. Counter-offers for terms of service (2026-12-04)
 

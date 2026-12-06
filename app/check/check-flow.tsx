@@ -5,6 +5,7 @@ import { useId, useRef, useState, type FormEvent } from "react";
 import { RUN_ERROR_MESSAGES, type SavedState } from "../../lib/analysis/run.ts";
 import { findPartyCandidates } from "../../lib/intake/parties.ts";
 import { CONTRACT_FILE_ACCEPT } from "../../lib/intake/formats.ts";
+import { OCR_COPY, OCR_FAILURE_MESSAGES } from "../../lib/intake/ocr-copy.ts";
 import { INTAKE_REFUSAL_MESSAGES, normalisePastedText } from "../../lib/intake/text-file.ts";
 import { checkTitle, MAX_TITLE_CHARS, suggestTitle } from "../../lib/intake/title.ts";
 import { SCOPE_STATEMENT } from "../../lib/copy/scope.ts";
@@ -21,13 +22,17 @@ type Stage =
       refusal: string | null;
       /** The name of the file being read in the browser, while it is read. */
       reading: string | null;
+      /** True when the refusal was a scanned PDF and the reader may choose to read it with OCR. */
+      ocrOffer?: boolean;
+      /** Progress text while OCR runs. */
+      ocrProgress?: string | null;
     }
   | {
       kind: "preview";
       text: string;
       /** Party names found in the opening of the text, offered to pick from. */
       candidates: string[];
-      source: "file" | "paste";
+      source: "file" | "paste" | "ocr";
       error: string | null;
       running: boolean;
     }
@@ -38,6 +43,13 @@ type Props = {
   /** Signed in, the result is stored, so the reader names it first (story 5). Signed out, nothing is stored and no title is asked for. */
   signedIn?: boolean;
 };
+
+/** The box a reader without an account ticks before a check runs (QUESTIONS Q3, review conflict 3). */
+export const ACKNOWLEDGE_COPY = {
+  label:
+    "I understand Redline isn't legal advice, and that the text of this contract is sent to an AI model service to be checked.",
+  problem: "Tick the box first. Redline won't check the contract until you do.",
+} as const;
 
 export const TITLE_FIELD_COPY = {
   label: "Title",
@@ -63,23 +75,53 @@ export function CheckFlow({ accountsOpen, signedIn = false }: Props) {
   const [partyError, setPartyError] = useState<PartyProblem | null>(null);
   const [title, setTitle] = useState("");
   const [titleError, setTitleError] = useState<string | null>(null);
+  const [acknowledged, setAcknowledged] = useState(false);
+  const [acknowledgeError, setAcknowledgeError] = useState(false);
+  const [ocrChecked, setOcrChecked] = useState(false);
+  const [ocrCheckError, setOcrCheckError] = useState(false);
+  /** The scanned PDF the reader may choose to read with OCR. Kept in memory only, never sent. */
+  const scannedFile = useRef<File | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   /** Counts file choices, so a slow read that a newer choice replaced is ignored. */
   const readCount = useRef(0);
-  const ids = { file: useId(), paste: useId(), party: useId(), title: useId() };
+  const ids = { file: useId(), paste: useId(), party: useId(), title: useId(), ack: useId(), ocr: useId() };
 
-  function showPreview(text: string, source: "file" | "paste") {
+  function showPreview(text: string, source: "file" | "paste" | "ocr") {
     const candidates = findPartyCandidates(text);
     setStage({ kind: "preview", text, candidates, source, error: null, running: false });
     setChoice(NO_PARTY);
     setPartyError(null);
     setTitle(suggestTitle(text));
     setTitleError(null);
+    setAcknowledged(false);
+    setAcknowledgeError(false);
+    setOcrChecked(false);
+    setOcrCheckError(false);
   }
 
-  function refuse(message: string) {
-    setStage({ kind: "intake", refusal: message, reading: null });
+  function refuse(message: string, offerOcr = false) {
+    if (!offerOcr) scannedFile.current = null;
+    setStage({ kind: "intake", refusal: message, reading: null, ocrOffer: offerOcr, ocrProgress: null });
     if (fileInput.current) fileInput.current.value = "";
+  }
+
+  /** The reader chose to read a scanned PDF with text recognition. Runs in the browser only. */
+  async function readScan() {
+    const file = scannedFile.current;
+    if (!file) return;
+    const read = ++readCount.current;
+    const current = () => read === readCount.current;
+    setStage({ kind: "intake", refusal: null, reading: null, ocrOffer: false, ocrProgress: OCR_COPY.starting });
+    const { ocrPdf } = await import("../../lib/intake/ocr.ts");
+    const result = await ocrPdf(await file.arrayBuffer(), (page, total) => {
+      if (current()) {
+        setStage({ kind: "intake", refusal: null, reading: null, ocrOffer: false, ocrProgress: OCR_COPY.working(page, total) });
+      }
+    });
+    if (!current()) return;
+    if (!result.ok) return refuse(OCR_FAILURE_MESSAGES[result.reason]);
+    scannedFile.current = null;
+    showPreview(result.text, "ocr");
   }
 
   /**
@@ -96,7 +138,11 @@ export function CheckFlow({ accountsOpen, signedIn = false }: Props) {
       .then(({ takeContractFile }) =>
         takeContractFile(file, {
           onText: (text) => current() && showPreview(text, "file"),
-          onRefused: (message) => current() && refuse(message),
+          onRefused: (message, reason) => {
+            if (!current()) return;
+            scannedFile.current = reason === "scanned" ? file : null;
+            refuse(message, reason === "scanned");
+          },
         }),
       )
       .catch(() => current() && refuse("Redline couldn't read that file. Try again, or paste the text below."));
@@ -104,6 +150,7 @@ export function CheckFlow({ accountsOpen, signedIn = false }: Props) {
 
   function startOver() {
     readCount.current += 1;
+    scannedFile.current = null;
     setStage({ kind: "intake", refusal: null, reading: null });
     setChoice(NO_PARTY);
     setPartyError(null);
@@ -131,6 +178,16 @@ export function CheckFlow({ accountsOpen, signedIn = false }: Props) {
       return;
     }
     setPartyError(null);
+    if (stage.source === "ocr" && !ocrChecked) {
+      setOcrCheckError(true);
+      document.getElementById(ids.ocr)?.focus();
+      return;
+    }
+    if (!signedIn && !acknowledged) {
+      setAcknowledgeError(true);
+      document.getElementById(ids.ack)?.focus();
+      return;
+    }
     const party = chosenParty(choice, stage.candidates);
     const { text, candidates, source } = stage;
     setStage({ ...stage, error: null, running: true });
@@ -265,6 +322,61 @@ export function CheckFlow({ accountsOpen, signedIn = false }: Props) {
               problem={partyError}
               disabled={stage.running}
             />
+            {stage.source === "ocr" ? (
+              <div className="field">
+                <p className="field-hint" role="note">
+                  {OCR_COPY.notice}
+                </p>
+                <label htmlFor={ids.ocr} className="check-acknowledge">
+                  <input
+                    id={ids.ocr}
+                    type="checkbox"
+                    name="ocr-compared"
+                    checked={ocrChecked}
+                    disabled={stage.running}
+                    required
+                    aria-invalid={ocrCheckError ? true : undefined}
+                    aria-describedby={ocrCheckError ? `${ids.ocr}-error` : undefined}
+                    onChange={(e) => {
+                      setOcrChecked(e.target.checked);
+                      if (e.target.checked) setOcrCheckError(false);
+                    }}
+                  />{" "}
+                  {OCR_COPY.acknowledge}
+                </label>
+                {ocrCheckError ? (
+                  <p id={`${ids.ocr}-error`} className="field-error">
+                    {OCR_COPY.acknowledgeProblem}
+                  </p>
+                ) : null}
+              </div>
+            ) : null}
+            {signedIn ? null : (
+              <div className="field">
+                <label htmlFor={ids.ack} className="check-acknowledge">
+                  <input
+                    id={ids.ack}
+                    type="checkbox"
+                    name="acknowledge"
+                    checked={acknowledged}
+                    disabled={stage.running}
+                    required
+                    aria-invalid={acknowledgeError ? true : undefined}
+                    aria-describedby={acknowledgeError ? `${ids.ack}-error` : undefined}
+                    onChange={(e) => {
+                      setAcknowledged(e.target.checked);
+                      if (e.target.checked) setAcknowledgeError(false);
+                    }}
+                  />{" "}
+                  {ACKNOWLEDGE_COPY.label}
+                </label>
+                {acknowledgeError ? (
+                  <p id={`${ids.ack}-error`} className="field-error">
+                    {ACKNOWLEDGE_COPY.problem}
+                  </p>
+                ) : null}
+              </div>
+            )}
             <button type="submit" className="action" disabled={stage.running}>
               {stage.running ? "Checking…" : "Check the contract"}
             </button>
@@ -296,6 +408,19 @@ export function CheckFlow({ accountsOpen, signedIn = false }: Props) {
         {stage.refusal ? (
           <p className="account-error" role="alert">
             {stage.refusal}
+          </p>
+        ) : null}
+        {stage.ocrOffer ? (
+          <div className="field">
+            <p className="field-hint">{OCR_COPY.offer}</p>
+            <button type="button" className="action action-secondary" onClick={() => void readScan()}>
+              {OCR_COPY.button}
+            </button>
+          </div>
+        ) : null}
+        {stage.ocrProgress ? (
+          <p className="check-status" role="status">
+            {stage.ocrProgress}
           </p>
         ) : null}
         <div className="field">

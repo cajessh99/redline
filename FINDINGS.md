@@ -66,6 +66,13 @@ repeated a third time within the eight-analysis limit.
 
 **Severity:** misleads a reader, if the "does not mention" answer is the one that is wrong.
 
+**Re-run 2026-12-05** (same text "Pay me later.", party Contractor, five default red lines, model
+`z-ai/glm-5.3-flash`, three analyses through the real analysis boundary): the payment red line
+quoted "Pay me later." in runs 1 and 2 and said nothing was found in run 3. The other four red
+lines were "nothing found" every time and no run produced a flag. The model's answer is not
+stable, so a "does not mention" line cannot be held to zero tolerance. Handled by D13: the line
+now reads "Redline found no sentence about this." and T4 is split.
+
 ---
 
 ## What held up

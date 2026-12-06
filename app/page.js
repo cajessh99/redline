@@ -43,8 +43,8 @@ export default function Landing() {
             <h2 id="answer">Every red line gets an answer</h2>
             <p>
               Flags come first, Severe before Moderate before Minor. A red line with no match still
-              gets a line of its own, showing the sentence that covers it or &ldquo;the document
-              does not mention this.&rdquo;
+              gets a line of its own, showing the sentence that covers it or &ldquo;Redline found no
+              sentence about this.&rdquo;
             </p>
           </div>
           <ol className="result" aria-label="Result for the sample contract">
@@ -59,7 +59,7 @@ export default function Landing() {
               <li key={r} className="result-row result-receipt">
                 <span className="stamp stamp-plain">No flag</span>
                 <span className="result-line">{r}</span>
-                <span className="result-source">The document does not mention this.</span>
+                <span className="result-source">Redline found no sentence about this.</span>
               </li>
             ))}
           </ol>
@@ -99,11 +99,11 @@ export default function Landing() {
               </ul>
             </div>
             <div>
-              <h3>Won&apos;t read</h3>
+              <h3>Won&apos;t read unless you ask</h3>
               <ul>
                 <li>
-                  Scanned or photographed documents. A sentence Redline can&apos;t read exactly, it
-                  can&apos;t quote exactly.
+                  Scanned or photographed documents. Redline reads them only if you choose to, with
+                  text recognition that can misread words.
                 </li>
               </ul>
             </div>

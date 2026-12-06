@@ -5,11 +5,16 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import {
-  DOES_NOT_MENTION,
+  NOTHING_FOUND,
   LEGAL_STATEMENT,
   PROOF_STATEMENT,
   COUNTER_OFFER_HINT,
   RESULT_UNAVAILABLE,
+  NEXT_STEPS_HEADING,
+  NEXT_STEPS_ALWAYS,
+  NEXT_STEP_WITH_FLAGS,
+  NOT_CHECKED_HEADING,
+  NOT_CHECKED_LEAD,
   ResultView,
 } from "../../app/analysis/result-view.tsx";
 import { COPIED_MESSAGE, COPY_FAILED_MESSAGE, COPY_LABEL } from "../../app/analysis/copy-button.tsx";
@@ -20,7 +25,7 @@ import { parseCheckedRedLines, parseStoredFlags, parseStoredReceipt } from "../.
 import { findBannedWord } from "../../lib/copy/banned-words.ts";
 import { SCOPE_STATEMENT } from "../../lib/copy/scope.ts";
 import { INTAKE_REFUSAL_MESSAGES } from "../../lib/intake/text-file.ts";
-import { defaultEnabledRedLines } from "../../lib/red-lines/defaults.ts";
+import { defaultEnabledRedLines, PRODUCT_RED_LINES } from "../../lib/red-lines/defaults.ts";
 import { analysisPayload, fakeModel, loadContract, sidecarPayload } from "../support/fake-model.ts";
 
 const { text, sidecar } = loadContract("one-sided-services-agreement");
@@ -185,7 +190,7 @@ describe("ResultView", () => {
     });
   });
 
-  it("says the document does not mention a red line, word for word", async () => {
+  it("says Redline found no sentence for a red line, never that the document lacks one", async () => {
     const { flags, receipt } = await analysed(benign.text, analysisPayload(redLines.map((r) => r.id), [], []));
     expect(receipt.every((line) => line.kind === "not_mentioned")).toBe(true);
     const html = render(flags, receipt, benign.text);
@@ -193,10 +198,11 @@ describe("ResultView", () => {
     expect(rows).toHaveLength(5);
     for (const [kind, body] of rows) {
       expect(kind).toBe("not_mentioned");
-      expect(decode(body)).toContain(`<p class="receipt-note">${DOES_NOT_MENTION}</p>`);
+      expect(decode(body)).toContain(`<p class="receipt-note">${NOTHING_FOUND}</p>`);
     }
-    expect(DOES_NOT_MENTION).toBe("The document does not mention this.");
-    expect(readerText(html)).toContain("The document does not mention this");
+    expect(NOTHING_FOUND).toBe("Redline found no sentence about this.");
+    expect(readerText(html)).toContain("Redline found no sentence about this");
+    expect(readerText(html)).not.toContain("does not mention");
   });
 
   it("never renders a receipt sentence that is not verbatim at its offset, and never calls it not mentioned", async () => {
@@ -209,7 +215,7 @@ describe("ResultView", () => {
     expect(rows[0][0]).toBe("unavailable");
     expect(decode(rows[0][1])).toContain(RESULT_UNAVAILABLE);
     expect(decode(rows[0][1])).not.toContain(line.sentence);
-    expect(decode(rows[0][1])).not.toContain(DOES_NOT_MENTION);
+    expect(decode(rows[0][1])).not.toContain(NOTHING_FOUND);
     expect(decode(html)).not.toContain(line.sentence);
   });
 
@@ -236,9 +242,41 @@ describe("ResultView", () => {
       expect(findBannedWord(own), own).toBeNull();
       expect(own).not.toMatch(/\bno issues\b/i);
     }
-    for (const copy of [DOES_NOT_MENTION, RESULT_UNAVAILABLE, COUNTER_OFFER_HINT, COPY_LABEL, COPIED_MESSAGE, COPY_FAILED_MESSAGE]) {
+    for (const copy of [NOTHING_FOUND,RESULT_UNAVAILABLE, COUNTER_OFFER_HINT, COPY_LABEL, COPIED_MESSAGE, COPY_FAILED_MESSAGE]) {
       expect(findBannedWord(copy), copy).toBeNull();
     }
+  });
+});
+
+describe("next steps and switched-off red lines", () => {
+  it("shows next steps on a result with flags and on a receipt, with no banned word", async () => {
+    const withFlags = readerText(render(await analysedFlags()));
+    expect(withFlags).toContain(NEXT_STEPS_HEADING);
+    expect(withFlags).toContain(NEXT_STEP_WITH_FLAGS);
+    const none = readerText(render([], [], benign.text));
+    expect(none).toContain(NEXT_STEPS_HEADING);
+    expect(none).not.toContain(NEXT_STEP_WITH_FLAGS);
+    for (const step of NEXT_STEPS_ALWAYS) expect(none).toContain(step);
+    for (const copy of [NEXT_STEPS_HEADING, ...NEXT_STEPS_ALWAYS, NEXT_STEP_WITH_FLAGS, NOT_CHECKED_HEADING, NOT_CHECKED_LEAD]) {
+      expect(findBannedWord(copy), copy).toBeNull();
+    }
+  });
+
+  it("lists the offered red lines the run did not check, and none that it did", async () => {
+    const html = render([], [], benign.text);
+    const list = html.match(/<ul class="not-checked-list"[^>]*>([\s\S]*?)<\/ul>/)?.[1] ?? "";
+    const titles = [...list.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => decode(m[1]));
+    const offered = PRODUCT_RED_LINES.filter((p) => p.kind === "offered").map((p) => p.title);
+    expect(titles).toEqual(offered);
+    for (const { title } of checked) expect(titles).not.toContain(title);
+    expect(readerText(html)).toContain(NOT_CHECKED_HEADING);
+  });
+
+  it("lists nothing when the stored result has no checked red lines", () => {
+    const html = renderToStaticMarkup(
+      createElement(ResultView, { storedText: benign.text, party: "Contractor", flags: [], receipt: [], checkedRedLines: [] }),
+    );
+    expect(html).not.toContain("not-checked-list");
   });
 });
 

@@ -4,7 +4,8 @@
 // the browser: nothing here sends or stores anything, so a refused file leaves nothing behind.
 //
 // Accepted: PDF, Word (.docx), plain text. Refused: everything else, including the older Word
-// .doc, RTF, Pages, OpenDocument and images. Scanned PDFs are refused, never read with OCR.
+// .doc, RTF, Pages, OpenDocument and images. Scanned PDFs are refused here. The check page then
+// offers opt-in text recognition (lib/intake/ocr.ts, D15); nothing in this file runs OCR.
 import { readDocx } from "./docx.ts";
 import { detectFormat, type ContractFormat } from "./formats.ts";
 import { readPdf } from "./pdf.ts";
@@ -21,7 +22,7 @@ export type ContractFileResult =
 export const CONTRACT_REFUSAL_MESSAGES = {
   unsupported: INTAKE_REFUSAL_MESSAGES.unsupported_format,
   scanned:
-    "This PDF has almost no text in it, so it's a scan or a photo of the pages. Redline doesn't read those: it would have to guess at the words, and a quote from a misread page can't be checked against your contract. Ask for the original file, or a PDF saved from the program it was written in. If you have the text, paste it below.",
+    "This PDF has almost no text in it, so it's a scan or a photo of the pages. Redline doesn't read those unless you ask: it would have to guess at the words, and a quote from a misread page can't be checked against your contract. Ask for the original file, or a PDF saved from the program it was written in. If you have the text, paste it below.",
   password: "That PDF is locked with a password. Save a copy without the password, or paste the text below.",
   damaged:
     "Redline couldn't read that file. Check that it opens on your computer and try again, or paste the text below.",

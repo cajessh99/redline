@@ -2,6 +2,8 @@ import type { Flag, ReceiptLine } from "../../lib/analysis/analyse.ts";
 import type { CheckedRedLine } from "../../lib/analysis/run.ts";
 import { isVerbatimAt } from "../../lib/analysis/stored.ts";
 import { SCOPE_STATEMENT } from "../../lib/copy/scope.ts";
+import Link from "next/link";
+import { PRODUCT_RED_LINES } from "../../lib/red-lines/defaults.ts";
 import { CopyButton } from "./copy-button.tsx";
 import { SourceLink } from "./source-links.tsx";
 import { flagOriginId, receiptOriginId, type CitedSource } from "./source-jump.ts";
@@ -14,8 +16,11 @@ export const PROOF_STATEMENT =
 export const LEGAL_STATEMENT =
   "Redline isn't legal advice. It reports what your contract says. It doesn't say what the law allows where you live, or whether you should sign.";
 
-/** The receipt line for a red line nothing in the document addresses (story 44, D9). */
-export const DOES_NOT_MENTION = "The document does not mention this.";
+/**
+ * The receipt line for a red line the model found nothing for (story 44, D9, D13). It reports what
+ * Redline found, not what the document contains: code can verify a quoted sentence, never an absence.
+ */
+export const NOTHING_FOUND = "Redline found no sentence about this.";
 
 /**
  * Shown for a checked red line whose stored result no longer verifies against the text, or is
@@ -41,6 +46,19 @@ type ReceiptRow =
   | { kind: "addressed"; id: string; title: string; sentence: string; offset: number }
   | { kind: "not_mentioned"; id: string; title: string }
   | { kind: "unavailable"; id: string; title: string };
+
+/** Next steps, shown on every result (review blocker 4, D13). No claim about other contracts. */
+export const NEXT_STEPS_HEADING = "What to do next";
+export const NEXT_STEPS_ALWAYS: readonly string[] = [
+  "Read the whole contract yourself. Redline reads with an AI model, only for the red lines above, and can miss a sentence.",
+  "Redline can't tell you whether you should sign. For anything that affects your money, your work or your rights, a lawyer or a free legal clinic can read the full document.",
+];
+export const NEXT_STEP_WITH_FLAGS =
+  "If a flagged sentence matters to you, ask the other side to change it. The counter-offer under each flag is a draft to start from.";
+
+export const NOT_CHECKED_HEADING = "Red lines available but switched off";
+export const NOT_CHECKED_LEAD = "This check didn't look for these. Switch one on and check again to include it.";
+export const NOT_CHECKED_LINK = "Open your red lines";
 
 function flagCount(n: number): string {
   return n === 1 ? "1 flag" : `${n} flags`;
@@ -128,6 +146,14 @@ export function ResultView({ storedText, party, flags, receipt, checkedRedLines 
   // from the reader's current list, so editing a red line later doesn't change an old result.
   const titleOf = (flag: Flag) => checkedRedLines.find((r) => r.id === flag.redLineId)?.title ?? flag.redLineTitle;
   const checkedCount = checkedRedLines.length > 0 ? checkedRedLines.length : new Set([...flagged, ...rows.map((r) => r.id)]).size;
+  // Product red lines this run did not check, from the product's own list. Matched by id or title
+  // so a red line the reader switched on is never listed as off.
+  const switchedOff =
+    checkedRedLines.length === 0
+      ? []
+      : PRODUCT_RED_LINES.filter(
+          (p) => !checkedRedLines.some((c) => c.id === p.id || c.title === p.title),
+        );
 
   return (
     <section className="result-view" aria-labelledby="result-heading">
@@ -194,11 +220,38 @@ export function ResultView({ storedText, party, flags, receipt, checkedRedLines 
                     <SourceLink source={receiptSource(row)} />
                   </>
                 ) : (
-                  <p className="receipt-note">{row.kind === "not_mentioned" ? DOES_NOT_MENTION : RESULT_UNAVAILABLE}</p>
+                  <p className="receipt-note">{row.kind === "not_mentioned" ? NOTHING_FOUND : RESULT_UNAVAILABLE}</p>
                 )}
               </li>
             ))}
           </ul>
+        </>
+      ) : null}
+
+      <h3 className="receipt-heading" id="next-steps-heading">
+        {NEXT_STEPS_HEADING}
+      </h3>
+      <ul className="next-steps" aria-labelledby="next-steps-heading">
+        {shown.length > 0 ? <li>{NEXT_STEP_WITH_FLAGS}</li> : null}
+        {NEXT_STEPS_ALWAYS.map((step) => (
+          <li key={step}>{step}</li>
+        ))}
+      </ul>
+
+      {switchedOff.length > 0 ? (
+        <>
+          <h3 className="receipt-heading" id="not-checked-heading">
+            {NOT_CHECKED_HEADING}
+          </h3>
+          <p className="result-meta">{NOT_CHECKED_LEAD}</p>
+          <ul className="not-checked-list" aria-labelledby="not-checked-heading">
+            {switchedOff.map((redLine) => (
+              <li key={redLine.id}>{redLine.title}</li>
+            ))}
+          </ul>
+          <p className="result-meta">
+            <Link href="/red-lines">{NOT_CHECKED_LINK}</Link>
+          </p>
         </>
       ) : null}
 
