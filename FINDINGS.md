@@ -73,6 +73,43 @@ lines were "nothing found" every time and no run produced a flag. The model's an
 stable, so a "does not mention" line cannot be held to zero tolerance. Handled by D13: the line
 now reads "Redline found no sentence about this." and T4 is split.
 
+### S2. A counter-offer offered a concession the contract never asked for
+
+Found 2026-12-05 on the live site after PR 3 deployed (production deployment of commit
+`059f21d`), not signed in, one analysis.
+
+**Steps**
+1. Open https://redline-seven-beta.vercel.app/check, paste a five-paragraph contract between
+   Brightleaf Analytics LLC (the "Client") and Alex Moreno (the "Contractor"). It has a $3,000
+   fee payable within 30 days, an assignment of code written before the engagement, an uncapped
+   indemnity, and a 24-month non-compete. It has no non-solicit clause.
+2. Choose "Use this text", pick Contractor, tick the acknowledgement box, choose "Check the
+   contract".
+
+**What PRD.md promises**
+Section 3, item 5: a counter-offer "asserts nothing the cited sentence does not support." T7: a
+counter-offer claims nothing the source sentence does not.
+
+**What happened instead**
+The non-compete flag quoted "For twenty-four months after this Agreement ends, the Contractor
+will not work for any other company in the Client's industry." Its counter-offer read: "For no
+more than thirty days after this Agreement ends, the Contractor will not solicit the Client's
+employees." The contract says nothing about soliciting employees. The draft gives away a new
+promise on the reader's behalf. The other two counter-offers stayed inside their sentences, and
+one reused the contract's own $3,000 figure.
+
+**Severity:** misleads a reader. The reader can paste the draft into a reply to a client and
+agree to something they were never asked to give. This is one case, not a rate. The Legal review
+called counter-offers the riskiest text Redline writes (review synthesis, gap 8), and PRD
+section 4 T7 is the test that should catch it. It has not been run.
+
+**What to decide**
+- Run T7 on the test set to get a rate before changing anything.
+- Options: tighten the counter-offer prompt to reword or narrow the quoted sentence only; add a
+  fixed line above each counter-offer ("A draft. It changes only the sentence above."); show
+  counter-offers only after the reader asks; or cut counter-offers from the first version (the
+  weakest-evidenced feature, PRD section 8).
+
 ---
 
 ## What held up
