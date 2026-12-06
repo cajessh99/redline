@@ -87,7 +87,7 @@ for (const line of result.receipt) {
     console.log(`- ${line.redLineId}: addressed at offset ${line.offset} (verbatim: ${verbatim ? "yes" : "NO"})`);
     console.log(`   "${line.sentence}"`);
   } else {
-    console.log(`- ${line.redLineId}: the document does not mention this`);
+    console.log(`- ${line.redLineId}: Redline found no sentence about this`);
   }
 }
 console.log("");

@@ -1,7 +1,8 @@
 // Browser-side PDF intake (spec, "Document intake"; ticket 06). Reads the text layer with pdf.js and
 // rebuilds paragraphs from where the text sits on the page, then applies the same normalisation as
-// plain text. Never OCR: a PDF without a usable text layer is refused as scanned, because a quote
-// from misread text can't be checked against the reader's own copy (CLAUDE.md, Scope).
+// plain text. No OCR here: a PDF without a usable text layer is refused as scanned, because a quote
+// from misread text can't be checked against the reader's own copy (CLAUDE.md, Scope). The reader
+// can choose to read a scan anyway, with a warning and a required check (lib/intake/ocr.ts, D15).
 //
 // pdf.js is loaded only when a PDF is read (dynamic import), so the check page stays light. In a
 // browser its worker comes from this app's own bundle, never a CDN. In Node (the tests) pdf.js
@@ -135,7 +136,7 @@ type PdfJs = typeof import("pdfjs-dist/legacy/build/pdf.mjs");
 let pdfjsPromise: Promise<PdfJs> | null = null;
 
 /** Loads pdf.js on first use. In a browser, its worker is a module from this app's own bundle. */
-function loadPdfJs(): Promise<PdfJs> {
+export function loadPdfJs(): Promise<PdfJs> {
   pdfjsPromise ??= import("pdfjs-dist/legacy/build/pdf.mjs").then((pdfjs) => {
     if (typeof window !== "undefined" && typeof Worker !== "undefined" && !pdfjs.GlobalWorkerOptions.workerPort) {
       pdfjs.GlobalWorkerOptions.workerPort = new Worker(

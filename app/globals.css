@@ -1248,6 +1248,30 @@ h3.receipt-heading {
   padding: 0;
 }
 
+.next-steps,
+.not-checked-list {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.next-steps li,
+.not-checked-list li {
+  margin-bottom: 0.5rem;
+  max-width: 62ch;
+}
+
+.check-acknowledge {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  max-width: 62ch;
+}
+
+.check-acknowledge input {
+  margin-top: 0.3rem;
+  flex: none;
+}
+
 .receipt-line {
   padding: 1rem 0 1.05rem;
   border-bottom: 1px solid var(--rule);

@@ -157,6 +157,49 @@ types (a model call per check, and it can refuse a real contract).
 Given up: the D2 reasoning that a counter-offer to a take-it-or-leave-it document has no one to
 receive it. Counter-offers are still drafted for terms of service (QUESTIONS.md Q11).
 
+### D13. The receipt reports what Redline found, not what the document lacks (2026-12-05)
+Raised by the PRD review panel (blocker 1) and confirmed by re-running FINDINGS S1: the same
+text, party and red lines produced "the document does not mention this" in one run and a quoted
+sentence in two others. ADR-0001 lets code verify a quoted sentence. It cannot verify an absence,
+so "does not mention" was the one claim on the page that rested on the model alone (Q4).
+The receipt line now reads "Redline found no sentence about this." It states a fact about
+Redline's search, which is always true of the run that produced it. T4 is split into an automated
+half (zero flags on the no-match set) and a manual spot-check that reports a miss rate.
+Rejected: a code keyword pass that overrides "nothing found" (a second rulebook the reader cannot
+see, D4, and a keyword hit in an unrelated sentence adds a new false-alarm path, against D7).
+Given up: the stronger-sounding line, and a zero-tolerance T4. Revisit if the manual miss rate
+is high or run-to-run changes are common.
+
+### D14. Every result carries next steps and a list of red lines that were off (2026-12-05)
+Raised by the PRD review panel (blocker 4): six of seven reviewers said a result with no flags
+reads as "safe", and the reader, who has no baseline, is left with nothing to do. The result page
+now ends with "What to do next": read the whole contract, ask for a flagged sentence to change
+when there are flags, and see a lawyer or free legal clinic for anything that affects money, work
+or rights. It says Redline reads with an AI model and can miss a sentence, and that Redline can't
+tell the reader whether to sign. It also lists the product's offered red lines that this run did
+not check, with a link to the red lines page, so the reader sees what the check left out and can
+switch it on. The list comes from the reader's own switch-off state, so it adds no hidden rulebook (D4).
+Rejected: naming topics outside the red-line list (arbitration, auto-renewal as "never checked"
+when they are off is fine; topics Redline has no red line for would be a second rulebook, D4), and
+any line about what is normal (D5).
+Given up: a shorter result page.
+
+### D15. A scanned PDF is refused first, then the reader can choose to read it (2026-12-05)
+Changes the PRD section 7 no-OCR line. Decided by the owner after the review panel (scanned PDFs
+were conflict 5: keep the refusal, improve the message). A scan or phone photo is a common way a
+contract arrives, and a refusal with no way forward loses the reader.
+The refusal and its reasons still come first. Under it, "Read it anyway" runs `tesseract.js` in
+the browser: pages are drawn and recognised on the reader's computer and the file is never
+uploaded. The text goes to the same preview step as any other, with a notice that it was read
+from images and can contain misread words, and the check stays locked until the reader ticks that
+they compared it with their pages. A limit of 30 pages applies. ADR-0001 still holds for what it
+proves: a quote is verified against the recognised text, not against the page, so the notice says
+a quote is not proof the page says the same.
+Rejected: OCR on by default (the reader would not know the text was recognised); hiding the
+refusal; a confidence percentage (D8, and it would imply precision recognition does not have).
+Given up: "scans are rejected" as a clean, simple promise, and one dependency (`tesseract.js`,
+Q2/Q13).
+
 ## Round 1: who this is for (settled: D1, D2, D3)
 
 Segments the research surfaced:

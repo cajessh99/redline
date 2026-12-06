@@ -30,26 +30,28 @@ agreement. Section 7 says why. Terms of service were in this group until 2026-12
 an accepted document type, checked against the reader's red lines like any other document
 (`CONTEXT.md` D12).
 
-**What the primary reader does today instead.** The research gives four substitutes, in rough
-order of how often they appear:
+**What the primary reader does today instead.** The research gives four substitutes. It has no
+frequency data, so the order below is not a ranking:
 
 1. **Paste the contract into a general chatbot.** The research summary calls this "the real
    substitute" and says "your closest competitor may be pasting a contract into a chatbot." A
    vendor survey (Rev) found 65% of Americans have used an AI chatbot for legal help. The Stanford
-   study it cites found 69% to 88% hallucination on specific legal queries, measured on legal
-   questions rather than contract review.
+   study it cites found 69% to 88% hallucination on specific legal queries, measured on older
+   models (GPT-3.5, PaLM 2, Llama 2) and on legal questions rather than contract review. It
+   says nothing about how current models read a contract, which is what T8 tests.
 2. **Upload it to a free review tool from a brand they know.** Rocket Lawyer's Rocket Copilot
    Contract Review (free, launched August 2025) will "highlight key terms, flag potential risks,
    and share what might need a second look before you sign." LegalZoom's Doc Assist gives a
-   red, yellow, green rating. Neither advertises quoting the source text. See
+   red, yellow, green rating (known from search summaries only). Neither advertises quoting the
+   source text. See
    `research/competitors-addendum.md`.
 3. **Sign it unread.** One Reddit author who reviewed more than a hundred UK freelance
    contracts wrote that "almost none of the freelancers I spoke to had spotted them," meaning
    the IP, indemnity, and non-compete terms inside. The survey evidence that small businesses
    skip legal review because of cost is weak and vendor-run.
 4. **Pay a lawyer.** Employment contract reviews run about $100 to $430. One California attorney
-   lists $1,000 flat for contract review. The occasional freelancer with a $3,000 project does
-   not do this.
+   lists $1,000 flat for contract review. Those fees are large against a small freelance
+   project, but no source in the research says what freelancers actually do.
 
 ## 2. The problem
 
@@ -75,7 +77,8 @@ The measured harm in the research belongs to a different reader. A renter on Big
 
 They paid a $400 fee and still owed about $14,000 in rent before the unit re-rented. That is the
 one first-person dollar loss in the research, and the research summary's own verdict is that
-it "is a deadline problem" that "a calendar reminder addresses as well as a summary does."
+that kind of loss is a deadline problem, one "a calendar reminder addresses as well as a
+summary does."
 
 What the two cases share is the shape of the problem: one sentence, buried in boilerplate,
 whose effect the reader did not understand until it was too late or almost too late. Redline
@@ -93,7 +96,8 @@ Nothing beyond this list is in the first version.
 
 1. **Takes an upload and keeps only the text.** The reader uploads a contract. The file is
    parsed in the browser and only the extracted text is stored. A scanned document, meaning one
-   with no extractable text layer, is rejected with a message that says why. Accepted document
+   with no extractable text layer, is rejected with a message that says why, then offered
+   opt-in text recognition in the browser (`CONTEXT.md` D15). Accepted document
    types: a client contract, a vendor or supplier contract, an employment offer or non-compete,
    a lease, terms of service. Terms of service get the same analysis as the others: only the
    reader's switched-on red lines are checked, and nothing else (item 10).
@@ -116,7 +120,10 @@ Nothing beyond this list is in the first version.
    knowledge.
 7. **Produces a receipt when little or nothing matches.** For each red line on the list, the
    result shows the flag, or the sentence in the document that addresses that topic, or the
-   statement "the document does not mention this." A receipt never says the document is safe.
+   statement "Redline found no sentence about this." That statement reports what Redline found,
+   not what the document contains: code verifies a quoted sentence, never an absence, and the
+   model's answer can change between runs (`CONTEXT.md` D13). A receipt never says the document
+   is safe.
 8. **Keeps a library of past documents.** The reader's stored texts and their results, listed,
    reopenable, deletable. One reader's library is theirs alone.
 9. **Has a landing page that says what Redline does and leads to sign-up.** Added 2026-11-19 by
@@ -157,9 +164,16 @@ precision figure wins. A wrong flag is a bug to fix. A miss is a gap to log.
 matches the owner's: at least 80%. A Severe marked Minor counts as two steps off and is logged
 separately.
 
-**T4. The receipt is honest.** On the five no-match documents, Redline produces a receipt with
-zero flags, and every "the document does not mention this" line is true: no sentence in the text
-addresses that red line. Zero tolerance for a false "does not mention."
+**T4. The receipt is honest.** Two halves, measured separately (D13).
+- *Automated:* on the five no-match documents, Redline produces zero flags. Any flag is a
+  false alarm and a bug.
+- *Manual, spot-checked:* for each "Redline found no sentence about this" line on the test set,
+  the owner reads the document and records whether a sentence does address that red line. Report
+  the miss rate with N. It is a measured rate, not a zero-tolerance gate, because nothing in code
+  can verify an absence. Each test document is also run three times (see T11 in the review
+  synthesis); a red line whose line changes between runs counts as a miss.
+Evidence so far: FINDINGS.md S1 re-run on 2026-12-05 gave the addressed result in 2 of 3 runs and
+"nothing found" in the third, on the same three-word text.
 
 **T5. Party inversion.** Each test contract is run twice, once as each party. Flags that are
 Severe for one side and absent for the other appear on the correct side only. A flag that
@@ -176,10 +190,17 @@ that cites a sentence present in the text.
 test set and marks any sentence that asserts a fact about the parties, the law, or the market
 that the cited text does not contain. Target: zero.
 
-**T8. Beats the baseline on verifiability.** The same twenty contracts are pasted into a general
-chatbot with the prompt "what in this contract could hurt me as the contractor." Count, for each
-tool, claims that cannot be traced to a sentence in the document. Redline's count must be zero.
-The chatbot's count is recorded as the number the brief is competing against.
+**T8. Beats the baseline on verifiability, and does not lose badly on recall.** The same test
+contracts go to three arms: Redline; a general chatbot with the plain prompt "what in this
+contract could hurt me as the contractor"; and the same chatbot with a second prompt that adds
+"quote the exact sentence for every claim." For each arm, record (1) claims with no traceable
+sentence, (2) the share of the owner's hand-marked Severe sentences that arm surfaced (recall),
+and (3) claims the owner judges wrong or invented. Redline's count for (1) is zero by
+construction (T1), so it shows a design property, not a user benefit. The result that matters is
+whether the quote-every-claim arm closes the gap, and what recall Redline gives up to get it.
+Success criteria are fixed in `outputs/analyses/redline-t8-protocol.md` before any arm is run.
+If the quote-every-claim arm matches Redline on (1) and beats it on (2), the finding is that the
+product is mainly an interface, and the brief says so. Not yet run.
 
 **T9. A reader can follow it.** Five people matching the primary reader (freelance, a few
 contracts a year, no lawyer) each receive one test contract and Redline's result. Each is asked
@@ -187,8 +208,15 @@ to find every quoted sentence in their copy and say whether the plain English st
 what they read. Target: every sentence found, and at least 4 of 5 readers agree with every
 statement. Any disagreement is reviewed as a wording bug.
 
-**T10. Scanned documents are refused.** Three scanned PDFs produce the rejection message and no
-analysis, no stored text, no library entry.
+**T10. Scanned documents are refused by default, and read only on request.** Three scanned PDFs
+produce the rejection message and no analysis, no stored text, no library entry. Choosing
+"Read it anyway" runs recognition in the browser only, shows the recognised text with a notice
+that it can contain misread words, and runs no check until the reader ticks that they compared it
+with their pages. Measure on the same three scans: the share of words recognised correctly (owner
+counts a 200-word sample per scan) and whether each reader catches a planted misread word when
+asked to compare. Not yet measured. The fixture scan used in the build test is a coarse bitmap
+font and came back with many misread letters, so it shows the warning is needed, not what a
+real scan gives.
 
 ## 5. My red lines
 
@@ -218,7 +246,7 @@ it in your portfolio."
 Severe when the reader indemnifies the client without a cap, or for the client's own acts.
 Moderate when the reader's liability is capped but the client's is not, or the reader's cap
 exceeds the contract value. Minor when indemnity is mutual with narrow carve-outs.
-Why: an uncapped indemnity turns a $3,000 project into unlimited exposure. The same Reddit author
+Why: an uncapped indemnity turns a small project into unlimited exposure. The same Reddit author
 wrote that indemnification "makes you liable for their legal costs if anything goes wrong." No
 frequency data exists; this is on the list because the downside has no ceiling.
 
@@ -282,8 +310,8 @@ return. Worse off: the veteran, who finds the plain English explanations slow an
 scan.
 
 **Consumers with memberships and subscriptions are not served.** Chose against the loudest pain
-in the research. Worse off: the gym member and the subscriber, who are the people in three of the
-four strongest pain quotes. Terms of service left this group on 2026-12-04 (`CONTEXT.md` D12).
+in the research. Worse off: the gym member and the subscriber, who are the people in two of the
+four strongest pain quotes (the other two are lease cases). Terms of service left this group on 2026-12-04 (`CONTEXT.md` D12).
 
 **Red lines are the whole rulebook.** Chose against a general danger analysis with red lines
 layered on top. Worse off: the reader who deletes a red line and is not flagged on it, and the
@@ -315,8 +343,9 @@ reader, by one click per upload.
 
 - **Payments and billing.** This version exists to prove the analysis can be trusted. Nothing is
   charged until it is.
-- **OCR for scanned documents.** A citation is worthless when the text it points at was misread.
-  Scans are rejected with a clear message.
+- **OCR by default for scanned documents.** A citation is worthless when the text it points at
+  was misread. Scans are rejected with a clear message. Since 2026-12-05 the reader can choose
+  recognition, with a warning and a required comparison (`CONTEXT.md` D15).
 - **Sharing a document between users.** Not needed to prove the analysis.
 - **Memberships and subscriptions.** Take-it-or-leave-it documents. A counter-offer has no one
   to receive it, and the harm the research found there is a missed deadline. Redline does not
@@ -341,6 +370,16 @@ reader, by one click per upload.
 The research was four agents reading 8 to 11 pages each, mostly as search summaries, dated
 2026-11-09. Its own summary says: "Treat everything below as directional, not validated."
 
+**The research's verdict, and why this PRD goes ahead anyway.** The research summary says: "I
+would not start a PRD for Redline as described." Its reasons: the best-evidenced pain is
+auto-renewal and cancellation, which is a deadline problem, and Redline's differentiating
+features (clause explanation, counter-offers) have the weakest evidence. This PRD proceeds
+because the question is no longer "is there demand" but "can a reader check an AI's claims
+against their own contract." That is testable without users (T1 to T8), and building the
+smallest version is cheaper than arguing about it. The cost of that choice: the primary reader's
+harm is asserted, not measured. Three to five conversations with occasional freelancers are the
+next step, and the answer could end this project.
+
 - **Whether the primary reader has ever lost money.** No first-person account from a freelancer
   who signed an IP, non-compete, indemnity, or payment clause and reported a dollar loss. Only a
   near miss and an advice post.
@@ -364,3 +403,44 @@ The research was four agents reading 8 to 11 pages each, mostly as search summar
 What would change this brief: a freelancer with a dollar loss from one of the five default red
 lines, a willingness-to-pay figure from someone in the primary segment, or a baseline test
 showing a general chatbot already meets T1 through T8.
+
+## 9. Where the contract text goes
+
+Added 2026-12-05 after the PRD review panel (blocker 5). Contracts hold other people's names and
+often an NDA, so this section says who sees the text. Provider statements below come from the
+providers' own documentation as read through search summaries on 2026-12-05. Open the linked
+pages and confirm them before relying on any line, and have a lawyer read this section before
+any real user uploads a contract.
+
+**The path.** The file is read in the browser. Only the extracted text leaves the computer. The
+text goes to Redline's server, then to the model through OpenRouter, pinned to the Fireworks
+provider with no fallback to another one (`lib/analysis/openrouter-client.ts`). The key stays on
+the server.
+
+**What each party says it keeps.**
+- *OpenRouter:* does not retain prompts or responses unless the account opts in to logging. It
+  stores metadata for each request, such as token counts and latency. It says it does not sell
+  or license prompt data. Its docs separate this from the inference provider's own retention.
+  ([privacy and logging](https://openrouter.ai/docs/guides/features/privacy-and-logging),
+  [zero data retention](https://openrouter.ai/docs/guides/privacy/zero-data-retention))
+- *Fireworks:* says inference on open models is zero data retention by default, with prompt and
+  generation data held in memory only for the request, and that it does not train on API inputs
+  without opt-in. Exceptions: batch jobs, and the Responses API when `store=True`. Prompt
+  caching can keep data in memory for several minutes.
+  ([data handling](https://docs.fireworks.ai/guides/security_compliance/data_handling),
+  [privacy policy](https://fireworks.ai/privacy-policy))
+- *Supabase (Redline's database):* a signed-in reader's extracted text, results and questions are
+  stored until the reader deletes the document. Deleting a document removes its analyses and
+  questions with it (database cascades, `lib/documents/library.ts`). A signed-out check stores
+  nothing.
+
+**Not yet true, so not claimed.**
+- Redline has no "delete my account" action. A reader can delete documents one at a time.
+- The OpenRouter account's logging setting is the owner's to confirm. Turn it off and turn on
+  the zero-data-retention routing option, then record the date here.
+- No sub-processor list, retention period for backups, or data-processing agreement is written.
+
+**What the reader is told.** The check page asks every reader without an account to tick a box
+before a check runs: Redline isn't legal advice, and the contract text is sent to an AI model
+service (`app/check/check-flow.tsx`). Signed-in readers are not asked today. Open question: ask
+them once at sign-up, or on first upload (`QUESTIONS.md` Q12).
