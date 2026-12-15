@@ -60,6 +60,18 @@ A folder under `eval/labels/` with its own `flags.json` is a separate label set,
   `fe3d901` (`2026-12-15T19-51-38Z-all-red-lines`, `2026-12-15T19-53-05Z-all-red-lines` and the
   default run `2026-12-15T19-54-37Z`), de-duplicated by document, red line and offset. Each flag's
   `seenIn` lists the runs it appeared in and its severity in each; the page shows the first.
+- `whole-run/`: every other shown flag in `2026-12-15T19-51-38Z-all-red-lines`, 39 flags. With
+  the 4 from that run in `after-fixes/`, that is all 43. Its `flags.json` sets `askSeverity`, so
+  for each flag you pass the page asks for your own tier (Severe, Moderate or Minor, by the rules
+  in PRD.md section 5) and hides Redline's tier so it cannot sway yours. Your tier is saved as the
+  flag's `severity`; changing it keeps the old one in `severityHistory`, counted apart from
+  changes of mind on PASS or FAIL.
+
+  Decided 2026-12-15, after counting: Redline's tier is the one that counts for now, and the
+  severities in this set are left out of the report. Most of these documents are not client
+  contracts, and PRD.md section 5 sets the tiers for a freelancer, so the two were not judged
+  against the same reader. The severities stay in `labels.json` as given. Severity agreement (T3)
+  waits for the twenty real contracts.
 
 ## Opening the page again
 
