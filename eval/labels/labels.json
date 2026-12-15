@@ -1,7 +1,7 @@
 {
   "run": "2026-12-15T16-06-14Z-all-red-lines.json",
-  "updatedAt": "2026-12-15T18:02:20.210Z",
-  "changesOfMind": 5,
+  "updatedAt": "2026-12-15T18:09:28.365Z",
+  "changesOfMind": 6,
   "reflection": "I tried to be consistent in flagging the appropriate clause type and review the severity and risk to the other party.",
   "flags": {
     "1": {
@@ -42,10 +42,17 @@
       "history": []
     },
     "6": {
-      "label": "PASS",
-      "note": "Correctly flagged and employee would be unable to pursue continue similar service to companies that sells a competitive product as defined in Exhibit B forcing limiting the employees future prospects in the same field.",
-      "labelledAt": "2026-12-15T16:54:15.048Z",
-      "history": []
+      "label": "INCOMPLETE",
+      "note": "Correctly flagged and employee would be unable to pursue continue similar service to companies that sells a competitive product as defined in Exhibit B which is not available for reference to assess the potential cost.",
+      "labelledAt": "2026-12-15T18:09:03.048Z",
+      "history": [
+        {
+          "label": "PASS",
+          "note": "Correctly flagged and employee would be unable to pursue continue similar service to companies that sells a competitive product as defined in Exhibit B forcing limiting the employees future prospects in the same field.",
+          "labelledAt": "2026-12-15T16:54:15.048Z",
+          "changedAt": "2026-12-15T18:09:03.048Z"
+        }
+      ]
     },
     "7": {
       "label": "PASS",

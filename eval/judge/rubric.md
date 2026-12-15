@@ -150,8 +150,7 @@ these:
    sentence is the named clause type and costs the reader something, but also carries a second
    cost, whether stated outright or by reference to another part of the contract, and the flag
    mentions only one of them, the flag is INCOMPLETE. It is not FAIL: what the flag says is
-   right, and the reader has been told about part of the cost and not the rest. A reference to
-   the section the sentence itself sits in is not a second cost.
+   right, and the reader has been told about part of the cost and not the rest.
 4. **Be consistent about the clause type.** Ask the same question of every flag: is this
    sentence the clause type named, as the brief defines it? A sentence that costs the reader
    something but is a different clause type from the one named is FAIL.
