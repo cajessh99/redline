@@ -125,6 +125,6 @@ console.log("");
 console.log(report);
 console.log(`Saved eval-runs/${stamp}.txt and eval-runs/${stamp}.json`);
 console.log(
-  `Recall ${formatCount(score.recall)}, groundedness ${formatCount(score.groundedness)}, ` +
+  `Recall ${formatCount(score.recall)} (special characters ${formatCount(score.recallByCharClass.withAny)}, none ${formatCount(score.recallByCharClass.withNone)}), groundedness ${formatCount(score.groundedness)}, ` +
     `${score.cleanDocuments.flags} flag(s) on clean documents, ${score.documents.failed.length} document(s) left out.`,
 );

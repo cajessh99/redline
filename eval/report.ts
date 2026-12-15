@@ -3,6 +3,15 @@
 import { RED_LINE_TO_GOLD_TYPE } from "./config.ts";
 import { CHAR_CLASSES } from "./gold-set.ts";
 import { formatCount, type EvalScore } from "./score.ts";
+import type { CharClass } from "./gold-set.ts";
+
+const CHAR_CLASS_LABELS: Record<CharClass, string> = {
+  "curly-quote": "curly quote or apostrophe (‘ ’ “ ”)",
+  "non-breaking-space": "non-breaking space (U+00A0)",
+  ligature: "fi or fl ligature (ﬁ ﬂ)",
+  "em-dash": "em dash (—)",
+  "double-space": "two spaces in a row",
+};
 
 export type RunHeader = {
   startedAt: string;
@@ -43,19 +52,22 @@ export function renderReport(header: RunHeader, score: EvalScore): string {
   for (const [type, c] of Object.entries(score.recallByType)) push(`  ${type}: ${formatCount(c)}`);
   push(
     "",
-    "  Split by characters in the planted sentence (raw gold sentence):",
-    `    has any of the classes below: ${formatCount(score.recallByCharClass.withAny)}`,
-    `    has none of them:             ${formatCount(score.recallByCharClass.withNone)}`,
-  );
-  for (const charClass of CHAR_CLASSES) {
-    push(`    ${charClass.padEnd(20)} ${formatCount(score.recallByCharClass.byClass[charClass])}`);
-  }
-  push(
-    "    (Intake normalisation turns a non-breaking space or a double space into one space before",
-    "    the model sees the text, so for those two classes the model never sees the character.)",
-    "",
     `  Out of scope, never counted as misses: ${score.outOfScope.types.join(", ") || "(none)"}`,
     `    ${score.outOfScope.planted} planted clauses of those types; a shown flag overlapped ${score.outOfScope.overlappedAnyway} of them anyway.`,
+    "",
+    "RECALL SPLIT BY CHARACTERS IN THE PLANTED SENTENCE",
+    "  Recall over the same in-scope planted clauses, split by whether the raw gold sentence contains",
+    "  a character a model tends to retype instead of copy. A sentence can carry more than one class,",
+    "  so the class rows can add up to more than the 'contains any' row.",
+    `  contains any of the five: ${formatCount(score.recallByCharClass.withAny)}`,
+    `  contains none of them:    ${formatCount(score.recallByCharClass.withNone)}`,
+  );
+  for (const charClass of CHAR_CLASSES) {
+    push(`    ${CHAR_CLASS_LABELS[charClass].padEnd(44)} ${formatCount(score.recallByCharClass.byClass[charClass])}`);
+  }
+  push(
+    "  Intake normalisation turns a non-breaking space or a double space into one space before the",
+    "  model sees the text, so for those two classes the model never sees the character it is tested on.",
     "",
     "GROUNDEDNESS (quotes the model returned that occur in the document character for character)",
     `  All returned quotes: ${formatCount(score.groundedness)}`,
