@@ -2006,6 +2006,45 @@ h2.full-text-heading {
   text-decoration-thickness: 3px;
 }
 
+/* Reference alerts (ticket 16): the sections and documents a flagged sentence names. A found
+   heading is quoted in the contract's serif, like the source sentence above it. */
+.flag-references {
+  margin: 0.9rem 0 0;
+}
+
+.reference-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reference {
+  margin: 0 0 0.5rem;
+  max-width: 40rem;
+}
+
+.reference a {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.reference a:hover {
+  text-decoration-thickness: 3px;
+}
+
+.reference-heading {
+  display: block;
+  margin: 0.15rem 0 0;
+  font-family: var(--serif);
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.reference-note {
+  margin: 0;
+  color: var(--toner-soft);
+}
+
 /* Narrow screens: folded until opened, or until a link without scripts targets a sentence in it. */
 @media (max-width: 1099px) {
   .full-text[data-open="false"]:not(:has(:target)) .full-text-body {

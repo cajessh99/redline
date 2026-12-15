@@ -4,7 +4,7 @@
 
 **Blocked by:** none. Builds on 12 (full-text view). No new dependency.
 
-**Status:** ready-for-agent
+**Status:** done (2026-12-15, on branch `section-reference-alerts`, not merged; not checked by eye in a browser)
 
 ## Where this came from
 
@@ -35,16 +35,16 @@ An earlier draft of this ticket linked flags to one another and ignored referenc
 
 ## Acceptance
 
-- [ ] `findReferences(sentence)`, `resolveReference(storedText, reference)` and `referenceAlerts(storedText, flag)` are pure, in `lib/analysis/`, with unit tests for each pattern in item 1 and each outcome in items 2 to 4: resolved, no heading, two matching headings, own section, and a document not in the text
-- [ ] Against `eval/gold-set/corpus/documents/internship-agreement.txt`, the Section 6 indemnity sentence gives "Review Section 4" and "Review Section 5", resolved to the headings "4. CONFIDENTIALITY" and "5. POST-PROGRAMME OBLIGATIONS"
-- [ ] Against `eval/gold-set/corpus/documents/offer-letter.txt`, the non-compete sentence gives an unavailable alert for Exhibit B (the letter names Exhibit B three times but does not contain it)
-- [ ] Against the internship agreement, the non-compete sentence gives an unavailable alert for the Restricted List (it is "issued to the Analyst" and not in the text)
-- [ ] Against `eval/gold-set/fixtures/adhesion-contract.txt`, the arbitration opt-out sentence gives "Review Section 12" (heading "12. DISPUTE RESOLUTION") and "Review Section 11" (heading "11. NOTICES")
-- [ ] A network-free test runs `findReferences` over every planted sentence in the gold set and checks the result against a fixed list of expected references, so any change to the patterns shows up as a diff
-- [ ] Every alert passes `isVerbatimAt` before it is shown, and a test feeds a heading that does not match the stored text and asserts the alert is not shown
-- [ ] The result view shows the alerts under each flag, and a resolved alert opens the full-text view at the section
-- [ ] All new reader-facing copy (alert wording, link text) has been run through the humanizer skill before commit
-- [ ] `npm run typecheck` and `npm test` pass
+- [x] `findReferences(sentence)`, `resolveReference(storedText, reference)` and `referenceAlerts(storedText, flag)` are pure, in `lib/analysis/`, with unit tests for each pattern in item 1 and each outcome in items 2 to 4: resolved, no heading, two matching headings, own section, and a document not in the text
+- [x] Against `eval/gold-set/corpus/documents/internship-agreement.txt`, the Section 6 indemnity sentence gives "Review Section 4" and "Review Section 5", resolved to the headings "4. CONFIDENTIALITY" and "5. POST-PROGRAMME OBLIGATIONS"
+- [x] Against `eval/gold-set/corpus/documents/offer-letter.txt`, the non-compete sentence gives an unavailable alert for Exhibit B (the letter names Exhibit B three times but does not contain it)
+- [x] Against the internship agreement, the non-compete sentence gives an unavailable alert for the Restricted List (it is "issued to the Analyst" and not in the text)
+- [x] Against `eval/gold-set/fixtures/adhesion-contract.txt`, the arbitration opt-out sentence gives "Review Section 12" (heading "12. DISPUTE RESOLUTION") and "Review Section 11" (heading "11. NOTICES")
+- [x] A network-free test runs `findReferences` over every planted sentence in the gold set and checks the result against a fixed list of expected references, so any change to the patterns shows up as a diff
+- [x] Every alert passes `isVerbatimAt` before it is shown, and a test feeds a heading that does not match the stored text and asserts the alert is not shown
+- [x] The result view shows the alerts under each flag, and a resolved alert opens the full-text view at the section
+- [x] All new reader-facing copy (alert wording, link text) has been run through the humanizer skill before commit
+- [x] `npm run typecheck` and `npm test` pass
 
 ## Out of scope
 
@@ -52,3 +52,14 @@ An earlier draft of this ticket linked flags to one another and ignored referenc
 - Linking one flag to another flag in the referenced section (the earlier draft of this ticket).
 - References to a statute or regulation ("under the Fair Labor Standards Act"). These are not parts of the contract.
 - The eval side. The labelling page and the judge's rubric went back to PASS and FAIL on 2026-12-15. The rubric now tells the judge to judge only the quoted sentence and to leave references to the product's alerts (`eval/judge/rubric.md`, `eval/labels/README.md`).
+
+## Comments
+
+**2026-12-15, implementation.** `lib/analysis/references.ts` (pure), `app/analysis/reference-alerts.tsx` (the alerts and their copy), wired into `result-view.tsx`; `SourceLink` was split so `JumpLink` can carry other link text. Tests: `tests/analysis/references.test.ts` and `tests/analysis/reference-alerts.test.ts`. Choices made where the ticket left room:
+
+- **The full text highlights the heading, not the whole section.** The alert quotes the heading, and the full text's note says it highlights every sentence Redline quotes, so the link lands on the highlighted heading. `resolveReference` still returns where the section ends, for later use.
+- **"Read Section 5"** in place of "Review Section 5", under the label "Mentioned in this sentence". Run through the humanizer.
+- **Missing and ambiguous have different wording.** Code can confirm a heading is there but can't prove a document doesn't exist, so a missing one reads "Redline couldn't find Exhibit B in this document." with "Ask the other side for a copy." for documents. Two matching headings read "This document has more than one Section 5, so Redline can't tell which one this sentence means." A document that matches more than one heading is treated the same way, never guessed.
+- **A heading that runs on into its section** is quoted up to its first full stop, or its first 120 characters.
+- Across the gold set's planted sentences the patterns also find the Club Rules (adhesion contract) and the Programme Handbook (internship agreement, twice). Neither has a heading of its own in the text, so both show as not found. The fixed list in the test records all nine sentences.
+

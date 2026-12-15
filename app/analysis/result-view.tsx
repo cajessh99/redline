@@ -5,6 +5,7 @@ import { SCOPE_STATEMENT } from "../../lib/copy/scope.ts";
 import Link from "next/link";
 import { PRODUCT_RED_LINES } from "../../lib/red-lines/defaults.ts";
 import { CopyButton } from "./copy-button.tsx";
+import { ReferenceAlerts, referenceSources } from "./reference-alerts.tsx";
 import { SourceLink } from "./source-links.tsx";
 import { flagOriginId, receiptOriginId, type CitedSource } from "./source-jump.ts";
 
@@ -114,7 +115,8 @@ function receiptSource(row: { id: string; sentence: string; offset: number }): C
 
 /**
  * Every sentence the result quotes, in the order shown: each shown flag's source sentence, then
- * each receipt line's addressing sentence. Each gets a link into the full text.
+ * each receipt line's addressing sentence, then the headings the flags' reference alerts quote
+ * (ticket 16). Each gets a link into the full text.
  */
 export function citedSources(
   storedText: string,
@@ -127,7 +129,7 @@ export function citedSources(
   const fromReceipt = receiptRows(storedText, flagged, receipt, checkedRedLines).flatMap((row) =>
     row.kind === "addressed" ? [receiptSource(row)] : [],
   );
-  return [...shown.map(flagSource), ...fromReceipt];
+  return [...shown.map(flagSource), ...fromReceipt, ...referenceSources(storedText, shown)];
 }
 
 /**
@@ -181,6 +183,7 @@ export function ResultView({ storedText, party, flags, receipt, checkedRedLines 
                   <p>{flag.sourceSentence}</p>
                 </blockquote>
                 <SourceLink source={flagSource(flag)} />
+                <ReferenceAlerts storedText={storedText} flag={flag} />
                 <p className="slip-label flag-counter-label">Counter-offer</p>
                 <p className="flag-counter" id={counterId}>
                   {flag.counterOffer}

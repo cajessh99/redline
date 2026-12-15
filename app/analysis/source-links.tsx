@@ -66,11 +66,11 @@ export function SourceProvider({ sources, children }: { sources: CitedSource[]; 
 }
 
 /**
- * The link under a quoted sentence that shows it in the full contract. A real link to the
- * sentence's offset-derived id, so it works before scripts load; with scripts it also opens the
- * full text where it is folded away, marks the sentence and moves focus to it.
+ * A link that shows a quoted sentence in the full contract. A real link to the sentence's
+ * offset-derived id, so it works before scripts load; with scripts it also opens the full text
+ * where it is folded away, marks the sentence and moves focus to it.
  */
-export function SourceLink({ source }: { source: CitedSource }) {
+export function JumpLink({ source, children }: { source: CitedSource; children: ReactNode }) {
   const reading = useReading();
   const follow = (event: MouseEvent<HTMLAnchorElement> | KeyboardEvent<HTMLAnchorElement>) => {
     if (!reading) return;
@@ -78,18 +78,25 @@ export function SourceLink({ source }: { source: CitedSource }) {
     reading.show(source);
   };
   return (
+    <a
+      id={source.originId}
+      href={`#${jumpTarget(source)}`}
+      onClick={follow}
+      onKeyDown={(event) => {
+        // Links answer Enter natively; Space is added so the link acts like the button it resembles.
+        if (event.key === " ") follow(event);
+      }}
+    >
+      {children}
+    </a>
+  );
+}
+
+/** The link under a quoted sentence that shows it in the full contract. */
+export function SourceLink({ source }: { source: CitedSource }) {
+  return (
     <p className="source-jump">
-      <a
-        id={source.originId}
-        href={`#${jumpTarget(source)}`}
-        onClick={follow}
-        onKeyDown={(event) => {
-          // Links answer Enter natively; Space is added so the link acts like the button it resembles.
-          if (event.key === " ") follow(event);
-        }}
-      >
-        {FULL_TEXT_COPY.jump}
-      </a>
+      <JumpLink source={source}>{FULL_TEXT_COPY.jump}</JumpLink>
     </p>
   );
 }
