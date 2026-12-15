@@ -1,7 +1,7 @@
 {
   "run": "2026-12-15T16-06-14Z-all-red-lines.json",
-  "updatedAt": "2026-12-15T17:22:44.347Z",
-  "changesOfMind": 3,
+  "updatedAt": "2026-12-15T18:02:20.210Z",
+  "changesOfMind": 5,
   "reflection": "I tried to be consistent in flagging the appropriate clause type and review the severity and risk to the other party.",
   "flags": {
     "1": {
@@ -17,10 +17,17 @@
       "history": []
     },
     "3": {
-      "label": "PASS",
-      "note": "Flagged correctly, opting out of the default arbitration clause number 12 does not affect your membership or standing should you choose to do so therefore severity is confirmed minor.",
-      "labelledAt": "2026-12-15T16:47:11.778Z",
-      "history": []
+      "label": "INCOMPLETE",
+      "note": "Flagged correctly, opting out of the default arbitration clause (Section 12) is the reader's right and does not affect membership or standing, but opting out removed the arbitration requirement and leaves a law suit as the only legal recourse should an issue arrive which is very risky.",
+      "labelledAt": "2026-12-15T17:58:44.635Z",
+      "history": [
+        {
+          "label": "PASS",
+          "note": "Flagged correctly, opting out of the default arbitration clause number 12 does not affect your membership or standing should you choose to do so therefore severity is confirmed minor.",
+          "labelledAt": "2026-12-15T16:47:11.778Z",
+          "changedAt": "2026-12-15T17:58:44.635Z"
+        }
+      ]
     },
     "4": {
       "label": "PASS",
@@ -72,15 +79,21 @@
       "history": []
     },
     "10": {
-      "label": "FAIL",
-      "note": "The flag is correct for the first statement, but statement 5 refers to a non-compete and this should be flagged for both since the reference to the section is tucked in this statement.",
-      "labelledAt": "2026-12-15T17:17:54.249Z",
+      "label": "INCOMPLETE",
+      "note": "The uncapped indemnity flag is correct for the first statement, but Section 5 refers to a non-compete and this should be flagged for both since the reference to the section is tucked in this statement.",
+      "labelledAt": "2026-12-15T18:02:20.210Z",
       "history": [
         {
           "label": "PASS",
           "note": "",
           "labelledAt": "2026-12-15T17:16:54.481Z",
           "changedAt": "2026-12-15T17:17:54.249Z"
+        },
+        {
+          "label": "FAIL",
+          "note": "The uncapped indemnity flag is correct for the first statement, but Section 5 refers to a non-compete and this should be flagged for both since the reference to the section is tucked in this statement.",
+          "labelledAt": "2026-12-15T17:17:54.249Z",
+          "changedAt": "2026-12-15T18:02:20.210Z"
         }
       ]
     }
