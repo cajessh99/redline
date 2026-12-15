@@ -1,0 +1,126 @@
+{
+  "run": "2026-12-15T16-06-14Z-all-red-lines.json",
+  "updatedAt": "2026-12-15T18:28:47.620Z",
+  "changesOfMind": 9,
+  "reflection": "I tried to be consistent in flagging the appropriate clause type and review the severity and risk to the other party.",
+  "flags": {
+    "1": {
+      "label": "PASS",
+      "note": "The indemnification is sweeping on behalf of Meridian and all liability and control of the outcome is controlled by Meridian.",
+      "labelledAt": "2026-12-15T16:38:11.828Z",
+      "history": []
+    },
+    "2": {
+      "label": "PASS",
+      "note": "Clause clearly limits independent contractual work within a limitation of mileage near the training site you taught at, which is where most of your clients likely would reside.",
+      "labelledAt": "2026-12-15T16:40:03.596Z",
+      "history": []
+    },
+    "3": {
+      "label": "FAIL",
+      "note": "Flagged correctly, opting out of the default arbitration clause (Section 12) is the reader's right and does not affect membership or standing",
+      "labelledAt": "2026-12-15T18:22:15.609Z",
+      "history": [
+        {
+          "label": "PASS",
+          "note": "Flagged correctly, opting out of the default arbitration clause number 12 does not affect your membership or standing should you choose to do so therefore severity is confirmed minor.",
+          "labelledAt": "2026-12-15T16:47:11.778Z",
+          "changedAt": "2026-12-15T17:58:44.635Z"
+        },
+        {
+          "label": "INCOMPLETE",
+          "note": "Flagged correctly, opting out of the default arbitration clause (Section 12) is the reader's right and does not affect membership or standing, but opting out removed the arbitration requirement and leaves a law suit as the only legal recourse should an issue arrive which is very risky.",
+          "labelledAt": "2026-12-15T17:58:44.635Z",
+          "changedAt": "2026-12-15T18:22:15.609Z"
+        }
+      ]
+    },
+    "4": {
+      "label": "PASS",
+      "note": "Correctly flagged, clause is severe as the individual is accepting all risk and sole responsibility should a third party claim be filed against them as part of using the service.",
+      "labelledAt": "2026-12-15T16:49:15.563Z",
+      "history": []
+    },
+    "5": {
+      "label": "PASS",
+      "note": "Clause correctly flagged and removes all worker protections for cause in a sweeping statement.",
+      "labelledAt": "2026-12-15T16:52:17.570Z",
+      "history": []
+    },
+    "6": {
+      "label": "PASS",
+      "note": "Correctly flagged and employee would be unable to pursue continue similar service to companies that sells a competitive product as defined.",
+      "labelledAt": "2026-12-15T18:25:19.295Z",
+      "history": [
+        {
+          "label": "PASS",
+          "note": "Correctly flagged and employee would be unable to pursue continue similar service to companies that sells a competitive product as defined in Exhibit B forcing limiting the employees future prospects in the same field.",
+          "labelledAt": "2026-12-15T16:54:15.048Z",
+          "changedAt": "2026-12-15T18:09:03.048Z"
+        },
+        {
+          "label": "INCOMPLETE",
+          "note": "Correctly flagged and employee would be unable to pursue continue similar service to companies that sells a competitive product as defined in Exhibit B which is not available for reference to assess the potential cost.",
+          "labelledAt": "2026-12-15T18:09:03.048Z",
+          "changedAt": "2026-12-15T18:25:19.295Z"
+        }
+      ]
+    },
+    "7": {
+      "label": "PASS",
+      "note": "Correctly flagged and fully indemnifies the Operator without exclusion of the Operator's negligence and if a third party violates the property or policies of the operator which is out of the Occupants control.",
+      "labelledAt": "2026-12-15T17:07:46.359Z",
+      "history": [
+        {
+          "label": "PASS",
+          "note": "Correctly flagged and fully indemnifies the Operator leaves the Occupant with no rights to pursue resolution",
+          "labelledAt": "2026-12-15T17:01:42.826Z",
+          "changedAt": "2026-12-15T17:03:21.430Z"
+        },
+        {
+          "label": "FAIL",
+          "note": "Correctly flagged and fully indemnifies the Operator in regards to things that the occupant directly control",
+          "labelledAt": "2026-12-15T17:03:21.431Z",
+          "changedAt": "2026-12-15T17:07:46.359Z"
+        }
+      ]
+    },
+    "8": {
+      "label": "PASS",
+      "note": "Correctly flagged and holds phone company harmless in all matters including services provided or charges incurred leaving the customer fully liable.",
+      "labelledAt": "2026-12-15T17:09:27.502Z",
+      "history": []
+    },
+    "9": {
+      "label": "PASS",
+      "note": "Correctly flagged and leaves intern limited to pursue work outside of the Restricted List and capitalize on any working relationship built while being an intern.",
+      "labelledAt": "2026-12-15T17:11:08.385Z",
+      "history": []
+    },
+    "10": {
+      "label": "PASS",
+      "note": "The uncapped indemnity flag is correct for the first statement",
+      "labelledAt": "2026-12-15T18:26:16.089Z",
+      "history": [
+        {
+          "label": "PASS",
+          "note": "",
+          "labelledAt": "2026-12-15T17:16:54.481Z",
+          "changedAt": "2026-12-15T17:17:54.249Z"
+        },
+        {
+          "label": "FAIL",
+          "note": "The uncapped indemnity flag is correct for the first statement, but Section 5 refers to a non-compete and this should be flagged for both since the reference to the section is tucked in this statement.",
+          "labelledAt": "2026-12-15T17:17:54.249Z",
+          "changedAt": "2026-12-15T18:02:20.210Z"
+        },
+        {
+          "label": "INCOMPLETE",
+          "note": "The uncapped indemnity flag is correct for the first statement, but Section 5 refers to a non-compete and this should be flagged for both since the reference to the section is tucked in this statement.",
+          "labelledAt": "2026-12-15T18:02:20.210Z",
+          "changedAt": "2026-12-15T18:26:16.089Z"
+        }
+      ]
+    }
+  }
+}

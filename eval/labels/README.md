@@ -1,0 +1,73 @@
+# Hand labels for ten flags
+
+A page for labelling ten flags from one eval run by hand, PASS or FAIL. The labels are the
+owner's. Nothing here labels a flag or suggests a label.
+
+## Which run
+
+`eval-runs/2026-12-15T16-06-14Z-all-red-lines.json`, the newest run record by start time
+(2026-12-15 16:06:14 UTC). This is an `npm run eval:all` run with all eleven red lines switched
+on, model `z-ai/glm-5.3-flash`.
+
+## How the ten were picked
+
+1. Only flags a reader would be shown. The run record's `score.flags` holds those: the flags that
+   passed the pipeline's exact-match check. Each was checked again here, and a flag was left out
+   if its quoted sentence was not in its document character for character at the flag's offset.
+   "Its document" means the stored text, the document after intake normalisation, because that
+   is the text Redline checks quotes against and shows the reader. All 38 flags passed. Four of
+   them do not match the raw gold-set file byte for byte, because intake turns runs of whitespace
+   (including non-breaking spaces) into single spaces. They were kept, since the reader is shown
+   the stored text.
+2. Ten were taken in this order:
+   - every flag that matched no planted clause, including any on the three documents that
+     should come back clean;
+   - every flag that matched a planted clause but named a different clause type;
+   - then flags from Severe, the most severe band this product uses (Severe, Moderate, Minor),
+     from as many documents as possible, until there were ten. Each pick came from the document
+     with the fewest flags chosen so far, with ties broken by manifest order and then by position
+     in the document.
+
+   Whether a flag matched a planted clause comes from the run record (`matchedPlanted` and
+   `rightType`), which the eval works out by span overlap in the stored text (`eval/score.ts`).
+3. The ten were sorted by document (manifest order), then by position, and numbered 1 to 10.
+
+`flags.json` holds, for each flag: its document, clause type (the red line's title, plus its id),
+severity, the quoted sentence copied from the run record, and the paragraph around it copied
+from the stored text, with the quote's start position inside that paragraph. It does not say
+which group a flag came from or whether it matched a planted clause.
+
+## The rule
+
+PASS if the quoted sentence really is the kind of clause the flag names and really costs the
+reader something. Otherwise FAIL. Judge only what the quoted sentence itself says, not the other
+sections or documents it refers to: the product alerts the reader to every reference in code
+(`.scratch/first-version/issues/16-section-reference-alerts.md`).
+
+A third label, INCOMPLETE (right, but misses a linked clause), was used on 2026-12-15 and retired
+the same day. Whether a flag is complete turned on the references it makes, the judge decided
+that inconsistently across runs, and finding a reference is something code can do exactly.
+A flag still labelled INCOMPLETE shows a notice on the page and counts as unlabelled until PASS
+or FAIL is chosen. Moving off INCOMPLETE is kept in the flag's history and is not counted as a
+change of mind.
+
+## Opening the page again
+
+```
+npm run label
+```
+
+Then open the address it prints, `http://127.0.0.1:4317/` unless that port is taken, in which
+case it uses the next free one. The server uses only Node's built-in modules and listens on this
+machine only.
+
+- Every change is saved to `eval/labels/labels.json`. When the page loads it shows what that file
+  already holds, so you can stop and carry on later.
+- Changing a label you already gave keeps the old one in that flag's `history`, with the time it
+  changed, and counts as a change of mind.
+- A copy is kept in the browser as well. If the server stops, the page says so and offers a
+  button that copies the labels to the clipboard. When the server is running again, the page
+  saves the browser's copy to the file.
+- Once all ten have a label and a note, the page shows a box for what changed in how you judge
+  and a summary line to copy, such as "7 PASS, 3 FAIL, changed my mind once".
+- The panel at the top shows PRD.md sections 4 and 5, read from PRD.md each time the page loads.

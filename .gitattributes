@@ -1,1 +1,5 @@
 tests/fixtures/** -text
+
+# The eval gold set is copied byte for byte from the instructor repo. Its sentences carry
+# non-breaking spaces, ligatures, curly quotes and double spaces, and are matched exactly.
+eval/gold-set/** -text -diff
