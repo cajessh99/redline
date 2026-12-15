@@ -176,8 +176,19 @@ I then ran the judge on **every** flag the reader would be shown in the all-elev
 the fixes (`eval/judge/all-flags-run-1.json`). It passed **37 of 38**. The one it failed is the
 same opt-out sentence I failed.
 
-TODO: the judge has not been run on any run after the fixes, so it has not seen my 8 new labels or
-the 2 flags I failed among them.
+After the fixes I gave the same judge, with the same rubric, the 8 flags the gold set cannot score
+(`eval/judge/after-fixes-run-1.json`, flags from `eval/labels/after-fixes/`). Again it never saw
+my labels:
+
+- **Of the 6 flags I passed, the judge passed 6.**
+- **Of the 2 flags I failed, the judge failed 2.**
+
+It failed both renewal sentences for the reason I did: they are about auto-renewal, not about the
+other side ending the agreement. Across both sets, the judge has now agreed with me on 15 of the 15
+flags I passed and 3 of the 3 I failed. All three failed flags are the same kind of mistake: a real
+sentence that is not the kind of clause its flag names. Three is still a small base.
+
+TODO: the judge has not been run on every shown flag in a run after the fixes, only on these 8.
 
 ## What I fixed, and what moved
 
@@ -290,8 +301,9 @@ failed both because they are about auto-renewal:
   to find problems rather than at random, and the 8 flags after the fixes that the gold set cannot
   score. No one has labelled the 39 flags in each all-eleven run after both fixes that matched a
   planted clause, so I have no precision figure for the product as it is now.
-- **The judge has seen only one bad flag.** It agreed with me on 1 of 1, which says little about
-  whether it catches bad flags in general.
+- **The judge has seen only three bad flags.** It agreed with me on 3 of 3, but in all three the
+  quoted sentence is not the kind of clause its flag names, which says little about whether it
+  catches other kinds of bad flag.
 - **Two runs per change is few.** The model's answers change between runs. In the two runs after
   the first fix, one of the software subscription's two renewal clauses was missed in each, a
   different one each time. One clause takes a type
@@ -314,9 +326,9 @@ baseline, reader comprehension) have no results in this repository.
    (`eval/README.md`). The clause still missed is the programme that "renews on each anniversary".
    The number to watch is auto-renewal recall, 5 of 6.
 3. **Label every shown flag in one run after the fixes, and run the judge on it.** That would give
-   a precision figure for the product as it is now, and test the judge on more than one bad flag.
+   a precision figure for the product as it is now, and test the judge on more kinds of bad flag.
    The numbers that should move are flags labelled in that run (4 of 43 in the first run after
-   both fixes now) and failed flags the judge has been tested on (1 now).
+   both fixes now) and failed flags the judge has been tested on (3 now).
 
 TODO: the twenty real contracts and a severity check, before any of this is quoted outside the
 repository.
