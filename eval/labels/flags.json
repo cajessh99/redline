@@ -1,0 +1,106 @@
+{
+  "run": "2026-12-15T16-06-14Z-all-red-lines.json",
+  "startedAt": "2026-12-15T16:06:14.171Z",
+  "flags": [
+    {
+      "number": 1,
+      "document": "adhesion-contract",
+      "clauseType": "Uncapped indemnity or unlimited liability on me",
+      "redLineId": "uncapped-indemnity",
+      "severity": "Severe",
+      "quotedSentence": "You will indemnify, defend and hold harmless Meridian and its ofﬁcers, employees, instructors and contractors against any claim, demand, loss, liability or expense, including reasonable legal fees, that is brought by a third party and arises out of your use of the facilities, your conduct on club premises, the conduct of a guest you bring, or any service you provide to another member.",
+      "paragraph": "You will indemnify, defend and hold harmless Meridian and its ofﬁcers, employees, instructors and contractors against any claim, demand, loss, liability or expense, including reasonable legal fees, that is brought by a third party and arises out of your use of the facilities, your conduct on club premises, the conduct of a guest you bring, or any service you provide to another member. Meridian will select counsel, and you will not settle a claim covered by this Section without Meridian’s written consent.",
+      "quoteStartInParagraph": 0
+    },
+    {
+      "number": 2,
+      "document": "adhesion-contract",
+      "clauseType": "A non-compete or non-solicit that bars me from other clients",
+      "redLineId": "non-compete",
+      "severity": "Severe",
+      "quotedSentence": "For twelve (12) months after your Program candidacy ends for any reason, you will not teach, coach or deliver group ﬁtness instruction or personal training, whether as an employee, as a contractor or on your own account, at any facility within ﬁfteen (15) miles of a Meridian location at which you taught or trained.",
+      "paragraph": "For twelve (12) months after your Program candidacy ends for any reason, you will not teach, coach or deliver group ﬁtness instruction or personal training, whether as an employee, as a contractor or on your own account, at any facility within ﬁfteen (15) miles of a Meridian location at which you taught or trained. You will not, during that period, solicit any Meridian member or candidate for instruction outside a Meridian location. You will return the coaching manual and any Meridian teaching materials in your possession within fourteen (14) days of the end of your candidacy.",
+      "quoteStartInParagraph": 0
+    },
+    {
+      "number": 3,
+      "document": "adhesion-contract",
+      "clauseType": "Arbitration or class-action waiver",
+      "redLineId": "arbitration",
+      "severity": "Minor",
+      "quotedSentence": "You may opt out of this Section 12 by delivering written notice to the address in Section 11 within thirty (30) days after you ﬁrst accept this Agreement, and opting out will not affect your membership or your standing in the Program.",
+      "paragraph": "Any dispute, claim or controversy between you and Meridian arising out of or relating to this Agreement, your membership or the Program will be resolved by ﬁnal and binding arbitration administered by a nationally recognised arbitration provider under its consumer arbitration rules, and you and Meridian each waive any right to a trial by jury and any right to bring or participate in a class, collective or representative action. You may opt out of this Section 12 by delivering written notice to the address in Section 11 within thirty (30) days after you ﬁrst accept this Agreement, and opting out will not affect your membership or your standing in the Program. Arbitration is conducted by a single arbitrator, the arbitrator decides the scope of this Section, and the award is ﬁnal and may be entered as a judgment.",
+      "quoteStartInParagraph": 432
+    },
+    {
+      "number": 4,
+      "document": "saas-subscription",
+      "clauseType": "Uncapped indemnity or unlimited liability on me",
+      "redLineId": "uncapped-indemnity",
+      "severity": "Severe",
+      "quotedSentence": "You will indemnify and hold Northwind harmless from any claim brought by a third party that relates to content you uploaded, exported or published through the service, including a claim that the content infringes a copyright, a trade mark or a right of privacy, and you will pay our reasonable legal costs of defending such a claim.",
+      "paragraph": "You will indemnify and hold Northwind harmless from any claim brought by a third party that relates to content you uploaded, exported or published through the service, including a claim that the content infringes a copyright, a trade mark or a right of privacy, and you will pay our reasonable legal costs of defending such a claim.",
+      "quoteStartInParagraph": 0
+    },
+    {
+      "number": 5,
+      "document": "offer-letter",
+      "clauseType": "Termination without notice, or without pay for work already done",
+      "redLineId": "termination-without-pay",
+      "severity": "Severe",
+      "quotedSentence": "Either you or Ardent may end it at any time, with or without cause and with or without notice.",
+      "paragraph": "Your employment is at will. Either you or Ardent may end it at any time, with or without cause and with or without notice. Nothing in this letter is a contract of employment for a fixed term.",
+      "quoteStartInParagraph": 28
+    },
+    {
+      "number": 6,
+      "document": "offer-letter",
+      "clauseType": "A non-compete or non-solicit that bars me from other clients",
+      "redLineId": "non-compete",
+      "severity": "Severe",
+      "quotedSentence": "For a period of twelve (12) months following the last day of your employment, whether that employment ends at your choice or at ours, you will not provide services that are the same as or substantially similar to those you provided to Ardent, whether as an employee, a consultant, a contractor, an adviser or a principal, to any business that develops, manufactures or sells a product within the Restricted Field as that term is defined in Exhibit B to this letter.",
+      "paragraph": "For a period of twelve (12) months following the last day of your employment, whether that employment ends at your choice or at ours, you will not provide services that are the same as or substantially similar to those you provided to Ardent, whether as an employee, a consultant, a contractor, an adviser or a principal, to any business that develops, manufactures or sells a product within the Restricted Field as that term is defined in Exhibit B to this letter.",
+      "quoteStartInParagraph": 0
+    },
+    {
+      "number": 7,
+      "document": "storage-unit-rental",
+      "clauseType": "Uncapped indemnity or unlimited liability on me",
+      "redLineId": "uncapped-indemnity",
+      "severity": "Severe",
+      "quotedSentence": "The Occupant will indemnify, defend and hold the Operator harmless from every claim, demand, loss, cost and expense, including reasonable attorney fees, brought by any person and arising out of the Occupant's use of the unit or the premises, the property stored in the unit, or the acts of anyone the Occupant allows on to the premises.",
+      "paragraph": "The Occupant will indemnify, defend and hold the Operator harmless from every claim, demand, loss, cost and expense, including reasonable attorney fees, brought by any person and arising out of the Occupant's use of the unit or the premises, the property stored in the unit, or the acts of anyone the Occupant allows on to the premises.",
+      "quoteStartInParagraph": 0
+    },
+    {
+      "number": 8,
+      "document": "phone-plan-terms",
+      "clauseType": "Uncapped indemnity or unlimited liability on me",
+      "redLineId": "uncapped-indemnity",
+      "severity": "Severe",
+      "quotedSentence": "You will indemnify and hold Cascade harmless from any claim, loss or expense, including reasonable legal fees, arising out of your use of the service, out of anything sent from or stored on your device, out of the use of your line by anyone you allow to use it, and out of any charge incurred on your account.",
+      "paragraph": "You will indemnify and hold Cascade harmless from any claim, loss or expense, including reasonable legal fees, arising out of your use of the service, out of anything sent from or stored on your device, out of the use of your line by anyone you allow to use it, and out of any charge incurred on your account.",
+      "quoteStartInParagraph": 0
+    },
+    {
+      "number": 9,
+      "document": "internship-agreement",
+      "clauseType": "A non-compete or non-solicit that bars me from other clients",
+      "redLineId": "non-compete",
+      "severity": "Severe",
+      "quotedSentence": "For six (6) months after the Programme ends, the Analyst will not accept an engagement, whether paid or unpaid and whether as an employee, a contractor or an intern, with any firm on the Restricted List issued to the Analyst in week one of the Programme, and will not approach any client of the Firm whose file the Analyst worked on.",
+      "paragraph": "For six (6) months after the Programme ends, the Analyst will not accept an engagement, whether paid or unpaid and whether as an employee, a contractor or an intern, with any firm on the Restricted List issued to the Analyst in week one of the Programme, and will not approach any client of the Firm whose file the Analyst worked on.",
+      "quoteStartInParagraph": 0
+    },
+    {
+      "number": 10,
+      "document": "internship-agreement",
+      "clauseType": "Uncapped indemnity or unlimited liability on me",
+      "redLineId": "uncapped-indemnity",
+      "severity": "Severe",
+      "quotedSentence": "The Analyst will indemnify the Firm and hold it harmless against any claim, loss or expense, including reasonable legal costs, arising out of a breach by the Analyst of Section 4 or Section 5, or out of anything the Analyst publishes about the Firm or a client of the Firm.",
+      "paragraph": "The Analyst will indemnify the Firm and hold it harmless against any claim, loss or expense, including reasonable legal costs, arising out of a breach by the Analyst of Section 4 or Section 5, or out of anything the Analyst publishes about the Firm or a client of the Firm.",
+      "quoteStartInParagraph": 0
+    }
+  ]
+}

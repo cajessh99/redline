@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Label flags · Redline eval</title>
+<style>
+  :root {
+    --ink: #1d1f23;
+    --muted: #5d636e;
+    --line: #dfe2e7;
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --accent: #2f5bd3;
+    --pass: #1f7a46;
+    --pass-bg: #e6f4ec;
+    --fail: #b3261e;
+    --fail-bg: #fbe9e8;
+    --mark: #fff1a8;
+    --warn-bg: #fff4e0;
+    --warn: #8a4b00;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  main { max-width: 820px; margin: 0 auto; padding: 24px 20px 64px; }
+  h1 { font-size: 1.35rem; margin: 0; }
+  .top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .sub { color: var(--muted); font-size: 0.9rem; margin: 2px 0 0; }
+  .progress { font-size: 0.95rem; color: var(--muted); white-space: nowrap; }
+  .progress strong { color: var(--ink); }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin: 6px 0 0; }
+  .bar span { display: block; height: 100%; background: var(--accent); width: 0; transition: width .2s; }
+
+  .banner { display: none; background: var(--warn-bg); color: var(--warn); border: 1px solid #f0d29c; border-radius: 8px; padding: 12px 14px; margin-bottom: 16px; }
+  .banner.show { display: block; }
+  .banner p { margin: 0 0 8px; }
+
+  details.brief { background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 16px; }
+  details.brief > summary { cursor: pointer; padding: 12px 16px; font-weight: 600; list-style: none; }
+  details.brief > summary::-webkit-details-marker { display: none; }
+  details.brief > summary::before { content: "▸"; display: inline-block; width: 1.1em; color: var(--muted); }
+  details.brief[open] > summary::before { content: "▾"; }
+  .brief-body { padding: 0 20px 18px; border-top: 1px solid var(--line); max-height: 60vh; overflow: auto; }
+  .brief-body h2 { font-size: 1.1rem; margin: 18px 0 6px; }
+  .brief-body h3 { font-size: 1rem; margin: 16px 0 4px; }
+  .brief-body p { margin: 0 0 10px; }
+  .brief-body ul, .brief-body ol { margin: 0 0 10px; padding-left: 1.4em; }
+  .brief-body li { margin: 0 0 4px; }
+  .brief-body code { font-family: ui-monospace, monospace; font-size: 0.88em; background: var(--bg); padding: 0 3px; border-radius: 3px; }
+  .rule { border: 1px solid #c7d4f5; background: #eef2fc; padding: 10px 14px; border-radius: 8px; margin: 16px 0 0; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; }
+  .meta { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0 0 16px; font-size: 0.95rem; }
+  .meta dt { color: var(--muted); }
+  .meta dd { margin: 0; font-weight: 500; }
+  .count { font-size: 0.85rem; color: var(--muted); margin: 0 0 10px; text-transform: uppercase; letter-spacing: .04em; }
+  .paragraph { font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; line-height: 1.7; background: #fbfbfc; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin: 0 0 18px; white-space: pre-wrap; overflow-wrap: break-word; }
+  .paragraph mark { background: var(--mark); padding: 1px 0; border-bottom: 2px solid #e2c200; color: inherit; }
+
+  .choices { display: flex; gap: 10px; margin: 0 0 12px; }
+  button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 8px 14px; }
+  button:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid #9db4ef; outline-offset: 2px; }
+  button:disabled { opacity: .45; cursor: default; }
+  .choice { flex: 1; font-weight: 700; letter-spacing: .03em; padding: 12px; font-size: 1rem; }
+  .choice.pass[aria-pressed="true"] { background: var(--pass-bg); border-color: var(--pass); color: var(--pass); }
+  .choice.fail[aria-pressed="true"] { background: var(--fail-bg); border-color: var(--fail); color: var(--fail); }
+  label.note-label { display: block; font-size: 0.9rem; color: var(--muted); margin: 0 0 4px; }
+  textarea { width: 100%; font: inherit; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; resize: vertical; min-height: 2.6em; background: var(--card); color: var(--ink); }
+  .history { font-size: 0.85rem; color: var(--muted); margin: 8px 0 0; }
+
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 18px 0 0; }
+  .dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+  .dot { width: 32px; height: 32px; padding: 0; font-size: 0.85rem; border-radius: 50%; }
+  .dot.done { background: #e9edf5; border-color: #b9c3d8; }
+  .dot.current { border: 2px solid var(--accent); font-weight: 700; }
+  .hint { text-align: center; font-size: 0.8rem; color: var(--muted); margin: 10px 0 0; }
+
+  .finish { display: none; margin-top: 20px; }
+  .finish.show { display: block; }
+  .finish h2 { font-size: 1.05rem; margin: 0 0 8px; }
+  .summary { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 14px 0 0; }
+  .summary code { font-family: ui-monospace, monospace; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; user-select: all; -webkit-user-select: all; }
+  .saved { font-size: 0.85rem; color: var(--muted); }
+  .error { color: var(--fail); }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div>
+      <h1>Label ten flags</h1>
+      <p class="sub" id="run"></p>
+    </div>
+    <div>
+      <div class="progress"><strong id="done-count">0</strong> of <span id="total-count">10</span> labelled · <span class="saved" id="save-state">Loading…</span></div>
+      <div class="bar"><span id="bar"></span></div>
+    </div>
+  </div>
+
+  <div class="banner" id="offline" role="alert">
+    <p><strong>The labelling server has stopped.</strong> Your labels are still kept in this browser and will be saved to labels.json when it is running again (<code>npm run label</code>).</p>
+    <button type="button" id="copy-labels">Copy my labels to the clipboard</button>
+    <span class="saved" id="copy-labels-state"></span>
+  </div>
+
+  <details class="brief" id="brief">
+    <summary>The brief: what good looks like, which clauses Redline flags, and the rule</summary>
+    <div class="brief-body">
+      <div id="prd">Loading PRD.md…</div>
+      <p class="rule"><strong>The rule.</strong> PASS if the quoted sentence really is the kind of clause the flag names and really costs the reader something. Otherwise FAIL.</p>
+    </div>
+  </details>
+
+  <section class="card" id="card" aria-live="polite">
+    <p class="count" id="flag-count"></p>
+    <dl class="meta">
+      <dt>Document</dt><dd id="f-document"></dd>
+      <dt>Clause type</dt><dd id="f-type"></dd>
+      <dt>Severity</dt><dd id="f-severity"></dd>
+    </dl>
+    <div class="paragraph" id="f-paragraph"></div>
+
+    <div class="choices" role="group" aria-label="Your label">
+      <button type="button" class="choice pass" id="btn-pass" aria-pressed="false">PASS</button>
+      <button type="button" class="choice fail" id="btn-fail" aria-pressed="false">FAIL</button>
+    </div>
+    <label class="note-label" for="note">One sentence on why</label>
+    <textarea id="note" rows="2"></textarea>
+    <p class="history" id="history"></p>
+
+    <div class="nav">
+      <button type="button" id="prev">← Previous</button>
+      <div class="dots" id="dots"></div>
+      <button type="button" id="next">Next →</button>
+    </div>
+    <p class="hint">The ← and → arrow keys move between flags when you are not typing.</p>
+  </section>
+
+  <section class="card finish" id="finish">
+    <h2>What changed in how I judge</h2>
+    <label class="note-label" for="reflection">Looking back over the ten</label>
+    <textarea id="reflection" rows="4"></textarea>
+    <div class="summary">
+      <code id="summary-line"></code>
+      <button type="button" id="copy-summary">Copy</button>
+      <span class="saved" id="copy-summary-state"></span>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var STORE_KEY = "redline-eval-labels";
+  var flags = [];
+  var runName = "";
+  var state = null;      // what is saved to labels.json
+  var index = 0;
+  var serverUp = true;
+  var noteTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+  function now() { return new Date().toISOString(); }
+
+  function emptyState() {
+    var s = { run: runName, updatedAt: null, changesOfMind: 0, reflection: "", flags: {} };
+    flags.forEach(function (f) { s.flags[String(f.number)] = { label: null, note: "", labelledAt: null, history: [] }; });
+    return s;
+  }
+
+  function normalise(s) {
+    var base = emptyState();
+    if (!s || typeof s !== "object" || !s.flags) return base;
+    flags.forEach(function (f) {
+      var k = String(f.number);
+      var e = s.flags[k];
+      if (e && typeof e === "object") {
+        base.flags[k] = {
+          label: e.label === "PASS" || e.label === "FAIL" ? e.label : null,
+          note: typeof e.note === "string" ? e.note : "",
+          labelledAt: e.labelledAt || null,
+          history: Array.isArray(e.history) ? e.history : []
+        };
+      }
+    });
+    base.reflection = typeof s.reflection === "string" ? s.reflection : "";
+    base.updatedAt = s.updatedAt || null;
+    base.changesOfMind = countChanges(base);
+    return base;
+  }
+
+  function countChanges(s) {
+    var n = 0;
+    Object.keys(s.flags).forEach(function (k) { n += s.flags[k].history.length; });
+    return n;
+  }
+
+  function readLocal() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY) || "null"); } catch (e) { return null; }
+  }
+  function writeLocal() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* private mode: the server copy still works */ }
+  }
+
+  // ---------- saving ----------
+  function touch() {
+    state.updatedAt = now();
+    state.changesOfMind = countChanges(state);
+    writeLocal();
+    save();
+    render();
+  }
+
+  var saving = false, again = false;
+  function save() {
+    if (saving) { again = true; return; }
+    saving = true;
+    $("save-state").textContent = "Saving…";
+    fetch("labels.json", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(state), cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); setServer(true); $("save-state").textContent = "Saved to labels.json"; })
+      .catch(function () { setServer(false); })
+      .then(function () { saving = false; if (again) { again = false; save(); } });
+  }
+
+  function setServer(up) {
+    var wasDown = !serverUp;
+    serverUp = up;
+    $("offline").className = up ? "banner" : "banner show";
+    if (!up) $("save-state").innerHTML = '<span class="error">Not saved: server stopped</span>';
+    if (up && wasDown && state) save();
+  }
+
+  function checkServer() {
+    fetch("health", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(); if (!serverUp) setServer(true); })
+      .catch(function () { setServer(false); });
+  }
+
+  // ---------- clipboard ----------
+  function copyText(text, statusEl) {
+    function done(ok) { statusEl.textContent = ok ? "Copied" : "Could not copy. Select the text and copy it by hand."; setTimeout(function () { statusEl.textContent = ""; }, 3000); }
+    function fallback() {
+      var t = document.createElement("textarea");
+      t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.top = "-1000px";
+      document.body.appendChild(t); t.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(t); done(ok);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else { fallback(); }
+  }
+
+  // ---------- labelling ----------
+  function setLabel(label) {
+    var e = state.flags[String(flags[index].number)];
+    if (e.label === label) return;
+    if (e.label) {
+      e.history.push({ label: e.label, note: e.note, labelledAt: e.labelledAt, changedAt: now() });
+    }
+    e.label = label;
+    e.labelledAt = now();
+    touch();
+  }
+
+  function go(i) {
+    if (i < 0 || i >= flags.length) return;
+    flushNote();
+    index = i;
+    render();
+  }
+
+  function flushNote() {
+    if (noteTimer) { clearTimeout(noteTimer); noteTimer = null; touch(); }
+  }
+
+  // ---------- rendering ----------
+  function escapeHtml(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function isComplete(e) { return !!e.label && e.note.trim().length > 0; }
+
+  function plural(n) {
+    if (n === 0) return "did not change my mind";
+    if (n === 1) return "changed my mind once";
+    if (n === 2) return "changed my mind twice";
+    return "changed my mind " + n + " times";
+  }
+
+  function render() {
+    var f = flags[index];
+    var e = state.flags[String(f.number)];
+    $("flag-count").textContent = "Flag " + f.number + " of " + flags.length;
+    $("f-document").textContent = f.document;
+    $("f-type").textContent = f.clauseType;
+    $("f-severity").textContent = f.severity;
+
+    var p = $("f-paragraph");
+    p.textContent = "";
+    var at = f.quoteStartInParagraph;
+    var end = at + f.quotedSentence.length;
+    p.appendChild(document.createTextNode(f.paragraph.slice(0, at)));
+    var m = document.createElement("mark");
+    m.textContent = f.paragraph.slice(at, end);
+    p.appendChild(m);
+    p.appendChild(document.createTextNode(f.paragraph.slice(end)));
+
+    $("btn-pass").setAttribute("aria-pressed", e.label === "PASS" ? "true" : "false");
+    $("btn-fail").setAttribute("aria-pressed", e.label === "FAIL" ? "true" : "false");
+    var note = $("note");
+    if (document.activeElement !== note) note.value = e.note;
+    $("history").textContent = e.history.length
+      ? "Earlier: " + e.history.map(function (h) { return h.label + ", changed " + new Date(h.changedAt).toLocaleString(); }).join("; ") + ". Now: " + e.label + "."
+      : "";
+
+    $("prev").disabled = index === 0;
+    $("next").disabled = index === flags.length - 1;
+
+    var dots = $("dots");
+    dots.textContent = "";
+    flags.forEach(function (g, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      var ge = state.flags[String(g.number)];
+      b.className = "dot" + (isComplete(ge) ? " done" : "") + (i === index ? " current" : "");
+      b.textContent = String(g.number);
+      b.setAttribute("aria-label", "Flag " + g.number + (ge.label ? ", labelled" : ", not labelled"));
+      if (i === index) b.setAttribute("aria-current", "true");
+      b.addEventListener("click", function () { go(i); });
+      dots.appendChild(b);
+    });
+
+    var labelled = 0, pass = 0, fail = 0, complete = 0;
+    flags.forEach(function (g) {
+      var ge = state.flags[String(g.number)];
+      if (ge.label) labelled++;
+      if (ge.label === "PASS") pass++;
+      if (ge.label === "FAIL") fail++;
+      if (isComplete(ge)) complete++;
+    });
+    $("done-count").textContent = String(labelled);
+    $("total-count").textContent = String(flags.length);
+    $("bar").style.width = (labelled / flags.length * 100) + "%";
+
+    var finish = $("finish");
+    if (complete === flags.length) {
+      finish.className = "card finish show";
+      var r = $("reflection");
+      if (document.activeElement !== r) r.value = state.reflection;
+      $("summary-line").textContent = pass + " PASS, " + fail + " FAIL, " + plural(state.changesOfMind);
+    } else {
+      finish.className = "card finish";
+    }
+  }
+
+  // ---------- the brief (PRD.md, rendered without changing a word) ----------
+  function inline(s) {
+    return escapeHtml(s)
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
+  }
+
+  function renderMarkdown(md) {
+    var lines = md.split("\n");
+    var html = [];
+    var para = [];
+    var list = null; // { tag, items: [] }
+    function flushPara() { if (para.length) { html.push("<p>" + inline(para.join(" ")) + "</p>"); para = []; } }
+    function flushList() {
+      if (!list) return;
+      html.push("<" + list.tag + ">" + list.items.map(function (it) {
+        return "<li" + (it.value ? ' value="' + it.value + '"' : "") + ">" + inline(it.text) + "</li>";
+      }).join("") + "</" + list.tag + ">");
+      list = null;
+    }
+    lines.forEach(function (line) {
+      var h = /^(#{2,3}) (.*)$/.exec(line);
+      var bullet = /^- (.*)$/.exec(line);
+      var num = /^(\d+)\. (.*)$/.exec(line);
+      if (h) { flushPara(); flushList(); html.push("<h" + h[1].length + ">" + inline(h[2]) + "</h" + h[1].length + ">"); }
+      else if (/^\s*$/.test(line)) { flushPara(); flushList(); }
+      else if (bullet) { flushPara(); if (!list || list.tag !== "ul") { flushList(); list = { tag: "ul", items: [] }; } list.items.push({ text: bullet[1] }); }
+      else if (num) { flushPara(); if (!list || list.tag !== "ol") { flushList(); list = { tag: "ol", items: [] }; } list.items.push({ text: num[2], value: num[1] }); }
+      else if (list && /^\s+/.test(line)) { list.items[list.items.length - 1].text += " " + line.trim(); }
+      else { flushList(); para.push(line.trim()); }
+    });
+    flushPara(); flushList();
+    return html.join("\n");
+  }
+
+  // ---------- start ----------
+  function getJson(url) {
+    return fetch(url, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(url + " " + r.status); return r.json(); });
+  }
+
+  function newer(a, b) {
+    var ta = a && a.updatedAt ? Date.parse(a.updatedAt) : 0;
+    var tb = b && b.updatedAt ? Date.parse(b.updatedAt) : 0;
+    return ta >= tb ? a : b;
+  }
+
+  getJson("flags.json").then(function (data) {
+    flags = data.flags;
+    runName = data.run;
+    $("run").textContent = "From eval run " + data.run;
+    return getJson("labels.json").catch(function () { setServer(false); return null; });
+  }).then(function (fromServer) {
+    var local = readLocal();
+    if (local && local.run && local.run !== runName) local = null;
+    var chosen = newer(fromServer && fromServer.flags ? fromServer : null, local);
+    state = normalise(chosen);
+    var first = 0;
+    for (var i = 0; i < flags.length; i++) { if (!isComplete(state.flags[String(flags[i].number)])) { first = i; break; } }
+    index = first;
+    writeLocal();
+    $("save-state").textContent = state.updatedAt ? "Saved to labels.json" : "Nothing labelled yet";
+    // The browser copy is newer than the file: send it to the server.
+    if (chosen && chosen === local && local.updatedAt && (!fromServer || fromServer.updatedAt !== local.updatedAt)) save();
+    render();
+  }).catch(function (err) {
+    var local = readLocal();
+    if (flags.length && local) { state = normalise(local); render(); setServer(false); return; }
+    $("card").innerHTML = '<p class="error">Could not load the flags: ' + escapeHtml(String(err.message || err)) + ". Start the server with <code>npm run label</code> and reload.</p>";
+    setServer(false);
+  });
+
+  getJson("prd.json").then(function (d) { $("prd").innerHTML = renderMarkdown(d.markdown); })
+    .catch(function () { $("prd").textContent = "Could not load PRD.md."; });
+
+  $("btn-pass").addEventListener("click", function () { setLabel("PASS"); });
+  $("btn-fail").addEventListener("click", function () { setLabel("FAIL"); });
+  $("prev").addEventListener("click", function () { go(index - 1); });
+  $("next").addEventListener("click", function () { go(index + 1); });
+
+  $("note").addEventListener("input", function () {
+    state.flags[String(flags[index].number)].note = this.value;
+    writeLocal();
+    if (noteTimer) clearTimeout(noteTimer);
+    noteTimer = setTimeout(function () { noteTimer = null; touch(); }, 500);
+  });
+  $("note").addEventListener("blur", flushNote);
+
+  var reflectTimer = null;
+  $("reflection").addEventListener("input", function () {
+    state.reflection = this.value;
+    writeLocal();
+    if (reflectTimer) clearTimeout(reflectTimer);
+    reflectTimer = setTimeout(function () { reflectTimer = null; touch(); }, 500);
+  });
+
+  document.addEventListener("keydown", function (ev) {
+    var t = ev.target;
+    var tag = t && t.tagName;
+    if (tag === "TEXTAREA" || tag === "INPUT" || (t && t.isContentEditable)) return;
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    if (ev.key === "ArrowLeft") { ev.preventDefault(); go(index - 1); }
+    else if (ev.key === "ArrowRight") { ev.preventDefault(); go(index + 1); }
+  });
+
+  $("copy-labels").addEventListener("click", function () { copyText(JSON.stringify(state, null, 2), $("copy-labels-state")); });
+  $("copy-summary").addEventListener("click", function () { copyText($("summary-line").textContent, $("copy-summary-state")); });
+
+  window.addEventListener("beforeunload", function () { if (state) writeLocal(); });
+  setInterval(checkServer, 4000);
+})();
+</script>
+</body>
+</html>
