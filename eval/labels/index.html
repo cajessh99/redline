@@ -98,7 +98,7 @@
 <main>
   <div class="top">
     <div>
-      <h1>Label ten flags</h1>
+      <h1 id="title">Label the flags</h1>
       <p class="sub" id="run"></p>
     </div>
     <div>
@@ -148,7 +148,7 @@
 
   <section class="card finish" id="finish">
     <h2>What changed in how I judge</h2>
-    <label class="note-label" for="reflection">Looking back over the ten</label>
+    <label class="note-label" for="reflection">Looking back over these flags</label>
     <textarea id="reflection" rows="4"></textarea>
     <div class="summary">
       <code id="summary-line"></code>
@@ -162,6 +162,10 @@
 (function () {
   "use strict";
   var STORE_KEY = "redline-eval-labels";
+  // The original ten keep the plain key; any other label set gets its own, so one set's browser
+  // copy never replaces another's.
+  var ORIGINAL_RUN = "2026-12-15T16-06-14Z-all-red-lines.json";
+  function storeKey() { return !runName || runName === ORIGINAL_RUN ? STORE_KEY : STORE_KEY + ":" + runName; }
   var LABELS = ["PASS", "FAIL"];
   // INCOMPLETE was a label from 2026-12-15 until it was retired the same day. A flag that still
   // holds it shows it, but counts as unlabelled until PASS or FAIL is chosen.
@@ -213,10 +217,10 @@
   }
 
   function readLocal() {
-    try { return JSON.parse(localStorage.getItem(STORE_KEY) || "null"); } catch (e) { return null; }
+    try { return JSON.parse(localStorage.getItem(storeKey()) || "null"); } catch (e) { return null; }
   }
   function writeLocal() {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* private mode: the server copy still works */ }
+    try { localStorage.setItem(storeKey(), JSON.stringify(state)); } catch (e) { /* private mode: the server copy still works */ }
   }
 
   // ---------- saving ----------
@@ -434,6 +438,7 @@
     flags = data.flags;
     runName = data.run;
     $("run").textContent = "From eval run " + data.run;
+    $("title").textContent = "Label " + (data.flags.length === 10 ? "ten" : String(data.flags.length)) + " flags";
     return getJson("labels.json").catch(function () { setServer(false); return null; });
   }).then(function (fromServer) {
     var local = readLocal();

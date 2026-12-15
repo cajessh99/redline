@@ -51,6 +51,16 @@ A flag still labelled INCOMPLETE shows a notice on the page and counts as unlabe
 or FAIL is chosen. Moving off INCOMPLETE is kept in the flag's history and is not counted as a
 change of mind.
 
+## Other label sets
+
+A folder under `eval/labels/` with its own `flags.json` is a separate label set, with its own
+`labels.json`. Open one with `npm run label -- <folder>`. The page and the rule are the same.
+
+- `after-fixes/`: the 8 shown flags that matched no planted clause in the runs after commit
+  `fe3d901` (`2026-12-15T19-51-38Z-all-red-lines`, `2026-12-15T19-53-05Z-all-red-lines` and the
+  default run `2026-12-15T19-54-37Z`), de-duplicated by document, red line and offset. Each flag's
+  `seenIn` lists the runs it appeared in and its severity in each; the page shows the first.
+
 ## Opening the page again
 
 ```

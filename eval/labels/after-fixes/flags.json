@@ -1,0 +1,159 @@
+{
+  "run": "after-fixes: unmatched flags from 2026-12-15T19-51-38Z-all-red-lines, 2026-12-15T19-53-05Z-all-red-lines and 2026-12-15T19-54-37Z (commit fe3d901)",
+  "runs": [
+    "2026-12-15T19-51-38Z-all-red-lines.json",
+    "2026-12-15T19-53-05Z-all-red-lines.json",
+    "2026-12-15T19-54-37Z.json"
+  ],
+  "commit": "fe3d901",
+  "flags": [
+    {
+      "number": 1,
+      "document": "adhesion-contract",
+      "clauseType": "Termination without notice, or without pay for work already done",
+      "redLineId": "termination-without-pay",
+      "severity": "Minor",
+      "quotedSentence": "To stop a renewal you must deliver written notice of cancellation to the Member Services desk no later than three (3) days before the renewal date.",
+      "paragraph": "Your initial membership term is twelve (12) months, beginning on the Commencement Date shown on your enrolment form. At the end of the initial term, and at the end of each term thereafter, your membership renews automatically for a further twelve (12) month term at the then-current rate. To stop a renewal you must deliver written notice of cancellation to the Member Services desk no later than three (3) days before the renewal date. Notice delivered after that day takes effect at the end of the term that follows, and the dues for the intervening term remain payable in full. A membership that has been suspended, frozen or placed on medical hold continues to renew on its original schedule.",
+      "quoteStartInParagraph": 289,
+      "seenIn": [
+        {
+          "run": "2026-12-15T19-53-05Z-all-red-lines.json",
+          "severity": "Minor"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "document": "adhesion-contract",
+      "clauseType": "Auto-renewal",
+      "redLineId": "auto-renewal",
+      "severity": "Moderate",
+      "quotedSentence": "Notice delivered after that day takes effect at the end of the term that follows, and the dues for the intervening term remain payable in full.",
+      "paragraph": "Your initial membership term is twelve (12) months, beginning on the Commencement Date shown on your enrolment form. At the end of the initial term, and at the end of each term thereafter, your membership renews automatically for a further twelve (12) month term at the then-current rate. To stop a renewal you must deliver written notice of cancellation to the Member Services desk no later than three (3) days before the renewal date. Notice delivered after that day takes effect at the end of the term that follows, and the dues for the intervening term remain payable in full. A membership that has been suspended, frozen or placed on medical hold continues to renew on its original schedule.",
+      "quoteStartInParagraph": 437,
+      "seenIn": [
+        {
+          "run": "2026-12-15T19-51-38Z-all-red-lines.json",
+          "severity": "Moderate"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "document": "adhesion-contract",
+      "clauseType": "Termination without notice, or without pay for work already done",
+      "redLineId": "termination-without-pay",
+      "severity": "Moderate",
+      "quotedSentence": "Notice delivered after that day takes effect at the end of the term that follows, and the dues for the intervening term remain payable in full.",
+      "paragraph": "Your initial membership term is twelve (12) months, beginning on the Commencement Date shown on your enrolment form. At the end of the initial term, and at the end of each term thereafter, your membership renews automatically for a further twelve (12) month term at the then-current rate. To stop a renewal you must deliver written notice of cancellation to the Member Services desk no later than three (3) days before the renewal date. Notice delivered after that day takes effect at the end of the term that follows, and the dues for the intervening term remain payable in full. A membership that has been suspended, frozen or placed on medical hold continues to renew on its original schedule.",
+      "quoteStartInParagraph": 437,
+      "seenIn": [
+        {
+          "run": "2026-12-15T19-53-05Z-all-red-lines.json",
+          "severity": "Moderate"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "document": "adhesion-contract",
+      "clauseType": "Uncapped indemnity or unlimited liability on me",
+      "redLineId": "uncapped-indemnity",
+      "severity": "Severe",
+      "quotedSentence": "Meridian will select counsel, and you will not settle a claim covered by this Section without Meridian’s written consent.",
+      "paragraph": "You will indemnify, defend and hold harmless Meridian and its ofﬁcers, employees, instructors and contractors against any claim, demand, loss, liability or expense, including reasonable legal fees, that is brought by a third party and arises out of your use of the facilities, your conduct on club premises, the conduct of a guest you bring, or any service you provide to another member. Meridian will select counsel, and you will not settle a claim covered by this Section without Meridian’s written consent.",
+      "quoteStartInParagraph": 388,
+      "seenIn": [
+        {
+          "run": "2026-12-15T19-54-37Z.json",
+          "severity": "Severe"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "document": "adhesion-contract",
+      "clauseType": "A non-compete or non-solicit that bars me from other clients",
+      "redLineId": "non-compete",
+      "severity": "Moderate",
+      "quotedSentence": "You will not, during that period, solicit any Meridian member or candidate for instruction outside a Meridian location.",
+      "paragraph": "For twelve (12) months after your Program candidacy ends for any reason, you will not teach, coach or deliver group ﬁtness instruction or personal training, whether as an employee, as a contractor or on your own account, at any facility within ﬁfteen (15) miles of a Meridian location at which you taught or trained. You will not, during that period, solicit any Meridian member or candidate for instruction outside a Meridian location. You will return the coaching manual and any Meridian teaching materials in your possession within fourteen (14) days of the end of your candidacy.",
+      "quoteStartInParagraph": 317,
+      "seenIn": [
+        {
+          "run": "2026-12-15T19-53-05Z-all-red-lines.json",
+          "severity": "Moderate"
+        },
+        {
+          "run": "2026-12-15T19-54-37Z.json",
+          "severity": "Moderate"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "document": "offer-letter",
+      "clauseType": "Payment that depends on the client's discretion or on a third party paying first",
+      "redLineId": "discretionary-payment",
+      "severity": "Moderate",
+      "quotedSentence": "Bonus awards are discretionary in amount and in whether they are made at all, and an award is paid only if you are employed on the payment date.",
+      "paragraph": "You are eligible for the annual discretionary bonus scheme at a target of twelve percent of base salary. Bonus awards are discretionary in amount and in whether they are made at all, and an award is paid only if you are employed on the payment date.",
+      "quoteStartInParagraph": 105,
+      "seenIn": [
+        {
+          "run": "2026-12-15T19-51-38Z-all-red-lines.json",
+          "severity": "Moderate"
+        },
+        {
+          "run": "2026-12-15T19-54-37Z.json",
+          "severity": "Severe"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "document": "offer-letter",
+      "clauseType": "Termination without notice, or without pay for work already done",
+      "redLineId": "termination-without-pay",
+      "severity": "Moderate",
+      "quotedSentence": "Either you or Ardent may end it at any time, with or without cause and with or without notice.",
+      "paragraph": "Your employment is at will. Either you or Ardent may end it at any time, with or without cause and with or without notice. Nothing in this letter is a contract of employment for a fixed term.",
+      "quoteStartInParagraph": 28,
+      "seenIn": [
+        {
+          "run": "2026-12-15T19-51-38Z-all-red-lines.json",
+          "severity": "Moderate"
+        },
+        {
+          "run": "2026-12-15T19-53-05Z-all-red-lines.json",
+          "severity": "Moderate"
+        },
+        {
+          "run": "2026-12-15T19-54-37Z.json",
+          "severity": "Moderate"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "document": "internship-agreement",
+      "clauseType": "Termination without notice, or without pay for work already done",
+      "redLineId": "termination-without-pay",
+      "severity": "Moderate",
+      "quotedSentence": "The Firm may end the Programme early for any reason on one week written notice.",
+      "paragraph": "The Programme is a fixed term engagement and carries no offer or promise of further employment. The Firm may end the Programme early for any reason on one week written notice.",
+      "quoteStartInParagraph": 96,
+      "seenIn": [
+        {
+          "run": "2026-12-15T19-51-38Z-all-red-lines.json",
+          "severity": "Moderate"
+        },
+        {
+          "run": "2026-12-15T19-53-05Z-all-red-lines.json",
+          "severity": "Moderate"
+        }
+      ]
+    }
+  ]
+}
