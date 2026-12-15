@@ -2,8 +2,8 @@
 // set's seven clause types, which gold types are in scope, and which party each document is read
 // for. eval/README.md gives the reason for each choice.
 
-import type { ProductRedLineId } from "../lib/red-lines/defaults.ts";
-import type { GoldClauseType } from "./gold-set.ts";
+import { DEFAULT_RED_LINE_IDS, type ProductRedLineId } from "../lib/red-lines/defaults.ts";
+import { GOLD_CLAUSE_TYPES, type GoldClauseType } from "./gold-set.ts";
 
 /**
  * Each product red line, mapped onto the gold clause type it covers, or null when the gold set
@@ -31,11 +31,20 @@ export function goldTypeOf(redLineId: string): GoldClauseType | null {
 }
 
 /**
+ * Gold types a run can flag: the types covered by the red lines switched on for it. A planted
+ * clause of any other type is out of scope for that run and never counted as a miss.
+ */
+export function inScopeGoldTypes(redLineIds: readonly string[]): GoldClauseType[] {
+  const types = redLineIds.map(goldTypeOf).filter((type) => type !== null);
+  return GOLD_CLAUSE_TYPES.filter((type) => types.includes(type));
+}
+
+/**
  * Gold types this product flags out of the box: the types a default-on red line covers. The other
  * gold types map only to red lines that ship switched off, so the run that smoke makes cannot flag
- * them, and a planted clause of those types is never counted as a miss.
+ * them.
  */
-export const IN_SCOPE_GOLD_TYPES: readonly GoldClauseType[] = ["non-compete", "indemnification"];
+export const IN_SCOPE_GOLD_TYPES: readonly GoldClauseType[] = inScopeGoldTypes(DEFAULT_RED_LINE_IDS);
 
 /**
  * The reader's party for each gold document. The product never infers a party (PRD section 3,

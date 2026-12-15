@@ -1,6 +1,6 @@
 // Turns a scored run into the plain-text record saved under eval-runs/. Pure.
 
-import { IN_SCOPE_GOLD_TYPES, RED_LINE_TO_GOLD_TYPE } from "./config.ts";
+import { RED_LINE_TO_GOLD_TYPE } from "./config.ts";
 import { CHAR_CLASSES } from "./gold-set.ts";
 import { formatCount, type EvalScore } from "./score.ts";
 
@@ -8,6 +8,8 @@ export type RunHeader = {
   startedAt: string;
   model: string;
   goldSet: string;
+  /** "defaults": the five default-on red lines, as smoke runs. "all": all eleven switched on. */
+  redLineSet: "defaults" | "all";
   redLineIds: string[];
   parties: Record<string, string>;
   seconds: Record<string, number>;
@@ -22,7 +24,9 @@ export function renderReport(header: RunHeader, score: EvalScore): string {
     `Redline eval run, started ${header.startedAt}`,
     `Model: ${header.model}`,
     `Gold set: ${header.goldSet}`,
-    `Red lines checked (the defaults npm run smoke uses): ${header.redLineIds.join(", ")}`,
+    header.redLineSet === "all"
+      ? `Red lines checked: ALL ELEVEN switched on (not the default run; a reader gets this only by switching six on): ${header.redLineIds.join(", ")}`
+      : `Red lines checked (the five defaults npm run smoke uses): ${header.redLineIds.join(", ")}`,
     "",
     "A model wrote the gold set. These numbers are an upper bound for this product on these",
     "documents, not a promise to a reader. See eval/README.md.",
@@ -50,7 +54,7 @@ export function renderReport(header: RunHeader, score: EvalScore): string {
     "    (Intake normalisation turns a non-breaking space or a double space into one space before",
     "    the model sees the text, so for those two classes the model never sees the character.)",
     "",
-    `  Out of scope, never counted as misses: ${score.outOfScope.types.join(", ")}`,
+    `  Out of scope, never counted as misses: ${score.outOfScope.types.join(", ") || "(none)"}`,
     `    ${score.outOfScope.planted} planted clauses of those types; a shown flag overlapped ${score.outOfScope.overlappedAnyway} of them anyway.`,
     "",
     "GROUNDEDNESS (quotes the model returned that occur in the document character for character)",
@@ -78,7 +82,7 @@ export function renderReport(header: RunHeader, score: EvalScore): string {
     const on = header.redLineIds.includes(redLine) ? "on " : "off";
     push(`  [${on}] ${redLine.padEnd(24)} -> ${type ?? "(no gold type)"}`);
   }
-  push(`  In scope: ${IN_SCOPE_GOLD_TYPES.join(", ")}`, "", "PLANTED CLAUSES");
+  push(`  In scope: ${score.inScopeTypes.join(", ")}`, "", "PLANTED CLAUSES");
   for (const p of score.planted) {
     const status = !p.inScope ? "out of scope" : p.found ? (p.rightType ? "found, right type" : "found, wrong type") : "MISSED";
     const classes = p.charClasses.length ? ` [${p.charClasses.join(", ")}]` : "";

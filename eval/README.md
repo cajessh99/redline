@@ -1,10 +1,11 @@
 # Eval suite
 
 ```
-npm run eval
+npm run eval        # the five default red lines, as npm run smoke runs (the headline run)
+npm run eval:all    # all eleven red lines switched on (same as npm run eval -- --all-red-lines)
 ```
 
-Runs the nine documents in `gold-set/corpus/manifest.json` through Redline's analysis and saves
+Each runs the nine documents in `gold-set/corpus/manifest.json` through Redline's analysis and saves
 the run to `eval-runs/<start time>.txt` and `.json`. It needs `OPENROUTER_API_KEY` and
 `OPENROUTER_MODEL` in `.env.local`. What the numbers mean is in `PRD.md` section 4, "How we
 measure it". The ticket is `.scratch/first-version/issues/15-eval-suite.md`.
@@ -50,6 +51,24 @@ follows:
 **Out of scope: `arbitration-and-class-action-waiver`, `unilateral-modification`, `auto-renewal`,
 `limitation-of-liability`, `fee-escalators-and-late-fees`, 30 planted clauses.**
 
+## The all-eleven run
+
+`npm run eval:all` switches on all eleven product red lines (`PRODUCT_RED_LINES`) instead of the
+five defaults. Nothing else changes: same documents, parties, prompt, model and scoring. A run's
+in-scope types are the gold types its switched-on red lines cover, so with all eleven on, every
+gold type is in scope and recall is out of all 40 planted clauses.
+
+Read it as "how well does the analysis find these clause types when a reader asks for them", not
+as what a new reader gets. A reader gets this only by switching six red lines on. Its run records
+end in `-all-red-lines` and say "ALL ELEVEN switched on" in the header, so the two kinds of run
+cannot be mixed up.
+
+One thing to know when reading it: the six offered red lines carry thinner wording than the
+defaults. Their descriptions in `lib/red-lines/defaults.ts` are the PRD's text after the tier word,
+and for auto-renewal that text is the research note about complaint volume, not a description of
+the clause. The model is given exactly that. The eval does not change it, because the product
+sends the same text to the model.
+
 ## Decisions, with reasons
 
 I made these without the owner, as the brief asked. Each one can be revisited.
@@ -67,8 +86,9 @@ I made these without the owner, as the brief asked. Each one can be revisited.
    and gets a receipt." So a planted arbitration clause that goes unflagged is the product working
    as designed, not a miss. The alternative was to switch on all eleven red lines, which would
    bring every gold type into scope. I didn't, because that is a run smoke never makes and a reader
-   never gets by default. If the owner wants it, it would be a second, separately labelled
-   measurement, not a change to this one.
+   never gets by default. The owner asked for that second run on 2026-12-15, and it is now
+   `npm run eval:all` (see "The all-eleven run" below). It sits beside the default run and does
+   not replace it.
 
 3. **`limitation-of-liability` maps to red line 11, not red line 2.** All four planted instances
    are the drafter capping its own liability to the reader ("Meridian's total liability to you...

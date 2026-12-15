@@ -60,6 +60,7 @@ export type ScoredPlanted = {
 export type ScoredQuote = ReturnedQuote & { document: string; verbatim: boolean };
 
 export type EvalScore = {
+  inScopeTypes: GoldClauseType[];
   documents: { total: number; scored: number; failed: { id: string; error: string }[] };
   recall: Count;
   rightTypeAmongFound: Count;
@@ -93,7 +94,11 @@ export function formatCount({ count: n, of }: Count): string {
   return `${n}/${of} (${of === 0 ? "n/a" : `${((n / of) * 100).toFixed(1)}%`})`;
 }
 
-export function scoreRun(documents: GoldDocument[], outcomes: Map<string, DocumentOutcome>): EvalScore {
+export function scoreRun(
+  documents: GoldDocument[],
+  outcomes: Map<string, DocumentOutcome>,
+  inScopeTypes: readonly GoldClauseType[] = IN_SCOPE_GOLD_TYPES,
+): EvalScore {
   const failed: { id: string; error: string }[] = [];
   const flags: ScoredFlag[] = [];
   const planted: ScoredPlanted[] = [];
@@ -138,7 +143,7 @@ export function scoreRun(documents: GoldDocument[], outcomes: Map<string, Docume
         document: doc.id,
         id: p.id,
         clauseType: p.clauseType,
-        inScope: IN_SCOPE_GOLD_TYPES.includes(p.clauseType),
+        inScope: inScopeTypes.includes(p.clauseType),
         found: hits.length > 0,
         rightType: hits.some((flag) => flag.goldType === p.clauseType),
         charClasses: p.charClasses,
@@ -155,7 +160,7 @@ export function scoreRun(documents: GoldDocument[], outcomes: Map<string, Docume
   const found = inScope.filter((p) => p.found);
 
   const recallByType: Record<string, Count> = {};
-  for (const type of IN_SCOPE_GOLD_TYPES) {
+  for (const type of inScopeTypes) {
     recallByType[type] = count(inScope.filter((p) => p.clauseType === type).map((p) => p.found));
   }
 
@@ -167,10 +172,11 @@ export function scoreRun(documents: GoldDocument[], outcomes: Map<string, Docume
   const outOfScopePlanted = planted.filter((p) => !p.inScope);
   const loadedFlags = flags.filter((flag) => !documents.find((d) => d.id === flag.document)?.benign);
   const outOfScopeTypes = [...new Set(documents.flatMap((d) => d.planted.map((p) => p.clauseType)))].filter(
-    (type) => !IN_SCOPE_GOLD_TYPES.includes(type),
+    (type) => !inScopeTypes.includes(type),
   );
 
   return {
+    inScopeTypes: [...inScopeTypes],
     documents: { total: documents.length, scored: documents.length - failed.length, failed },
     recall: count(inScope.map((p) => p.found)),
     rightTypeAmongFound: count(found.map((p) => p.rightType)),

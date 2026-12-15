@@ -1,6 +1,8 @@
 // Scoring rules for npm run eval, checked on the real gold set with hand-built outcomes. No model.
 import { describe, expect, it } from "vitest";
-import { loadGoldSet } from "../../eval/gold-set.ts";
+import { PRODUCT_RED_LINES } from "../../lib/red-lines/defaults.ts";
+import { IN_SCOPE_GOLD_TYPES, inScopeGoldTypes } from "../../eval/config.ts";
+import { GOLD_CLAUSE_TYPES, loadGoldSet } from "../../eval/gold-set.ts";
 import {
   formatCount,
   quotesFromResponse,
@@ -51,6 +53,15 @@ describe("scoreRun", () => {
     expect(score.recall.of).toBe(3);
     expect(score.outOfScope.planted).toBe(2);
     expect(score.outOfScope.types).toEqual(expect.arrayContaining(["unilateral-modification", "arbitration-and-class-action-waiver"]));
+  });
+
+  it("brings every gold type into scope when all eleven red lines are switched on", () => {
+    expect(IN_SCOPE_GOLD_TYPES).toEqual(["non-compete", "indemnification"]);
+    const all = inScopeGoldTypes(PRODUCT_RED_LINES.map((r) => r.id));
+    expect([...all].sort()).toEqual([...GOLD_CLAUSE_TYPES].sort());
+    const score = scoreRun([doc("offer-letter")], new Map([["offer-letter", ok([])]]), all);
+    expect(score.recall.of).toBe(5);
+    expect(score.outOfScope).toEqual({ types: [], planted: 0, overlappedAnyway: 0 });
   });
 
   it("leaves a document whose model call failed out of every denominator", () => {

@@ -1,7 +1,12 @@
 // Runs every document in the gold set (eval/gold-set/corpus/manifest.json) through the same
 // pipeline npm run smoke uses, scores the result, and saves the run to eval-runs/.
 //
-//   npm run eval    (loads .env.local when it exists)
+//   npm run eval                    five default red lines, as smoke runs (loads .env.local)
+//   npm run eval -- --all-red-lines all eleven product red lines switched on (also: npm run eval:all)
+//
+// The all-eleven run is a separate measurement, saved with an "-all-red-lines" suffix. It shows how
+// the analysis does on the gold types the defaults leave out. It is not what a reader gets by
+// default: a reader has to switch six red lines on to get it. Nothing else differs between the two.
 //
 // Same pipeline as smoke: normaliseText() on the document, defaultEnabledRedLines(), analyse() from
 // lib/analysis/analyse.ts, and an OpenRouterClient built from OPENROUTER_API_KEY and
@@ -15,11 +20,18 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { analyse } from "../lib/analysis/analyse.ts";
 import type { ModelClient, ModelRequest } from "../lib/analysis/model.ts";
 import { OpenRouterClient } from "../lib/analysis/openrouter-client.ts";
-import { defaultEnabledRedLines } from "../lib/red-lines/defaults.ts";
-import { PARTY_BY_DOCUMENT } from "../eval/config.ts";
+import { defaultEnabledRedLines, PRODUCT_RED_LINES } from "../lib/red-lines/defaults.ts";
+import { inScopeGoldTypes, PARTY_BY_DOCUMENT } from "../eval/config.ts";
 import { loadGoldSet } from "../eval/gold-set.ts";
 import { renderReport } from "../eval/report.ts";
 import { formatCount, quotesFromResponse, scoreRun, type DocumentOutcome, type ReturnedQuote } from "../eval/score.ts";
+
+const allRedLines = process.argv.includes("--all-red-lines");
+const unknown = process.argv.slice(2).filter((arg) => arg !== "--all-red-lines");
+if (unknown.length > 0) {
+  console.error(`Unknown argument: ${unknown.join(" ")}. The only option is --all-red-lines.`);
+  process.exit(1);
+}
 
 const GOLD_SET = "github.com/ankitvirmani/redline at c41170d (tests/corpus, tests/fixtures)";
 
@@ -47,13 +59,14 @@ class RecordingClient implements ModelClient {
 
 const startedAt = new Date();
 const documents = loadGoldSet();
-const redLines = defaultEnabledRedLines();
+const redLines = allRedLines ? [...PRODUCT_RED_LINES] : defaultEnabledRedLines();
+const redLineIds = redLines.map((r) => r.id);
 const model = new OpenRouterClient({ apiKey, model: modelName });
 const outcomes = new Map<string, DocumentOutcome>();
 const seconds: Record<string, number> = {};
 
 console.log(`Model: OpenRouter, model ${modelName}`);
-console.log(`Red lines: ${redLines.map((r) => r.id).join(", ")}`);
+console.log(`Red lines (${allRedLines ? "ALL ELEVEN switched on" : "the five defaults"}): ${redLineIds.join(", ")}`);
 console.log(`Documents: ${documents.length}`);
 console.log("");
 
@@ -86,18 +99,20 @@ for (const doc of documents) {
   );
 }
 
-const score = scoreRun(documents, outcomes);
+const score = scoreRun(documents, outcomes, inScopeGoldTypes(redLineIds));
 const header = {
   startedAt: startedAt.toISOString(),
   model: modelName,
   goldSet: GOLD_SET,
-  redLineIds: redLines.map((r) => r.id),
+  redLineSet: allRedLines ? ("all" as const) : ("defaults" as const),
+  redLineIds,
   parties: PARTY_BY_DOCUMENT,
   seconds,
 };
 const report = renderReport(header, score);
 
-const stamp = startedAt.toISOString().replace(/\.\d+Z$/, "Z").replaceAll(":", "-");
+const stamp =
+  startedAt.toISOString().replace(/\.\d+Z$/, "Z").replaceAll(":", "-") + (allRedLines ? "-all-red-lines" : "");
 const dir = new URL("../eval-runs/", import.meta.url);
 mkdirSync(dir, { recursive: true });
 writeFileSync(new URL(`${stamp}.txt`, dir), report);

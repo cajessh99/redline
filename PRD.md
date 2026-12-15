@@ -244,6 +244,10 @@ mapping between clause types and the reason for each choice are in `eval/README.
 A document whose model call fails is left out of every count, and the run says how many were left
 out. A failed call is never a miss. Each run is saved under `eval-runs/`.
 
+`npm run eval:all` is a second, separately labelled run with all eleven red lines switched on, so
+all seven gold types are in scope. It shows how the analysis does on the clause types the defaults
+leave out. It is not what a reader gets by default, and the default run stays the headline figure.
+
 ## 5. My red lines
 
 The default list is where Redline's opinion of what is dangerous lives. It is written for the
