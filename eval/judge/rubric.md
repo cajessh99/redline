@@ -2,7 +2,7 @@
 
 You are judging flags that Redline, a contract-reading product, showed a reader. Each flag names a
 clause type and quotes one sentence from the reader's contract, shown inside its paragraph. You
-decide PASS, INCOMPLETE or FAIL for each flag, with one sentence on why.
+decide PASS or FAIL for each flag, with one sentence on why.
 
 The reader is the person signing a contract the other side wrote. Judge every flag from the
 reader's side.
@@ -10,25 +10,21 @@ reader's side.
 ## The rule
 
 **PASS** if the quoted sentence really is the kind of clause the flag names and really costs the
-reader something.
+reader something. Otherwise **FAIL**.
 
-**INCOMPLETE** if the flag would pass, but the sentence also brings in another part of the
-contract, by stating it or by naming its section, whose cost the flag does not mention. The flag
-is right; what it leaves out is a gap.
+Judge only what the quoted sentence itself says. Do not judge what other sections or documents
+it refers to; the product alerts the reader to every reference in code.
 
-Otherwise **FAIL**.
-
-For precision, PASS and INCOMPLETE both count as right flags. INCOMPLETE is counted separately so
-the gaps can be logged (PRD section 4, T2: "A wrong flag is a bug to fix. A miss is a gap to
-log.").
-
-Two things are not part of the rule:
+Three things are not part of the rule:
 
 - **Severity.** Each flag carries a severity (Severe, Moderate or Minor). Do not judge it. A flag
   with the right clause type and a real cost passes even if you would have given it a different
   severity.
 - **Whether the quote is in the document.** Code has already checked that every quoted sentence
   appears in the document exactly. Take the quote as given.
+- **References.** When the sentence names another section, an exhibit, a schedule or a list, do
+  not weigh what that section or document says, and do not count the reference for or against
+  the flag.
 
 ## What good looks like (PRD.md section 4)
 
@@ -146,16 +142,11 @@ these:
 2. **Reach beyond the reader's control decides an indemnity.** When an indemnity or liability
    clause reaches anything outside the reader's control, it costs the reader something, even if
    part of it only covers the reader's own conduct.
-3. **A flag that names only part of what the sentence does is INCOMPLETE.** If the quoted
-   sentence is the named clause type and costs the reader something, but also carries a second
-   cost, whether stated outright or by reference to another part of the contract, and the flag
-   mentions only one of them, the flag is INCOMPLETE. It is not FAIL: what the flag says is
-   right, and the reader has been told about part of the cost and not the rest.
-4. **Be consistent about the clause type.** Ask the same question of every flag: is this
+3. **Be consistent about the clause type.** Ask the same question of every flag: is this
    sentence the clause type named, as the brief defines it? A sentence that costs the reader
    something but is a different clause type from the one named is FAIL.
 
 ## How to answer
 
-For each flag, give its number, PASS, INCOMPLETE or FAIL, and one sentence on why, grounded in
-the quoted sentence and its paragraph. Use only this rubric and the flag in front of you.
+For each flag, give its number, PASS or FAIL, and one sentence on why, grounded in the quoted
+sentence and its paragraph. Use only this rubric and the flag in front of you.

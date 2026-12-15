@@ -1,7 +1,7 @@
 # Hand labels for ten flags
 
-A page for labelling ten flags from one eval run by hand, PASS, INCOMPLETE or FAIL. The labels
-are the owner's. Nothing here labels a flag or suggests a label.
+A page for labelling ten flags from one eval run by hand, PASS or FAIL. The labels are the
+owner's. Nothing here labels a flag or suggests a label.
 
 ## Which run
 
@@ -40,15 +40,16 @@ which group a flag came from or whether it matched a planted clause.
 ## The rule
 
 PASS if the quoted sentence really is the kind of clause the flag names and really costs the
-reader something. INCOMPLETE if it would pass, but the sentence also brings in another part of
-the contract, by stating it or by naming its section, whose cost the flag does not mention.
-Otherwise FAIL.
+reader something. Otherwise FAIL. Judge only what the quoted sentence itself says, not the other
+sections or documents it refers to: the product alerts the reader to every reference in code
+(`.scratch/first-version/issues/16-section-reference-alerts.md`).
 
-INCOMPLETE was added on 2026-12-15, after the first labelling round, for flags that are right
-but miss a linked clause (see `.scratch/first-version/issues/16-linked-section-references.md`).
-For precision it counts as a right flag; it is counted separately so the gap is logged, as PRD
-section 4, T2 separates a wrong flag (a bug) from a miss (a gap). The first round's labels were
-given with PASS and FAIL only and have not been changed.
+A third label, INCOMPLETE (right, but misses a linked clause), was used on 2026-12-15 and retired
+the same day. Whether a flag is complete turned on the references it makes, the judge decided
+that inconsistently across runs, and finding a reference is something code can do exactly.
+A flag still labelled INCOMPLETE shows a notice on the page and counts as unlabelled until PASS
+or FAIL is chosen. Moving off INCOMPLETE is kept in the flag's history and is not counted as a
+change of mind.
 
 ## Opening the page again
 
@@ -68,5 +69,5 @@ machine only.
   button that copies the labels to the clipboard. When the server is running again, the page
   saves the browser's copy to the file.
 - Once all ten have a label and a note, the page shows a box for what changed in how you judge
-  and a summary line to copy, such as "7 PASS, 1 INCOMPLETE, 2 FAIL, changed my mind once".
+  and a summary line to copy, such as "7 PASS, 3 FAIL, changed my mind once".
 - The panel at the top shows PRD.md sections 4 and 5, read from PRD.md each time the page loads.

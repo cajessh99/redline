@@ -1,7 +1,7 @@
 {
   "run": "2026-12-15T16-06-14Z-all-red-lines.json",
-  "updatedAt": "2026-12-15T18:09:28.365Z",
-  "changesOfMind": 6,
+  "updatedAt": "2026-12-15T18:28:47.620Z",
+  "changesOfMind": 9,
   "reflection": "I tried to be consistent in flagging the appropriate clause type and review the severity and risk to the other party.",
   "flags": {
     "1": {
@@ -17,15 +17,21 @@
       "history": []
     },
     "3": {
-      "label": "INCOMPLETE",
-      "note": "Flagged correctly, opting out of the default arbitration clause (Section 12) is the reader's right and does not affect membership or standing, but opting out removed the arbitration requirement and leaves a law suit as the only legal recourse should an issue arrive which is very risky.",
-      "labelledAt": "2026-12-15T17:58:44.635Z",
+      "label": "FAIL",
+      "note": "Flagged correctly, opting out of the default arbitration clause (Section 12) is the reader's right and does not affect membership or standing",
+      "labelledAt": "2026-12-15T18:22:15.609Z",
       "history": [
         {
           "label": "PASS",
           "note": "Flagged correctly, opting out of the default arbitration clause number 12 does not affect your membership or standing should you choose to do so therefore severity is confirmed minor.",
           "labelledAt": "2026-12-15T16:47:11.778Z",
           "changedAt": "2026-12-15T17:58:44.635Z"
+        },
+        {
+          "label": "INCOMPLETE",
+          "note": "Flagged correctly, opting out of the default arbitration clause (Section 12) is the reader's right and does not affect membership or standing, but opting out removed the arbitration requirement and leaves a law suit as the only legal recourse should an issue arrive which is very risky.",
+          "labelledAt": "2026-12-15T17:58:44.635Z",
+          "changedAt": "2026-12-15T18:22:15.609Z"
         }
       ]
     },
@@ -42,15 +48,21 @@
       "history": []
     },
     "6": {
-      "label": "INCOMPLETE",
-      "note": "Correctly flagged and employee would be unable to pursue continue similar service to companies that sells a competitive product as defined in Exhibit B which is not available for reference to assess the potential cost.",
-      "labelledAt": "2026-12-15T18:09:03.048Z",
+      "label": "PASS",
+      "note": "Correctly flagged and employee would be unable to pursue continue similar service to companies that sells a competitive product as defined.",
+      "labelledAt": "2026-12-15T18:25:19.295Z",
       "history": [
         {
           "label": "PASS",
           "note": "Correctly flagged and employee would be unable to pursue continue similar service to companies that sells a competitive product as defined in Exhibit B forcing limiting the employees future prospects in the same field.",
           "labelledAt": "2026-12-15T16:54:15.048Z",
           "changedAt": "2026-12-15T18:09:03.048Z"
+        },
+        {
+          "label": "INCOMPLETE",
+          "note": "Correctly flagged and employee would be unable to pursue continue similar service to companies that sells a competitive product as defined in Exhibit B which is not available for reference to assess the potential cost.",
+          "labelledAt": "2026-12-15T18:09:03.048Z",
+          "changedAt": "2026-12-15T18:25:19.295Z"
         }
       ]
     },
@@ -86,9 +98,9 @@
       "history": []
     },
     "10": {
-      "label": "INCOMPLETE",
-      "note": "The uncapped indemnity flag is correct for the first statement, but Section 5 refers to a non-compete and this should be flagged for both since the reference to the section is tucked in this statement.",
-      "labelledAt": "2026-12-15T18:02:20.210Z",
+      "label": "PASS",
+      "note": "The uncapped indemnity flag is correct for the first statement",
+      "labelledAt": "2026-12-15T18:26:16.089Z",
       "history": [
         {
           "label": "PASS",
@@ -101,6 +113,12 @@
           "note": "The uncapped indemnity flag is correct for the first statement, but Section 5 refers to a non-compete and this should be flagged for both since the reference to the section is tucked in this statement.",
           "labelledAt": "2026-12-15T17:17:54.249Z",
           "changedAt": "2026-12-15T18:02:20.210Z"
+        },
+        {
+          "label": "INCOMPLETE",
+          "note": "The uncapped indemnity flag is correct for the first statement, but Section 5 refers to a non-compete and this should be flagged for both since the reference to the section is tucked in this statement.",
+          "labelledAt": "2026-12-15T18:02:20.210Z",
+          "changedAt": "2026-12-15T18:26:16.089Z"
         }
       ]
     }

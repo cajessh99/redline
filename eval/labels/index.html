@@ -16,8 +16,7 @@
     --pass-bg: #e6f4ec;
     --fail: #b3261e;
     --fail-bg: #fbe9e8;
-    --incomplete: #7a5200;
-    --incomplete-bg: #fdf3dc;
+    --retired: #7a5200;
     --mark: #fff1a8;
     --warn-bg: #fff4e0;
     --warn: #8a4b00;
@@ -74,8 +73,7 @@
   .choice { flex: 1; font-weight: 700; letter-spacing: .03em; padding: 12px; font-size: 1rem; }
   .choice.pass[aria-pressed="true"] { background: var(--pass-bg); border-color: var(--pass); color: var(--pass); }
   .choice.fail[aria-pressed="true"] { background: var(--fail-bg); border-color: var(--fail); color: var(--fail); }
-  .choice.incomplete[aria-pressed="true"] { background: var(--incomplete-bg); border-color: var(--incomplete); color: var(--incomplete); }
-  .choice small { display: block; font-weight: 400; letter-spacing: 0; font-size: 0.78rem; }
+  .retired { color: var(--retired); font-weight: 600; }
   label.note-label { display: block; font-size: 0.9rem; color: var(--muted); margin: 0 0 4px; }
   textarea { width: 100%; font: inherit; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; resize: vertical; min-height: 2.6em; background: var(--card); color: var(--ink); }
   .history { font-size: 0.85rem; color: var(--muted); margin: 8px 0 0; }
@@ -119,7 +117,7 @@
     <summary>The brief: what good looks like, which clauses Redline flags, and the rule</summary>
     <div class="brief-body">
       <div id="prd">Loading PRD.md…</div>
-      <p class="rule"><strong>The rule.</strong> PASS if the quoted sentence really is the kind of clause the flag names and really costs the reader something. INCOMPLETE if it would pass, but the sentence also brings in another part of the contract, by stating it or by naming its section, whose cost the flag does not mention. Otherwise FAIL. An INCOMPLETE flag is still a right flag; what it leaves out is logged as a gap.</p>
+      <p class="rule"><strong>The rule.</strong> PASS if the quoted sentence really is the kind of clause the flag names and really costs the reader something. Otherwise FAIL. Judge only what the quoted sentence itself says, not the other sections or documents it refers to: the product alerts the reader to every reference in code.</p>
     </div>
   </details>
 
@@ -134,7 +132,6 @@
 
     <div class="choices" role="group" aria-label="Your label">
       <button type="button" class="choice pass" id="btn-pass" aria-pressed="false">PASS</button>
-      <button type="button" class="choice incomplete" id="btn-incomplete" aria-pressed="false">INCOMPLETE<small>right, but misses a linked clause</small></button>
       <button type="button" class="choice fail" id="btn-fail" aria-pressed="false">FAIL</button>
     </div>
     <label class="note-label" for="note">One sentence on why</label>
@@ -165,7 +162,10 @@
 (function () {
   "use strict";
   var STORE_KEY = "redline-eval-labels";
-  var LABELS = ["PASS", "INCOMPLETE", "FAIL"];
+  var LABELS = ["PASS", "FAIL"];
+  // INCOMPLETE was a label from 2026-12-15 until it was retired the same day. A flag that still
+  // holds it shows it, but counts as unlabelled until PASS or FAIL is chosen.
+  var RETIRED = ["INCOMPLETE"];
   var flags = [];
   var runName = "";
   var state = null;      // what is saved to labels.json
@@ -190,7 +190,7 @@
       var e = s.flags[k];
       if (e && typeof e === "object") {
         base.flags[k] = {
-          label: LABELS.indexOf(e.label) !== -1 ? e.label : null,
+          label: LABELS.indexOf(e.label) !== -1 || RETIRED.indexOf(e.label) !== -1 ? e.label : null,
           note: typeof e.note === "string" ? e.note : "",
           labelledAt: e.labelledAt || null,
           history: Array.isArray(e.history) ? e.history : []
@@ -205,7 +205,10 @@
 
   function countChanges(s) {
     var n = 0;
-    Object.keys(s.flags).forEach(function (k) { n += s.flags[k].history.length; });
+    // Moving off a retired label is not a change of mind.
+    Object.keys(s.flags).forEach(function (k) {
+      n += s.flags[k].history.filter(function (h) { return !h.labelRetired && RETIRED.indexOf(h.label) === -1; }).length;
+    });
     return n;
   }
 
@@ -271,7 +274,9 @@
     var e = state.flags[String(flags[index].number)];
     if (e.label === label) return;
     if (e.label) {
-      e.history.push({ label: e.label, note: e.note, labelledAt: e.labelledAt, changedAt: now() });
+      var entry = { label: e.label, note: e.note, labelledAt: e.labelledAt, changedAt: now() };
+      if (RETIRED.indexOf(e.label) !== -1) entry.labelRetired = true;
+      e.history.push(entry);
     }
     e.label = label;
     e.labelledAt = now();
@@ -294,7 +299,8 @@
     return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
-  function isComplete(e) { return !!e.label && e.note.trim().length > 0; }
+  function isLabelled(e) { return LABELS.indexOf(e.label) !== -1; }
+  function isComplete(e) { return isLabelled(e) && e.note.trim().length > 0; }
 
   function plural(n) {
     if (n === 0) return "did not change my mind";
@@ -322,13 +328,20 @@
     p.appendChild(document.createTextNode(f.paragraph.slice(end)));
 
     $("btn-pass").setAttribute("aria-pressed", e.label === "PASS" ? "true" : "false");
-    $("btn-incomplete").setAttribute("aria-pressed", e.label === "INCOMPLETE" ? "true" : "false");
     $("btn-fail").setAttribute("aria-pressed", e.label === "FAIL" ? "true" : "false");
     var note = $("note");
     if (document.activeElement !== note) note.value = e.note;
-    $("history").textContent = e.history.length
-      ? "Earlier: " + e.history.map(function (h) { return h.label + ", changed " + new Date(h.changedAt).toLocaleString(); }).join("; ") + ". Now: " + e.label + "."
-      : "";
+    var hist = $("history");
+    hist.textContent = "";
+    if (RETIRED.indexOf(e.label) !== -1) {
+      var warn = document.createElement("span");
+      warn.className = "retired";
+      warn.textContent = "You labelled this " + e.label + ", which is no longer a label. Choose PASS or FAIL. ";
+      hist.appendChild(warn);
+    }
+    if (e.history.length) {
+      hist.appendChild(document.createTextNode("Earlier: " + e.history.map(function (h) { return h.label + ", changed " + new Date(h.changedAt).toLocaleString(); }).join("; ") + ". Now: " + e.label + "."));
+    }
 
     $("prev").disabled = index === 0;
     $("next").disabled = index === flags.length - 1;
@@ -341,19 +354,18 @@
       var ge = state.flags[String(g.number)];
       b.className = "dot" + (isComplete(ge) ? " done" : "") + (i === index ? " current" : "");
       b.textContent = String(g.number);
-      b.setAttribute("aria-label", "Flag " + g.number + (ge.label ? ", labelled" : ", not labelled"));
+      b.setAttribute("aria-label", "Flag " + g.number + (isLabelled(ge) ? ", labelled" : ", not labelled"));
       if (i === index) b.setAttribute("aria-current", "true");
       b.addEventListener("click", function () { go(i); });
       dots.appendChild(b);
     });
 
-    var labelled = 0, pass = 0, incomplete = 0, fail = 0, complete = 0;
+    var labelled = 0, pass = 0, fail = 0, complete = 0;
     flags.forEach(function (g) {
       var ge = state.flags[String(g.number)];
-      if (ge.label) labelled++;
+      if (isLabelled(ge)) labelled++;
       if (ge.label === "PASS") pass++;
       if (ge.label === "FAIL") fail++;
-      if (ge.label === "INCOMPLETE") incomplete++;
       if (isComplete(ge)) complete++;
     });
     $("done-count").textContent = String(labelled);
@@ -365,7 +377,7 @@
       finish.className = "card finish show";
       var r = $("reflection");
       if (document.activeElement !== r) r.value = state.reflection;
-      $("summary-line").textContent = pass + " PASS, " + incomplete + " INCOMPLETE, " + fail + " FAIL, " + plural(state.changesOfMind);
+      $("summary-line").textContent = pass + " PASS, " + fail + " FAIL, " + plural(state.changesOfMind);
     } else {
       finish.className = "card finish";
     }
@@ -447,7 +459,6 @@
     .catch(function () { $("prd").textContent = "Could not load PRD.md."; });
 
   $("btn-pass").addEventListener("click", function () { setLabel("PASS"); });
-  $("btn-incomplete").addEventListener("click", function () { setLabel("INCOMPLETE"); });
   $("btn-fail").addEventListener("click", function () { setLabel("FAIL"); });
   $("prev").addEventListener("click", function () { go(index - 1); });
   $("next").addEventListener("click", function () { go(index + 1); });
