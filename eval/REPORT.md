@@ -1,0 +1,322 @@
+# Redline eval report
+
+Draft, 2026-12-15. Every number here comes from files in this repository, and each section names
+the file. Where something I would want is missing, I have written TODO and said what is missing.
+
+## What Redline does
+
+Redline reads a contract the reader has not signed yet and shows them the clauses that match their
+own red lines, each with the exact sentence it came from (`PRD.md`). I wrote it for an occasional
+freelancer holding a client's contract, with no lawyer and no baseline for what is normal. Offer
+letters, leases, vendor contracts and terms of service are accepted too.
+
+The reader uploads a document and says which party they are. Redline checks the text against the
+reader's list of red lines and shows a flag for each match: the red line it matched, a severity
+(Severe, Moderate or Minor), a plain statement of what the clause does, the exact source sentence,
+and a drafted counter-offer. Nothing is flagged unless it matches a red line the reader has switched
+on. Code checks every quoted sentence against the stored text as an exact match before a flag is
+shown, and a flag that fails the check is never shown.
+
+The product ships with eleven red lines (`PRD.md` section 5). Five are on by default:
+
+1. Assignment of IP I created before or outside this engagement.
+2. Uncapped indemnity or unlimited liability on me.
+3. A non-compete or non-solicit that bars me from other clients.
+4. Payment that depends on the client's discretion or on a third party paying first.
+5. Termination without notice, or without pay for work already done.
+
+Six more are offered but switched off: auto-renewal, arbitration or class-action waiver,
+unilateral changes to terms, late fees and penalties on me, fee escalators, and a cap on the
+client's liability to me set below what I am owed.
+
+## What I measured, and on what
+
+`npm run eval` runs a fixed gold set of nine documents through the same analysis pipeline the
+product uses, against a real model, and saves the run to `eval-runs/`. `npm run eval:all` does the
+same with every red line switched on. Every run in this report used the model `z-ai/glm-5.3-flash`,
+and in every one all nine documents were scored and no model call failed.
+
+- **The default run** has the five red lines a reader gets out of the box. `PRD.md` section 4 makes
+  this the headline figure.
+- **The all-eleven run** has every red line switched on. That is not what a reader gets by default.
+
+I used runs from three points:
+
+- **before the fixes:** the default run `2026-12-15T18-55-25Z` and the all-eleven run
+  `2026-12-15T16-06-14Z-all-red-lines`. My first ten labels and the judge runs are on this
+  all-eleven run;
+- **after the first fix** (commit `bf9cb74`): all-eleven `2026-12-15T19-39-06Z-all-red-lines` and
+  `2026-12-15T19-40-28Z-all-red-lines`, and default `2026-12-15T19-42-16Z`;
+- **after both fixes** (commit `fe3d901`): all-eleven `2026-12-15T19-51-38Z-all-red-lines` and
+  `2026-12-15T19-53-05Z-all-red-lines`, and default `2026-12-15T19-54-37Z`. My second set of
+  labels is on these three.
+
+The nine documents are synthetic (`eval/gold-set/corpus/README.md`):
+
+- six carry planted clauses: a gym membership and instructor programme (9 planted), a software
+  subscription (8), an offer letter (5), a self storage rental (6), a phone plan (7) and a summer
+  internship (5);
+- three should come back clean: a community garden licence, a library volunteer agreement and a
+  swimming lesson registration.
+
+That makes 40 planted clauses across seven clause types: arbitration and class-action waiver (5),
+unilateral modification (6), non-compete (4), auto-renewal (6), limitation of liability (4),
+indemnification (6), and fee escalators and late fees (9). Ten of the 40 planted sentences carry a
+character a model tends to retype rather than copy, such as a curly quote or an "fi" ligature.
+
+**Which clause types are in scope.** In the default run, two gold types are in scope:
+non-compete and indemnification, 10 planted clauses. The other five (arbitration, unilateral
+modification, auto-renewal, limitation of liability, and fee escalators and late fees, 30 planted
+clauses) are out of scope and never counted as misses, because they match only red lines that ship
+switched off (`eval/README.md`). The all-eleven run switches every red line on, so all seven gold
+types are in scope and recall is out of all 40.
+
+Three of my default red lines have no gold type at all: IP assignment, discretionary payment and
+termination without pay. The gold set measures nothing about them.
+
+**What the gold set cannot score.** The gold set counts a flag only when its quote overlaps a
+planted clause. A flag that overlaps none is neither right nor wrong to it. Some of those are on
+the three red lines with no gold type, and others are on sentences the gold set did not plant. I
+label those by hand.
+
+## Before the fixes: the default run
+
+From `eval-runs/2026-12-15T18-55-25Z.txt`, with the five default red lines.
+
+**Recall.** A shown flag's quote overlapped **10 of the 10** in-scope planted clauses:
+non-compete **4 of 4** and indemnification **6 of 6**. Of those 10, the flag named the right
+clause type in **10 of 10**. No shown flag overlapped any of the 30 out-of-scope planted clauses.
+
+**Groundedness.** Every quote the model returned was in the document character for character:
+**17 of 17** (13 of 13 on the first pass, 4 of 4 on regeneration). Every flag shown was verbatim at
+its offset: **13 of 13**.
+
+**Clean documents.** **0 flags** across the 3 clean documents.
+
+**The character split.** **2 of 2** in-scope planted sentences that carry a retyped character
+were found (both carry an "fi" ligature), and **8 of 8** that carry none.
+
+**Flags that matched no planted clause.** 3 of the 13 shown flags. All three are on default red
+lines the gold set has no type for:
+
+- the gym contract's renewal cancellation notice ("To stop a renewal you must deliver written
+  notice of cancellation to the Member Services desk no later than three (3) days before the
+  renewal date."), flagged Minor as termination without notice or pay;
+- the offer letter's bonus sentence ("Bonus awards are discretionary in amount and in whether they
+  are made at all, and an award is paid only if you are employed on the payment date."), flagged
+  Severe as payment at the client's discretion;
+- the offer letter's at-will sentence ("Either you or Ardent may end it at any time, with or
+  without cause and with or without notice."), flagged Moderate as termination without notice.
+
+I did not label these in this run. Each came back in a run after the fixes, with the same sentence
+under the same red line, and I labelled it there (`eval/labels/after-fixes/`): I failed the
+renewal cancellation notice and passed the bonus and at-will sentences.
+
+Ten in-scope clauses is a small base: one miss would take recall to 9 of 10.
+
+## Before the fixes: the all-eleven run
+
+From `eval-runs/2026-12-15T16-06-14Z-all-red-lines.txt`, with all eleven red lines switched on.
+
+**Recall.** A shown flag's quote overlapped **36 of the 40** planted clauses. Of those 36, the flag
+named the right clause type in **36 of 36**. By type:
+
+| Clause type | Found |
+|---|---|
+| Arbitration and class-action waiver | 4 of 5 |
+| Unilateral modification | 6 of 6 |
+| Non-compete | 4 of 4 |
+| Auto-renewal | 4 of 6 |
+| Limitation of liability | 4 of 4 |
+| Indemnification | 6 of 6 |
+| Fee escalators and late fees | 8 of 9 |
+
+The four misses were the gym programme's tuition renewal, the gym's arbitration clause, the
+software subscription's annual renewal, and the phone plan's "cost recovery" charges that the
+operator may raise.
+
+**Groundedness.** Every quote the model returned was in the document character for character:
+**44 of 44** (38 of 38 on the first pass, 6 of 6 on regeneration). Every flag shown was verbatim at
+its offset: **38 of 38**.
+
+**Clean documents.** **0 flags** across the 3 clean documents.
+
+**The character split.** Recall on planted sentences that carry one of the five retyped characters
+was **8 of 10**, against **28 of 30** for those that carry none. Both misses in the first group are
+ligature sentences (**3 of 5** for ligatures). Neither looks like a copying failure, since no
+returned quote failed to match. One is the arbitration clause, where the flag quoted the
+neighbouring opt-out sentence instead; the other is the phone plan's charges.
+
+**Flags that matched no planted clause.** 2 of the 38 shown flags: the gym's arbitration opt-out
+sentence, and the offer letter's at-will sentence flagged as termination without notice.
+
+**My labels.** I hand-labelled 10 of the 38 shown flags against one rule: PASS if the quoted
+sentence really is the kind of clause the flag names and really costs the reader something
+(`eval/labels/`). I passed **9 of 10** and failed 1, the arbitration opt-out. I failed it because
+the sentence gives the reader a right to leave arbitration rather than being the arbitration clause.
+
+The ten were not a random sample. They were picked in this order: flags that matched no planted
+clause, then flags that matched with the wrong type (there were none), then the most severe flags
+spread across documents. So 9 of 10 is not an estimate of precision over all 38.
+
+## How far the judge agrees with me
+
+I wrote a rubric from my own labelling notes (`eval/judge/rubric.md`) and gave it, with the ten
+flags and nothing else, to a fresh model that never saw my labels. With the final rubric:
+
+- **Of the 9 flags I passed, the judge passed 9.**
+- **Of the 1 flag I failed, the judge failed 1.**
+
+I ran that same setup three times (`eval/judge/run-4.json` to `run-6.json`) and got the same ten
+verdicts each time. The three earlier runs (`run-1.json` to `run-3.json`) used rubrics I then
+changed, and the disagreements in them came from sentences that refer to another section or
+document. I took references out of the judge's job and gave them to code (ticket 16).
+
+I then ran the judge on **every** flag the reader would be shown in the all-eleven run from before
+the fixes (`eval/judge/all-flags-run-1.json`). It passed **37 of 38**. The one it failed is the
+same opt-out sentence I failed.
+
+TODO: the judge has not been run on any run after the fixes, so it has not seen my 8 new labels or
+the 2 flags I failed among them.
+
+## What I fixed, and what moved
+
+**The failure.** In the all-eleven run before the fixes, the gym contract's arbitration flag quoted
+the opt-out sentence ("You may opt out of this Section 12 by delivering written notice...") instead
+of the arbitration clause before it. My label, the judge and the gold set all counted it wrong. The
+model made the mistake: no quote failed the exact-match check, so the checker rejected nothing.
+
+**The first fix** (`bf9cb74`) added one rule to the analysis prompt: quote the sentence that
+imposes the term, never one that offers the reader a way out of it (an opt-out, a cancellation
+route or a notice window). In both all-eleven runs after it, the model quoted the arbitration
+clause and the opt-out flag was gone. But the offer letter's non-solicit ("For the same period you
+will not solicit...") was missed in both, though it had been found before.
+
+**The second fix** (`fe3d901`) added one sentence to that rule: when a term runs over several
+sentences, each sentence that imposes part of it is a separate match. The non-solicit came back in
+both runs.
+
+Each fix has a test that checks the rule is in the prompt for both model calls. The test can only
+check the wording is there; the eval runs show what the model does with it.
+
+**All eleven red lines on:**
+
+| | Before | First fix, run 1 | First fix, run 2 | Both fixes, run 1 | Both fixes, run 2 |
+|---|---|---|---|---|---|
+| Recall | 36 of 40 | 37 of 40 | 37 of 40 | **39 of 40** | **39 of 40** |
+| Right type, of those found | 36 of 36 | 37 of 37 | 37 of 37 | 39 of 39 | 39 of 39 |
+| Arbitration and class-action waiver | 4 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 |
+| Unilateral modification | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 |
+| Non-compete | 4 of 4 | 3 of 4 | 3 of 4 | 4 of 4 | 4 of 4 |
+| Auto-renewal | 4 of 6 | 4 of 6 | 4 of 6 | 5 of 6 | 5 of 6 |
+| Limitation of liability | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 |
+| Indemnification | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 |
+| Fee escalators and late fees | 8 of 9 | 9 of 9 | 9 of 9 | 9 of 9 | 9 of 9 |
+| Groundedness, all returned quotes | 44 of 44 | 44 of 44 | 40 of 41 | 45 of 45 | 46 of 46 |
+| Shown flags verbatim at their offset | 38 of 38 | 39 of 39 | 39 of 39 | 43 of 43 | 44 of 44 |
+| Flags on the 3 clean documents | 0 | 0 | 0 | 0 | 0 |
+| Planted sentences with a retyped character | 8 of 10 | 10 of 10 | 10 of 10 | 10 of 10 | 10 of 10 |
+| Planted sentences with none | 28 of 30 | 27 of 30 | 27 of 30 | 29 of 30 | 29 of 30 |
+| Ligature sentences | 3 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 |
+| Shown flags that matched no planted clause | 2 of 38 | 2 of 39 | 2 of 39 | 4 of 43 | 5 of 44 |
+
+The runs are `16-06-14Z`, `19-39-06Z`, `19-40-28Z`, `19-51-38Z` and `19-53-05Z`. After both fixes,
+the one clause missed in both runs is the gym programme's tuition renewal ("Program enrolment
+renews on each anniversary of your Program start date at the then-current tuition."). The 40 of
+41 in the second run after the first fix is the phone plan's charges sentence: the model retyped
+its "fi" ligature on the first pass, the check rejected the quote, and the regenerated quote
+matched, so every shown flag was still verbatim.
+
+The phone plan's charges were not what either fix aimed at, and they were found in all four runs
+after the first fix. I cannot tell from four runs whether the fix caused that.
+
+**The five default red lines:**
+
+| | Before (`18-55-25Z`) | First fix (`19-42-16Z`) | Both fixes (`19-54-37Z`) |
+|---|---|---|---|
+| Recall | 10 of 10 | 10 of 10 | 10 of 10 |
+| Right type, of those found | 10 of 10 | 10 of 10 | 10 of 10 |
+| Groundedness, all returned quotes | 17 of 17 | 13 of 13 | 16 of 16 |
+| Shown flags verbatim at their offset | 13 of 13 | 13 of 13 | 15 of 15 |
+| Flags on the 3 clean documents | 0 | 0 | 0 |
+| Planted sentences with a retyped character | 2 of 2 | 2 of 2 | 2 of 2 |
+| Planted sentences with none | 8 of 8 | 8 of 8 | 8 of 8 |
+| Shown flags that matched no planted clause | 3 of 13 | 3 of 13 | 4 of 15 |
+
+I ran the default eval once at each point, so each column is one run.
+
+**What I expected and what happened.** In a draft of this report written before the fixes, I said
+that fixing the opt-out quote
+should move arbitration from 4 of 5 to 5 of 5 and recall from 36 to 37 of 40, which it did, and
+should cut the flags that matched no planted clause from 2 to 1, which it did not. The opt-out
+flag went, but other flags took its place, and after the second fix there were 4 and 5.
+
+## The flags the gold set cannot score, after the fixes
+
+I labelled every shown flag that matched no planted clause in the three runs after both fixes,
+de-duplicated by document, red line and position: 8 flags (`eval/labels/after-fixes/`), with the
+same rule as before. I passed **6 of 8** and failed 2.
+
+| Run | Flags that matched no planted clause | I passed | I failed |
+|---|---|---|---|
+| All-eleven, before the fixes (`16-06-14Z`, first ten labels) | 2 | 1 | 1 |
+| All-eleven, both fixes, run 1 (`19-51-38Z`) | 4 | 4 | 0 |
+| All-eleven, both fixes, run 2 (`19-53-05Z`) | 5 | 3 | 2 |
+| Default, both fixes (`19-54-37Z`) | 4 | 4 | 0 |
+
+A flag that appears in more than one run is counted in each.
+
+Both flags I failed are gym renewal sentences flagged as termination without notice or pay, and I
+failed both because they are about auto-renewal:
+
+- "To stop a renewal you must deliver written notice of cancellation to the Member Services desk no
+  later than three (3) days before the renewal date." This was already flagged the same way in the
+  default run before the fixes, so the fixes did not cause it.
+- "Notice delivered after that day takes effect at the end of the term that follows, and the dues
+  for the intervening term remain payable in full." Flagged as termination without notice or pay,
+  this appeared in one of the two runs after both fixes and in no run before them. In the other
+  run the same sentence was flagged as auto-renewal, and I passed that. An all-eleven run from
+  before the fixes (`2026-12-15T15-56-15Z-all-red-lines`) also flagged it as auto-renewal.
+
+## The limits
+
+- **A model wrote the gold set**, so every number above is an upper bound for this product on these
+  nine documents. The clauses are hidden the way the author knew how to hide them, and a sentence
+  written to read like an arbitration clause is one a model is likely to recognise. None of these
+  figures is a promise to a reader, and none goes into product copy.
+- **It is not the test set my PRD asks for.** `PRD.md` section 4 measures precision and Severe recall
+  over twenty real freelance contracts I mark by hand. I have not collected those yet.
+- **18 labels is a start.** I have labelled 10 of the 38 shown flags from before the fixes, chosen
+  to find problems rather than at random, and the 8 flags after the fixes that the gold set cannot
+  score. No one has labelled the 39 flags in each all-eleven run after both fixes that matched a
+  planted clause, so I have no precision figure for the product as it is now.
+- **The judge has seen only one bad flag.** It agreed with me on 1 of 1, which says little about
+  whether it catches bad flags in general.
+- **Two runs per change is few.** The model's answers change between runs. In the two runs after
+  the first fix, one of the software subscription's two renewal clauses was missed in each, a
+  different one each time. One clause takes a type
+  with four planted clauses from 4 of 4 to 3 of 4, so I have read a change as real only when it
+  held in both runs.
+
+TODO: severity agreement (`PRD.md` T3) is not measured. My labels deliberately left severity out,
+and nothing here compares Redline's tier with mine.
+
+TODO: the PRD's other tests (party inversion, the question box, counter-offers, the chatbot
+baseline, reader comprehension) have no results in this repository.
+
+## What I would fix next
+
+1. **Renewal sentences flagged as termination without notice or pay.** Both flags I failed after
+   the fixes are this. The numbers to watch are my FAIL count on the flags the gold set cannot
+   score (2 of 8 now), without auto-renewal recall falling from 5 of 6.
+2. **Auto-renewal, still the weakest type at 5 of 6.** The text the model gets for this red line
+   is the PRD's research note about complaint volume, not a description of the clause
+   (`eval/README.md`). The clause still missed is the programme that "renews on each anniversary".
+   The number to watch is auto-renewal recall, 5 of 6.
+3. **Label every shown flag in one run after the fixes, and run the judge on it.** That would give
+   a precision figure for the product as it is now, and test the judge on more than one bad flag.
+   The numbers that should move are flags labelled in that run (4 of 43 in the first run after
+   both fixes now) and failed flags the judge has been tested on (1 now).
+
+TODO: the twenty real contracts and a severity check, before any of this is quoted outside the
+repository.
