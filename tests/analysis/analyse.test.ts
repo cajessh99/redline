@@ -273,6 +273,25 @@ describe("analyse: banned words in a statement are treated like a misquote", () 
   });
 });
 
+describe("analyse: the quote is the clause, not the reader's way out of it", () => {
+  // Eval run 2026-12-15T16-06-14Z-all-red-lines: on the gym contract the model flagged the
+  // arbitration red line with the opt-out sentence ("You may opt out of this Section 12...")
+  // instead of the arbitration sentence before it. Both runs of the analysis prompt must say
+  // which sentence to quote when a clause comes with a way out.
+  it("tells the model to quote the sentence that imposes the term, never one that offers a way out", async () => {
+    const model = fakeModel(
+      analysisPayload(DEFAULT_RED_LINE_IDS, [candidateFromSidecar(ipSevere, { sourceSentence: misquotedIp })]),
+      regenerationPayload(),
+    );
+    await run(model);
+    expect(model.calls).toHaveLength(2);
+    for (const call of model.calls) {
+      expect(call.system).toMatch(/quote the sentence that imposes the term/i);
+      expect(call.system).toMatch(/never a sentence that offers the reader's party a way out/i);
+    }
+  });
+});
+
 describe("analyse: the enabled red lines are the whole rulebook", () => {
   it("ignores candidates for a red line that is not enabled", async () => {
     const enabled = redLines.filter((r) => r.id !== "non-compete");
