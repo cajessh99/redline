@@ -290,6 +290,22 @@ describe("analyse: the quote is the clause, not the reader's way out of it", () 
       expect(call.system).toMatch(/never a sentence that offers the reader's party a way out/i);
     }
   });
+
+  // Eval runs 2026-12-15T19-39-06Z and 19-40-28Z (all eleven red lines): after the rule above,
+  // the offer letter's non-solicit ("For the same period you will not solicit...") was missed in
+  // both runs while the non-compete sentence before it was flagged. The prompt must say that one
+  // red line can match several sentences, each its own match.
+  it("tells the model that each sentence imposing part of a term is its own match", async () => {
+    const model = fakeModel(
+      analysisPayload(DEFAULT_RED_LINE_IDS, [candidateFromSidecar(ipSevere, { sourceSentence: misquotedIp })]),
+      regenerationPayload(),
+    );
+    await run(model);
+    expect(model.calls).toHaveLength(2);
+    for (const call of model.calls) {
+      expect(call.system).toMatch(/each sentence that imposes part of it is a separate match/i);
+    }
+  });
 });
 
 describe("analyse: the enabled red lines are the whole rulebook", () => {
