@@ -243,6 +243,17 @@ h1 {
   transform: translateY(0);
 }
 
+.action-note {
+  margin: 0.8rem 0 0;
+  max-width: 30rem;
+  font-size: 0.9375rem;
+  color: var(--toner-soft);
+}
+
+.action-note a {
+  color: inherit;
+}
+
 .types {
   margin: 1.4rem 0 0;
   max-width: 30rem;
@@ -776,12 +787,14 @@ button.action:disabled {
   .pitch h1,
   .pitch .action,
   .pitch .support,
+  .pitch .action-note,
   .pitch .types {
     grid-column: 1 / -1;
   }
 
   .pitch h1 { order: 1; font-size: clamp(2rem, 8.4vw, 2.6rem); }
   .pitch .action { order: 2; justify-self: start; margin-top: 1.25rem; }
+  .pitch .action-note { order: 2; }
   .desk { order: 3; margin-top: 2rem; }
   .pitch .support { order: 4; margin: 2rem 0 0; }
   .pitch .types { order: 5; }

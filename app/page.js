@@ -1,7 +1,8 @@
 import Link from "next/link";
 import FlaggedPage from "./flagged-page";
 import LandingAnalytics from "./landing-analytics";
-import { defaultRedLines, flags, receipt } from "./sample";
+import { flags, receipt } from "./sample";
+import { PRODUCT_RED_LINES } from "../lib/red-lines/defaults.ts";
 import { SCOPE_STATEMENT } from "../lib/copy/scope.ts";
 
 export default function Landing() {
@@ -19,18 +20,22 @@ export default function Landing() {
       <main>
         <section className="opening" aria-labelledby="headline">
           <div className="pitch">
-            <h1 id="headline">See which sentences in a client contract cross your red lines.</h1>
+            <h1 id="headline">See which sentences in a contract cross your red lines.</h1>
             <p className="support">
-              Upload a contract you haven&apos;t signed. Redline flags each clause that matches one
-              of your red lines, ranks it by what you couldn&apos;t get back, and quotes the sentence
+              Upload a contract you haven&apos;t signed, or paste its text. Redline flags each clause
+              that matches one of your red lines, ranks it by what you couldn&apos;t get back, and quotes the sentence
               word for word so you can find it in your own copy.
             </p>
-            <Link href="/sign-up" className="action">
+            <Link href="/check" className="action">
               Check a contract
             </Link>
+            <p className="action-note">
+              No account needed. <Link href="/sign-up">Sign up</Link> if you want to keep your
+              checks and your own red lines.
+            </p>
             <p className="types">
               Reads client contracts, vendor and supplier contracts, employment offers and
-              non-competes, leases, and terms of service.
+              non-competes, leases, memberships and subscriptions, and terms of service.
             </p>
           </div>
           <div className="desk">
@@ -69,8 +74,9 @@ export default function Landing() {
           <div className="band-text">
             <h2 id="rules">You decide what gets flagged</h2>
             <p>
-              Redline flags only clauses that match a red line on your list. Five are on when you
-              start. You can edit them, switch them off, or add your own.
+              Redline flags only clauses that match a red line on your list. All eleven are on when
+              you start. Switch off any that don&apos;t fit your contract, edit the wording, or add
+              your own.
             </p>
           </div>
           <div className="red-lines-sheet">
@@ -78,8 +84,8 @@ export default function Landing() {
               Switched on when you start
             </p>
             <ul className="red-lines" aria-labelledby="red-lines-note">
-              {defaultRedLines.map((r) => (
-                <li key={r}>{r}</li>
+              {PRODUCT_RED_LINES.map((r) => (
+                <li key={r.id}>{r.title}</li>
               ))}
             </ul>
           </div>
@@ -95,6 +101,7 @@ export default function Landing() {
                 <li>Vendor and supplier contracts</li>
                 <li>Employment offers and non-competes</li>
                 <li>Leases</li>
+                <li>Memberships and subscriptions</li>
                 <li>Terms of service</li>
               </ul>
             </div>
@@ -117,7 +124,7 @@ export default function Landing() {
 
         <section className="close" aria-labelledby="close">
           <h2 id="close">Have a contract you haven&apos;t signed yet?</h2>
-          <Link href="/sign-up" className="action">
+          <Link href="/check" className="action">
             Check a contract
           </Link>
           <p className="close-note">Your file is read in your browser, and only its text is kept.</p>
