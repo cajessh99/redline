@@ -7,6 +7,7 @@ import {
   TIERS,
   defaultEnabledRedLines,
 } from "../../lib/red-lines/defaults.ts";
+import { findBannedWord } from "../../lib/copy/banned-words.ts";
 
 // PRD.md wraps lines, so compare against its text with every whitespace run collapsed.
 const prd = readFileSync(new URL("../../PRD.md", import.meta.url), "utf8").replace(/\s+/g, " ");
@@ -31,15 +32,28 @@ describe("product red lines", () => {
         expect(sentence.startsWith(`${tier} when `)).toBe(true);
         expect(section5).toContain(sentence);
       }
-      expect(section5).toContain(`. ${redLine.description}**`);
-      expect(redLine.description).toBe(`${redLine.title}.`);
+      expect(section5).toContain(` ${redLine.title}.**`);
+    }
+  });
+
+  it("gives every red line a \"Matches when\" sentence from PRD.md section 5 as its description", () => {
+    for (const redLine of PRODUCT_RED_LINES) {
+      expect(section5).toContain(`Matches when: ${redLine.description}`);
+      expect(redLine.description).not.toBe(`${redLine.title}.`);
+    }
+  });
+
+  it("words every red line for any reader: no freelancer-only words, no banned words", () => {
+    for (const redLine of PRODUCT_RED_LINES) {
+      const text = [redLine.title, redLine.description, ...Object.values(redLine.tiers)].join(" ");
+      expect(text).not.toMatch(/\b(client|engagement|freelancer)\b/i);
+      expect(findBannedWord(text)).toBeNull();
     }
   });
 
   it("takes every offered item's title, description and tier text from PRD.md section 5", () => {
     for (const redLine of PRODUCT_RED_LINES.filter((r) => r.kind === "offered")) {
       expect(section5).toContain(`**${redLine.title}.**`);
-      expect(section5).toContain(redLine.description);
       const tiers = Object.entries(redLine.tiers);
       expect(tiers.length).toBeGreaterThan(0);
       for (const [, text] of tiers) expect(section5).toContain(text);

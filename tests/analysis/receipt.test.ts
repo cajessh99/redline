@@ -141,7 +141,7 @@ describe("analyse: the receipt", () => {
     expect(model.calls).toHaveLength(2);
     expect(result.receipt.find((line) => line.redLineId === "non-compete")).toEqual({
       redLineId: "non-compete",
-      redLineTitle: "A non-compete or non-solicit that bars me from other clients",
+      redLineTitle: "A non-compete or non-solicit that limits where else I can work",
       kind: "not_mentioned",
     });
     expect(result.receipt.filter((line) => line.kind === "addressed")).toHaveLength(4);
@@ -192,7 +192,7 @@ describe("analyse: the receipt", () => {
     expect(model.calls).toHaveLength(2);
     expect(result.receipt.find((line) => line.redLineId === "non-compete")).toEqual({
       redLineId: "non-compete",
-      redLineTitle: "A non-compete or non-solicit that bars me from other clients",
+      redLineTitle: "A non-compete or non-solicit that limits where else I can work",
       kind: "addressed",
       sentence: benignNonCompete.addressingSentence,
       offset: benign.text.indexOf(benignNonCompete.addressingSentence),

@@ -84,7 +84,9 @@ describe("red lines page", () => {
   });
 
   it("shows a description only when it says more than the title and tier sentences", () => {
-    expect(list.filter(showsDescription)).toEqual([]);
+    // Every product red line has a "Matches when" sentence (CONTEXT.md D20), so all eleven show one.
+    expect(list.filter(showsDescription)).toEqual(list);
+    expect(showsDescription({ title: "Exclusivity", description: "Exclusivity.", tiers: { Severe: "Severe always." } })).toBe(false);
     const own = { title: "Exclusivity", description: "The client is my only client.", tiers: { Severe: "Severe always." } };
     expect(showsDescription(own)).toBe(true);
   });

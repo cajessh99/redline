@@ -1,10 +1,13 @@
-// The eleven product red lines, worded exactly as PRD.md section 5 words them (spec, "Red lines").
+// The eleven product red lines, worded exactly as PRD.md section 5 words them (CONTEXT.md D20).
 // Ids are fixed (BUILD-REPORT.md B7) and shared by code, fixtures, the SQL seed and tests.
 //
-// Default items: the title is the bold heading without its number and closing full stop, the
-// description is the heading as a sentence, and each tier is the PRD's "Severe when...",
-// "Moderate when..." or "Minor when..." sentence. Offered items: the title is the bold name, the
-// description is the PRD text after the tier word, and only the tiers the PRD states are present.
+// For every item: the title is the bold heading without its number and closing full stop, the
+// description is the "Matches when:" sentence (what the model receives as "What matches"), and
+// each tier is the PRD's "Severe when...", "Moderate when..." or "Minor when..." sentence. Only the
+// tiers the PRD states are present. The PRD's "Why" reasoning is never copied here.
+//
+// "default" and "offered" are the first five and the other six. Until the gate in CONTEXT.md D18
+// holds, only the first five are enabled by default.
 
 export const TIERS = ["Severe", "Moderate", "Minor"] as const;
 export type Tier = (typeof TIERS)[number];
@@ -57,13 +60,16 @@ export const PRODUCT_RED_LINES: readonly ProductRedLine[] = [
     id: "ip-assignment",
     kind: "default",
     enabledByDefault: true,
-    title: "Assignment of IP I created before or outside this engagement",
-    description: "Assignment of IP I created before or outside this engagement.",
+    title: "Assignment of IP I created before or outside this agreement",
+    description:
+      "A clause gives the other party ownership of, or rights in, something the reader made, including work made before or outside this agreement, work handed over before the reader is paid, or the reader's right to show their own work.",
     tiers: {
       Severe:
-        "Severe when the assignment reaches work, code, tools, or libraries made before or outside the engagement.",
-      Moderate: "Moderate when deliverables transfer to the client before payment is received.",
-      Minor: "Minor when the reader is barred from showing the work in a portfolio.",
+        "Severe when the assignment reaches work, code, tools or materials the reader made before or outside this agreement.",
+      Moderate:
+        "Moderate when the reader's work transfers to the other party before the reader is paid for it.",
+      Minor:
+        "Minor when the reader is barred from showing their own work, for example in a portfolio.",
     },
   },
   {
@@ -71,41 +77,47 @@ export const PRODUCT_RED_LINES: readonly ProductRedLine[] = [
     kind: "default",
     enabledByDefault: true,
     title: "Uncapped indemnity or unlimited liability on me",
-    description: "Uncapped indemnity or unlimited liability on me.",
+    description:
+      "A clause makes the reader pay for the other party's losses, claims or legal costs, or leaves the reader's liability with no limit or a higher limit than the other party's.",
     tiers: {
       Severe:
-        "Severe when the reader indemnifies the client without a cap, or for the client's own acts.",
+        "Severe when the reader indemnifies the other party without a cap, or for the other party's own acts.",
       Moderate:
-        "Moderate when the reader's liability is capped but the client's is not, or the reader's cap exceeds the contract value.",
-      Minor: "Minor when indemnity is mutual with narrow carve-outs.",
+        "Moderate when the reader's liability is capped but the other party's is not, or the reader's cap exceeds what the agreement is worth.",
+      Minor:
+        "Minor when indemnity is mutual with narrow carve-outs.",
     },
   },
   {
     id: "non-compete",
     kind: "default",
     enabledByDefault: true,
-    title: "A non-compete or non-solicit that bars me from other clients",
-    description: "A non-compete or non-solicit that bars me from other clients.",
+    title: "A non-compete or non-solicit that limits where else I can work",
+    description:
+      "A clause bars the reader, during or after the agreement, from working for others, working in their field, or approaching the other party's customers or staff.",
     tiers: {
       Severe:
-        "Severe when the reader may not work for other clients, or in their field, during or after the engagement.",
+        "Severe when the reader is barred from working for others, or in their field, during or after the agreement.",
       Moderate:
-        "Moderate when the reader may not solicit the client's customers for a fixed period.",
-      Minor: "Minor when the reader may not solicit the client's own employees.",
+        "Moderate when the reader is barred from soliciting the other party's customers for a fixed period.",
+      Minor:
+        "Minor when the reader is barred from soliciting the other party's own employees.",
     },
   },
   {
     id: "discretionary-payment",
     kind: "default",
     enabledByDefault: true,
-    title: "Payment that depends on the client's discretion or on a third party paying first",
-    description: "Payment that depends on the client's discretion or on a third party paying first.",
+    title: "Payment that depends on the other party's discretion or on a third party paying first",
+    description:
+      "A clause lets the other party decide whether or when the reader is paid, makes the reader's payment wait on someone else paying first, or sets a late due date for the reader's payment.",
     tiers: {
       Severe:
-        'Severe when payment is conditioned on acceptance at the client\'s sole discretion, or on the client being paid by their own customer first ("pay when paid").',
-      Moderate: "Moderate when payment is due later than 30 days after invoice.",
+        "Severe when payment to the reader depends on acceptance at the other party's sole discretion, or on the other party being paid by someone else first (\"pay when paid\").",
+      Moderate:
+        "Moderate when payment is due more than 30 days after the reader invoices.",
       Minor:
-        "Minor when invoicing formalities delay payment, such as invoices accepted only on a fixed day.",
+        "Minor when paperwork rules delay payment, such as invoices accepted only on a fixed day.",
     },
   },
   {
@@ -113,13 +125,15 @@ export const PRODUCT_RED_LINES: readonly ProductRedLine[] = [
     kind: "default",
     enabledByDefault: true,
     title: "Termination without notice, or without pay for work already done",
-    description: "Termination without notice, or without pay for work already done.",
+    description:
+      "A clause lets the other party end the agreement without notice, or without paying the reader for work already done or in progress. A renewal, or the reader's own notice to cancel, is not the other party ending the agreement.",
     tiers: {
       Severe:
-        "Severe when the client may terminate and owe nothing for work in progress or delivered.",
+        "Severe when the other party can end the agreement and owe nothing for work in progress or delivered.",
       Moderate:
-        "Moderate when the client may terminate without notice but must pay for work done, or when there is no kill fee on unilateral termination.",
-      Minor: "Minor when the notice period is under seven days.",
+        "Moderate when the other party can end the agreement without notice but must pay for work done, or owes no cancellation fee when it ends the agreement on its own.",
+      Minor:
+        "Minor when the notice period is under seven days.",
     },
   },
   {
@@ -128,10 +142,10 @@ export const PRODUCT_RED_LINES: readonly ProductRedLine[] = [
     enabledByDefault: false,
     title: "Auto-renewal",
     description:
-      'The research\'s top-ranked clause type by complaint volume (FTC: "nearly 70 consumer complaints per day" in 2024), but the evidence is consumers and leases. For a freelancer it is an auto-renewing retainer, an inconvenience.',
+      "A clause renews or extends the agreement, or a charge under it, automatically unless the reader acts, such as giving notice by a deadline.",
     tiers: {
       Moderate:
-        'The research\'s top-ranked clause type by complaint volume (FTC: "nearly 70 consumer complaints per day" in 2024), but the evidence is consumers and leases. For a freelancer it is an auto-renewing retainer, an inconvenience.',
+        "Moderate when the agreement or a charge renews unless the reader acts.",
     },
   },
   {
@@ -140,11 +154,12 @@ export const PRODUCT_RED_LINES: readonly ProductRedLine[] = [
     enabledByDefault: false,
     title: "Arbitration or class-action waiver",
     description:
-      "Moderate for arbitration in a distant forum (cost of pursuing an unpaid invoice), Minor for a class waiver (rarely relevant to a freelancer).",
+      "A clause sends disputes to arbitration instead of a court, or bars the reader from joining a class or group action.",
     tiers: {
       Moderate:
-        "Moderate for arbitration in a distant forum (cost of pursuing an unpaid invoice)",
-      Minor: "Minor for a class waiver (rarely relevant to a freelancer).",
+        "Moderate when disputes go to arbitration in a place far from the reader, which raises the cost of pursuing a claim.",
+      Minor:
+        "Minor when the reader gives up joining a class action.",
     },
   },
   {
@@ -153,10 +168,10 @@ export const PRODUCT_RED_LINES: readonly ProductRedLine[] = [
     enabledByDefault: false,
     title: "Unilateral changes to terms",
     description:
-      "The client may change the agreement without the reader's consent. Research has commentary only.",
+      "A clause lets the other party change the agreement or its rules without the reader's consent.",
     tiers: {
       Moderate:
-        "The client may change the agreement without the reader's consent. Research has commentary only.",
+        "Moderate when the other party can change the agreement without the reader's consent.",
     },
   },
   {
@@ -164,9 +179,11 @@ export const PRODUCT_RED_LINES: readonly ProductRedLine[] = [
     kind: "offered",
     enabledByDefault: false,
     title: "Late fees and penalties on me",
-    description: "Fees the reader pays for missing a deadline.",
+    description:
+      "A clause makes the reader pay a fee, interest or penalty for paying late or missing a deadline.",
     tiers: {
-      Moderate: "Fees the reader pays for missing a deadline.",
+      Moderate:
+        "Moderate when the reader pays a fee or penalty for missing a deadline.",
     },
   },
   {
@@ -174,19 +191,23 @@ export const PRODUCT_RED_LINES: readonly ProductRedLine[] = [
     kind: "offered",
     enabledByDefault: false,
     title: "Fee escalators",
-    description: "Prices or rates that rise automatically. No research data.",
+    description:
+      "A clause raises a price, rate, rent or charge the reader pays, automatically or at the other party's choice.",
     tiers: {
-      Minor: "Prices or rates that rise automatically. No research data.",
+      Minor:
+        "Minor when a price the reader pays rises automatically or at the other party's choice.",
     },
   },
   {
     id: "client-liability-cap",
     kind: "offered",
     enabledByDefault: false,
-    title: "A cap on the client's liability to me set below what I am owed",
-    description: "Distinct from red line 2, which is the reader's own exposure.",
+    title: "A cap on the other party's liability to me set below what I am owed",
+    description:
+      "A clause limits what the other party has to pay the reader if it breaks the agreement, to an amount below what the agreement says the reader is owed or has paid.",
     tiers: {
-      Moderate: "Distinct from red line 2, which is the reader's own exposure.",
+      Moderate:
+        "Moderate when the other party's liability to the reader is capped below what the reader is owed or has paid.",
     },
   },
 ];
