@@ -309,6 +309,35 @@ target is zero.
 The run was saved once. I have not run it again to see whether the made-up mechanism in #12
 recurs, and no judge has been run on counter-offers.
 
+## Rewording the red lines and turning all eleven on (2026-12-16)
+
+The owner opened Redline to any reader before signing (`CONTEXT.md` D16) and asked for all eleven
+red lines on by default, once a gate held (D18): two all-eleven runs on reworded red lines (D20)
+with 0 flags on the clean documents and recall of at least 39 of 40.
+
+| | Reworded, run 1 | Reworded, run 2 | Two fixes, run 1 | Two fixes, run 2 |
+|---|---|---|---|---|
+| Run | `20-13-58Z` | `20-15-09Z` | `21-44-52Z` | `21-46-39Z` |
+| Recall | 38 of 40 | 39 of 40 | **39 of 40** | **39 of 40** |
+| Flags on the 3 clean documents | 1 | 0 | **0** | **0** |
+| Groundedness | 44 of 44 | 43 of 43 | 44 of 45 | 43 of 43 |
+
+The first two runs failed the gate, both because of the rewrite:
+
+- **The gym's liability cap (adhesion P-05) was missed in both.** The reworded red line 11 matched
+  only a cap set below what the reader paid or is owed; Meridian's cap equals a year's dues. The
+  owner widened it to any cap on what the other party has to pay the reader.
+- **The library volunteer agreement got a flag** for "Either the volunteer or the Library may end
+  this Agreement at any time by telling the other", as termination without notice. The owner
+  judged it a false alarm, and red line 5's matches line now says a right to end that both
+  parties share equally, with nothing left unpaid, is not a match.
+
+After those two fixes both runs passed, and all eleven are now on by default. The gym tuition
+renewal, missed in every all-eleven run before the rewrite, was found in all four. Auto-renewal
+was missed once in each passing run, a different clause each time (the phone plan's P-03 in
+`21-44-52Z`, the software subscription's P-03 in `21-46-39Z`). Nobody has labelled the flags in these four runs yet, so there is no
+precision figure for the reworded red lines.
+
 ## The limits
 
 - **A model wrote the gold set**, so every number above is an upper bound for this product on these

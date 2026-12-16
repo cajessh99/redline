@@ -6,8 +6,8 @@
 // each tier is the PRD's "Severe when...", "Moderate when..." or "Minor when..." sentence. Only the
 // tiers the PRD states are present. The PRD's "Why" reasoning is never copied here.
 //
-// "default" and "offered" are the first five and the other six. Until the gate in CONTEXT.md D18
-// holds, only the first five are enabled by default.
+// "default" and "offered" are the first five and the other six. Since the gate in CONTEXT.md D18
+// held on 2026-12-16, all eleven are enabled by default.
 
 export const TIERS = ["Severe", "Moderate", "Minor"] as const;
 export type Tier = (typeof TIERS)[number];
@@ -126,7 +126,7 @@ export const PRODUCT_RED_LINES: readonly ProductRedLine[] = [
     enabledByDefault: true,
     title: "Termination without notice, or without pay for work already done",
     description:
-      "A clause lets the other party end the agreement without notice, or without paying the reader for work already done or in progress. A renewal, or the reader's own notice to cancel, is not the other party ending the agreement.",
+      "A clause lets the other party end the agreement without notice, or without paying the reader for work already done or in progress. A renewal, or the reader's own notice to cancel, is not the other party ending the agreement. A right to end that both parties share equally, with nothing left unpaid, is not a match.",
     tiers: {
       Severe:
         "Severe when the other party can end the agreement and owe nothing for work in progress or delivered.",
@@ -139,7 +139,7 @@ export const PRODUCT_RED_LINES: readonly ProductRedLine[] = [
   {
     id: "auto-renewal",
     kind: "offered",
-    enabledByDefault: false,
+    enabledByDefault: true,
     title: "Auto-renewal",
     description:
       "A clause renews or extends the agreement, or a charge under it, automatically unless the reader acts, such as giving notice by a deadline.",
@@ -151,7 +151,7 @@ export const PRODUCT_RED_LINES: readonly ProductRedLine[] = [
   {
     id: "arbitration",
     kind: "offered",
-    enabledByDefault: false,
+    enabledByDefault: true,
     title: "Arbitration or class-action waiver",
     description:
       "A clause sends disputes to arbitration instead of a court, or bars the reader from joining a class or group action.",
@@ -165,7 +165,7 @@ export const PRODUCT_RED_LINES: readonly ProductRedLine[] = [
   {
     id: "unilateral-changes",
     kind: "offered",
-    enabledByDefault: false,
+    enabledByDefault: true,
     title: "Unilateral changes to terms",
     description:
       "A clause lets the other party change the agreement or its rules without the reader's consent.",
@@ -177,7 +177,7 @@ export const PRODUCT_RED_LINES: readonly ProductRedLine[] = [
   {
     id: "late-fees",
     kind: "offered",
-    enabledByDefault: false,
+    enabledByDefault: true,
     title: "Late fees and penalties on me",
     description:
       "A clause makes the reader pay a fee, interest or penalty for paying late or missing a deadline.",
@@ -189,7 +189,7 @@ export const PRODUCT_RED_LINES: readonly ProductRedLine[] = [
   {
     id: "fee-escalators",
     kind: "offered",
-    enabledByDefault: false,
+    enabledByDefault: true,
     title: "Fee escalators",
     description:
       "A clause raises a price, rate, rent or charge the reader pays, automatically or at the other party's choice.",
@@ -201,16 +201,24 @@ export const PRODUCT_RED_LINES: readonly ProductRedLine[] = [
   {
     id: "client-liability-cap",
     kind: "offered",
-    enabledByDefault: false,
-    title: "A cap on the other party's liability to me set below what I am owed",
+    enabledByDefault: true,
+    title: "A cap on what the other party has to pay me if it breaks the agreement",
     description:
-      "A clause limits what the other party has to pay the reader if it breaks the agreement, to an amount below what the agreement says the reader is owed or has paid.",
+      "A clause limits what the other party has to pay the reader if it breaks the agreement or causes the reader a loss, for example to the fees the reader paid or to a fixed sum.",
     tiers: {
       Moderate:
-        "Moderate when the other party's liability to the reader is capped below what the reader is owed or has paid.",
+        "Moderate when the other party's liability to the reader has a cap.",
     },
   },
 ];
+
+/**
+ * The first five product red lines, the only defaults before CONTEXT.md D18. The fixture contracts
+ * and the five-red-line eval run are built against these.
+ */
+export function firstFiveRedLines(): ProductRedLine[] {
+  return PRODUCT_RED_LINES.filter((redLine) => redLine.kind === "default");
+}
 
 /** The red lines switched on for a new reader, and for a check made without an account. */
 export function defaultEnabledRedLines(): ProductRedLine[] {

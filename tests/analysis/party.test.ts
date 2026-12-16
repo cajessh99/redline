@@ -14,7 +14,7 @@ import {
 import { runAnalysis, type RunOutcome } from "../../lib/analysis/run.ts";
 import { verifySourceSentence } from "../../lib/analysis/verify.ts";
 import { findPartyCandidates } from "../../lib/intake/parties.ts";
-import { DEFAULT_RED_LINE_IDS, defaultEnabledRedLines } from "../../lib/red-lines/defaults.ts";
+import { DEFAULT_RED_LINE_IDS, firstFiveRedLines } from "../../lib/red-lines/defaults.ts";
 import {
   FakeModel,
   favouredSidePayload,
@@ -24,7 +24,7 @@ import {
 } from "../support/fake-model.ts";
 
 const { text, sidecar } = loadContract("one-sided-services-agreement");
-const redLines = defaultEnabledRedLines();
+const redLines = firstFiveRedLines();
 
 /** The fake tuned to the fixture: the sidecar's flags for Contractor, no matches for Client. */
 function tunedModel(): PartyTunedModel {

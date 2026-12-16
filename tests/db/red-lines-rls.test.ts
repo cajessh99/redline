@@ -40,7 +40,7 @@ describe("red lines under row-level security", () => {
     await t.close();
   });
 
-  it("seeds a new reader's list once: the five defaults on and the six offered off, worded as in code", async () => {
+  it("seeds a new reader's list once: all eleven on (CONTEXT.md D18), worded as in code", async () => {
     const store = redLineStore(pgTransport(t, alice));
     const list = await store.listForReader();
     expect(list.map((r) => r.id)).toEqual([...DEFAULT_RED_LINE_IDS, ...OFFERED_RED_LINE_IDS]);
@@ -58,7 +58,7 @@ describe("red lines under row-level security", () => {
       });
       expect(redLine.rowId).toMatch(/^[0-9a-f-]{36}$/);
     }
-    expect(enabledRedLines(list).map((r) => r.id)).toEqual([...DEFAULT_RED_LINE_IDS]);
+    expect(enabledRedLines(list).map((r) => r.id)).toEqual(PRODUCT_RED_LINES.map((r) => r.id));
 
     // Listing again, and calling the seed directly, inserts nothing more.
     await store.listForReader();
@@ -84,13 +84,13 @@ describe("red lines under row-level security", () => {
   it("switches a red line and keeps the change across sessions", async () => {
     const store = redLineStore(pgTransport(t, alice));
     const arbitration = (await store.listForReader()).find((r) => r.id === "arbitration")!;
-    const saved = await store.setEnabled(arbitration.rowId, true);
-    expect(saved).toMatchObject({ id: "arbitration", enabled: true });
+    const saved = await store.setEnabled(arbitration.rowId, false);
+    expect(saved).toMatchObject({ id: "arbitration", enabled: false });
 
     // A fresh store, as a later request would build.
     const again = await redLineStore(pgTransport(t, alice)).listForReader();
-    expect(enabledRedLines(again).map((r) => r.id)).toEqual([...DEFAULT_RED_LINE_IDS, "arbitration"]);
-    await store.setEnabled(arbitration.rowId, false);
+    expect(enabledRedLines(again).map((r) => r.id)).toEqual(PRODUCT_RED_LINES.map((r) => r.id).filter((id) => id !== "arbitration"));
+    await store.setEnabled(arbitration.rowId, true);
   });
 
   it("does not let another reader read or switch my rows", async () => {
@@ -183,7 +183,7 @@ describe("red lines under row-level security", () => {
     expect(markup).toContain(oldTitle);
     expect(markup).toContain(ipTitle);
     expect(markup).not.toContain("Renamed");
-    expect(markup).toContain("Checked against your 5 red lines.");
+    expect(markup).toContain("Checked against your 11 red lines.");
   });
 });
 

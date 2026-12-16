@@ -244,6 +244,10 @@ for a public reader that is nearly everyone.
 recall of at least 39 of 40. Evidence before the rewrite: 43 of 43 shown flags passed by the owner in
 `2026-12-15T19-51-38Z-all-red-lines`, 0 flags on clean documents in every all-eleven run, recall
 39 of 40 in both runs after the quote fixes, 39 of 41 counter-offers passed.
+**Gate held 2026-12-16** on the third and fourth runs (`21-44-52Z`, `21-46-39Z`: recall 39 of 40,
+0 clean-document flags in both), after two fixes the owner chose when the first two failed: red
+line 11 widened to any cap on the other party's liability, and red line 5 told that a right to
+end shared equally is not a match. All eleven are now on by default (`eval/REPORT.md`).
 Rejected: keeping five on (the reader would have to know what arbitration or an escalator costs
 them to think of switching it on); no red lines on until the reader picks (a step before every
 first check).

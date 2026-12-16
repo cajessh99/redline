@@ -114,7 +114,7 @@ Nothing beyond this list is in the first version.
    from that party's side.
 3. **Lets the reader choose the red lines for each check.** Before a check runs, the check page
    shows every red line with a switch (`CONTEXT.md` D18). Redline ships eleven (Section 5), and
-   all eleven start switched on. Until the gate in D18 holds, only the first five start on. A
+   all eleven start switched on (since 2026-12-16, when the gate in D18 held). A
    reader without an account starts from those defaults. A signed-in reader starts from their
    saved list, which they can edit, delete from, add to and switch on the red lines page. A
    switch flipped on the check page applies to that check only. Nothing is flagged unless it
@@ -262,9 +262,9 @@ A document whose model call fails is left out of every count, and the run says h
 out. A failed call is never a miss. Each run is saved under `eval-runs/`.
 
 `npm run eval:all` is a second, separately labelled run with all eleven red lines switched on, so
-all seven gold types are in scope. Once the gate in `CONTEXT.md` D18 holds, all eleven is what a
-reader gets by default, so this run becomes the headline figure and the five-red-line run is kept
-for comparison with earlier runs. The gate is two `eval:all` runs on the rewritten red lines with 0
+all seven gold types are in scope. Since the gate in `CONTEXT.md` D18 held on 2026-12-16, all
+eleven is what a reader gets by default, so this run is the headline figure and the
+five-red-line run (`npm run eval`) is kept for comparison with earlier runs. The gate is two `eval:all` runs on the rewritten red lines with 0
 flags on the clean documents and recall of at least 39 of 40.
 
 ## 5. My red lines
@@ -286,8 +286,8 @@ it. The reasoning stays in this brief and is never sent to the model. Wording is
 other party" is whoever the reader is signing with. Reworded 2026-12-16 from the freelancer
 wording (`CONTEXT.md` D20); the tiers each red line states did not change.
 
-All eleven start switched on for a check once the gate in `CONTEXT.md` D18 holds. Until then,
-only the first five do.
+All eleven start switched on for a check. The gate in `CONTEXT.md` D18 held on 2026-12-16
+(`eval/REPORT.md`); before that only the first five did.
 
 ### The first five
 
@@ -340,14 +340,16 @@ non-payment legal.
 **5. Termination without notice, or without pay for work already done.**
 Matches when: A clause lets the other party end the agreement without notice, or without paying
 the reader for work already done or in progress. A renewal, or the reader's own notice to cancel,
-is not the other party ending the agreement.
+is not the other party ending the agreement. A right to end that both parties share equally,
+with nothing left unpaid, is not a match.
 Severe when the other party can end the agreement and owe nothing for work in progress or
 delivered. Moderate when the other party can end the agreement without notice but must pay for
 work done, or owes no cancellation fee when it ends the agreement on its own. Minor when the
 notice period is under seven days.
 Why: no research evidence. The owner's judgment: one unpaid month of work is the difference
 between a bad quarter and a missed rent payment. The last sentence of "Matches when" is there
-because the eval filed renewal sentences under this red line (`eval/REPORT.md`).
+because the eval filed renewal sentences under this red line (`eval/REPORT.md`), and the sentence
+after it because a gate run flagged a volunteer agreement either side could end at any time.
 
 ### The other six
 
@@ -373,10 +375,12 @@ subscriptions they are often the clauses that matter most, which is why D18 turn
 10. **Fee escalators.** Matches when: A clause raises a price, rate, rent or charge the reader
     pays, automatically or at the other party's choice. Minor when a price the reader pays rises
     automatically or at the other party's choice. No research data.
-11. **A cap on the other party's liability to me set below what I am owed.** Matches when: A
-    clause limits what the other party has to pay the reader if it breaks the agreement, to an
-    amount below what the agreement says the reader is owed or has paid. Moderate when the other
-    party's liability to the reader is capped below what the reader is owed or has paid. Distinct from red line 2, which is the reader's own exposure.
+11. **A cap on what the other party has to pay me if it breaks the agreement.** Matches when: A
+    clause limits what the other party has to pay the reader if it breaks the agreement or causes
+    the reader a loss, for example to the fees the reader paid or to a fixed sum. Moderate when
+    the other party's liability to the reader has a cap. Distinct from red line 2, which is the
+    reader's own exposure. Widened 2026-12-16 from caps "set below what I am owed": for a member or
+    subscriber nothing is owed, and the narrow wording missed a cap set at a year's dues.
 
 ## 6. The calls I made and what I gave up
 
@@ -406,7 +410,7 @@ reader whose risk is not on the list of eleven.
 knowledge of the other party) and departure from normal (a claim about other contracts). Worse off:
 the reader who wants to hear "this is standard, relax," which Redline will never say.
 
-**Eleven on, not five.** Changed 2026-12-16 (`CONTEXT.md` D18), once its gate holds. Chose
+**Eleven on, not five.** Changed 2026-12-16 (`CONTEXT.md` D18), after its gate held. Chose
 against a short default list the reader has to know how to extend. Worse off: every reader, by a
 longer result, and precision, since more red lines on means more chances to file a sentence under
 the wrong one.

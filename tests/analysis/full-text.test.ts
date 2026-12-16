@@ -20,11 +20,11 @@ import {
 } from "../../app/analysis/source-jump.ts";
 import { analyse, type Flag } from "../../lib/analysis/analyse.ts";
 import { findBannedWord } from "../../lib/copy/banned-words.ts";
-import { defaultEnabledRedLines } from "../../lib/red-lines/defaults.ts";
+import { firstFiveRedLines } from "../../lib/red-lines/defaults.ts";
 import { analysisPayload, candidateFromSidecar, fakeModel, loadContract, sidecarPayload } from "../support/fake-model.ts";
 
 const { text, sidecar } = loadContract("one-sided-services-agreement");
-const redLines = defaultEnabledRedLines();
+const redLines = firstFiveRedLines();
 const checked = redLines.map(({ id, title }) => ({ id, title }));
 
 function decode(markup: string): string {

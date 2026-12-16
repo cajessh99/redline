@@ -40,8 +40,7 @@ for the check is flagged. There is no other source of flags.
 ## Product red lines
 The eleven red lines Redline ships (PRD.md section 5). They are the product's own opinion of what
 is dangerous, worded for any reader, and the reader can edit, delete or switch any of them. All
-eleven start switched on for a check once the gate in CONTEXT.md D18 holds; until then only the
-first five do.
+eleven start switched on (CONTEXT.md D18, since 2026-12-16).
 Avoid: "default" and "offered" as a split the reader sees. The code still marks the first five
 `default` and the other six `offered`; that is history, not a difference in treatment.
 

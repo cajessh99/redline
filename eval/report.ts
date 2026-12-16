@@ -17,7 +17,10 @@ export type RunHeader = {
   startedAt: string;
   model: string;
   goldSet: string;
-  /** "defaults": the five default-on red lines, as smoke runs. "all": all eleven switched on. */
+  /**
+   * "defaults": the first five product red lines (the defaults before CONTEXT.md D18; the name is
+   * kept so older runs still read). "all": all eleven, what a reader gets by default since D18.
+   */
   redLineSet: "defaults" | "all";
   redLineIds: string[];
   parties: Record<string, string>;
@@ -34,8 +37,8 @@ export function renderReport(header: RunHeader, score: EvalScore): string {
     `Model: ${header.model}`,
     `Gold set: ${header.goldSet}`,
     header.redLineSet === "all"
-      ? `Red lines checked: ALL ELEVEN switched on (not the default run; a reader gets this only by switching six on): ${header.redLineIds.join(", ")}`
-      : `Red lines checked (the five defaults npm run smoke uses): ${header.redLineIds.join(", ")}`,
+      ? `Red lines checked: ALL ELEVEN, what a reader gets by default (the headline run): ${header.redLineIds.join(", ")}`
+      : `Red lines checked: the first five only, kept to compare with runs before 2026-12-16: ${header.redLineIds.join(", ")}`,
     "",
     "A model wrote the gold set. These numbers are an upper bound for this product on these",
     "documents, not a promise to a reader. See eval/README.md.",

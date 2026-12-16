@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { analyse } from "../../lib/analysis/analyse.ts";
 import { normaliseText } from "../../lib/intake/normalise.ts";
-import { DEFAULT_RED_LINE_IDS, TIERS, defaultEnabledRedLines } from "../../lib/red-lines/defaults.ts";
+import { DEFAULT_RED_LINE_IDS, TIERS, firstFiveRedLines } from "../../lib/red-lines/defaults.ts";
 import { analysisPayload, excerptCandidate, fakeModel, loadExcerpts } from "../support/fake-model.ts";
 
 const { excerpts, benign } = loadExcerpts();
@@ -33,7 +33,7 @@ describe("analyse on each excerpt", () => {
     it(`flags ${excerpt.redLineId} at ${excerpt.tier} when the model returns it`, async () => {
       const model = fakeModel(analysisPayload(DEFAULT_RED_LINE_IDS, [excerptCandidate(excerpt)]));
       const result = await analyse(
-        { text: excerpt.text, party: excerpt.party, redLines: defaultEnabledRedLines() },
+        { text: excerpt.text, party: excerpt.party, redLines: firstFiveRedLines() },
         { model },
       );
       if (!result.ok) throw new Error(result.error.message);
@@ -53,7 +53,7 @@ describe("analyse on each excerpt", () => {
   it("yields no flag on the benign excerpt when the model returns no matches", async () => {
     const model = fakeModel(analysisPayload(DEFAULT_RED_LINE_IDS, []));
     const result = await analyse(
-      { text: benign.text, party: benign.party, redLines: defaultEnabledRedLines() },
+      { text: benign.text, party: benign.party, redLines: firstFiveRedLines() },
       { model },
     );
     expect(result).toMatchObject({ ok: true, flags: [], checkedRedLineIds: [...DEFAULT_RED_LINE_IDS] });

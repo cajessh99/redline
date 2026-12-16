@@ -1,8 +1,8 @@
 # Eval suite
 
 ```
-npm run eval        # the five default red lines, as npm run smoke runs (the headline run)
-npm run eval:all    # all eleven red lines switched on (same as npm run eval -- --all-red-lines)
+npm run eval:all    # all eleven red lines, what a reader gets by default (the headline run)
+npm run eval        # the first five red lines only, kept to compare with runs before 2026-12-16
 ```
 
 Each runs the nine documents in `gold-set/corpus/manifest.json` through Redline's analysis and saves
@@ -62,16 +62,15 @@ five defaults. Nothing else changes: same documents, parties, prompt, model and 
 in-scope types are the gold types its switched-on red lines cover, so with all eleven on, every
 gold type is in scope and recall is out of all 40 planted clauses.
 
-Read it as "how well does the analysis find these clause types when a reader asks for them", not
-as what a new reader gets. A reader gets this only by switching six red lines on. Its run records
-end in `-all-red-lines` and say "ALL ELEVEN switched on" in the header, so the two kinds of run
-cannot be mixed up.
+Since 2026-12-16 this is what a new reader gets: all eleven start switched on (`CONTEXT.md` D18),
+so this is the headline run. Before then a reader got it only by switching six red lines on, and
+the notes below about the default run describe that time. Its run records end in
+`-all-red-lines` and say "ALL ELEVEN" in the header, so the two kinds of run cannot be mixed up.
 
-One thing to know when reading it: the six offered red lines carry thinner wording than the
-defaults. Their descriptions in `lib/red-lines/defaults.ts` are the PRD's text after the tier word,
-and for auto-renewal that text is the research note about complaint volume, not a description of
-the clause. The model is given exactly that. The eval does not change it, because the product
-sends the same text to the model.
+Runs before 2026-12-16 used thinner wording for the six offered red lines: their descriptions were
+the PRD's text after the tier word, and for auto-renewal that was the research note about
+complaint volume. Since `CONTEXT.md` D20 every red line has a "Matches when" sentence, which is
+what the model receives. Compare runs from either side of that date with this in mind.
 
 ## Decisions, with reasons
 

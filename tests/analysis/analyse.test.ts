@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { analyse, type AnalysisResult, type Flag } from "../../lib/analysis/analyse.ts";
 import { verifySourceSentence } from "../../lib/analysis/verify.ts";
-import { DEFAULT_RED_LINE_IDS, TIERS, defaultEnabledRedLines } from "../../lib/red-lines/defaults.ts";
+import { DEFAULT_RED_LINE_IDS, TIERS, firstFiveRedLines } from "../../lib/red-lines/defaults.ts";
 import {
   FakeModel,
   analysisPayload,
@@ -16,7 +16,7 @@ import {
 const { text, sidecar } = loadContract("one-sided-services-agreement");
 const benign = loadContract("benign-services-agreement");
 const party = sidecar.readerParty;
-const redLines = defaultEnabledRedLines();
+const redLines = firstFiveRedLines();
 
 function planted(redLineId: string, tier: string): SidecarFlag {
   const flag = sidecar.flags.find((f) => f.redLineId === redLineId && f.tier === tier);

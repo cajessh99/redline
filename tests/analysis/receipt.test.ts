@@ -3,7 +3,7 @@
 // for real.
 import { describe, expect, it } from "vitest";
 import { analyse, type AnalysisResult } from "../../lib/analysis/analyse.ts";
-import { DEFAULT_RED_LINE_IDS, PRODUCT_RED_LINES, defaultEnabledRedLines } from "../../lib/red-lines/defaults.ts";
+import { DEFAULT_RED_LINE_IDS, PRODUCT_RED_LINES, firstFiveRedLines } from "../../lib/red-lines/defaults.ts";
 import {
   FakeModel,
   analysisPayload,
@@ -17,7 +17,7 @@ import {
 
 const { text, sidecar } = loadContract("one-sided-services-agreement");
 const benign = loadContract("benign-services-agreement");
-const redLines = defaultEnabledRedLines();
+const redLines = firstFiveRedLines();
 
 type Ok = Extract<AnalysisResult, { ok: true }>;
 

@@ -6,6 +6,7 @@ import {
   PRODUCT_RED_LINES,
   TIERS,
   defaultEnabledRedLines,
+  firstFiveRedLines,
 } from "../../lib/red-lines/defaults.ts";
 import { findBannedWord } from "../../lib/copy/banned-words.ts";
 
@@ -14,18 +15,19 @@ const prd = readFileSync(new URL("../../PRD.md", import.meta.url), "utf8").repla
 const section5 = prd.slice(prd.indexOf("## 5. My red lines"), prd.indexOf("## 6."));
 
 describe("product red lines", () => {
-  it("has the eleven fixed ids, five on by default and six offered and off", () => {
+  it("has the eleven fixed ids, all on by default since the D18 gate held, the first five kept apart", () => {
     expect(PRODUCT_RED_LINES.map((r) => r.id)).toEqual([...DEFAULT_RED_LINE_IDS, ...OFFERED_RED_LINE_IDS]);
-    expect(defaultEnabledRedLines().map((r) => r.id)).toEqual([...DEFAULT_RED_LINE_IDS]);
+    expect(defaultEnabledRedLines().map((r) => r.id)).toEqual(PRODUCT_RED_LINES.map((r) => r.id));
+    expect(firstFiveRedLines().map((r) => r.id)).toEqual([...DEFAULT_RED_LINE_IDS]);
     for (const redLine of PRODUCT_RED_LINES) {
-      const isDefault = (DEFAULT_RED_LINE_IDS as readonly string[]).includes(redLine.id);
-      expect(redLine.kind).toBe(isDefault ? "default" : "offered");
-      expect(redLine.enabledByDefault).toBe(isDefault);
+      const isFirstFive = (DEFAULT_RED_LINE_IDS as readonly string[]).includes(redLine.id);
+      expect(redLine.kind).toBe(isFirstFive ? "default" : "offered");
+      expect(redLine.enabledByDefault).toBe(true);
     }
   });
 
-  it("gives each default all three tiers, and their sentences appear verbatim in PRD.md section 5", () => {
-    for (const redLine of defaultEnabledRedLines()) {
+  it("gives each of the first five all three tiers, and their sentences appear verbatim in PRD.md section 5", () => {
+    for (const redLine of firstFiveRedLines()) {
       expect(Object.keys(redLine.tiers)).toEqual([...TIERS]);
       for (const tier of TIERS) {
         const sentence = redLine.tiers[tier] as string;
