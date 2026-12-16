@@ -1,16 +1,19 @@
 # Redline
 
-Web app: a user uploads a client contract, vendor or supplier contract, employment offer or
-non-compete, or lease and gets a plain English summary of the clauses that could hurt them.
-Terms of service are accepted and checked only against the user's red lines (CONTEXT.md D12).
+Web app: anyone holding a contract they have not signed yet (a client contract, vendor or
+supplier contract, employment offer or non-compete, lease, membership or subscription, or terms of
+service) uploads it and gets a plain English summary of the clauses that match the red lines they
+chose. Every type is checked only against those red lines (CONTEXT.md D12, D16, D17).
 
 ## Capabilities (the complete scope)
 - Clauses that could hurt the user, ranked by severity, each showing its exact source sentence
 - A drafted counter-offer for each flagged clause
 - A question box that answers only from the uploaded document
-- An editable list of the user's own red lines, which drives the analysis
+- An editable list of the user's own red lines, which drives the analysis, with the red lines
+  chosen again on each check (CONTEXT.md D18)
 - A saved library of past documents
-- A landing page that says what Redline does and leads to sign-up
+- A landing page that says what Redline does and leads to a check, which needs no account
+  (CONTEXT.md D19)
 
 ## Settled decisions (do not reinterpret)
 - Next.js, with Supabase for auth and database, deployed on Vercel.
@@ -21,10 +24,12 @@ Terms of service are accepted and checked only against the user's red lines (CON
 ## Scope
 - Build the capabilities above and stop. If something looks like the obvious next step and is
   not listed, ask first.
-- Excluded on purpose: payments, billing, OCR for scanned documents, sharing a document between
-  users. This version exists to prove the analysis can be trusted. OCR would undermine that,
-  because a citation is worthless when the text it points at was misread. Reject scanned
-  documents with a clear message instead of attempting to read them.
+- Excluded on purpose: payments, billing, sharing a document between users. This version exists
+  to prove the analysis can be trusted.
+- Scanned documents are refused first, with a clear message, because a citation is worthless when
+  the text it points at was misread. Text recognition runs only when the reader asks for it, in the
+  browser, with a warning and a tick that they compared the text with their pages (CONTEXT.md D15).
+  Never make recognition the default, and never send a scan off the reader's computer.
 
 ## Trust rules
 - State only what the document says. Where the text does not support a claim, the product

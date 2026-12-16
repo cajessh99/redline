@@ -2,55 +2,48 @@
 
 Terms as Redline uses them. Terms here describe the domain, not the implementation.
 
-## Primary reader
-The person every default in the product is written for: an occasional freelancer holding a
-client contract they have not signed yet. "Occasional" means they sign a few contracts a year
-and have no baseline for what is normal. Other readers are welcome, but when two choices
-conflict, the primary reader wins.
-Avoid: "user" when the segment matters; "customer" (nobody pays in this version);
-"small-business owner" as a synonym (they are an accepted reader, not the primary one).
-
-## Accepted reader
-Someone Redline analyses documents for without tailoring its defaults to them: an employee with
-an offer letter or non-compete, a renter with a lease, a small-business owner with a vendor or
-supplier contract. They get the same analysis as the primary reader.
+## Reader
+Anyone using Redline to check a contract they have not signed yet: a freelancer, an employee, a
+renter, a small-business owner, someone joining a gym or accepting terms of service (CONTEXT.md
+D16). Every default is written for all of them; none is tuned for one above the others. A reader
+may or may not have an account.
+Avoid: "primary reader" (retired 2026-12-16); "customer" (nobody pays in this version); "user"
+in product copy.
 
 ## Visitor
-Someone at Redline who is not signed in. A visitor sees only the landing page and becomes a
-reader by signing up.
-Avoid: "reader" for someone not signed in; "lead" or "prospect".
+Someone at the landing page who is not signed in. A visitor can run a check without an account
+(CONTEXT.md D19) and signs up only to save documents or red lines.
+Avoid: "lead" or "prospect".
 
 ## Landing page
-The public page at the root URL, shown to visitors. It says what Redline does and leads to
-sign-up. A signed-in reader never sees it.
+The public page at the root URL, shown to visitors. It says what Redline does and leads to a
+check. A signed-in reader never sees it.
 
 ## Client contract
-The document the primary reader uploads: an agreement a client has asked a freelancer to sign.
-One of the accepted document types.
+An agreement a client has asked a freelancer to sign. One of the accepted document types.
 
 ## Accepted document type
 A kind of document Redline will analyse: a client contract, a vendor or supplier contract, an
-employment offer or non-compete, a lease, or terms of service (accepted since 2026-12-04,
-CONTEXT.md D12). Every accepted type is checked only against the reader's switched-on red lines.
+employment offer or non-compete, a lease, a membership or subscription agreement, or terms of
+service (CONTEXT.md D12, D17). Every accepted type is checked only against the red lines switched
+on for the check.
 
 ## Take-it-or-leave-it document
 A document the reader can sign or walk away from but cannot negotiate: a gym membership, a
-subscription agreement, terms of service. Redline does not serve readers holding a membership or
-subscription, because a counter-offer has no one to receive it. Terms of service are the
-exception: they are accepted (CONTEXT.md D12).
+subscription agreement, terms of service. Accepted like any other type, and still given
+counter-offers, which the reader can use to ask or to decide to walk away (QUESTIONS.md Q11).
 
 ## Red line
-A term the reader will not accept in a contract. The reader keeps an editable list of them, and
-only a clause that matches a red line on the list is flagged. There is no other source of flags.
+A term the reader will not accept in a contract. Only a clause that matches a red line switched on
+for the check is flagged. There is no other source of flags.
 
-## Default red lines
-The red lines Redline ships switched on for a new reader: five terms that take something
-unrecoverable from a freelancer. They are the product's own opinion of what is dangerous, and the
-reader may edit or delete them.
-
-## Offered red lines
-Red lines Redline knows about and shows the reader, but ships switched off. Switching one on
-makes it part of the rulebook.
+## Product red lines
+The eleven red lines Redline ships (PRD.md section 5). They are the product's own opinion of what
+is dangerous, worded for any reader, and the reader can edit, delete or switch any of them. All
+eleven start switched on for a check once the gate in CONTEXT.md D18 holds; until then only the
+first five do.
+Avoid: "default" and "offered" as a split the reader sees. The code still marks the first five
+`default` and the other six `offered`; that is history, not a difference in treatment.
 
 ## Flag
 A clause in the uploaded document that matches a red line, shown with its severity tier and the
@@ -72,8 +65,8 @@ and answer is from that party's side. Redline never infers the reader's party.
 
 ## Receipt
 The result for a document in which few or no red lines matched: one line per red line showing
-the flag, or the sentence that addresses the topic, or the statement that the document does not
-mention it. A receipt is not a declaration that the document is safe.
+the flag, or the sentence that addresses the topic, or "Redline found no sentence about this"
+(CONTEXT.md D13). A receipt is not a declaration that the document is safe.
 Avoid: "clean", "no issues", "safe".
 
 ## Source sentence
