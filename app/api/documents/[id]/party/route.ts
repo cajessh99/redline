@@ -1,7 +1,7 @@
 import { rerunWithParty, RERUN_ERROR_MESSAGES } from "../../../../../lib/analysis/rerun.ts";
-import type { RedLine } from "../../../../../lib/red-lines/defaults.ts";
+import { redLineIdsOf, rulebookFor } from "../../../../../lib/analysis/rulebook.ts";
 import { supabaseDocumentStore } from "../../../../../lib/server/analysis-store.ts";
-import { readerEnabledRedLines } from "../../../../../lib/server/red-line-store.ts";
+import { readerRedLineList } from "../../../../../lib/server/red-line-store.ts";
 import { serverModelClient } from "../../../../../lib/server/model.ts";
 import { takeModelCall } from "../../../../../lib/server/rate-limit.ts";
 import { createSupabaseServerClient } from "../../../../../lib/supabase/server.ts";
@@ -18,9 +18,11 @@ function refuse(status: number, code: string, message: string): Response {
 }
 
 /**
- * POST { party }. Reruns the analysis of the reader's stored document as that party, using the
- * text already stored for it, and stores the new party and analysis together. The request carries
- * no text: anything else in the body is ignored.
+ * POST { party, redLineIds? }. Reruns the analysis of the reader's stored document as that party,
+ * using the text already stored for it, and stores the new party and analysis together. The
+ * request carries no text. redLineIds are the red lines the check being changed used (CONTEXT.md
+ * D18), chosen from the reader's saved list; without it, the ones switched on there now are used.
+ * Anything else in the body is ignored.
  */
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }): Promise<Response> {
   const { id } = await params;
@@ -42,19 +44,20 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   const limited = await takeModelCall(request, supabase, data.user.id, (m) => console.error(`[rerun] ${m}`));
   if (limited) return limited;
 
-  let redLines: RedLine[];
-  try {
-    redLines = await readerEnabledRedLines(supabase);
-  } catch (loadError) {
-    console.error(`[rerun] loading red lines failed: ${loadError instanceof Error ? loadError.message : String(loadError)}`);
+  const rulebook = await rulebookFor(() => readerRedLineList(supabase), redLineIdsOf(body));
+  if (!rulebook.ok && rulebook.code === "bad_request") {
+    console.error(`[rerun] refused red lines: ${rulebook.error}`);
+    return refuse(400, "bad_request", RERUN_ERROR_MESSAGES.bad_request);
+  }
+  if (!rulebook.ok) {
+    console.error(`[rerun] loading red lines failed: ${rulebook.error}`);
     return refuse(500, "red_lines_unavailable", RERUN_ERROR_MESSAGES.red_lines_unavailable);
   }
 
   const outcome = await rerunWithParty(id, body, {
     model: serverModelClient(),
     store: supabaseDocumentStore(supabase),
-    // The reader's enabled red lines now, not the ones the document was first checked against.
-    redLines,
+    redLines: rulebook.redLines,
     log: (message) => console.error(`[rerun] ${message}`),
   });
 

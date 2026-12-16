@@ -20,7 +20,7 @@ export const SERVER_ERROR =
 
 export type PostOutcome = { ok: true; result: CheckResult } | { ok: false; message: string };
 
-export async function postCheck(url: string, body: Record<string, string>): Promise<PostOutcome> {
+export async function postCheck(url: string, body: Record<string, string | string[]>): Promise<PostOutcome> {
   let response: Response;
   try {
     response = await fetch(url, {

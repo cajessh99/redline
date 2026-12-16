@@ -9,6 +9,7 @@ import {
   type RedLineStore,
   type RedLineTransport,
   type SeedRow,
+  type StoredRedLine,
 } from "../red-lines/store.ts";
 
 const COLUMNS = "id, product_id, kind, title, description, tiers, enabled, position";
@@ -91,6 +92,11 @@ export function supabaseRedLineStore(supabase: SupabaseClient): RedLineStore {
  * The red lines a signed-in reader's analysis uses: their enabled ones, seeding the list first if
  * this is their first use.
  */
+/** The signed-in reader's whole saved list, on and off, in list order: what a check can choose from. */
+export async function readerRedLineList(supabase: SupabaseClient): Promise<StoredRedLine[]> {
+  return supabaseRedLineStore(supabase).listForReader();
+}
+
 export async function readerEnabledRedLines(supabase: SupabaseClient): Promise<RedLine[]> {
   return enabledRedLines(await supabaseRedLineStore(supabase).listForReader());
 }

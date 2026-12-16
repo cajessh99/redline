@@ -42,5 +42,8 @@ export default defineConfig({
     // The intake tests load the real pdf.js and mammoth on first use. With every test file starting
     // at once, that load alone has run past the 5 s default and failed a test that reads correctly.
     testTimeout: 20_000,
+    // The database tests start PGlite and apply every migration in beforeAll. With every file
+    // starting at once, that has run past the 10 s hook default and failed all four db files.
+    hookTimeout: 60_000,
   },
 });
