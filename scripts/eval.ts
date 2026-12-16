@@ -24,7 +24,14 @@ import { defaultEnabledRedLines, PRODUCT_RED_LINES } from "../lib/red-lines/defa
 import { inScopeGoldTypes, PARTY_BY_DOCUMENT } from "../eval/config.ts";
 import { loadGoldSet } from "../eval/gold-set.ts";
 import { renderReport } from "../eval/report.ts";
-import { formatCount, quotesFromResponse, scoreRun, type DocumentOutcome, type ReturnedQuote } from "../eval/score.ts";
+import {
+  formatCount,
+  quotesFromResponse,
+  scoreRun,
+  shownFlagsFrom,
+  type DocumentOutcome,
+  type ReturnedQuote,
+} from "../eval/score.ts";
 
 const allRedLines = process.argv.includes("--all-red-lines");
 const unknown = process.argv.slice(2).filter((arg) => arg !== "--all-red-lines");
@@ -84,7 +91,7 @@ for (const doc of documents) {
           ok: true,
           seconds: took,
           returned: recorder.quotes,
-          flags: result.flags.map(({ redLineId, tier, sourceSentence, offset }) => ({ redLineId, tier, sourceSentence, offset })),
+          flags: shownFlagsFrom(result.flags),
         }
       : { ok: false, seconds: took, error: `${result.error.kind}: ${result.error.message}` };
   } catch (error) {

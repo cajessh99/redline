@@ -7,6 +7,7 @@ import {
   formatCount,
   quotesFromResponse,
   scoreRun,
+  shownFlagsFrom,
   type DocumentOutcome,
   type ReturnedQuote,
   type ShownFlag,
@@ -25,6 +26,39 @@ function flagOn(id: string, pid: string, redLineId: string) {
 function ok(flags: ShownFlag[], returned: ReturnedQuote[] = []): DocumentOutcome {
   return { ok: true, flags, returned, seconds: 1 };
 }
+
+describe("shownFlagsFrom", () => {
+  it("keeps each shown flag's statement and counter-offer, so a run can be read for T7", () => {
+    const shown = shownFlagsFrom([
+      {
+        redLineId: "uncapped-indemnity",
+        redLineTitle: "Uncapped indemnity",
+        tier: "Severe",
+        statement: "You pay for every claim, with no limit.",
+        sourceSentence: "You will indemnify the Company against all claims.",
+        offset: 120,
+        counterOffer: "You will indemnify the Company against claims caused by your breach, up to the fees paid.",
+      },
+    ]);
+    expect(shown).toEqual([
+      {
+        redLineId: "uncapped-indemnity",
+        tier: "Severe",
+        sourceSentence: "You will indemnify the Company against all claims.",
+        offset: 120,
+        statement: "You pay for every claim, with no limit.",
+        counterOffer: "You will indemnify the Company against claims caused by your breach, up to the fees paid.",
+      },
+    ]);
+  });
+
+  it("carries the statement and counter-offer through scoring into score.flags", () => {
+    const p = planted("offer-letter", "P-04");
+    const flag = { ...flagOn("offer-letter", "P-04", "uncapped-indemnity"), statement: "S.", counterOffer: "C." };
+    const score = scoreRun([doc("offer-letter")], new Map([["offer-letter", ok([flag])]]));
+    expect(score.flags[0]).toMatchObject({ statement: "S.", counterOffer: "C.", matchedPlanted: [p.id] });
+  });
+});
 
 describe("scoreRun", () => {
   it("counts a planted clause as found when a flag overlaps it, and reports the type separately", () => {

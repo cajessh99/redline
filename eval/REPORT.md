@@ -289,6 +289,26 @@ failed both because they are about auto-renewal:
   run the same sentence was flagged as auto-renewal, and I passed that. An all-eleven run from
   before the fixes (`2026-12-15T15-56-15Z-all-red-lines`) also flagged it as auto-renewal.
 
+## Counter-offers (T7)
+
+I read every counter-offer shown in one all-eleven run after both fixes
+(`2026-12-15T22-34-16Z-all-red-lines`), 41 of them (`eval/labels/counter-offers/`). The rule was
+`PRD.md` T7: fail a counter-offer if any sentence in it asserts a fact about the parties, the law
+or the market that the cited sentence does not contain. I passed **39 of 41** and failed 2. T7's
+target is zero.
+
+- **#12, software subscription, auto-renewal.** The counter-offer has renewal happen "only if you
+  confirm renewal through the account settings page." The cited sentence says nothing about an
+  account settings page, so the counter-offer adds a fact about how the service works. This is
+  the failure T7 describes.
+- **#30, phone plan, fee escalators.** The counter-offer has charges change "only with your (the
+  customer's) consent." I failed it because it should ask for written consent. That is a wording
+  weakness: it does not assert a fact the cited text lacks. Under T7's rule alone it would pass,
+  which makes the strict count 40 of 41.
+
+The run was saved once. I have not run it again to see whether the made-up mechanism in #12
+recurs, and no judge has been run on counter-offers.
+
 ## The limits
 
 - **A model wrote the gold set**, so every number above is an upper bound for this product on these
@@ -313,8 +333,8 @@ failed both because they are about auto-renewal:
 TODO: severity agreement (`PRD.md` T3) is not measured. My labels deliberately left severity out,
 and nothing here compares Redline's tier with mine.
 
-TODO: the PRD's other tests (party inversion, the question box, counter-offers, the chatbot
-baseline, reader comprehension) have no results in this repository.
+TODO: the PRD's other tests (party inversion, the question box, the chatbot baseline, reader
+comprehension) have no results in this repository. Counter-offers have one run's worth, above.
 
 ## What I would fix next
 

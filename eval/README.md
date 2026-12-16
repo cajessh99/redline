@@ -10,6 +10,10 @@ the run to `eval-runs/<start time>.txt` and `.json`. It needs `OPENROUTER_API_KE
 `OPENROUTER_MODEL` in `.env.local`. What the numbers mean is in `PRD.md` section 4, "How we
 measure it". The ticket is `.scratch/first-version/issues/15-eval-suite.md`.
 
+The `.json` also keeps each shown flag's plain statement and counter-offer, so a run can be read by
+hand for `PRD.md` T7 (counter-offers) and T9 (statements). Nothing in the score uses them. Runs up
+to `2026-12-15T19-54-37Z` were saved before this and do not have them.
+
 **Read this before quoting a number.** A model wrote the gold set, so every figure is an upper bound
 for this product on these nine documents. It is not a promise to a reader, it is not the T2 result
 over twenty real contracts, and it never goes into product copy. See also `gold-set/corpus/README.md`,

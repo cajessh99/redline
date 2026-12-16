@@ -72,6 +72,12 @@ A folder under `eval/labels/` with its own `flags.json` is a separate label set,
   contracts, and PRD.md section 5 sets the tiers for a freelancer, so the two were not judged
   against the same reader. The severities stay in `labels.json` as given. Severity agreement (T3)
   waits for the twenty real contracts.
+- `counter-offers/`: every shown flag's counter-offer in `2026-12-15T22-34-16Z-all-red-lines`, 41
+  of them, for `PRD.md` T7. Its `flags.json` sets `"mode": "counter-offer"`, so the page shows the
+  counter-offer under the highlighted sentence and T7's rule: FAIL if any sentence in the
+  counter-offer asserts a fact about the parties, the law, or the market that the cited text does
+  not contain, and name that sentence in the note; otherwise PASS. The cited text is the
+  highlighted sentence.
 
 ## Opening the page again
 

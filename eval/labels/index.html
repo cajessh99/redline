@@ -65,6 +65,10 @@
   .count { font-size: 0.85rem; color: var(--muted); margin: 0 0 10px; text-transform: uppercase; letter-spacing: .04em; }
   .paragraph { font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; line-height: 1.7; background: #fbfbfc; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin: 0 0 18px; white-space: pre-wrap; overflow-wrap: break-word; }
   .paragraph mark { background: var(--mark); padding: 1px 0; border-bottom: 2px solid #e2c200; color: inherit; }
+  .counter { display: none; margin: 0 0 18px; }
+  .counter.show { display: block; }
+  .counter-label { font-size: 0.85rem; color: var(--muted); margin: 0 0 4px; text-transform: uppercase; letter-spacing: .04em; }
+  .counter-text { font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; line-height: 1.7; background: #f3f7f3; border: 1px solid #cfe3d5; border-radius: 8px; padding: 14px 16px; margin: 0; white-space: pre-wrap; overflow-wrap: break-word; }
 
   .choices { display: flex; gap: 10px; margin: 0 0 12px; }
   button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 8px 14px; }
@@ -123,7 +127,7 @@
     <summary>The brief: what good looks like, which clauses Redline flags, and the rule</summary>
     <div class="brief-body">
       <div id="prd">Loading PRD.md…</div>
-      <p class="rule"><strong>The rule.</strong> PASS if the quoted sentence really is the kind of clause the flag names and really costs the reader something. Otherwise FAIL. Judge only what the quoted sentence itself says, not the other sections or documents it refers to: the product alerts the reader to every reference in code.</p>
+      <p class="rule" id="rule"><strong>The rule.</strong> PASS if the quoted sentence really is the kind of clause the flag names and really costs the reader something. Otherwise FAIL. Judge only what the quoted sentence itself says, not the other sections or documents it refers to: the product alerts the reader to every reference in code.</p>
     </div>
   </details>
 
@@ -135,6 +139,10 @@
       <dt id="f-severity-label">Severity</dt><dd id="f-severity"></dd>
     </dl>
     <div class="paragraph" id="f-paragraph"></div>
+    <div class="counter" id="counter">
+      <p class="counter-label">Redline's counter-offer for the highlighted sentence</p>
+      <p class="counter-text" id="f-counter"></p>
+    </div>
 
     <div class="choices" role="group" aria-label="Your label">
       <button type="button" class="choice pass" id="btn-pass" aria-pressed="false">PASS</button>
@@ -179,7 +187,10 @@
   // The original ten keep the plain key; any other label set gets its own, so one set's browser
   // copy never replaces another's.
   var ORIGINAL_RUN = "2026-12-15T16-06-14Z-all-red-lines.json";
-  function storeKey() { return !runName || runName === ORIGINAL_RUN ? STORE_KEY : STORE_KEY + ":" + runName; }
+  function storeKey() {
+    if (!runName || runName === ORIGINAL_RUN) return STORE_KEY;
+    return STORE_KEY + ":" + runName + (counterMode ? ":counter-offer" : "");
+  }
   var LABELS = ["PASS", "FAIL"];
   // INCOMPLETE was a label from 2026-12-15 until it was retired the same day. A flag that still
   // holds it shows it, but counts as unlabelled until PASS or FAIL is chosen.
@@ -190,6 +201,10 @@
   // A set whose flags.json has "askSeverity": true asks for the labeller's own tier on each flag
   // they pass, and hides Redline's tier so it cannot anchor theirs.
   var askSeverity = false;
+  // A set whose flags.json has "mode": "counter-offer" labels each flag's counter-offer for PRD T7
+  // instead of the flag itself, and shows T7's rule.
+  var counterMode = false;
+  var COUNTER_RULE = "<strong>The rule (PRD T7).</strong> Read the counter-offer under the highlighted sentence and mark any sentence in it that asserts a fact about the parties, the law, or the market that the cited text does not contain. FAIL if there is one, and name it in your note. Otherwise PASS. The cited text is the highlighted sentence.";
   var state = null;      // what is saved to labels.json
   var index = 0;
   var serverUp = true;
@@ -374,6 +389,8 @@
     m.textContent = f.paragraph.slice(at, end);
     p.appendChild(m);
     p.appendChild(document.createTextNode(f.paragraph.slice(end)));
+    $("counter").className = counterMode ? "counter show" : "counter";
+    $("f-counter").textContent = counterMode ? f.counterOffer : "";
 
     $("btn-pass").setAttribute("aria-pressed", e.label === "PASS" ? "true" : "false");
     $("btn-fail").setAttribute("aria-pressed", e.label === "FAIL" ? "true" : "false");
@@ -483,8 +500,12 @@
     flags = data.flags;
     runName = data.run;
     askSeverity = data.askSeverity === true;
+    counterMode = data.mode === "counter-offer";
+    if (counterMode) {
+      $("rule").innerHTML = COUNTER_RULE;
+    }
     $("run").textContent = "From eval run " + data.run;
-    $("title").textContent = "Label " + (data.flags.length === 10 ? "ten" : String(data.flags.length)) + " flags";
+    $("title").textContent = "Label " + (data.flags.length === 10 ? "ten" : String(data.flags.length)) + (counterMode ? " counter-offers" : " flags");
     return getJson("labels.json").catch(function () { setServer(false); return null; });
   }).then(function (fromServer) {
     var local = readLocal();
