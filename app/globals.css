@@ -1553,6 +1553,21 @@ h3.red-line-title {
   gap: 12px 20px;
 }
 
+.not-a-contract {
+  margin: 0 0 1.4rem;
+  padding: 0.1rem 0 0.1rem 0.9rem;
+  border-left: 3px solid var(--toner);
+  max-width: 40rem;
+}
+
+.not-a-contract p {
+  margin: 0 0 0.5rem;
+}
+
+.not-a-contract-heading {
+  font-weight: 600;
+}
+
 .red-line-details {
   margin-top: 0.4rem;
   max-width: 44rem;
