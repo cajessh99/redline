@@ -63,8 +63,8 @@ export default function Landing() {
             <ColumnIcon className="band-icon" />
             <h2 id="rules">Protect yourself before you sign</h2>
             <p>
-              These eleven redline reviews are on when you start, covering things like who owns
-              your work, when you get paid, and how the contract can end.
+              These eleven redline reviews help clarify details like who owns your work, when you
+              get paid, how the contract can end, or fees you could face.
             </p>
           </div>
           <div className="red-lines-sheet">
