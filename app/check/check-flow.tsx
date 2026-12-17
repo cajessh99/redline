@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useRef, useState, type FormEvent } from "react";
 import { RUN_ERROR_MESSAGES, type SavedState } from "../../lib/analysis/run.ts";
+import { looksLikeContract } from "../../lib/intake/contract-signals.ts";
 import { findPartyCandidates } from "../../lib/intake/parties.ts";
 import { CONTRACT_FILE_ACCEPT } from "../../lib/intake/formats.ts";
 import { OCR_COPY, OCR_FAILURE_MESSAGES } from "../../lib/intake/ocr-copy.ts";
@@ -10,6 +11,7 @@ import { INTAKE_REFUSAL_MESSAGES, normalisePastedText } from "../../lib/intake/t
 import { checkTitle, MAX_TITLE_CHARS, suggestTitle } from "../../lib/intake/title.ts";
 import { SCOPE_STATEMENT } from "../../lib/copy/scope.ts";
 import { CheckError } from "../analysis/check-error.tsx";
+import { NotAContract } from "../analysis/not-a-contract.tsx";
 import { QuestionBox } from "../analysis/question-box.tsx";
 import { ReadingDesk } from "../analysis/reading-desk.tsx";
 import { ChangeParty } from "./change-party.tsx";
@@ -33,6 +35,8 @@ type Stage =
       text: string;
       /** Party names found in the opening of the text, offered to pick from. */
       candidates: string[];
+      /** False when the text doesn't read like a contract; the reader sees a note and can still check it. */
+      isContract: boolean;
       source: "file" | "paste" | "ocr";
       error: string | null;
       running: boolean;
@@ -97,7 +101,7 @@ export function CheckFlow({ accountsOpen, signedIn = false, redLines = null }: P
 
   function showPreview(text: string, source: "file" | "paste" | "ocr") {
     const candidates = findPartyCandidates(text);
-    setStage({ kind: "preview", text, candidates, source, error: null, running: false });
+    setStage({ kind: "preview", text, candidates, isContract: looksLikeContract(text), source, error: null, running: false });
     setChoice(NO_PARTY);
     setPartyError(null);
     setTitle(suggestTitle(text));
@@ -205,7 +209,7 @@ export function CheckFlow({ accountsOpen, signedIn = false, redLines = null }: P
       return;
     }
     const party = chosenParty(choice, stage.candidates);
-    const { text, candidates, source } = stage;
+    const { text, candidates, isContract, source } = stage;
     setStage({ ...stage, error: null, running: true });
 
     const body: Record<string, string | string[]> = { text, party };
@@ -213,7 +217,7 @@ export function CheckFlow({ accountsOpen, signedIn = false, redLines = null }: P
     if (redLineIds !== null) body.redLineIds = redLineIds;
     const outcome = await postCheck("/api/analyse", body);
     if (!outcome.ok) {
-      setStage({ kind: "preview", text, candidates, source, error: outcome.message, running: false });
+      setStage({ kind: "preview", text, candidates, isContract, source, error: outcome.message, running: false });
       return;
     }
     setStage({ kind: "result", text, candidates, result: outcome.result });
@@ -300,6 +304,7 @@ export function CheckFlow({ accountsOpen, signedIn = false, redLines = null }: P
           </section>
 
           <form className="check-form" onSubmit={analyse} noValidate>
+            {stage.isContract ? null : <NotAContract when="preview" />}
             {stage.error ? <CheckError message={stage.error} /> : null}
             {signedIn ? (
               <div className="field">
