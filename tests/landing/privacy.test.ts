@@ -1,0 +1,82 @@
+// The privacy notice a reader ticks once at sign-up, and the page it links to (PRD section 9;
+// QUESTIONS.md Q12).
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { findBannedWord } from "../../lib/copy/banned-words.ts";
+import { PRIVACY_PAGE, PRIVACY_PATH, SIGN_UP_NOTICE } from "../../lib/copy/privacy.ts";
+import { requiresAccount } from "../../lib/routing.ts";
+
+const supabaseSignUp = vi.fn();
+
+vi.mock("next/headers", () => ({
+  headers: async () => new Headers({ origin: "https://redline.example" }),
+}));
+vi.mock("next/navigation", () => ({
+  redirect: (to: string) => {
+    throw new Error(`redirect ${to}`);
+  },
+}));
+vi.mock("../../lib/server/red-line-store.ts", () => ({ seedRedLinesAfterSignIn: vi.fn() }));
+vi.mock("../../lib/supabase/server.ts", () => ({
+  createSupabaseServerClient: async () => ({ auth: { signUp: supabaseSignUp } }),
+}));
+
+const { signUp } = await import("../../app/auth/actions.ts");
+const { default: PrivacyPage } = await import("../../app/privacy/page.tsx");
+
+function form(fields: Record<string, string>): FormData {
+  const data = new FormData();
+  for (const [name, value] of Object.entries(fields)) data.set(name, value);
+  return data;
+}
+
+const before = { status: "form", error: null, email: "" } as const;
+
+describe("sign-up", () => {
+  beforeEach(() => {
+    supabaseSignUp.mockReset();
+    supabaseSignUp.mockResolvedValue({ data: { session: null }, error: null });
+  });
+
+  it("refuses an account when the notice isn't ticked, and asks Supabase for nothing", async () => {
+    const state = await signUp(before, form({ email: "a@example.com", password: "long enough pw" }));
+    expect(state).toEqual({ status: "form", error: SIGN_UP_NOTICE.problem, email: "a@example.com" });
+    expect(supabaseSignUp).not.toHaveBeenCalled();
+  });
+
+  it("creates the account once the notice is ticked, and records when", async () => {
+    const state = await signUp(
+      before,
+      form({ email: "a@example.com", password: "long enough pw", acknowledge: "yes" }),
+    );
+    expect(state).toEqual({ status: "check-email", email: "a@example.com" });
+    const options = supabaseSignUp.mock.calls[0][0].options;
+    expect(Date.parse(options.data.privacy_notice_ticked_at)).not.toBeNaN();
+  });
+});
+
+describe("the privacy page", () => {
+  const html = renderToStaticMarkup(createElement(PrivacyPage));
+  const text = html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/\s+/g, " ");
+
+  it("is open to everyone", () => {
+    expect(requiresAccount(PRIVACY_PATH)).toBe(false);
+  });
+
+  it("shows every section", () => {
+    for (const section of PRIVACY_PAGE.sections) expect(text).toContain(section.heading);
+  });
+
+  it("claims nothing PRD section 9 lists as not yet true", () => {
+    // No account deletion, and the OpenRouter logging setting is unconfirmed.
+    expect(text).toContain("You can't delete your account from inside Redline yet.");
+    expect(text).toContain("Redline hasn't confirmed the logging setting");
+    expect(text).not.toMatch(/logging is (off|turned off|disabled)/i);
+  });
+
+  it("uses no banned word, here or in the sign-up notice", () => {
+    expect(findBannedWord(text)).toBeNull();
+    expect(findBannedWord(Object.values(SIGN_UP_NOTICE).join(" "))).toBeNull();
+  });
+});

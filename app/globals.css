@@ -759,6 +759,45 @@ button.action:disabled {
   margin: 0;
 }
 
+.account-acknowledge {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.account-acknowledge-link {
+  margin: 0 0 0 1.6rem;
+}
+
+/* The privacy page (app/privacy): one wider sheet of plain sections. */
+.privacy-sheet {
+  max-width: 42rem;
+}
+
+.privacy-section {
+  margin-top: 1.8rem;
+}
+
+.privacy-section h2 {
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+
+.privacy-section p,
+.privacy-section li {
+  max-width: 62ch;
+  margin-bottom: 0.5rem;
+}
+
+.privacy-section ul {
+  padding-left: 1.2rem;
+}
+
+.privacy-section .privacy-links {
+  list-style: none;
+  padding-left: 0;
+}
+
 .account-alt {
   margin: 1.6rem 0 0;
   padding-top: 1.1rem;

@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { seedRedLinesAfterSignIn } from "../../lib/server/red-line-store.ts";
 import { createSupabaseServerClient } from "../../lib/supabase/server.ts";
+import { SIGN_UP_NOTICE } from "../../lib/copy/privacy.ts";
 import { NOT_OPEN, authErrorMessage } from "./messages.ts";
 
 export type SignInState = { error: string | null; email: string };
@@ -50,6 +51,11 @@ export async function signUp(_prev: SignUpState, formData: FormData): Promise<Si
   if (!email || !password) {
     return { status: "form", error: "Enter an email and a password.", email };
   }
+  // The privacy notice is ticked once, here (QUESTIONS.md Q12). The browser asks for the tick too,
+  // but the server is what refuses an account without it.
+  if (formData.get("acknowledge") !== "yes") {
+    return { status: "form", error: SIGN_UP_NOTICE.problem, email };
+  }
 
   const supabase = await createSupabaseServerClient();
   if (!supabase) return { status: "form", error: NOT_OPEN, email };
@@ -57,7 +63,11 @@ export async function signUp(_prev: SignUpState, formData: FormData): Promise<Si
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
-    options: { emailRedirectTo: `${await siteOrigin()}/auth/confirm` },
+    options: {
+      emailRedirectTo: `${await siteOrigin()}/auth/confirm`,
+      // When the reader ticked the notice, kept on the account for the record.
+      data: { privacy_notice_ticked_at: new Date().toISOString() },
+    },
   });
   if (error) {
     return {

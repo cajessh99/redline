@@ -186,6 +186,11 @@ re-enable Claude Docs through `/mcp`.
 **Resolved 2026-12-16: A, once at sign-up**, with a link to a plain-language page built from PRD
 section 9. Still open: the OpenRouter logging setting and a "delete my account" action. The text below is the original question.
 
+**Built 2026-12-17:** the tick box on sign-up (`app/auth/sign-up-form.tsx`, refused on the server
+in `app/auth/actions.ts`, time recorded on the account as `privacy_notice_ticked_at`) and the page
+at `/privacy` (`lib/copy/privacy.ts`). The page says the logging setting is unconfirmed. Change
+that line once the setting is off.
+
 The no-account check asks for a ticked box (PRD section 9). Signed-in readers upload from the
 library and are asked nothing. The notice also needs to say their text is stored.
 
@@ -200,6 +205,11 @@ Also open: the OpenRouter logging setting and a "delete my account" action (PRD 
 
 **Resolved 2026-12-16: A, self-host both files** from `public/`. The owner also settled the
 conflict with CLAUDE.md, which had listed OCR as excluded: D15 stands and CLAUDE.md was updated. The text below is the original question.
+
+**Built 2026-12-17:** the worker script, the engine and the English data all load from
+`public/tesseract/` (`lib/intake/ocr-assets.ts`). `tests/intake/ocr-assets.test.ts` fails if a
+`tesseract.js` upgrade leaves the copies out of date. Recognition has not been run in a browser
+since the change.
 
 `tesseract.js` fetches its WebAssembly core from a public CDN (jsDelivr) and its English language
 data from its default host the first time a reader chooses "Read it anyway". The contract is not
