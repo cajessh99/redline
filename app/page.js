@@ -50,18 +50,6 @@ export default function Landing() {
           <ColumnIcon />
         </div>
 
-        <section className="band try-band" aria-labelledby="try">
-          <div className="try-head">
-            <ColumnIcon className="band-icon" />
-            <h2 id="try">Try it</h2>
-            <p className="types">
-              redline reads client contracts, vendor and supplier contracts, employment offers and
-              non-competes, leases, memberships and subscriptions, and terms of service.
-            </p>
-          </div>
-          <TrySample />
-        </section>
-
         <section className="band band-split" aria-labelledby="rules">
           <div className="band-text">
             <ColumnIcon className="band-icon" />
@@ -83,6 +71,18 @@ export default function Landing() {
               ))}
             </ul>
           </div>
+        </section>
+
+        <section className="band try-band" aria-labelledby="try">
+          <div className="try-head">
+            <ColumnIcon className="band-icon" />
+            <h2 id="try">Try it</h2>
+            <p className="types">
+              redline reads client contracts, vendor and supplier contracts, employment offers and
+              non-competes, leases, memberships and subscriptions, and terms of service.
+            </p>
+          </div>
+          <TrySample />
         </section>
 
         <section className="band band-split" aria-labelledby="reads">

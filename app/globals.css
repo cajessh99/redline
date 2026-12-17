@@ -3024,3 +3024,8 @@ h1.account-title,
 .result-row .stamp {
   justify-self: start;
 }
+
+.ornament + .band {
+  border-top: 0;
+  padding-top: clamp(40px, 6vw, 72px);
+}
