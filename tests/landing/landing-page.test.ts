@@ -46,7 +46,7 @@ describe("landing page", () => {
     for (const action of actions) expect(action).toMatch(/href="\/check"[^>]*>Check a contract</);
     expect(html).toContain('href="/sign-up"');
     expect(html).toMatch(/<a[^>]*href="\/sign-in"[^>]*>Sign in<\/a>/);
-    expect(text).toContain("No account needed");
+    expect(text).toContain("No account required");
   });
 
   it("lists all eleven red lines as switched on when you start", () => {
