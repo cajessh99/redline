@@ -33,9 +33,15 @@ export default function Landing() {
             <div className="support">
               <p>Upload a contract you haven&apos;t signed, or paste its text.</p>
               <ul className="support-list">
-                <li>Flags the wording that works against you</li>
-                <li>Ranks each flag by what you couldn&apos;t get back</li>
-                <li>Quotes the sentence word for word, so you can find it in your own copy</li>
+                <li>
+                  <strong>Flags</strong> what works against you
+                </li>
+                <li>
+                  <strong>Ranks</strong> it by what you&apos;d lose
+                </li>
+                <li>
+                  <strong>Quotes</strong> the exact sentence
+                </li>
               </ul>
             </div>
             <Link href="/check" className="action">
