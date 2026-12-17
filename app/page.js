@@ -1,7 +1,7 @@
 import Link from "next/link";
-import FlaggedPage from "./flagged-page";
+import TrySample from "./try-sample";
 import LandingAnalytics from "./landing-analytics";
-import { clauses, flags, parties, receipt } from "./sample";
+import { clauses, parties } from "./sample";
 import { PRODUCT_RED_LINES } from "../lib/red-lines/defaults.ts";
 import { SCOPE_STATEMENT } from "../lib/copy/scope.ts";
 import { Wordmark } from "./wordmark";
@@ -50,46 +50,16 @@ export default function Landing() {
           <ColumnIcon />
         </div>
 
-        <section className="opening" aria-labelledby="sample">
-          <div className="pitch">
+        <section className="band try-band" aria-labelledby="try">
+          <div className="try-head">
             <ColumnIcon className="band-icon" />
-            <h2 id="sample">Try it on a sample contract</h2>
+            <h2 id="try">Try it</h2>
             <p className="types">
-              Reads client contracts, vendor and supplier contracts, employment offers and
+              redline reads client contracts, vendor and supplier contracts, employment offers and
               non-competes, leases, memberships and subscriptions, and terms of service.
             </p>
           </div>
-          <div className="desk">
-            <FlaggedPage />
-          </div>
-        </section>
-
-        <section className="band" aria-labelledby="answer">
-          <div className="band-text">
-            <ColumnIcon className="band-icon" />
-            <h2 id="answer">Every redline gets an answer</h2>
-            <p>
-              Flags come first, Severe before Moderate before Minor. A redline with no match still
-              gets a line of its own, showing the sentence that covers it or &ldquo;redline found no
-              sentence about this.&rdquo;
-            </p>
-          </div>
-          <ol className="result" aria-label="Result for the sample contract">
-            {flags.map((f) => (
-              <li key={f.key} className="result-row" data-tier={f.tier.toLowerCase()}>
-                <span className="stamp">{f.tier}</span>
-                <span className="result-line">{f.redLine}</span>
-                <q className="result-source">{f.source}</q>
-              </li>
-            ))}
-            {receipt.map((r) => (
-              <li key={r} className="result-row result-receipt">
-                <span className="stamp stamp-plain">No flag</span>
-                <span className="result-line">{r}</span>
-                <span className="result-source">redline found no sentence about this.</span>
-              </li>
-            ))}
-          </ol>
+          <TrySample />
         </section>
 
         <section className="band band-split" aria-labelledby="rules">

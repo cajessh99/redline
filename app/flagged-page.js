@@ -61,7 +61,6 @@ export default function FlaggedPage() {
         })}
       </ol>
     </figure>
-    <p className="sheet-hint">Choose a tab to read its flag.</p>
     </>
   );
 }
