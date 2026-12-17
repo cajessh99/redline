@@ -306,7 +306,10 @@ describe("analyse: the quote is the clause, not the reader's way out of it", () 
       expect(call.system).toMatch(/each sentence that imposes part of it is a separate match/i);
       // Label set at-will-fix: the gym contract's sentence on who picks counsel was filed as
       // uncapped indemnity. A sentence that only supports or administers a term is not a match.
-      expect(call.system).toMatch(/a sentence is a match only if, read on its own, it puts part of the red line's term on the reader's party/i);
+      // Runs 20-05-12Z and 20-06-48Z: a rule that each sentence must impose the term "read on its
+      // own" cost recall (saas P-03, "Your subscription continues from one Billing Period into the
+      // next..."), so a sentence that carries a term on from the one before still counts.
+      expect(call.system).toMatch(/including a sentence that carries the term on from the sentence before/i);
       expect(call.system).toMatch(/only supports or administers a term, such as who picks counsel or who may settle a claim, is not a match/i);
     }
   });
