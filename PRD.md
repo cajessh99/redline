@@ -533,8 +533,8 @@ the server.
 
 **Not yet true, so not claimed.**
 - Redline has no "delete my account" action. A reader can delete documents one at a time.
-- The OpenRouter account's logging setting is the owner's to confirm. Turn it off and turn on
-  the zero-data-retention routing option, then record the date here.
+- Zero-data-retention routing on the OpenRouter account. Not claimed until the owner confirms it
+  is on and a check still works.
 - No sub-processor list, retention period for backups, or data-processing agreement is written.
 
 **What the reader is told.** The check page asks every reader without an account to tick a box

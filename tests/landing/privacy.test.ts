@@ -69,10 +69,12 @@ describe("the privacy page", () => {
   });
 
   it("claims nothing PRD section 9 lists as not yet true", () => {
-    // No account deletion, and the OpenRouter logging setting is unconfirmed.
+    // No account deletion, and zero data retention is unconfirmed. Logging off was confirmed
+    // 2026-12-17; OpenRouter still keeps request metadata, so the page must say so.
     expect(text).toContain("You can't delete your account from inside Redline yet.");
-    expect(text).toContain("Redline hasn't confirmed the logging setting");
-    expect(text).not.toMatch(/logging is (off|turned off|disabled)/i);
+    expect(text).toContain("logging is off on its OpenRouter account");
+    expect(text).toContain("OpenRouter still keeps the details about each request");
+    expect(text).not.toMatch(/zero data retention|zero-data-retention/i);
   });
 
   it("uses no banned word, here or in the sign-up notice", () => {
