@@ -1,0 +1,141 @@
+{
+  "run": "quote-rule-fix: unmatched flags from 2026-12-17T20-05-12Z-all-red-lines, 2026-12-17T20-06-48Z-all-red-lines (commit 9da2c2f) and 2026-12-17T20-10-43Z-all-red-lines, 2026-12-17T20-12-28Z-all-red-lines (commit cae03ba)",
+  "runs": [
+    "2026-12-17T20-05-12Z-all-red-lines.json",
+    "2026-12-17T20-06-48Z-all-red-lines.json",
+    "2026-12-17T20-10-43Z-all-red-lines.json",
+    "2026-12-17T20-12-28Z-all-red-lines.json"
+  ],
+  "commit": "9da2c2f, cae03ba",
+  "selection": "Every shown flag in the four runs that matched no planted clause, de-duplicated by document, red line and quoted sentence: 7 flags.",
+  "flags": [
+    {
+      "number": 1,
+      "document": "adhesion-contract",
+      "clauseType": "Auto-renewal",
+      "redLineId": "auto-renewal",
+      "severity": "Moderate",
+      "quotedSentence": "Notice delivered after that day takes effect at the end of the term that follows, and the dues for the intervening term remain payable in full.",
+      "paragraph": "Your initial membership term is twelve (12) months, beginning on the Commencement Date shown on your enrolment form. At the end of the initial term, and at the end of each term thereafter, your membership renews automatically for a further twelve (12) month term at the then-current rate. To stop a renewal you must deliver written notice of cancellation to the Member Services desk no later than three (3) days before the renewal date. Notice delivered after that day takes effect at the end of the term that follows, and the dues for the intervening term remain payable in full. A membership that has been suspended, frozen or placed on medical hold continues to renew on its original schedule.",
+      "quoteStartInParagraph": 437,
+      "seenIn": [
+        {
+          "run": "2026-12-17T20-10-43Z-all-red-lines.json",
+          "severity": "Moderate"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "document": "adhesion-contract",
+      "clauseType": "Auto-renewal",
+      "redLineId": "auto-renewal",
+      "severity": "Moderate",
+      "quotedSentence": "A membership that has been suspended, frozen or placed on medical hold continues to renew on its original schedule.",
+      "paragraph": "Your initial membership term is twelve (12) months, beginning on the Commencement Date shown on your enrolment form. At the end of the initial term, and at the end of each term thereafter, your membership renews automatically for a further twelve (12) month term at the then-current rate. To stop a renewal you must deliver written notice of cancellation to the Member Services desk no later than three (3) days before the renewal date. Notice delivered after that day takes effect at the end of the term that follows, and the dues for the intervening term remain payable in full. A membership that has been suspended, frozen or placed on medical hold continues to renew on its original schedule.",
+      "quoteStartInParagraph": 581,
+      "seenIn": [
+        {
+          "run": "2026-12-17T20-10-43Z-all-red-lines.json",
+          "severity": "Moderate"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "document": "adhesion-contract",
+      "clauseType": "A non-compete or non-solicit that limits where else I can work",
+      "redLineId": "non-compete",
+      "severity": "Moderate",
+      "quotedSentence": "You will not, during that period, solicit any Meridian member or candidate for instruction outside a Meridian location.",
+      "paragraph": "For twelve (12) months after your Program candidacy ends for any reason, you will not teach, coach or deliver group ﬁtness instruction or personal training, whether as an employee, as a contractor or on your own account, at any facility within ﬁfteen (15) miles of a Meridian location at which you taught or trained. You will not, during that period, solicit any Meridian member or candidate for instruction outside a Meridian location. You will return the coaching manual and any Meridian teaching materials in your possession within fourteen (14) days of the end of your candidacy.",
+      "quoteStartInParagraph": 317,
+      "seenIn": [
+        {
+          "run": "2026-12-17T20-06-48Z-all-red-lines.json",
+          "severity": "Moderate"
+        },
+        {
+          "run": "2026-12-17T20-10-43Z-all-red-lines.json",
+          "severity": "Moderate"
+        },
+        {
+          "run": "2026-12-17T20-12-28Z-all-red-lines.json",
+          "severity": "Moderate"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "document": "saas-subscription",
+      "clauseType": "Assignment of IP I created before or outside this agreement",
+      "redLineId": "ip-assignment",
+      "severity": "Severe",
+      "quotedSentence": "You give us the licence we need to store it, render it, back it up and show it back to you, and that licence ends when you delete the content or close the account.",
+      "paragraph": "You keep ownership of everything you upload. You give us the licence we need to store it, render it, back it up and show it back to you, and that licence ends when you delete the content or close the account.",
+      "quoteStartInParagraph": 45,
+      "seenIn": [
+        {
+          "run": "2026-12-17T20-05-12Z-all-red-lines.json",
+          "severity": "Severe"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "document": "offer-letter",
+      "clauseType": "Payment that depends on the other party's discretion or on a third party paying first",
+      "redLineId": "discretionary-payment",
+      "severity": "Severe",
+      "quotedSentence": "Bonus awards are discretionary in amount and in whether they are made at all, and an award is paid only if you are employed on the payment date.",
+      "paragraph": "You are eligible for the annual discretionary bonus scheme at a target of twelve percent of base salary. Bonus awards are discretionary in amount and in whether they are made at all, and an award is paid only if you are employed on the payment date.",
+      "quoteStartInParagraph": 105,
+      "seenIn": [
+        {
+          "run": "2026-12-17T20-05-12Z-all-red-lines.json",
+          "severity": "Severe"
+        },
+        {
+          "run": "2026-12-17T20-10-43Z-all-red-lines.json",
+          "severity": "Severe"
+        },
+        {
+          "run": "2026-12-17T20-12-28Z-all-red-lines.json",
+          "severity": "Severe"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "document": "offer-letter",
+      "clauseType": "Assignment of IP I created before or outside this agreement",
+      "redLineId": "ip-assignment",
+      "severity": "Severe",
+      "quotedSentence": "On or before your start date you will sign the Employee Confidential Information and Invention Assignment Agreement enclosed with this letter.",
+      "paragraph": "On or before your start date you will sign the Employee Confidential Information and Invention Assignment Agreement enclosed with this letter. It survives the end of your employment.",
+      "quoteStartInParagraph": 0,
+      "seenIn": [
+        {
+          "run": "2026-12-17T20-10-43Z-all-red-lines.json",
+          "severity": "Severe"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "document": "internship-agreement",
+      "clauseType": "A non-compete or non-solicit that limits where else I can work",
+      "redLineId": "non-compete",
+      "severity": "Moderate",
+      "quotedSentence": "The Analyst acknowledges that the Restricted List is confidential and that it may be reissued during the Programme.",
+      "paragraph": "The Analyst acknowledges that the Restricted List is confidential and that it may be reissued during the Programme.",
+      "quoteStartInParagraph": 0,
+      "seenIn": [
+        {
+          "run": "2026-12-17T20-10-43Z-all-red-lines.json",
+          "severity": "Moderate"
+        }
+      ]
+    }
+  ]
+}

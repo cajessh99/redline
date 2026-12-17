@@ -93,6 +93,16 @@ A folder under `eval/labels/` with its own `flags.json` is a separate label set,
   labelled in earlier sets under older red line wording; this set is labelled on its own. Same
   PASS or FAIL rule as `whole-run/`, without the severity question. Open it with
   `npm run label -- at-will-fix`.
+- `quote-rule-fix/`: the 7 shown flags that matched no planted clause in the four all-eleven runs
+  after the quote rule and red line 5 were changed for the two flags failed in `at-will-fix/`.
+  `2026-12-17T20-05-12Z-all-red-lines` and `2026-12-17T20-06-48Z-all-red-lines` ran the first
+  wording (commit `9da2c2f`); `2026-12-17T20-10-43Z-all-red-lines` and
+  `2026-12-17T20-12-28Z-all-red-lines` ran the loosened wording that counts a sentence carrying a
+  term on from the one before (commit `cae03ba`). Made the same way as `at-will-fix/`: `make-set.ts`
+  on each run, keeping the flags whose run record has `matchedPlanted: false`, de-duplicated by
+  document, red line and quoted sentence, with `seenIn` listing the runs and severities. Check
+  `seenIn` to tell which wording produced a flag. Same PASS or FAIL rule as `whole-run/`, without
+  the severity question. Open it with `npm run label -- quote-rule-fix`.
 
 ## Opening the page again
 
