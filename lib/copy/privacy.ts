@@ -2,7 +2,8 @@
 // decided 2026-12-16: a tick box once at sign-up, linked to a plain-language page). Every line
 // here has to be true of the product now. PRD section 9 "Not yet true, so not claimed" lists what
 // must stay out until it is, such as account deletion. The owner confirmed on 2026-12-17 that
-// input and output logging is off on the OpenRouter account; zero data retention is not claimed.
+// input and output logging is off on the OpenRouter account, and that zero data retention ("ZDR
+// only", all other models) is on; a check run with it on still worked.
 
 export const PRIVACY_PATH = "/privacy";
 
@@ -47,7 +48,7 @@ export const PRIVACY_PAGE: {
       items: [
         "OpenRouter says it doesn't keep the text you send, or the answer, unless the account holder turns on logging. It keeps details about each request, such as its size and how long it took. It says it doesn't sell the text.",
         "Fireworks says it holds the text in memory only while it answers, and doesn't train its models on it unless the customer agrees. It can keep recent text in memory for a few minutes to answer faster.",
-        "Redline checked on 17 December 2026 that logging is off on its OpenRouter account. OpenRouter still keeps the details about each request described above.",
+        "Redline checked on 17 December 2026 that logging is off on its OpenRouter account and that zero data retention is on. With zero data retention on, OpenRouter says it sends requests only to model companies that don't store them, and refuses any request that would need one that does. OpenRouter still keeps the details about each request described above.",
       ],
       links: [
         {
