@@ -205,6 +205,9 @@ Rejected: OCR on by default (the reader would not know the text was recognised);
 refusal; a confidence percentage (D8, and it would imply precision recognition does not have).
 Given up: "scans are rejected" as a clean, simple promise, and one dependency (`tesseract.js`,
 Q2/Q13).
+Amended 2026-12-17 by the owner: a scan whose pages are read with low confidence is refused as too
+unclear instead of being shown. Any page below 85 (tesseract's own 0 to 100 score) refuses the
+file; a clear typed scan reads at about 95. The score is never shown (`lib/intake/ocr-copy.ts`).
 Follow-up 2026-12-16: `CLAUDE.md` still listed OCR as excluded, which conflicted with this
 decision. The owner chose D15: `CLAUDE.md` now says recognition runs only when the reader asks, and
 tesseract's files are to be served from the app rather than a public CDN (Q13 A).
