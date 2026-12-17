@@ -3029,3 +3029,28 @@ h1.account-title,
   border-top: 0;
   padding-top: clamp(40px, 6vw, 72px);
 }
+
+/* Try it: a short meaning beside the first stamp of each tier. */
+.try .result-row {
+  grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 1.4fr);
+}
+
+.result-tier {
+  display: grid;
+  gap: 0.45rem;
+  justify-items: start;
+  align-self: start;
+}
+
+.tier-meaning {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--toner-soft);
+}
+
+@media (max-width: 900px) {
+  .try .result-row {
+    grid-template-columns: 1fr;
+  }
+}

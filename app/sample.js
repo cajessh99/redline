@@ -8,7 +8,8 @@ export const clauses = [
   { id: "3.2", text: "Contractor shall deliver each milestone by the dates set out in Schedule B." },
   {
     id: "4.1",
-    text: "Contractor shall invoice Client at the end of each calendar month.",
+    text: "Client accepts invoices only on the last business day of each calendar month.",
+    flag: "invoice",
   },
   {
     id: "4.2",
@@ -28,7 +29,7 @@ export const clauses = [
   { id: "7.1", text: "This Agreement is governed by the laws of the State of Oregon." },
 ];
 
-// Ranked: Severe before Moderate, then document order.
+// Ranked: Severe, then Moderate, then Minor, then document order.
 export const flags = [
   {
     key: "pay",
@@ -65,6 +66,15 @@ export const flags = [
       "Client can terminate this Agreement at any time without notice, and shall pay Contractor for work completed through the date of termination.",
     counter:
       "Either party can end this Agreement with fourteen (14) days' written notice. Client shall pay for work completed through the termination date.",
+  },
+  {
+    key: "invoice",
+    tier: "Minor",
+    clause: "4.1",
+    redLine: "Payment that depends on the other party's discretion or on a third party paying first",
+    statement: "The client accepts your invoices on one day a month only.",
+    source: "Client accepts invoices only on the last business day of each calendar month.",
+    counter: "Client accepts invoices on any business day.",
   },
 ];
 

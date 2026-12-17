@@ -21,6 +21,25 @@ const VIEWS = [
   },
 ];
 
+// What each tier means, shown beside the first row of that tier. Taken from the severity scale in
+// CONTEXT.md D5, the same scale the analysis uses to rank flags: Severe takes something the reader
+// cannot get back, Moderate costs bounded money or time, Minor is friction they can live with.
+export const TIER_MEANINGS = {
+  Severe: "Read this one closely. Signed as is, you lose something you can't get back.",
+  Moderate: "Costs you money or time, but the cost has a limit.",
+  Minor: "A hassle you can live with.",
+  "No flag": "Nothing in the contract crosses this redline.",
+};
+
+function Stamp({ tier, first, plain }) {
+  return (
+    <span className="result-tier">
+      <span className={plain ? "stamp stamp-plain" : "stamp"}>{tier}</span>
+      {first ? <span className="tier-meaning">{TIER_MEANINGS[tier]}</span> : null}
+    </span>
+  );
+}
+
 export default function TrySample() {
   const [view, setView] = useState("contract");
 
@@ -79,16 +98,16 @@ export default function TrySample() {
           inert={view !== "answer" ? true : undefined}
         >
           <ol className="result" aria-label="Result for the sample contract">
-            {flags.map((f) => (
+            {flags.map((f, i) => (
               <li key={f.key} className="result-row" data-tier={f.tier.toLowerCase()}>
-                <span className="stamp">{f.tier}</span>
+                <Stamp tier={f.tier} first={i === 0 || flags[i - 1].tier !== f.tier} />
                 <span className="result-line">{f.redLine}</span>
                 <q className="result-source">{f.source}</q>
               </li>
             ))}
-            {receipt.map((r) => (
+            {receipt.map((r, i) => (
               <li key={r} className="result-row result-receipt">
-                <span className="stamp stamp-plain">No flag</span>
+                <Stamp tier="No flag" plain first={i === 0} />
                 <span className="result-line">{r}</span>
                 <span className="result-source">redline found no sentence about this.</span>
               </li>

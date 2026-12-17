@@ -8,7 +8,7 @@ const byKey = Object.fromEntries(flags.map((f) => [f.key, f]));
 export default function FlaggedPage() {
   const [open, setOpen] = useState(null);
 
-  // On wide screens the last flag starts pulled out, below every tab, so all three tabs stay in
+  // On wide screens the last flag starts pulled out, below every tab, so every tab stays in
   // the first viewport. On phones the tabs invite the tap.
   useEffect(() => {
     if (window.matchMedia("(min-width: 901px)").matches) setOpen("term");

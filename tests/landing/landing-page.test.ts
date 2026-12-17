@@ -8,6 +8,7 @@ import { clauses, flags, parties, receipt } from "../../app/sample.js";
 import { PRODUCT_RED_LINES } from "../../lib/red-lines/defaults.ts";
 import { findBannedWord } from "../../lib/copy/banned-words.ts";
 import { SCOPE_STATEMENT } from "../../lib/copy/scope.ts";
+import { TIER_MEANINGS } from "../../app/try-sample.js";
 
 const html = renderToStaticMarkup(createElement(Landing));
 
@@ -107,7 +108,9 @@ describe("landing page", () => {
   it("prints the tier word on every tab", () => {
     const tabs = [...html.matchAll(/<button[^>]*class="tab"[^>]*>(.*?)<\/button>/g)];
     expect(tabs).toHaveLength(flags.length);
-    tabs.forEach((tab, i) => expect(tab[1]).toContain(`<span class="tab-word">${flags[i].tier}</span>`));
+    // Tabs follow the contract's clause order, not the ranking.
+    const inPageOrder = clauses.filter((c) => c.flag).map((c) => flags.find((f) => f.key === c.flag));
+    tabs.forEach((tab, i) => expect(tab[1]).toContain(`<span class="tab-word">${inPageOrder[i]?.tier}</span>`));
   });
 
   it("uses no banned word in Redline's own copy", () => {
@@ -142,5 +145,13 @@ describe("landing page", () => {
       ),
     );
     expect(trackers).toEqual(["@vercel/analytics"]);
+  });
+
+  it("says once, in Try it, what each tier means", () => {
+    for (const [tier, meaning] of Object.entries(TIER_MEANINGS)) {
+      expect(text).toContain(meaning);
+      expect(text.split(meaning).length - 1, tier).toBe(1);
+      expect(findBannedWord(meaning), tier).toBeNull();
+    }
   });
 });
