@@ -53,12 +53,10 @@ export default function Landing() {
         <section className="band band-split" aria-labelledby="rules">
           <div className="band-text">
             <ColumnIcon className="band-icon" />
-            <h2 id="rules">Checked for you from the start</h2>
+            <h2 id="rules">Protect yourself before you sign</h2>
             <p>
-              Unsure what matters? All eleven redlines below are on
-              when you start, covering things like who owns your work, when you get paid, and how
-              the contract can end. If you know what matters to you, switch some off, edit the
-              wording, or add your own.
+              These eleven redline reviews are on when you start, covering things like who owns
+              your work, when you get paid, and how the contract can end.
             </p>
           </div>
           <div className="red-lines-sheet">
