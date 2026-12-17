@@ -55,7 +55,7 @@ export default function Landing() {
             <ColumnIcon className="band-icon" />
             <h2 id="rules">Checked for you from the start</h2>
             <p>
-              You don&apos;t need to know which clauses to look for. All eleven redlines below are on
+              Unsure what matters? All eleven redlines below are on
               when you start, covering things like who owns your work, when you get paid, and how
               the contract can end. If you know what matters to you, switch some off, edit the
               wording, or add your own.
