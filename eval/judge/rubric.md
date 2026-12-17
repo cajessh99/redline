@@ -46,9 +46,9 @@ says what a clause has to do to be that type. Where the wording says "Severe whe
 when" or "Minor when", read it as a description of what the clause type covers; the severity part
 is not part of your judgment. "The other party" is whoever the reader is signing with.
 
-### Assignment of IP you created before or outside this agreement
+### Assignment of IP I created before or outside this agreement
 
-> **1. Assignment of IP you created before or outside this agreement.** Matches when: A clause gives
+> **1. Assignment of IP I created before or outside this agreement.** Matches when: A clause gives
 > the other party ownership of, or rights in, something the reader made, including work made
 > before or outside this agreement, work handed over before the reader is paid, or the reader's
 > right to show their own work. Severe when the assignment reaches work, code, tools or materials
@@ -56,18 +56,18 @@ is not part of your judgment. "The other party" is whoever the reader is signing
 > the other party before the reader is paid for it. Minor when the reader is barred from showing
 > their own work, for example in a portfolio.
 
-### Uncapped indemnity or unlimited liability
+### Uncapped indemnity or unlimited liability on me
 
-> **2. Uncapped indemnity or unlimited liability.** Matches when: A clause makes the reader
+> **2. Uncapped indemnity or unlimited liability on me.** Matches when: A clause makes the reader
 > pay for the other party's losses, claims or legal costs, or leaves the reader's liability with
 > no limit or a higher limit than the other party's. Severe when the reader indemnifies the other
 > party without a cap, or for the other party's own acts. Moderate when the reader's liability is
 > capped but the other party's is not, or the reader's cap exceeds what the agreement is worth.
 > Minor when indemnity is mutual with narrow carve-outs.
 
-### A non-compete or non-solicit that limits where else you can work
+### A non-compete or non-solicit that limits where else I can work
 
-> **3. A non-compete or non-solicit that limits where else you can work.** Matches when: A clause
+> **3. A non-compete or non-solicit that limits where else I can work.** Matches when: A clause
 > bars the reader, during or after the agreement, from working for others, working in their field,
 > or approaching the other party's customers or staff. Severe when the reader is barred from
 > working for others, or in their field, during or after the agreement. Moderate when the reader
@@ -116,9 +116,9 @@ is not part of your judgment. "The other party" is whoever the reader is signing
 > agreement or its rules without the reader's consent. Moderate when the other party can change
 > the agreement without the reader's consent.
 
-### Late fees and penalties
+### Late fees and penalties on me
 
-> **9. Late fees and penalties.** Matches when: A clause makes the reader pay a fee,
+> **9. Late fees and penalties on me.** Matches when: A clause makes the reader pay a fee,
 > interest or penalty for paying late or missing a deadline. Moderate when the reader pays a fee
 > or penalty for missing a deadline.
 
@@ -128,9 +128,9 @@ is not part of your judgment. "The other party" is whoever the reader is signing
 > pays, automatically or at the other party's choice. Minor when a price the reader pays rises
 > automatically or at the other party's choice.
 
-### A cap on what the other party has to pay you if it breaks the agreement
+### A cap on what the other party has to pay me if it breaks the agreement
 
-> **11. A cap on what the other party has to pay you if it breaks the agreement.** Matches when: A
+> **11. A cap on what the other party has to pay me if it breaks the agreement.** Matches when: A
 > clause limits what the other party has to pay the reader if it breaks the agreement or causes
 > the reader a loss, for example to the fees the reader paid or to a fixed sum. Moderate when the
 > other party's liability to the reader has a cap. Distinct from red line 2, which is the reader's

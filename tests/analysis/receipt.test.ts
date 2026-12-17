@@ -141,7 +141,7 @@ describe("analyse: the receipt", () => {
     expect(model.calls).toHaveLength(2);
     expect(result.receipt.find((line) => line.redLineId === "non-compete")).toEqual({
       redLineId: "non-compete",
-      redLineTitle: "A non-compete or non-solicit that limits where else you can work",
+      redLineTitle: "A non-compete or non-solicit that limits where else I can work",
       kind: "not_mentioned",
     });
     expect(result.receipt.filter((line) => line.kind === "addressed")).toHaveLength(4);
@@ -192,7 +192,7 @@ describe("analyse: the receipt", () => {
     expect(model.calls).toHaveLength(2);
     expect(result.receipt.find((line) => line.redLineId === "non-compete")).toEqual({
       redLineId: "non-compete",
-      redLineTitle: "A non-compete or non-solicit that limits where else you can work",
+      redLineTitle: "A non-compete or non-solicit that limits where else I can work",
       kind: "addressed",
       sentence: benignNonCompete.addressingSentence,
       offset: benign.text.indexOf(benignNonCompete.addressingSentence),
@@ -229,7 +229,7 @@ describe("analyse: the receipt", () => {
     expect(result.receipt.map((line) => line.redLineId)).toEqual(["uncapped-indemnity", "termination-without-pay"]);
     expect(result.receipt[0]).toEqual({
       redLineId: "uncapped-indemnity",
-      redLineTitle: "Uncapped indemnity or unlimited liability",
+      redLineTitle: "Uncapped indemnity or unlimited liability on me",
       kind: "addressed",
       sentence: indemnity.sentence,
       offset: text.indexOf(indemnity.sentence),
@@ -249,7 +249,7 @@ describe("analyse: the receipt", () => {
     const result = okOf(await run(model));
     expect(result.receipt[0]).toEqual({
       redLineId: "uncapped-indemnity",
-      redLineTitle: "Uncapped indemnity or unlimited liability",
+      redLineTitle: "Uncapped indemnity or unlimited liability on me",
       kind: "not_mentioned",
     });
     expectEachRedLineOnce(result, DEFAULT_RED_LINE_IDS);

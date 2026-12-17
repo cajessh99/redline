@@ -96,7 +96,7 @@ describe("analyse: verified flags from the fixture contract", () => {
     expect(flags).toEqual([
       {
         redLineId: "ip-assignment",
-        redLineTitle: "Assignment of IP you created before or outside this agreement",
+        redLineTitle: "Assignment of IP I created before or outside this agreement",
         tier: "Severe",
         statement: ipSevere.statement,
         sourceSentence: ipSevere.sentence,

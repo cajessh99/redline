@@ -3,6 +3,7 @@ import TrySample from "./try-sample";
 import LandingAnalytics from "./landing-analytics";
 import { clauses, parties } from "./sample";
 import { PRODUCT_RED_LINES } from "../lib/red-lines/defaults.ts";
+import { LANDING_NAMES } from "../lib/red-lines/landing-names.ts";
 import { Wordmark } from "./wordmark";
 import { ColumnIcon, ScalesIcon } from "./law-icons";
 
@@ -73,7 +74,7 @@ export default function Landing() {
             </p>
             <ul className="red-lines" aria-labelledby="red-lines-note">
               {PRODUCT_RED_LINES.map((r) => (
-                <li key={r.id}>{r.title}</li>
+                <li key={r.id}>{LANDING_NAMES[r.id]}</li>
               ))}
             </ul>
           </div>

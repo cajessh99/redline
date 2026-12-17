@@ -1,4 +1,5 @@
-// Synthetic demonstration content for the landing page. Not a real agreement.
+// Synthetic demonstration content for the landing page. Not a real agreement. Redlines are named
+// as the landing page names them (lib/red-lines/landing-names.ts).
 // Each flag's `source` must appear verbatim in the clause it points at.
 
 export const parties = 'Northwind Studio ("Client") and Sam Ortiz ("Contractor")';
@@ -35,7 +36,7 @@ export const flags = [
     key: "pay",
     tier: "Severe",
     clause: "4.2",
-    redLine: "Payment that depends on the other party's discretion or on a third party paying first",
+    redLine: "Conditions on getting paid",
     statement:
       "You get paid only if the client accepts the work, and the client alone decides whether to accept it.",
     source:
@@ -47,7 +48,7 @@ export const flags = [
     key: "ip",
     tier: "Severe",
     clause: "5.1",
-    redLine: "Assignment of IP you created before or outside this agreement",
+    redLine: "Ownership of your work",
     statement:
       "The client owns work you made before this contract started, as well as what you make for them.",
     source:
@@ -59,7 +60,7 @@ export const flags = [
     key: "term",
     tier: "Moderate",
     clause: "6.1",
-    redLine: "Termination without notice, or without pay for work already done",
+    redLine: "How the contract can end",
     statement:
       "The client can end the contract at any moment, with no notice. You are paid for work done up to that day.",
     source:
@@ -71,7 +72,7 @@ export const flags = [
     key: "invoice",
     tier: "Minor",
     clause: "4.1",
-    redLine: "Payment that depends on the other party's discretion or on a third party paying first",
+    redLine: "Conditions on getting paid",
     statement: "The client accepts your invoices on one day a month only.",
     source: "Client accepts invoices only on the last business day of each calendar month.",
     counter: "Client accepts invoices on any business day.",
@@ -79,6 +80,6 @@ export const flags = [
 ];
 
 export const receipt = [
-  "Uncapped indemnity or unlimited liability",
-  "A non-compete or non-solicit that limits where else you can work",
+  "Unlimited liability",
+  "Limits on where else you can work",
 ];

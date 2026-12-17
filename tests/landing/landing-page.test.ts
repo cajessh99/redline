@@ -6,6 +6,7 @@ import Landing from "../../app/page.js";
 import { metadata } from "../../app/layout.js";
 import { clauses, flags, parties, receipt } from "../../app/sample.js";
 import { PRODUCT_RED_LINES } from "../../lib/red-lines/defaults.ts";
+import { LANDING_NAMES } from "../../lib/red-lines/landing-names.ts";
 import { findBannedWord } from "../../lib/copy/banned-words.ts";
 import { TIER_MEANINGS } from "../../app/try-sample.js";
 
@@ -50,13 +51,13 @@ describe("landing page", () => {
   });
 
   it("lists all eleven red lines as switched on when you start", () => {
-    for (const redLine of PRODUCT_RED_LINES) expect(text).toContain(redLine.title);
+    for (const redLine of PRODUCT_RED_LINES) expect(text).toContain(LANDING_NAMES[redLine.id]);
     expect(text).toContain("These eleven redline reviews help clarify details");
     expect(text).not.toMatch(/Five are on/);
   });
 
-  it("uses the product's own red-line titles on every sample flag and receipt line", () => {
-    const titles = PRODUCT_RED_LINES.map((r) => r.title);
+  it("uses the landing page's redline names on every sample flag and receipt line", () => {
+    const titles = Object.values(LANDING_NAMES);
     for (const flag of flags) expect(titles).toContain(flag.redLine);
     for (const line of receipt) expect(titles).toContain(line);
   });
@@ -151,5 +152,9 @@ describe("landing page", () => {
       expect(text.split(meaning).length - 1, tier).toBe(1);
       expect(findBannedWord(meaning), tier).toBeNull();
     }
+  });
+
+  it("never names a redline as I or me", () => {
+    for (const name of Object.values(LANDING_NAMES)) expect(name).not.toMatch(/\b(I|me|my)\b/);
   });
 });
