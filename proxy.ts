@@ -9,7 +9,8 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // Every page request, but not Next's static files, the favicon, fonts, or images.
-    "/((?!_next/static|_next/image|favicon.ico|fonts/|.*\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff2?)$).*)",
+    // Every page request, but not Next's static files, the favicon, fonts, images, or the text
+    // recognition files (lib/intake/ocr-assets.ts).
+    "/((?!_next/static|_next/image|favicon.ico|fonts/|tesseract/|.*\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff2?)$).*)",
   ],
 };
