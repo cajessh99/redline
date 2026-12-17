@@ -340,8 +340,9 @@ non-payment legal.
 **5. Termination without notice, or without pay for work already done.**
 Matches when: A clause lets the other party end the agreement without notice, or without paying
 the reader for work already done or in progress. A renewal, or the reader's own notice to cancel,
-is not the other party ending the agreement. A right to end that both parties share equally,
-with nothing left unpaid, is not a match.
+is not the other party ending the agreement. A right to end that both parties share equally, such
+as employment either side can end at any time, is not a match unless the clause says work already
+done goes unpaid.
 Severe when the other party can end the agreement and owe nothing for work in progress or
 delivered. Moderate when the other party can end the agreement without notice but must pay for
 work done, or owes no cancellation fee when it ends the agreement on its own. Minor when the
@@ -349,7 +350,10 @@ notice period is under seven days.
 Why: no research evidence. The owner's judgment: one unpaid month of work is the difference
 between a bad quarter and a missed rent payment. The last sentence of "Matches when" is there
 because the eval filed renewal sentences under this red line (`eval/REPORT.md`), and the sentence
-after it because a gate run flagged a volunteer agreement either side could end at any time.
+after it because a gate run flagged a volunteer agreement either side could end at any time. Its
+example and its "unless" were added 2026-12-17: the earlier wording ended "with nothing left
+unpaid", and the model kept flagging an offer letter's at-will sentence, which says nothing about
+pay, in 16 of 17 eval runs.
 
 ### The other six
 

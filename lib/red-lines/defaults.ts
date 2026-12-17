@@ -126,7 +126,7 @@ export const PRODUCT_RED_LINES: readonly ProductRedLine[] = [
     enabledByDefault: true,
     title: "Termination without notice, or without pay for work already done",
     description:
-      "A clause lets the other party end the agreement without notice, or without paying the reader for work already done or in progress. A renewal, or the reader's own notice to cancel, is not the other party ending the agreement. A right to end that both parties share equally, with nothing left unpaid, is not a match.",
+      "A clause lets the other party end the agreement without notice, or without paying the reader for work already done or in progress. A renewal, or the reader's own notice to cancel, is not the other party ending the agreement. A right to end that both parties share equally, such as employment either side can end at any time, is not a match unless the clause says work already done goes unpaid.",
     tiers: {
       Severe:
         "Severe when the other party can end the agreement and owe nothing for work in progress or delivered.",
