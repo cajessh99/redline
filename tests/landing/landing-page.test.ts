@@ -7,7 +7,6 @@ import { metadata } from "../../app/layout.js";
 import { clauses, flags, parties, receipt } from "../../app/sample.js";
 import { PRODUCT_RED_LINES } from "../../lib/red-lines/defaults.ts";
 import { findBannedWord } from "../../lib/copy/banned-words.ts";
-import { SCOPE_STATEMENT } from "../../lib/copy/scope.ts";
 import { TIER_MEANINGS } from "../../app/try-sample.js";
 
 const html = renderToStaticMarkup(createElement(Landing));
@@ -81,9 +80,8 @@ describe("landing page", () => {
     expect(text).not.toMatch(/Terms of service and memberships/);
   });
 
-  it("says Redline checks only against the reader's switched-on red lines", () => {
-    expect(text).toContain(SCOPE_STATEMENT);
-    expect(findBannedWord(SCOPE_STATEMENT)).toBeNull();
+  it("no longer carries the scope statement the owner removed", () => {
+    expect(text).not.toContain("redline checks the document only against");
   });
 
   it("says every flag quotes the sentence it came from", () => {

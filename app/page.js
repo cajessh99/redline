@@ -3,7 +3,6 @@ import TrySample from "./try-sample";
 import LandingAnalytics from "./landing-analytics";
 import { clauses, parties } from "./sample";
 import { PRODUCT_RED_LINES } from "../lib/red-lines/defaults.ts";
-import { SCOPE_STATEMENT } from "../lib/copy/scope.ts";
 import { Wordmark } from "./wordmark";
 import { ColumnIcon, ScalesIcon } from "./law-icons";
 
@@ -110,7 +109,6 @@ export default function Landing() {
               </ul>
             </div>
           </div>
-          <p className="legal scope-statement">{SCOPE_STATEMENT}</p>
           <p className="legal">
             redline isn&apos;t legal advice. It reports what your contract says. It doesn&apos;t say
             what the law allows where you live, or whether you should sign.
