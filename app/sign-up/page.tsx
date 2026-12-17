@@ -6,7 +6,7 @@ import { currentReader } from "../../lib/supabase/server.ts";
 import { AccountPage, AccountsClosed } from "../auth/account-page.tsx";
 import { SignUpForm } from "../auth/sign-up-form.tsx";
 
-export const metadata = { title: "Sign up · Redline" };
+export const metadata = { title: "Sign up · redline" };
 
 export default async function SignUpPage() {
   await connection(); // depends on the request: the session cookie

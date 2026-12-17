@@ -33,9 +33,9 @@ describe("the limit message", () => {
   });
 
   it("says how many minutes are left", () => {
-    expect(limitReachedMessage(23 * 60)).toBe("More Redline evaluations available in 23 minutes.");
-    expect(limitReachedMessage(30)).toBe("More Redline evaluations available in 1 minute.");
-    expect(limitReachedMessage(3600)).toBe("More Redline evaluations available in an hour.");
+    expect(limitReachedMessage(23 * 60)).toBe("More redline evaluations available in 23 minutes.");
+    expect(limitReachedMessage(30)).toBe("More redline evaluations available in 1 minute.");
+    expect(limitReachedMessage(3600)).toBe("More redline evaluations available in an hour.");
   });
 
   it("uses no banned word", () => {

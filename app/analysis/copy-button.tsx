@@ -6,7 +6,7 @@ import { copyText, type CopyOutcome } from "./copy-text.ts";
 export const COPY_LABEL = "Copy counter-offer";
 export const COPIED_MESSAGE = "Copied. Paste it into your reply.";
 export const COPY_FAILED_MESSAGE =
-  "Your browser didn't let Redline copy this. Select the counter-offer above and copy it yourself.";
+  "Your browser didn't let redline copy this. Select the counter-offer above and copy it yourself.";
 
 type Props = {
   /** Exactly what goes on the clipboard. */

@@ -29,7 +29,7 @@ export function AccountsClosed() {
     <AccountPage>
       <h1 className="account-title">Accounts aren&apos;t open yet</h1>
       <p className="account-lead">
-        You can still check a contract without one. Redline won&apos;t keep the document or the
+        You can still check a contract without one. redline won&apos;t keep the document or the
         result.
       </p>
       <Link href="/check" className="action">

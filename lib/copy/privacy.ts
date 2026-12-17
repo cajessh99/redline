@@ -10,9 +10,9 @@ export const PRIVACY_PATH = "/privacy";
 /** The box a reader ticks once, at sign-up. The check page has its own box for readers without an account. */
 export const SIGN_UP_NOTICE = {
   label:
-    "I understand Redline isn't legal advice. The text of each contract I check is sent to an AI model, and Redline keeps it until I delete it.",
+    "I understand redline isn't legal advice. The text of each contract I check is sent to an AI model, and redline keeps it until I delete it.",
   link: "Where your contract text goes",
-  problem: "Tick the box first. Redline won't create your account until you do.",
+  problem: "Tick the box first. redline won't create your account until you do.",
 } as const;
 
 export type PrivacySection = {
@@ -28,27 +28,27 @@ export const PRIVACY_PAGE: {
   sections: readonly PrivacySection[];
 } = {
   title: "Where your contract text goes",
-  lead: "Redline sends the text of your contract to an AI model to check it. The file stays on your computer.",
+  lead: "redline sends the text of your contract to an AI model to check it. The file stays on your computer.",
   sections: [
     {
       heading: "Your file stays on your computer",
       paragraphs: [
-        "Redline opens the file in your browser and pulls the text out there. If you ask it to read a scanned PDF, that happens in your browser too. With or without an account, Redline never keeps the file.",
+        "redline opens the file in your browser and pulls the text out there. If you ask it to read a scanned PDF, that happens in your browser too. With or without an account, redline never keeps the file.",
       ],
     },
     {
       heading: "Who sees the text",
       paragraphs: [
-        "Redline's server passes the text to an AI model through OpenRouter, a service that forwards each request to a model company. Every request goes to one company, Fireworks. If Fireworks can't answer, the check fails; Redline doesn't send the text anywhere else. Questions you ask about a contract take the same route.",
+        "redline's server passes the text to an AI model through OpenRouter, a service that forwards each request to a model company. Every request goes to one company, Fireworks. If Fireworks can't answer, the check fails; redline doesn't send the text anywhere else. Questions you ask about a contract take the same route.",
       ],
     },
     {
       heading: "What OpenRouter and Fireworks say they keep",
-      paragraphs: ["Both companies say this in their own documentation. Redline can't check it."],
+      paragraphs: ["Both companies say this in their own documentation. redline can't check it."],
       items: [
         "OpenRouter says it doesn't keep the text you send, or the answer, unless the account holder turns on logging. It keeps details about each request, such as its size and how long it took. It says it doesn't sell the text.",
         "Fireworks says it holds the text in memory only while it answers, and doesn't train its models on it unless the customer agrees. It can keep recent text in memory for a few minutes to answer faster.",
-        "Redline checked on 17 December 2026 that logging is off on its OpenRouter account and that zero data retention is on. With zero data retention on, OpenRouter says it sends requests only to model companies that don't store them, and refuses any request that would need one that does. OpenRouter still keeps the details about each request described above.",
+        "redline checked on 17 December 2026 that logging is off on its OpenRouter account and that zero data retention is on. With zero data retention on, OpenRouter says it sends requests only to model companies that don't store them, and refuses any request that would need one that does. OpenRouter still keeps the details about each request described above.",
       ],
       links: [
         {
@@ -62,22 +62,22 @@ export const PRIVACY_PAGE: {
       ],
     },
     {
-      heading: "What Redline keeps",
+      heading: "What redline keeps",
       items: [
-        "Without an account, Redline keeps nothing. The text and the result are gone when you leave the page.",
-        "With an account, Redline keeps the text, the result and your questions until you delete the document. Deleting a document deletes its results and questions with it.",
+        "Without an account, redline keeps nothing. The text and the result are gone when you leave the page.",
+        "With an account, redline keeps the text, the result and your questions until you delete the document. Deleting a document deletes its results and questions with it.",
       ],
     },
     {
-      heading: "What Redline can't do yet",
+      heading: "What redline can't do yet",
       paragraphs: [
-        "You can't delete your account from inside Redline yet. You can delete your documents one at a time from your library.",
+        "You can't delete your account from inside redline yet. You can delete your documents one at a time from your library.",
       ],
     },
     {
-      heading: "Redline isn't legal advice",
+      heading: "redline isn't legal advice",
       paragraphs: [
-        "Redline points to the sentences that match your red lines and drafts wording you could ask for instead. It doesn't tell you whether to sign.",
+        "redline points to the sentences that match your redlines and drafts wording you could ask for instead. It doesn't tell you whether to sign.",
       ],
     },
   ],

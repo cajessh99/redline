@@ -10,15 +10,15 @@ import Link from "next/link";
 export type PickableRedLine = { id: string; title: string; enabled: boolean };
 
 export const PICKER_COPY = {
-  legend: "Red lines to check",
-  hint: "Redline checks this contract only against the red lines switched on here. Switch off any you don't need.",
+  legend: "Redlines to check",
+  hint: "redline checks this contract only against the redlines switched on here. Switch off any you don't need.",
   savedListHint: "Changes here apply to this check only.",
   savedListLink: "Edit your saved list",
   count: (on: number, total: number) => `${on} of ${total} switched on`,
   allOn: "Switch all on",
-  noneChosen: "Switch on at least one red line. Redline has nothing to check the contract against without one.",
+  noneChosen: "Switch on at least one redline. redline has nothing to check the contract against without one.",
   unavailable:
-    "Redline couldn't load your red lines to show them here. A check uses the ones switched on in your saved list.",
+    "redline couldn't load your redlines to show them here. A check uses the ones switched on in your saved list.",
 } as const;
 
 /** The ids switched on, in list order. */

@@ -16,17 +16,17 @@ export type PartyProblem = "not_picked" | "not_typed";
 
 export const PARTY_COPY = {
   legend: "Which party are you?",
-  hint: "These are the names the contract gives each side. Pick yours, and Redline reads every clause from that side.",
+  hint: "These are the names the contract gives each side. Pick yours, and redline reads every clause from that side.",
   other: "A different name",
   otherLabel: "The name the contract uses for you",
   typedLabel: "Your party",
   typedHint:
-    "Redline didn't find the names this contract gives each side. Type the name it uses for yours, such as Contractor or Tenant.",
+    "redline didn't find the names this contract gives each side. Type the name it uses for yours, such as Contractor or Tenant.",
 };
 
 export const PARTY_PROBLEM_MESSAGES: Record<PartyProblem, string> = {
-  not_picked: "Pick your party first. Redline won't guess which side you're on.",
-  not_typed: "Type your party first. Redline won't guess which side you're on.",
+  not_picked: "Pick your party first. redline won't guess which side you're on.",
+  not_typed: "Type your party first. redline won't guess which side you're on.",
 };
 
 /** The party the reader chose, trimmed, or "" when they have not chosen one. */

@@ -9,7 +9,7 @@ import { RED_LINES_COPY } from "./red-line-list.tsx";
 import { RedLinesEditor } from "./red-lines-editor.tsx";
 import { Wordmark } from "../wordmark";
 
-export const metadata = { title: "Red lines · Redline" };
+export const metadata = { title: "Redlines · redline" };
 
 // Account required. With accounts not configured, the proxy has already sent the visitor to
 // sign-in, which says accounts aren't open; the redirects here are the same rule again.

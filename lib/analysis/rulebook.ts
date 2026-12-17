@@ -67,6 +67,6 @@ export async function rulebookFor(
   const chosen = new Set(ids);
   const known = new Set(available.map((r) => r.id));
   const unknown = ids.find((id) => !known.has(id));
-  if (unknown !== undefined) return { ok: false, code: "bad_request", error: `no red line ${unknown} for this reader` };
+  if (unknown !== undefined) return { ok: false, code: "bad_request", error: `no redline ${unknown} for this reader` };
   return { ok: true, redLines: available.filter((r) => chosen.has(r.id)).map(toRedLine) };
 }

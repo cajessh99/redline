@@ -26,6 +26,6 @@ export function MastheadLinks({ links }: { links: readonly MastheadLink[] }) {
 /** Where a signed-in reader can go from any signed-in page. Each page leaves out itself. */
 export const SIGNED_IN_LINKS = {
   library: { href: "/library", label: "Library" },
-  redLines: { href: "/red-lines", label: "Red lines" },
+  redLines: { href: "/red-lines", label: "Redlines" },
   check: { href: "/check", label: "Check a contract" },
 } as const;

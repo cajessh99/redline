@@ -146,7 +146,7 @@ describe("ResultView", () => {
   it("carries both fixed statements word for word", () => {
     const seen = readerText(render([]));
     expect(seen).toContain(
-      "Redline shows only what it can prove. A receipt means no red line matched, not that the document is safe.",
+      "redline shows only what it can prove. A receipt means no redline matched, not that the document is safe.",
     );
     expect(seen).toContain(LEGAL_STATEMENT);
     expect(LEGAL_STATEMENT).toMatch(/isn't legal advice/);
@@ -158,8 +158,8 @@ describe("ResultView", () => {
     const html = render(flags, receipt);
     const seen = readerText(html);
     for (const redLine of checked) expect(seen).toContain(redLine.title);
-    expect(seen).toContain("Red lines with no flag");
-    expect(seen).not.toContain("Red lines checked");
+    expect(seen).toContain("Redlines with no flag");
+    expect(seen).not.toContain("Redlines checked");
 
     const rows = receiptRows(html);
     expect(rows).toHaveLength(1);
@@ -180,7 +180,7 @@ describe("ResultView", () => {
     const html = render(flags, receipt, benign.text);
     const seen = readerText(html);
     expect(seen).toContain("No flags");
-    expect(seen).toContain("Checked against your 5 red lines. None of them matched a sentence in this document.");
+    expect(seen).toContain("Checked against your 5 redlines. None of them matched a sentence in this document.");
     const rows = receiptRows(html);
     expect(rows.map(([kind]) => kind)).toEqual(["addressed", "addressed", "addressed", "addressed", "addressed"]);
     rows.forEach(([, body], i) => {
@@ -200,8 +200,8 @@ describe("ResultView", () => {
       expect(kind).toBe("not_mentioned");
       expect(decode(body)).toContain(`<p class="receipt-note">${NOTHING_FOUND}</p>`);
     }
-    expect(NOTHING_FOUND).toBe("Redline found no sentence about this.");
-    expect(readerText(html)).toContain("Redline found no sentence about this");
+    expect(NOTHING_FOUND).toBe("redline found no sentence about this.");
+    expect(readerText(html)).toContain("redline found no sentence about this");
     expect(readerText(html)).not.toContain("does not mention");
   });
 

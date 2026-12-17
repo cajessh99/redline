@@ -13,10 +13,10 @@ export type CheckResult = {
 };
 
 export const NETWORK_ERROR =
-  "Redline couldn't reach its server. Nothing was checked or saved. Check your connection and try again.";
+  "redline couldn't reach its server. Nothing was checked or saved. Check your connection and try again.";
 
 export const SERVER_ERROR =
-  "Redline couldn't finish reading this contract. It shows a result only when the whole check finishes. Nothing was saved. Try again in a minute.";
+  "redline couldn't finish reading this contract. It shows a result only when the whole check finishes. Nothing was saved. Try again in a minute.";
 
 export type PostOutcome = { ok: true; result: CheckResult } | { ok: false; message: string };
 

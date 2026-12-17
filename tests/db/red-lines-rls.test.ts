@@ -183,7 +183,7 @@ describe("red lines under row-level security", () => {
     expect(markup).toContain(oldTitle);
     expect(markup).toContain(ipTitle);
     expect(markup).not.toContain("Renamed");
-    expect(markup).toContain("Checked against your 11 red lines.");
+    expect(markup).toContain("Checked against your 11 redlines.");
   });
 });
 

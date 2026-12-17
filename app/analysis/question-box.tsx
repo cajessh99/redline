@@ -12,18 +12,18 @@ import { SourceLink, useReportQuestionSources } from "./source-links.tsx";
 export const QUESTION_COPY = {
   heading: "Ask about this contract",
   lead: (party: string) =>
-    `Redline answers only from this contract's text, read as ${party}, and quotes the sentence each answer comes from. If the text doesn't answer your question, you'll see "${DOES_NOT_SAY}"`,
+    `redline answers only from this contract's text, read as ${party}, and quotes the sentence each answer comes from. If the text doesn't answer your question, you'll see "${DOES_NOT_SAY}"`,
   label: "Your question",
   hint: "For example: how many days does the client have to pay an invoice?",
   submit: "Ask",
   running: "Asking…",
   status: "Looking for the answer in the contract. This can take a minute.",
-  notKept: "Redline isn't keeping these questions or their answers.",
+  notKept: "redline isn't keeping these questions or their answers.",
   listLabel: "Your questions",
   sourceLabel: "Source sentence",
   answeredAs: (party: string) => `Answered as ${party}.`,
-  saveFailed: "Redline couldn't save this question, so it won't be here when you come back.",
-  networkError: "Redline couldn't reach its server. Check your connection and try again.",
+  saveFailed: "redline couldn't save this question, so it won't be here when you come back.",
+  networkError: "redline couldn't reach its server. Check your connection and try again.",
 } as const;
 
 /** One question as listed: the stored or returned question, plus whether its save failed. */

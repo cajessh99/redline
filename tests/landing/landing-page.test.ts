@@ -90,7 +90,7 @@ describe("landing page", () => {
   });
 
   it("says it is not legal advice and makes no claim about the law where the reader lives", () => {
-    expect(text).toContain("Redline isn't legal advice.");
+    expect(text).toContain("redline isn't legal advice.");
     expect(text).toContain("It doesn't say what the law allows where you live");
   });
 

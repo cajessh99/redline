@@ -15,7 +15,7 @@ import {
 export const CHANGE_PARTY_COPY = {
   open: "Change my party",
   lead: (party: string) =>
-    `You picked ${party}. Pick again and Redline checks the contract again from that side. The new result replaces this one.`,
+    `You picked ${party}. Pick again and redline checks the contract again from that side. The new result replaces this one.`,
   submit: "Check again",
   running: "Checking…",
   status: (party: string) => `Checking the contract again as ${party}. This can take a minute or two.`,

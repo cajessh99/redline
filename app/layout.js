@@ -1,9 +1,9 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Redline",
+  title: "redline",
   description:
-    "Check a contract before you sign it. Redline flags each clause that matches one of your red lines and quotes the sentence it came from.",
+    "Check a contract before you sign it. redline flags each clause that matches one of your redlines and quotes the sentence it came from.",
 };
 
 export const viewport = {

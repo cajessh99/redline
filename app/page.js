@@ -32,8 +32,8 @@ export default function Landing() {
             <ScalesIcon className="hero-icon" />
             <h1 id="headline">Understand what you&apos;re signing</h1>
             <p className="support">
-              Upload a contract you haven&apos;t signed, or paste its text. Redline flags each clause
-              that matches one of your red lines, ranks it by what you couldn&apos;t get back, and quotes the sentence
+              Upload a contract you haven&apos;t signed, or paste its text. redline flags each clause
+              that matches one of your redlines, ranks it by what you couldn&apos;t get back, and quotes the sentence
               word for word so you can find it in your own copy.
             </p>
             <Link href="/check" className="action">
@@ -41,7 +41,7 @@ export default function Landing() {
             </Link>
             <p className="action-note">
               No account needed. <Link href="/sign-up">Sign up</Link> if you want to keep your
-              checks and your own red lines.
+              checks and your own redlines.
             </p>
           </div>
         </section>
@@ -67,10 +67,10 @@ export default function Landing() {
         <section className="band" aria-labelledby="answer">
           <div className="band-text">
             <ColumnIcon className="band-icon" />
-            <h2 id="answer">Every red line gets an answer</h2>
+            <h2 id="answer">Every redline gets an answer</h2>
             <p>
-              Flags come first, Severe before Moderate before Minor. A red line with no match still
-              gets a line of its own, showing the sentence that covers it or &ldquo;Redline found no
+              Flags come first, Severe before Moderate before Minor. A redline with no match still
+              gets a line of its own, showing the sentence that covers it or &ldquo;redline found no
               sentence about this.&rdquo;
             </p>
           </div>
@@ -86,7 +86,7 @@ export default function Landing() {
               <li key={r} className="result-row result-receipt">
                 <span className="stamp stamp-plain">No flag</span>
                 <span className="result-line">{r}</span>
-                <span className="result-source">Redline found no sentence about this.</span>
+                <span className="result-source">redline found no sentence about this.</span>
               </li>
             ))}
           </ol>
@@ -97,7 +97,7 @@ export default function Landing() {
             <ColumnIcon className="band-icon" />
             <h2 id="rules">You decide what gets flagged</h2>
             <p>
-              Redline flags only clauses that match a red line on your list. All eleven are on when
+              redline flags only clauses that match a redline on your list. All eleven are on when
               you start. Switch off any that don&apos;t fit your contract, edit the wording, or add
               your own.
             </p>
@@ -117,7 +117,7 @@ export default function Landing() {
         <section className="band band-split" aria-labelledby="reads">
           <div className="band-text">
             <ColumnIcon className="band-icon" />
-            <h2 id="reads">What Redline reads, and what it won&apos;t</h2>
+            <h2 id="reads">What redline reads, and what it won&apos;t</h2>
           </div>
           <div className="reads">
             <div>
@@ -135,7 +135,7 @@ export default function Landing() {
               <h3>Won&apos;t read unless you ask</h3>
               <ul>
                 <li>
-                  Scanned or photographed documents. Redline reads them only if you choose to, with
+                  Scanned or photographed documents. redline reads them only if you choose to, with
                   text recognition that can misread words.
                 </li>
               </ul>
@@ -143,7 +143,7 @@ export default function Landing() {
           </div>
           <p className="legal scope-statement">{SCOPE_STATEMENT}</p>
           <p className="legal">
-            Redline isn&apos;t legal advice. It reports what your contract says. It doesn&apos;t say
+            redline isn&apos;t legal advice. It reports what your contract says. It doesn&apos;t say
             what the law allows where you live, or whether you should sign.
           </p>
         </section>

@@ -11,7 +11,7 @@ import { MastheadLinks, SIGNED_IN_LINKS } from "../../auth/masthead-links.tsx";
 import { DocumentResult } from "./document-result.tsx";
 import { Wordmark } from "../../wordmark";
 
-export const metadata = { title: "Saved result · Redline" };
+export const metadata = { title: "Saved result · redline" };
 
 /**
  * A stored document and its latest analysis, exactly as stored and with no model call (story 48),

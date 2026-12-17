@@ -11,24 +11,24 @@ import { flagOriginId, receiptOriginId, type CitedSource } from "./source-jump.t
 
 /** The fixed statement from the spec (story 54). Word for word; the one use of a banned word. */
 export const PROOF_STATEMENT =
-  "Redline shows only what it can prove. A receipt means no red line matched, not that the document is safe.";
+  "redline shows only what it can prove. A receipt means no redline matched, not that the document is safe.";
 
 /** The not-legal-advice line (story 55), worded as on the landing page. */
 export const LEGAL_STATEMENT =
-  "Redline isn't legal advice. It reports what your contract says. It doesn't say what the law allows where you live, or whether you should sign.";
+  "redline isn't legal advice. It reports what your contract says. It doesn't say what the law allows where you live, or whether you should sign.";
 
 /**
  * The receipt line for a red line the model found nothing for (story 44, D9, D13). It reports what
  * Redline found, not what the document contains: code can verify a quoted sentence, never an absence.
  */
-export const NOTHING_FOUND = "Redline found no sentence about this.";
+export const NOTHING_FOUND = "redline found no sentence about this.";
 
 /**
  * Shown for a checked red line whose stored result no longer verifies against the text, or is
  * missing part of a flag (its counter-offer).
  */
 export const RESULT_UNAVAILABLE =
-  "The saved result for this red line is incomplete or no longer matches the document text, so Redline isn't showing it.";
+  "The saved result for this redline is incomplete or no longer matches the document text, so redline isn't showing it.";
 
 /** Says once, above the flags, what the counter-offer under each one is for (stories 32, 34). */
 export const COUNTER_OFFER_HINT =
@@ -51,15 +51,15 @@ type ReceiptRow =
 /** Next steps, shown on every result (review blocker 4, D13). No claim about other contracts. */
 export const NEXT_STEPS_HEADING = "What to do next";
 export const NEXT_STEPS_ALWAYS: readonly string[] = [
-  "Read the whole contract yourself. Redline reads with an AI model, only for the red lines above, and can miss a sentence.",
-  "Redline can't tell you whether you should sign. For anything that affects your money, your work or your rights, a lawyer or a free legal clinic can read the full document.",
+  "Read the whole contract yourself. redline reads with an AI model, only for the redlines above, and can miss a sentence.",
+  "redline can't tell you whether you should sign. For anything that affects your money, your work or your rights, a lawyer or a free legal clinic can read the full document.",
 ];
 export const NEXT_STEP_WITH_FLAGS =
   "If a flagged sentence matters to you, ask the other side to change it. The counter-offer under each flag is a draft to start from.";
 
-export const NOT_CHECKED_HEADING = "Red lines available but switched off";
+export const NOT_CHECKED_HEADING = "Redlines available but switched off";
 export const NOT_CHECKED_LEAD = "This check didn't look for these. Switch one on and check again to include it.";
-export const NOT_CHECKED_LINK = "Open your red lines";
+export const NOT_CHECKED_LINK = "Open your redlines";
 
 function flagCount(n: number): string {
   return n === 1 ? "1 flag" : `${n} flags`;
@@ -67,7 +67,7 @@ function flagCount(n: number): string {
 
 /** Says how many red lines were checked (story 31). The flags and receipt rows below name each one. */
 export function checkedLine(n: number): string {
-  return n === 1 ? "Checked against your one red line." : `Checked against your ${n} red lines.`;
+  return n === 1 ? "Checked against your one redline." : `Checked against your ${n} redlines.`;
 }
 
 function noneMatched(n: number): string {
@@ -205,7 +205,7 @@ export function ResultView({ storedText, party, flags, receipt, checkedRedLines 
       {rows.length > 0 ? (
         <>
           <h3 className="receipt-heading" id="receipt-heading">
-            Red lines with no flag
+            Redlines with no flag
           </h3>
           <ul className="receipt-list" aria-labelledby="receipt-heading">
             {rows.map((row) => (

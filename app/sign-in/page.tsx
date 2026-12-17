@@ -5,12 +5,12 @@ import { currentReader } from "../../lib/supabase/server.ts";
 import { AccountPage, AccountsClosed } from "../auth/account-page.tsx";
 import { SignInForm } from "../auth/sign-in-form.tsx";
 
-export const metadata = { title: "Sign in · Redline" };
+export const metadata = { title: "Sign in · redline" };
 
 const signedOutNotices: Record<string, string> = {
   everywhere: "You're signed out on every device.",
   here:
-    "You're signed out on this device. Redline couldn't reach its server, so your other devices are still signed in. Sign in and sign out again to end those sessions.",
+    "You're signed out on this device. redline couldn't reach its server, so your other devices are still signed in. Sign in and sign out again to end those sessions.",
 };
 
 export default async function SignInPage({

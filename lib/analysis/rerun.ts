@@ -69,17 +69,17 @@ export type RerunDeps = {
 
 export const RERUN_ERROR_MESSAGES: Record<RerunErrorCode, string> = {
   bad_request: RUN_ERROR_MESSAGES.bad_request,
-  missing_party: "Pick or type your party before Redline checks the contract again.",
+  missing_party: "Pick or type your party before redline checks the contract again.",
   party_too_long: RUN_ERROR_MESSAGES.party_too_long,
-  not_found: "Redline can't find this contract in your account.",
-  load_failed: "Redline couldn't open this contract. Nothing has changed. Try again in a minute.",
+  not_found: "redline can't find this contract in your account.",
+  load_failed: "redline couldn't open this contract. Nothing has changed. Try again in a minute.",
   no_red_lines: RUN_ERROR_MESSAGES.no_red_lines,
   red_lines_unavailable:
-    "Redline couldn't load your red lines, so it hasn't checked the contract again. Your party and saved result haven't changed.",
-  model_unavailable: "Redline can't check contracts right now. Your party and saved result haven't changed.",
+    "redline couldn't load your redlines, so it hasn't checked the contract again. Your party and saved result haven't changed.",
+  model_unavailable: "redline can't check contracts right now. Your party and saved result haven't changed.",
   analysis_failed:
-    "Redline couldn't finish the new check. Your party and saved result haven't changed. Try again in a minute.",
-  save_failed: "Redline couldn't save the new result. Your party and saved result haven't changed.",
+    "redline couldn't finish the new check. Your party and saved result haven't changed. Try again in a minute.",
+  save_failed: "redline couldn't save the new result. Your party and saved result haven't changed.",
 };
 
 function refuse(status: number, code: RerunErrorCode): RerunOutcome {

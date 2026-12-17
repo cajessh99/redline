@@ -9,14 +9,14 @@ export type SourceKind = "flag" | "receipt" | "question";
 /** Every line the full-text view and its links show. Run through the humanizer skill; checked for banned words in tests. */
 export const FULL_TEXT_COPY = {
   heading: "The full contract",
-  note: "Redline highlights every sentence it quotes.",
+  note: "redline highlights every sentence it quotes.",
   open: "Read the full contract",
   close: "Hide the full contract",
   regionLabel: "Full contract text",
   jump: "Find it in the contract",
   back: {
     flag: "Back to the flag",
-    receipt: "Back to the red line",
+    receipt: "Back to the redline",
     question: "Back to your question",
   },
 } as const satisfies { back: Record<SourceKind, string> } & Record<string, unknown>;

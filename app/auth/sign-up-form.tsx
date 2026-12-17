@@ -15,7 +15,7 @@ export function SignUpForm() {
       <div role="status">
         <h1 className="account-title">Check your email</h1>
         <p className="account-lead">
-          Redline sent a link to <strong>{state.email}</strong>. Open it to confirm your account.
+          redline sent a link to <strong>{state.email}</strong>. Open it to confirm your account.
         </p>
       </div>
     );
@@ -24,7 +24,7 @@ export function SignUpForm() {
   return (
     <>
       <h1 className="account-title">Create an account</h1>
-      <p className="account-lead">An account keeps your documents and your red lines.</p>
+      <p className="account-lead">An account keeps your documents and your redlines.</p>
       <form action={action} className="account-form" noValidate>
         {state.error ? (
           <p className="account-error" role="alert">

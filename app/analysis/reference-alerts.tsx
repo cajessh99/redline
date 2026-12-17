@@ -11,9 +11,9 @@ import { flagOriginId, type CitedSource } from "./source-jump.ts";
 export const REFERENCE_COPY = {
   label: "Mentioned in this sentence",
   read: (label: string) => `Read ${label}`,
-  missing: (label: string) => `Redline couldn't find ${label} in this document.`,
+  missing: (label: string) => `redline couldn't find ${label} in this document.`,
   askForCopy: "Ask the other side for a copy.",
-  ambiguous: (label: string) => `This document has more than one ${label}, so Redline can't tell which one this sentence means.`,
+  ambiguous: (label: string) => `This document has more than one ${label}, so redline can't tell which one this sentence means.`,
 } as const;
 
 /** The DOM id of the link to a flag's `index`th reference. "Back to the flag" returns here. */

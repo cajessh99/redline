@@ -6,7 +6,7 @@
  * change-party form follow it with a link to the red lines page (RED_LINES_LINK).
  */
 export const NO_RED_LINES_MESSAGE =
-  "All your red lines are switched off, so Redline has nothing to check this contract against. Switch at least one on first.";
+  "All your redlines are switched off, so redline has nothing to check this contract against. Switch at least one on first.";
 
 /** The link text after NO_RED_LINES_MESSAGE. */
-export const RED_LINES_LINK = "Go to your red lines";
+export const RED_LINES_LINK = "Go to your redlines";

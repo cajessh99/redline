@@ -18,8 +18,8 @@ export function secondsUntilReset(now: Date): number {
 /** The message shown when the limit is reached, with the minutes left until it lifts. */
 export function limitReachedMessage(secondsLeft: number): string {
   const minutes = Math.max(1, Math.ceil(secondsLeft / 60));
-  if (minutes >= 60) return "More Redline evaluations available in an hour.";
-  return `More Redline evaluations available in ${minutes} ${minutes === 1 ? "minute" : "minutes"}.`;
+  if (minutes >= 60) return "More redline evaluations available in an hour.";
+  return `More redline evaluations available in ${minutes} ${minutes === 1 ? "minute" : "minutes"}.`;
 }
 
 /**
