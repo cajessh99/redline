@@ -47,7 +47,7 @@ export const flags = [
     key: "ip",
     tier: "Severe",
     clause: "5.1",
-    redLine: "Assignment of IP I created before or outside this agreement",
+    redLine: "Assignment of IP you created before or outside this agreement",
     statement:
       "The client owns work you made before this contract started, as well as what you make for them.",
     source:
@@ -79,6 +79,6 @@ export const flags = [
 ];
 
 export const receipt = [
-  "Uncapped indemnity or unlimited liability on me",
-  "A non-compete or non-solicit that limits where else I can work",
+  "Uncapped indemnity or unlimited liability",
+  "A non-compete or non-solicit that limits where else you can work",
 ];

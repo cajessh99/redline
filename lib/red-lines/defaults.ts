@@ -60,7 +60,7 @@ export const PRODUCT_RED_LINES: readonly ProductRedLine[] = [
     id: "ip-assignment",
     kind: "default",
     enabledByDefault: true,
-    title: "Assignment of IP I created before or outside this agreement",
+    title: "Assignment of IP you created before or outside this agreement",
     description:
       "A clause gives the other party ownership of, or rights in, something the reader made, including work made before or outside this agreement, work handed over before the reader is paid, or the reader's right to show their own work.",
     tiers: {
@@ -76,7 +76,7 @@ export const PRODUCT_RED_LINES: readonly ProductRedLine[] = [
     id: "uncapped-indemnity",
     kind: "default",
     enabledByDefault: true,
-    title: "Uncapped indemnity or unlimited liability on me",
+    title: "Uncapped indemnity or unlimited liability",
     description:
       "A clause makes the reader pay for the other party's losses, claims or legal costs, or leaves the reader's liability with no limit or a higher limit than the other party's.",
     tiers: {
@@ -92,7 +92,7 @@ export const PRODUCT_RED_LINES: readonly ProductRedLine[] = [
     id: "non-compete",
     kind: "default",
     enabledByDefault: true,
-    title: "A non-compete or non-solicit that limits where else I can work",
+    title: "A non-compete or non-solicit that limits where else you can work",
     description:
       "A clause bars the reader, during or after the agreement, from working for others, working in their field, or approaching the other party's customers or staff.",
     tiers: {
@@ -178,7 +178,7 @@ export const PRODUCT_RED_LINES: readonly ProductRedLine[] = [
     id: "late-fees",
     kind: "offered",
     enabledByDefault: true,
-    title: "Late fees and penalties on me",
+    title: "Late fees and penalties",
     description:
       "A clause makes the reader pay a fee, interest or penalty for paying late or missing a deadline.",
     tiers: {
@@ -202,7 +202,7 @@ export const PRODUCT_RED_LINES: readonly ProductRedLine[] = [
     id: "client-liability-cap",
     kind: "offered",
     enabledByDefault: true,
-    title: "A cap on what the other party has to pay me if it breaks the agreement",
+    title: "A cap on what the other party has to pay you if it breaks the agreement",
     description:
       "A clause limits what the other party has to pay the reader if it breaks the agreement or causes the reader a loss, for example to the fees the reader paid or to a fixed sum.",
     tiers: {
