@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { MastheadLinks, type MastheadLink } from "./masthead-links.tsx";
+import { Wordmark } from "../wordmark";
 
 type Props = {
   aside?: MastheadLink | readonly MastheadLink[];
@@ -12,9 +13,7 @@ export function AccountPage({ aside, children }: Props) {
   return (
     <>
       <header className="masthead">
-        <Link href="/" className="wordmark">
-          Redline
-        </Link>
+        <Wordmark />
         {aside ? <MastheadLinks links={Array.isArray(aside) ? aside : [aside as MastheadLink]} /> : null}
       </header>
       <main className="account">

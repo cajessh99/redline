@@ -1,26 +1,36 @@
 import Link from "next/link";
 import FlaggedPage from "./flagged-page";
 import LandingAnalytics from "./landing-analytics";
-import { flags, receipt } from "./sample";
+import { clauses, flags, parties, receipt } from "./sample";
 import { PRODUCT_RED_LINES } from "../lib/red-lines/defaults.ts";
 import { SCOPE_STATEMENT } from "../lib/copy/scope.ts";
+import { Wordmark } from "./wordmark";
+import { ColumnIcon, ScalesIcon } from "./law-icons";
 
 export default function Landing() {
   return (
     <>
       <header className="masthead">
-        <Link href="/" className="wordmark">
-          Redline
-        </Link>
+        <Wordmark />
         <Link href="/sign-in" className="quiet-link">
           Sign in
         </Link>
       </header>
 
       <main>
-        <section className="opening" aria-labelledby="headline">
-          <div className="pitch">
-            <h1 id="headline">See which sentences in a contract cross your red lines.</h1>
+        <section className="hero" aria-labelledby="headline">
+          <div className="hero-sheet" aria-hidden="true">
+            <p className="hero-sheet-title">Independent Contractor Agreement</p>
+            <p className="hero-sheet-parties">Between {parties}.</p>
+            {clauses.map((c) => (
+              <p key={c.id}>
+                {c.id} {c.flag ? <span className="hero-strike">{c.text}</span> : c.text}
+              </p>
+            ))}
+          </div>
+          <div className="hero-copy">
+            <ScalesIcon className="hero-icon" />
+            <h1 id="headline">Understand what you&apos;re signing</h1>
             <p className="support">
               Upload a contract you haven&apos;t signed, or paste its text. Redline flags each clause
               that matches one of your red lines, ranks it by what you couldn&apos;t get back, and quotes the sentence
@@ -33,6 +43,17 @@ export default function Landing() {
               No account needed. <Link href="/sign-up">Sign up</Link> if you want to keep your
               checks and your own red lines.
             </p>
+          </div>
+        </section>
+
+        <div className="ornament" aria-hidden="true">
+          <ColumnIcon />
+        </div>
+
+        <section className="opening" aria-labelledby="sample">
+          <div className="pitch">
+            <ColumnIcon className="band-icon" />
+            <h2 id="sample">Try it on a sample contract</h2>
             <p className="types">
               Reads client contracts, vendor and supplier contracts, employment offers and
               non-competes, leases, memberships and subscriptions, and terms of service.
@@ -45,6 +66,7 @@ export default function Landing() {
 
         <section className="band" aria-labelledby="answer">
           <div className="band-text">
+            <ColumnIcon className="band-icon" />
             <h2 id="answer">Every red line gets an answer</h2>
             <p>
               Flags come first, Severe before Moderate before Minor. A red line with no match still
@@ -72,6 +94,7 @@ export default function Landing() {
 
         <section className="band band-split" aria-labelledby="rules">
           <div className="band-text">
+            <ColumnIcon className="band-icon" />
             <h2 id="rules">You decide what gets flagged</h2>
             <p>
               Redline flags only clauses that match a red line on your list. All eleven are on when
@@ -92,7 +115,10 @@ export default function Landing() {
         </section>
 
         <section className="band band-split" aria-labelledby="reads">
-          <h2 id="reads">What Redline reads, and what it won&apos;t</h2>
+          <div className="band-text">
+            <ColumnIcon className="band-icon" />
+            <h2 id="reads">What Redline reads, and what it won&apos;t</h2>
+          </div>
           <div className="reads">
             <div>
               <h3>Reads</h3>

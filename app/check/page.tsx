@@ -7,6 +7,7 @@ import { createSupabaseServerClient, currentReader } from "../../lib/supabase/se
 import type { PickableRedLine } from "./red-line-picker.tsx";
 import { MastheadLinks, SIGNED_IN_LINKS } from "../auth/masthead-links.tsx";
 import { CheckFlow } from "./check-flow.tsx";
+import { Wordmark } from "../wordmark";
 
 export const metadata = { title: "Check a contract · Redline" };
 
@@ -35,9 +36,7 @@ export default async function CheckPage() {
   return (
     <>
       <header className="masthead">
-        <Link href="/" className="wordmark">
-          Redline
-        </Link>
+        <Wordmark />
         {reader ? (
           <MastheadLinks links={[SIGNED_IN_LINKS.library, SIGNED_IN_LINKS.redLines]} />
         ) : (

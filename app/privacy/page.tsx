@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { PRIVACY_PAGE } from "../../lib/copy/privacy.ts";
+import { Wordmark } from "../wordmark";
+import { ColumnIcon } from "../law-icons";
 
 export const metadata = { title: "Where your contract text goes · Redline" };
 
@@ -9,15 +11,14 @@ export default function PrivacyPage() {
   return (
     <>
       <header className="masthead">
-        <Link href="/" className="wordmark">
-          Redline
-        </Link>
+        <Wordmark />
         <Link href="/check" className="quiet-link">
           Check a contract
         </Link>
       </header>
       <main className="account">
         <article className="account-sheet privacy-sheet">
+          <ColumnIcon />
           <h1 className="account-title">{PRIVACY_PAGE.title}</h1>
           <p className="account-lead">{PRIVACY_PAGE.lead}</p>
           {PRIVACY_PAGE.sections.map((section) => (

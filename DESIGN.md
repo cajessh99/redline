@@ -181,6 +181,29 @@ components:
 
 # Design System: Redline
 
+> **Night theme, 2026-12-17 (owner's direction).** The owner asked for a dark, cinematic,
+> professional look, modelled on a black-and-white launch page she supplied, with a lowercase
+> "redline" wordmark that animates on arrival, smooth transitions, and law icons (scales of justice,
+> a classical column) as accents. This replaces the grey desk and laser paper below. What changed:
+>
+> - **Colour:** page `#0b0b0c`, panels `#141416` with a `#2a2a2e` hairline edge, ink `#f2efe9`,
+>   soft ink `#a19d95`. The primary action is warm stone `#b8a58c` with dark text. A red
+>   `#d0412b` strikes through the wordmark, fills ticked boxes and marks the chosen party.
+>   Tier inks and their words are unchanged; the slip washes are dark tints of each tier.
+> - **Type:** Playfair Display (regular weight) for headings and the wordmark, tracked capitals for
+>   the landing headline only; Jost for interface text, buttons, stamps and tabs; Source Serif 4
+>   stays the contract's own voice. All three are self-hosted. Archivo is gone.
+> - **Motion:** the wordmark's letters rise in and a red line strikes through them; the landing
+>   hero shows a dim contract with its flagged clauses struck through, and the headline rises in
+>   after; each page's main content rises in once; the scales tip slowly. All of it is off under
+>   reduced motion.
+> - **Highlighter:** a faint yellow wash with a thin yellow underline, no multiply.
+> - **Shapes:** square corners everywhere; the 2px and 3px radii are gone except the tab's free end.
+>
+> The rules about severity words, quoted serif, exact source sentences and tier order still hold.
+> The tokens in the front matter above are the old light values; `app/globals.css` is the source
+> of truth until this file is rewritten.
+
 ## Overview
 
 **Creative North Star: "The Flagged Contract"**
