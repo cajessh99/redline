@@ -78,6 +78,12 @@ A folder under `eval/labels/` with its own `flags.json` is a separate label set,
   counter-offer asserts a fact about the parties, the law, or the market that the cited text does
   not contain, and name that sentence in the note; otherwise PASS. The cited text is the
   highlighted sentence.
+- `reworded-run/`: every shown flag in `2026-12-16T21-46-39Z-all-red-lines`, 43 of them, the
+  second all-eleven run that passed the gate after the red lines were reworded (CONTEXT.md D20).
+  Made by `node eval/labels/make-set.ts 2026-12-16T21-46-39Z-all-red-lines.json reworded-run
+  703bd97`, which checks each quote against the stored text at its offset again and sorts by
+  document, then position. Same PASS or FAIL rule as `whole-run/`, without the severity question.
+  Open it with `npm run label -- reworded-run`.
 
 ## Opening the page again
 
