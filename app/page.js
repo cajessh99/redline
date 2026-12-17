@@ -48,8 +48,8 @@ export default function Landing() {
               Check a contract
             </Link>
             <p className="action-note">
-              No account needed. <Link href="/sign-up">Sign up</Link> if you want to keep your
-              checks and your own redlines.
+              No account needed, but <Link href="/sign-up">Sign up</Link> is available if you want
+              to save your documents or redlines.
             </p>
           </div>
         </section>
