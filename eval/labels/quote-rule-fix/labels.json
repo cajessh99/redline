@@ -1,0 +1,78 @@
+{
+  "run": "quote-rule-fix: unmatched flags from 2026-12-17T20-05-12Z-all-red-lines, 2026-12-17T20-06-48Z-all-red-lines (commit 9da2c2f) and 2026-12-17T20-10-43Z-all-red-lines, 2026-12-17T20-12-28Z-all-red-lines (commit cae03ba)",
+  "updatedAt": "2026-12-17T20:47:32.095Z",
+  "changesOfMind": 2,
+  "reflection": "",
+  "flags": {
+    "1": {
+      "label": "PASS",
+      "note": "Clause type correct, statement outlines Member's financial liability",
+      "labelledAt": "2026-12-17T20:36:19.778Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "2": {
+      "label": "PASS",
+      "note": "Clause type correct, outlines renewal no matter the state of the membership. ",
+      "labelledAt": "2026-12-17T20:38:36.840Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "3": {
+      "label": "PASS",
+      "note": "Clause type correct, non-solicitation clause",
+      "labelledAt": "2026-12-17T20:39:19.202Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "4": {
+      "label": "FAIL",
+      "note": "The license being referred to is that for the SaaS to manage the data and IP while the contract is active with them and specifies the termination of that temporary SaaS data management license ends when the Customer severs their relationship with the SaaS provider",
+      "labelledAt": "2026-12-17T20:41:01.668Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "5": {
+      "label": "PASS",
+      "note": "Clause type correct, identifies discretionary nature of the bonus",
+      "labelledAt": "2026-12-17T20:42:52.722Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "6": {
+      "label": "PASS",
+      "note": "Statement refers to IP created by the employee DURING their employment, limiting ownership of IP to the Employer if created while employed even if outside of work.",
+      "labelledAt": "2026-12-17T20:44:43.538Z",
+      "history": [
+        {
+          "label": "FAIL",
+          "note": "Statement refers to IP created by the employee DURING their term of employment s ",
+          "labelledAt": "2026-12-17T20:43:57.544Z",
+          "changedAt": "2026-12-17T20:44:43.538Z"
+        }
+      ],
+      "severity": null,
+      "severityHistory": []
+    },
+    "7": {
+      "label": "PASS",
+      "note": "Clause correct, Restricted List refers to non-compete restrictions.",
+      "labelledAt": "2026-12-17T20:47:00.653Z",
+      "history": [
+        {
+          "label": "FAIL",
+          "note": "",
+          "labelledAt": "2026-12-17T20:46:36.394Z",
+          "changedAt": "2026-12-17T20:47:00.653Z"
+        }
+      ],
+      "severity": null,
+      "severityHistory": []
+    }
+  }
+}
