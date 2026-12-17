@@ -64,7 +64,7 @@ export default function Landing() {
             <h2 id="rules">Protect yourself before you sign</h2>
             <p>
               These eleven redline reviews help clarify details like who owns your work, when you
-              get paid, how the contract can end, or fees you could face.
+              get paid, how the contract can end, or additional fees.
             </p>
           </div>
           <div className="red-lines-sheet">
