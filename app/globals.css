@@ -2658,13 +2658,35 @@ main,
 
 .hero .support p {
   opacity: 0;
-  animation: rise 1.2s var(--ease-soft) 1.8s forwards;
+  animation: rise 1.4s var(--ease-soft) 2s forwards;
 }
 
-.hero .action,
+/* The button settles in on its own: it grows slightly into place as its lettering draws in. */
+.hero .action {
+  opacity: 0;
+  transform: scale(0.94);
+  letter-spacing: 0.3em;
+  animation: settle 1.6s var(--ease-soft) 6.2s forwards;
+}
+
+/* The note under it fades in last, after the button has landed. */
 .hero .action-note {
   opacity: 0;
-  animation: rise 1.2s var(--ease-soft) 4.6s forwards;
+  animation: fade-in 1.6s ease 7.6s forwards;
+}
+
+@keyframes settle {
+  to {
+    opacity: 1;
+    transform: none;
+    letter-spacing: 0.14em;
+  }
+}
+
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
 }
 
 .hero .action-note {
@@ -2765,6 +2787,10 @@ h3 {
     animation: none;
     opacity: 1;
     transform: none;
+  }
+
+  .hero .action {
+    letter-spacing: 0.14em;
   }
 
   .hero-strike {
@@ -3084,12 +3110,12 @@ h1.account-title,
   padding-left: 2rem;
   opacity: 0;
   transform: translateY(10px);
-  animation: rise 1.2s var(--ease-soft) forwards;
+  animation: rise 1.5s var(--ease-soft) forwards;
 }
 
-.support-list li:nth-child(1) { animation-delay: 2.6s; }
-.support-list li:nth-child(2) { animation-delay: 3.3s; }
-.support-list li:nth-child(3) { animation-delay: 4s; }
+.support-list li:nth-child(1) { animation-delay: 3s; }
+.support-list li:nth-child(2) { animation-delay: 4s; }
+.support-list li:nth-child(3) { animation-delay: 5s; }
 
 .support-list li::before {
   content: "";
@@ -3101,7 +3127,7 @@ h1.account-title,
   background: var(--red);
   transform: scaleX(0);
   transform-origin: left;
-  animation: draw 0.9s var(--ease-soft) forwards;
+  animation: draw 1.2s var(--ease-soft) forwards;
   animation-delay: inherit;
 }
 
