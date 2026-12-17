@@ -443,11 +443,29 @@ clauses. That needs a document with one.
 **The judge's rubric changed with it.** `eval/judge/rubric.md` now quotes red line 5's new wording
 (rubric sha256 `f663ac67...`, was `70074f4c...`). Nothing else in the rubric changed.
 
-**The flags the gold set cannot score are not labelled yet.** The 6 distinct ones across the two
-runs are in `eval/labels/at-will-fix/` (open with `npm run label -- at-will-fix`). One of them, the
-gym's frozen membership continuing to renew, is in no earlier label set.
+**The flags the gold set cannot score.** The 6 distinct ones across the two runs are in
+`eval/labels/at-will-fix/`. I labelled them on 2026-12-17 and passed 4 of 6:
 
-TODO: my labels for `eval/labels/at-will-fix/`, and the judge on the same set.
+- PASS: the gym's "A membership that has been suspended, frozen or placed on medical hold
+  continues to renew on its original schedule.", as auto-renewal. The only one of the six not in an
+  earlier label set.
+- PASS: the gym's "Your continued use of any facility after an amended version is posted is your
+  acceptance of it.", as unilateral changes.
+- PASS: the gym's ban on soliciting members for instruction outside Meridian, as a non-solicit.
+- PASS: the offer letter's discretionary bonus, as payment at the other party's discretion.
+- FAIL: the gym's "Meridian will select counsel, and you will not settle a claim covered by this
+  Section without Meridian's written consent.", as uncapped indemnity. Same label as in
+  `reworded-run/`.
+- FAIL: the internship's "The Firm may end the Programme early for any reason on one week written
+  notice.", as termination without notice. I passed this sentence in `after-fixes/` on
+  2026-12-15, under the freelancer wording. Under the current wording it gives a week's notice
+  and says nothing about leaving work unpaid, and a week is not under seven days, so it is not a match. I first
+  passed it here too and changed my mind (`changesOfMind` is 1).
+
+By run: 2 of 2 unscored flags passed in `18-36-41Z`, 3 of 5 in `18-38-23Z`. The 40 flags in each
+run that matched a planted clause were not labelled by hand.
+
+TODO: the judge on `eval/labels/at-will-fix/`.
 
 ## The limits
 
@@ -461,8 +479,8 @@ TODO: my labels for `eval/labels/at-will-fix/`, and the judge on the same set.
   rewording and one after (43 of 43 and 41 of 43 passed), plus 10 chosen flags from before the fixes and the
   8 after the fixes that the gold set cannot score. Two runs is few when the model's answers change
   between runs, and 39 of each 43 flags were on sentences the gold set had already placed.
-  The two runs after the at-will fix (`18-36-41Z`, `18-38-23Z`) are scored by the gold set only;
-  their 6 unscored flags are not labelled yet.
+  In the two runs after the at-will fix (`18-36-41Z`, `18-38-23Z`) I labelled only the 6 flags
+  the gold set cannot score, and passed 4.
 - **The judge has seen only five bad flags.** Before the rewording it agreed with me on 3 of 3, but in all three the
   quoted sentence is not the kind of clause its flag names, which says little about whether it
   catches other kinds of bad flag. In the reworded run it failed two flags I had passed, and I
@@ -486,6 +504,10 @@ comprehension) have no results in this repository. Counter-offers have one run's
    2026-12-17 and the at-will sentence was flagged in neither run after it. The gold set plants
    no termination clause, so nothing yet shows that red line 5 still finds a real one. A
    document with one, planted, would. The number to watch is red line 5 recall on it.
+   The same runs show the opposite mistake: the internship's one-sided right to end "on one week
+   written notice" was flagged in `18-38-23Z` (as Minor) and in `21-44-52Z`. A week is not under
+   seven days, and the sentence says nothing about leaving work unpaid, so I failed it. The number to watch is flags under red
+   line 5 on a clause that gives seven days' notice or more and pays for work done.
 2. **A sentence that supports a term flagged as the term.** The counsel and settlement sentence
    follows the indemnity it belongs to, in a term over several sentences, the case the second fix
    (`fe3d901`) addressed. One option is to add to that rule that each sentence has to impose part
