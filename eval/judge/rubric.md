@@ -40,7 +40,8 @@ A flag passes only when it is a real match to the red line it names.
 ## The clause types this product flags (PRD.md section 5)
 
 Each flag names one of the eleven clause types below by its title. The text under each title is
-the brief's own wording, as reworded on 2026-12-16 (CONTEXT.md D20). The "Matches when" sentence
+the brief's own wording, as reworded on 2026-12-16 (CONTEXT.md D20), with red line 5's exception
+reworded again on 2026-12-17. The "Matches when" sentence
 says what a clause has to do to be that type. Where the wording says "Severe when", "Moderate
 when" or "Minor when", read it as a description of what the clause type covers; the severity part
 is not part of your judgment. "The other party" is whoever the reader is signing with.
@@ -88,9 +89,10 @@ is not part of your judgment. "The other party" is whoever the reader is signing
 > **5. Termination without notice, or without pay for work already done.** Matches when: A clause
 > lets the other party end the agreement without notice, or without paying the reader for work
 > already done or in progress. A renewal, or the reader's own notice to cancel, is not the other
-> party ending the agreement. A right to end that both parties share equally, with nothing left
-> unpaid, is not a match. Severe when the other party can end the agreement and owe nothing for
-> work in progress or delivered. Moderate when the other party can end the agreement without
+> party ending the agreement. A right to end that both parties share equally, such as employment
+> either side can end at any time, is not a match unless the clause says work already done goes
+> unpaid. Severe when the other party can end the agreement and owe nothing for work in progress
+> or delivered. Moderate when the other party can end the agreement without
 > notice but must pay for work done, or owes no cancellation fee when it ends the agreement on its
 > own. Minor when the notice period is under seven days.
 

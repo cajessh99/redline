@@ -84,6 +84,15 @@ A folder under `eval/labels/` with its own `flags.json` is a separate label set,
   703bd97`, which checks each quote against the stored text at its offset again and sorts by
   document, then position. Same PASS or FAIL rule as `whole-run/`, without the severity question.
   Open it with `npm run label -- reworded-run`.
+- `at-will-fix/`: the 6 shown flags that matched no planted clause in the two all-eleven runs
+  after red line 5's exception was reworded (commit `1277d32`): `2026-12-17T18-36-41Z-all-red-lines`
+  and `2026-12-17T18-38-23Z-all-red-lines`. The gold set cannot score these. Made by running
+  `make-set.ts` on each run, keeping the flags whose run record has `matchedPlanted: false`, and
+  de-duplicating by document, red line and quoted sentence. Each flag's `seenIn` lists the runs
+  it appeared in and its severity in each, as in `after-fixes/`. Five of the six sentences were
+  labelled in earlier sets under older red line wording; this set is labelled on its own. Same
+  PASS or FAIL rule as `whole-run/`, without the severity question. Open it with
+  `npm run label -- at-will-fix`.
 
 ## Opening the page again
 

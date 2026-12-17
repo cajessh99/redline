@@ -531,10 +531,12 @@ the server.
   questions with it (database cascades, `lib/documents/library.ts`). A signed-out check stores
   nothing.
 
+**The OpenRouter account's settings, confirmed by the owner on 2026-12-17.** Input and output
+logging is off. Zero data retention is on for all other models, set to "ZDR only", and a check run
+with it on still worked.
+
 **Not yet true, so not claimed.**
 - Redline has no "delete my account" action. A reader can delete documents one at a time.
-- The OpenRouter account's logging setting is the owner's to confirm. Turn it off and turn on
-  the zero-data-retention routing option, then record the date here.
 - No sub-processor list, retention period for backups, or data-processing agreement is written.
 
 **What the reader is told.** The check page asks every reader without an account to tick a box

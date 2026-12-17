@@ -404,6 +404,69 @@ comparison.
 43 (95.3%), which meets the target by less than one flag. On this gold set, that is 86 flags on
 nine synthetic documents, and the limits below apply to every one of them.
 
+## Rewording red line 5's exception (2026-12-17)
+
+The offer letter's at-will sentence, "Either you or Ardent may end it at any time, with or without
+cause and with or without notice.", was flagged as termination without notice in 16 of the 17 runs
+in `eval-runs/` before this change. The only run that missed it was `21-44-52Z`. The exception I
+added on 2026-12-16 said a right to end that both parties share equally, "with nothing left
+unpaid", is not a match. The at-will sentence says nothing about pay either way, and the model
+kept flagging it.
+
+Commit `1277d32` rewords the exception in `PRD.md` section 5 and `lib/red-lines/defaults.ts`
+together. It now reads: "A right to end that both parties share equally, such as employment either
+side can end at any time, is not a match unless the clause says work already done goes unpaid."
+The tiers did not change.
+
+Two all-eleven runs before the change and two after:
+
+| | `21-44-52Z` | `21-46-39Z` | `18-36-41Z` | `18-38-23Z` |
+|---|---|---|---|---|
+| Red line 5 wording | old | old | new | new |
+| At-will sentence flagged | no | yes | no | no |
+| Recall | 39/40 | 39/40 | 40/40 | 40/40 |
+| Auto-renewal recall | 5/6 | 5/6 | 6/6 | 6/6 |
+| Flags on the 3 clean documents | 0 | 0 | 0 | 0 |
+| Groundedness (returned quotes) | 44/45 | 43/43 | 43/43 | 45/45 |
+| Shown flags | 43 | 43 | 42 | 45 |
+| Flags the gold set cannot score | 4 | 4 | 2 | 5 |
+
+Auto-renewal went from 5 of 6 to 6 of 6 in both runs after. This change did not aim at
+auto-renewal, so I do not read that as caused by it.
+
+The internship agreement's "The Firm may end the Programme early for any reason on one week
+written notice." was flagged under red line 5 in `18-38-23Z`, as it was in `21-44-52Z`. That right
+is the Firm's alone, so the new exception does not cover it. The gold set plants no termination
+clause, so these runs cannot show whether red line 5 still finds real one-sided termination
+clauses. That needs a document with one.
+
+**The judge's rubric changed with it.** `eval/judge/rubric.md` now quotes red line 5's new wording
+(rubric sha256 `f663ac67...`, was `70074f4c...`). Nothing else in the rubric changed.
+
+**The flags the gold set cannot score.** The 6 distinct ones across the two runs are in
+`eval/labels/at-will-fix/`. I labelled them on 2026-12-17 and passed 4 of 6:
+
+- PASS: the gym's "A membership that has been suspended, frozen or placed on medical hold
+  continues to renew on its original schedule.", as auto-renewal. The only one of the six not in an
+  earlier label set.
+- PASS: the gym's "Your continued use of any facility after an amended version is posted is your
+  acceptance of it.", as unilateral changes.
+- PASS: the gym's ban on soliciting members for instruction outside Meridian, as a non-solicit.
+- PASS: the offer letter's discretionary bonus, as payment at the other party's discretion.
+- FAIL: the gym's "Meridian will select counsel, and you will not settle a claim covered by this
+  Section without Meridian's written consent.", as uncapped indemnity. Same label as in
+  `reworded-run/`.
+- FAIL: the internship's "The Firm may end the Programme early for any reason on one week written
+  notice.", as termination without notice. I passed this sentence in `after-fixes/` on
+  2026-12-15, under the freelancer wording. Under the current wording it gives a week's notice
+  and says nothing about leaving work unpaid, and a week is not under seven days, so it is not a match. I first
+  passed it here too and changed my mind (`changesOfMind` is 1).
+
+By run: 2 of 2 unscored flags passed in `18-36-41Z`, 3 of 5 in `18-38-23Z`. The 40 flags in each
+run that matched a planted clause were not labelled by hand.
+
+TODO: the judge on `eval/labels/at-will-fix/`.
+
 ## The limits
 
 - **A model wrote the gold set**, so every number above is an upper bound for this product on these
@@ -416,6 +479,8 @@ nine synthetic documents, and the limits below apply to every one of them.
   rewording and one after (43 of 43 and 41 of 43 passed), plus 10 chosen flags from before the fixes and the
   8 after the fixes that the gold set cannot score. Two runs is few when the model's answers change
   between runs, and 39 of each 43 flags were on sentences the gold set had already placed.
+  In the two runs after the at-will fix (`18-36-41Z`, `18-38-23Z`) I labelled only the 6 flags
+  the gold set cannot score, and passed 4.
 - **The judge has seen only five bad flags.** Before the rewording it agreed with me on 3 of 3, but in all three the
   quoted sentence is not the kind of clause its flag names, which says little about whether it
   catches other kinds of bad flag. In the reworded run it failed two flags I had passed, and I
@@ -435,19 +500,24 @@ comprehension) have no results in this repository. Counter-offers have one run's
 
 ## What I would fix next
 
-1. **The at-will sentence flagged as termination.** Red line 5's "Matches when" already excludes a
-   right to end that both parties share with nothing left unpaid, and the model flagged one anyway.
-   The number to watch is flags under red line 5 on a shared right to end, 1 in `21-46-39Z`. The
-   gold set plants no termination clause, so it cannot show whether a fix also stops real
-   one-sided termination clauses being found; that needs a document with one.
+1. **A one-sided termination clause in the gold set.** Red line 5's exception was reworded on
+   2026-12-17 and the at-will sentence was flagged in neither run after it. The gold set plants
+   no termination clause, so nothing yet shows that red line 5 still finds a real one. A
+   document with one, planted, would. The number to watch is red line 5 recall on it.
+   The same runs show the opposite mistake: the internship's one-sided right to end "on one week
+   written notice" was flagged in `18-38-23Z` (as Minor) and in `21-44-52Z`. A week is not under
+   seven days, and the sentence says nothing about leaving work unpaid, so I failed it. The number to watch is flags under red
+   line 5 on a clause that gives seven days' notice or more and pays for work done.
 2. **A sentence that supports a term flagged as the term.** The counsel and settlement sentence
    follows the indemnity it belongs to, in a term over several sentences, the case the second fix
    (`fe3d901`) addressed. One option is to add to that rule that each sentence has to impose part
    of the term on its own. The number to watch is my FAIL count in a whole run, 2 of 43 now, without
-   the offer letter's non-solicit going missing again.
+   the offer letter's non-solicit going missing again. It was flagged again in `18-38-23Z` and not in
+   `18-36-41Z`.
 3. **Auto-renewal, missed once in each passing run.** A different clause each time (the phone
    plan's P-03 in `21-44-52Z`, the software subscription's P-03 in `21-46-39Z`). The number to
-   watch is auto-renewal recall, 5 of 6 in each passing run.
+   watch is auto-renewal recall: 5 of 6 in each run before the at-will fix, 6 of 6 in each of the
+   two after it.
 4. **Counter-offers that add a fact.** One of 41 (#12 in `eval/labels/counter-offers/`) invents an
    account settings page. The number to watch is T7 failures, 1 of 41 by the strict rule.
 

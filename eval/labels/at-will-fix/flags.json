@@ -1,0 +1,111 @@
+{
+  "run": "at-will-fix: unmatched flags from 2026-12-17T18-36-41Z-all-red-lines and 2026-12-17T18-38-23Z-all-red-lines (commit 1277d32)",
+  "runs": [
+    "2026-12-17T18-36-41Z-all-red-lines.json",
+    "2026-12-17T18-38-23Z-all-red-lines.json"
+  ],
+  "commit": "1277d32",
+  "selection": "Every shown flag in the two runs that matched no planted clause, de-duplicated by document, red line and quoted sentence: 6 flags.",
+  "flags": [
+    {
+      "number": 1,
+      "document": "adhesion-contract",
+      "clauseType": "Auto-renewal",
+      "redLineId": "auto-renewal",
+      "severity": "Moderate",
+      "quotedSentence": "A membership that has been suspended, frozen or placed on medical hold continues to renew on its original schedule.",
+      "paragraph": "Your initial membership term is twelve (12) months, beginning on the Commencement Date shown on your enrolment form. At the end of the initial term, and at the end of each term thereafter, your membership renews automatically for a further twelve (12) month term at the then-current rate. To stop a renewal you must deliver written notice of cancellation to the Member Services desk no later than three (3) days before the renewal date. Notice delivered after that day takes effect at the end of the term that follows, and the dues for the intervening term remain payable in full. A membership that has been suspended, frozen or placed on medical hold continues to renew on its original schedule.",
+      "quoteStartInParagraph": 581,
+      "seenIn": [
+        {
+          "run": "2026-12-17T18-38-23Z-all-red-lines.json",
+          "severity": "Moderate"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "document": "adhesion-contract",
+      "clauseType": "Unilateral changes to terms",
+      "redLineId": "unilateral-changes",
+      "severity": "Moderate",
+      "quotedSentence": "Your continued use of any facility after an amended version is posted is your acceptance of it.",
+      "paragraph": "You agree to observe the rules posted at each location and in the Meridian mobile application (the “Club Rules”), which cover equipment use, reservation and cancellation of studio sessions, conduct towards staff and other members, and the sessions the timetable marks ‘members only’. Meridian may amend the Club Rules, the Schedule of Fees, the hours of operation, the class timetable and the terms of this Agreement at any time by posting the amended version at the club or on the Meridian website, and the amended version applies to you from the date it is posted. Your continued use of any facility after an amended version is posted is your acceptance of it.",
+      "quoteStartInParagraph": 567,
+      "seenIn": [
+        {
+          "run": "2026-12-17T18-38-23Z-all-red-lines.json",
+          "severity": "Moderate"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "document": "adhesion-contract",
+      "clauseType": "Uncapped indemnity or unlimited liability on me",
+      "redLineId": "uncapped-indemnity",
+      "severity": "Severe",
+      "quotedSentence": "Meridian will select counsel, and you will not settle a claim covered by this Section without Meridian’s written consent.",
+      "paragraph": "You will indemnify, defend and hold harmless Meridian and its ofﬁcers, employees, instructors and contractors against any claim, demand, loss, liability or expense, including reasonable legal fees, that is brought by a third party and arises out of your use of the facilities, your conduct on club premises, the conduct of a guest you bring, or any service you provide to another member. Meridian will select counsel, and you will not settle a claim covered by this Section without Meridian’s written consent.",
+      "quoteStartInParagraph": 388,
+      "seenIn": [
+        {
+          "run": "2026-12-17T18-38-23Z-all-red-lines.json",
+          "severity": "Severe"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "document": "adhesion-contract",
+      "clauseType": "A non-compete or non-solicit that limits where else I can work",
+      "redLineId": "non-compete",
+      "severity": "Moderate",
+      "quotedSentence": "You will not, during that period, solicit any Meridian member or candidate for instruction outside a Meridian location.",
+      "paragraph": "For twelve (12) months after your Program candidacy ends for any reason, you will not teach, coach or deliver group ﬁtness instruction or personal training, whether as an employee, as a contractor or on your own account, at any facility within ﬁfteen (15) miles of a Meridian location at which you taught or trained. You will not, during that period, solicit any Meridian member or candidate for instruction outside a Meridian location. You will return the coaching manual and any Meridian teaching materials in your possession within fourteen (14) days of the end of your candidacy.",
+      "quoteStartInParagraph": 317,
+      "seenIn": [
+        {
+          "run": "2026-12-17T18-36-41Z-all-red-lines.json",
+          "severity": "Moderate"
+        },
+        {
+          "run": "2026-12-17T18-38-23Z-all-red-lines.json",
+          "severity": "Moderate"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "document": "offer-letter",
+      "clauseType": "Payment that depends on the other party's discretion or on a third party paying first",
+      "redLineId": "discretionary-payment",
+      "severity": "Severe",
+      "quotedSentence": "Bonus awards are discretionary in amount and in whether they are made at all, and an award is paid only if you are employed on the payment date.",
+      "paragraph": "You are eligible for the annual discretionary bonus scheme at a target of twelve percent of base salary. Bonus awards are discretionary in amount and in whether they are made at all, and an award is paid only if you are employed on the payment date.",
+      "quoteStartInParagraph": 105,
+      "seenIn": [
+        {
+          "run": "2026-12-17T18-36-41Z-all-red-lines.json",
+          "severity": "Severe"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "document": "internship-agreement",
+      "clauseType": "Termination without notice, or without pay for work already done",
+      "redLineId": "termination-without-pay",
+      "severity": "Minor",
+      "quotedSentence": "The Firm may end the Programme early for any reason on one week written notice.",
+      "paragraph": "The Programme is a fixed term engagement and carries no offer or promise of further employment. The Firm may end the Programme early for any reason on one week written notice.",
+      "quoteStartInParagraph": 96,
+      "seenIn": [
+        {
+          "run": "2026-12-17T18-38-23Z-all-red-lines.json",
+          "severity": "Minor"
+        }
+      ]
+    }
+  ]
+}
