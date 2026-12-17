@@ -91,7 +91,8 @@ is not part of your judgment. "The other party" is whoever the reader is signing
 > already done or in progress. A renewal, or the reader's own notice to cancel, is not the other
 > party ending the agreement. A right to end that both parties share equally, such as employment
 > either side can end at any time, is not a match unless the clause says work already done goes
-> unpaid. Severe when the other party can end the agreement and owe nothing for work in progress
+> unpaid. A right to end on seven days' notice or more is not a match either, unless the clause
+> says work already done goes unpaid. Severe when the other party can end the agreement and owe nothing for work in progress
 > or delivered. Moderate when the other party can end the agreement without
 > notice but must pay for work done, or owes no cancellation fee when it ends the agreement on its
 > own. Minor when the notice period is under seven days.
