@@ -95,11 +95,12 @@ export default function Landing() {
         <section className="band band-split" aria-labelledby="rules">
           <div className="band-text">
             <ColumnIcon className="band-icon" />
-            <h2 id="rules">You decide what gets flagged</h2>
+            <h2 id="rules">Checked for you from the start</h2>
             <p>
-              redline flags only clauses that match a redline on your list. All eleven are on when
-              you start. Switch off any that don&apos;t fit your contract, edit the wording, or add
-              your own.
+              You don&apos;t need to know which clauses to look for. All eleven redlines below are on
+              when you start, covering things like who owns your work, when you get paid, and how
+              the contract can end. If you know what matters to you, switch some off, edit the
+              wording, or add your own.
             </p>
           </div>
           <div className="red-lines-sheet">

@@ -51,7 +51,7 @@ describe("landing page", () => {
 
   it("lists all eleven red lines as switched on when you start", () => {
     for (const redLine of PRODUCT_RED_LINES) expect(text).toContain(redLine.title);
-    expect(text).toContain("All eleven are on when you start");
+    expect(text).toContain("All eleven redlines below are on when you start");
     expect(text).not.toMatch(/Five are on/);
   });
 
