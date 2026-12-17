@@ -21,6 +21,17 @@ export const FULL_TEXT_COPY = {
   },
 } as const satisfies { back: Record<SourceKind, string> } & Record<string, unknown>;
 
+/**
+ * The full-text panel's own lines when the text doesn't read like a contract
+ * (lib/intake/contract-signals.ts), so the panel doesn't call an interview guide "the full contract".
+ */
+export const FULL_DOCUMENT_COPY = {
+  heading: "The full document",
+  open: "Read the full document",
+  close: "Hide the full document",
+  regionLabel: "Full document text",
+} as const;
+
 /** A quoted sentence shown on the result page, and the link that leads from it into the full text. */
 export type CitedSource = {
   kind: SourceKind;
