@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { analyse, type AnalysisResult, type Flag } from "../../lib/analysis/analyse.ts";
 import { verifySourceSentence } from "../../lib/analysis/verify.ts";
-import { DEFAULT_RED_LINE_IDS, TIERS, defaultEnabledRedLines } from "../../lib/red-lines/defaults.ts";
+import { DEFAULT_RED_LINE_IDS, TIERS, firstFiveRedLines } from "../../lib/red-lines/defaults.ts";
 import {
   FakeModel,
   analysisPayload,
@@ -16,7 +16,7 @@ import {
 const { text, sidecar } = loadContract("one-sided-services-agreement");
 const benign = loadContract("benign-services-agreement");
 const party = sidecar.readerParty;
-const redLines = defaultEnabledRedLines();
+const redLines = firstFiveRedLines();
 
 function planted(redLineId: string, tier: string): SidecarFlag {
   const flag = sidecar.flags.find((f) => f.redLineId === redLineId && f.tier === tier);
@@ -96,7 +96,7 @@ describe("analyse: verified flags from the fixture contract", () => {
     expect(flags).toEqual([
       {
         redLineId: "ip-assignment",
-        redLineTitle: "Assignment of IP I created before or outside this engagement",
+        redLineTitle: "Assignment of IP I created before or outside this agreement",
         tier: "Severe",
         statement: ipSevere.statement,
         sourceSentence: ipSevere.sentence,
@@ -270,6 +270,41 @@ describe("analyse: banned words in a statement are treated like a misquote", () 
     const flags = flagsOf(await run(model));
     expect(model.calls).toHaveLength(1);
     expect(flags[0].counterOffer).toBe(drafted.counterOffer);
+  });
+});
+
+describe("analyse: the quote is the clause, not the reader's way out of it", () => {
+  // Eval run 2026-12-15T16-06-14Z-all-red-lines: on the gym contract the model flagged the
+  // arbitration red line with the opt-out sentence ("You may opt out of this Section 12...")
+  // instead of the arbitration sentence before it. Both runs of the analysis prompt must say
+  // which sentence to quote when a clause comes with a way out.
+  it("tells the model to quote the sentence that imposes the term, never one that offers a way out", async () => {
+    const model = fakeModel(
+      analysisPayload(DEFAULT_RED_LINE_IDS, [candidateFromSidecar(ipSevere, { sourceSentence: misquotedIp })]),
+      regenerationPayload(),
+    );
+    await run(model);
+    expect(model.calls).toHaveLength(2);
+    for (const call of model.calls) {
+      expect(call.system).toMatch(/quote the sentence that imposes the term/i);
+      expect(call.system).toMatch(/never a sentence that offers the reader's party a way out/i);
+    }
+  });
+
+  // Eval runs 2026-12-15T19-39-06Z and 19-40-28Z (all eleven red lines): after the rule above,
+  // the offer letter's non-solicit ("For the same period you will not solicit...") was missed in
+  // both runs while the non-compete sentence before it was flagged. The prompt must say that one
+  // red line can match several sentences, each its own match.
+  it("tells the model that each sentence imposing part of a term is its own match", async () => {
+    const model = fakeModel(
+      analysisPayload(DEFAULT_RED_LINE_IDS, [candidateFromSidecar(ipSevere, { sourceSentence: misquotedIp })]),
+      regenerationPayload(),
+    );
+    await run(model);
+    expect(model.calls).toHaveLength(2);
+    for (const call of model.calls) {
+      expect(call.system).toMatch(/each sentence that imposes part of it is a separate match/i);
+    }
   });
 });
 

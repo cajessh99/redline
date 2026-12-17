@@ -6,6 +6,7 @@
 // before checking it. The citation check still runs against this text, so a quote proves it is in
 // the text Redline read, not that the page says it. The reader compares against their own pages.
 import { normaliseText } from "./normalise.ts";
+import { ocrAssetPaths } from "./ocr-assets.ts";
 import { OCR_MAX_PAGES, type OcrFailure } from "./ocr-copy.ts";
 import { loadPdfJs } from "./pdf.ts";
 
@@ -29,7 +30,8 @@ export async function ocrPdf(
     const doc = await task.promise;
     if (doc.numPages > OCR_MAX_PAGES) return { ok: false, reason: "too_many_pages" };
     const { createWorker } = await import("tesseract.js");
-    worker = await createWorker("eng");
+    // Every file comes from Redline's own origin, never the CDN (lib/intake/ocr-assets.ts).
+    worker = await createWorker("eng", undefined, ocrAssetPaths(window.location.origin));
     const pages: string[] = [];
     for (let n = 1; n <= doc.numPages; n++) {
       onPage(n, doc.numPages);

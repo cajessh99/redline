@@ -25,12 +25,12 @@ import { parseCheckedRedLines, parseStoredFlags, parseStoredReceipt } from "../.
 import { findBannedWord } from "../../lib/copy/banned-words.ts";
 import { SCOPE_STATEMENT } from "../../lib/copy/scope.ts";
 import { INTAKE_REFUSAL_MESSAGES } from "../../lib/intake/text-file.ts";
-import { defaultEnabledRedLines, PRODUCT_RED_LINES } from "../../lib/red-lines/defaults.ts";
+import { firstFiveRedLines, PRODUCT_RED_LINES } from "../../lib/red-lines/defaults.ts";
 import { analysisPayload, fakeModel, loadContract, sidecarPayload } from "../support/fake-model.ts";
 
 const { text, sidecar } = loadContract("one-sided-services-agreement");
 const benign = loadContract("benign-services-agreement");
-const redLines = defaultEnabledRedLines();
+const redLines = firstFiveRedLines();
 const checked = redLines.map(({ id, title }) => ({ id, title }));
 
 function decode(markup: string): string {

@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
+import { PRIVACY_PATH, SIGN_UP_NOTICE } from "../../lib/copy/privacy.ts";
 import { signUp, type SignUpState } from "./actions.ts";
 
 const initial: SignUpState = { status: "form", error: null, email: "" };
@@ -49,6 +51,24 @@ export function SignUpForm() {
             autoComplete="new-password"
             required
           />
+        </div>
+        <div className="account-acknowledge">
+          <label htmlFor="acknowledge" className="check-acknowledge">
+            <input
+              id="acknowledge"
+              type="checkbox"
+              name="acknowledge"
+              value="yes"
+              required
+              aria-describedby="acknowledge-link"
+            />{" "}
+            {SIGN_UP_NOTICE.label}
+          </label>
+          <p id="acknowledge-link" className="account-acknowledge-link">
+            <Link href={PRIVACY_PATH} className="quiet-link" target="_blank">
+              {SIGN_UP_NOTICE.link}
+            </Link>
+          </p>
         </div>
         <button type="submit" className="action" disabled={pending}>
           {pending ? "Creating your account…" : "Create account"}

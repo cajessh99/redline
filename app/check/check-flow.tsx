@@ -15,6 +15,7 @@ import { ReadingDesk } from "../analysis/reading-desk.tsx";
 import { ChangeParty } from "./change-party.tsx";
 import { chosenParty, NO_PARTY, partyFocusId, PartyPicker, partyProblem, type PartyChoice, type PartyProblem } from "./party-picker.tsx";
 import { postCheck, type CheckResult } from "./post-check.ts";
+import { chosenIds, initialChoice, PICKER_COPY, RedLinePicker, type PickableRedLine } from "./red-line-picker.tsx";
 
 type Stage =
   | {
@@ -42,6 +43,12 @@ type Props = {
   accountsOpen: boolean;
   /** Signed in, the result is stored, so the reader names it first (story 5). Signed out, nothing is stored and no title is asked for. */
   signedIn?: boolean;
+  /**
+   * The red lines this check can use, with the ones that start switched on (CONTEXT.md D18): the
+   * product red lines when signed out, the saved list when signed in. Null when a signed-in
+   * reader's list couldn't be loaded: no picker is shown, and the server uses the saved list.
+   */
+  redLines?: PickableRedLine[] | null;
 };
 
 /** The box a reader without an account ticks before a check runs (QUESTIONS Q3, review conflict 3). */
@@ -68,7 +75,7 @@ function loadFileReader() {
 }
 
 /** Choose or paste, see the text, pick or type your party, check, then the result. */
-export function CheckFlow({ accountsOpen, signedIn = false }: Props) {
+export function CheckFlow({ accountsOpen, signedIn = false, redLines = null }: Props) {
   const [stage, setStage] = useState<Stage>({ kind: "intake", refusal: null, reading: null });
   const [pasted, setPasted] = useState("");
   const [choice, setChoice] = useState<PartyChoice>(NO_PARTY);
@@ -77,6 +84,8 @@ export function CheckFlow({ accountsOpen, signedIn = false }: Props) {
   const [titleError, setTitleError] = useState<string | null>(null);
   const [acknowledged, setAcknowledged] = useState(false);
   const [acknowledgeError, setAcknowledgeError] = useState(false);
+  const [chosen, setChosen] = useState<Set<string>>(() => initialChoice(redLines ?? []));
+  const [noneChosen, setNoneChosen] = useState(false);
   const [ocrChecked, setOcrChecked] = useState(false);
   const [ocrCheckError, setOcrCheckError] = useState(false);
   /** The scanned PDF the reader may choose to read with OCR. Kept in memory only, never sent. */
@@ -84,7 +93,7 @@ export function CheckFlow({ accountsOpen, signedIn = false }: Props) {
   const fileInput = useRef<HTMLInputElement>(null);
   /** Counts file choices, so a slow read that a newer choice replaced is ignored. */
   const readCount = useRef(0);
-  const ids = { file: useId(), paste: useId(), party: useId(), title: useId(), ack: useId(), ocr: useId() };
+  const ids = { file: useId(), paste: useId(), party: useId(), title: useId(), ack: useId(), ocr: useId(), redLines: useId() };
 
   function showPreview(text: string, source: "file" | "paste" | "ocr") {
     const candidates = findPartyCandidates(text);
@@ -178,6 +187,13 @@ export function CheckFlow({ accountsOpen, signedIn = false }: Props) {
       return;
     }
     setPartyError(null);
+    const redLineIds = redLines ? chosenIds(redLines, chosen) : null;
+    if (redLineIds !== null && redLineIds.length === 0) {
+      setNoneChosen(true);
+      document.getElementById(ids.redLines)?.focus();
+      return;
+    }
+    setNoneChosen(false);
     if (stage.source === "ocr" && !ocrChecked) {
       setOcrCheckError(true);
       document.getElementById(ids.ocr)?.focus();
@@ -192,10 +208,10 @@ export function CheckFlow({ accountsOpen, signedIn = false }: Props) {
     const { text, candidates, source } = stage;
     setStage({ ...stage, error: null, running: true });
 
-    const outcome = await postCheck(
-      "/api/analyse",
-      checkedTitle === null ? { text, party } : { text, party, title: checkedTitle },
-    );
+    const body: Record<string, string | string[]> = { text, party };
+    if (checkedTitle !== null) body.title = checkedTitle;
+    if (redLineIds !== null) body.redLineIds = redLineIds;
+    const outcome = await postCheck("/api/analyse", body);
     if (!outcome.ok) {
       setStage({ kind: "preview", text, candidates, source, error: outcome.message, running: false });
       return;
@@ -211,10 +227,12 @@ export function CheckFlow({ accountsOpen, signedIn = false }: Props) {
   async function rerun(party: string): Promise<string | null> {
     if (stage.kind !== "result") return null;
     const { text, candidates, result } = stage;
+    // The same red lines as the check being changed, so only the party differs.
+    const redLineIds = result.checkedRedLines.map((r) => r.id);
     const outcome =
       result.saved.kind === "saved"
-        ? await postCheck(`/api/documents/${result.saved.documentId}/party`, { party })
-        : await postCheck("/api/analyse", { text, party });
+        ? await postCheck(`/api/documents/${result.saved.documentId}/party`, { party, redLineIds })
+        : await postCheck("/api/analyse", { text, party, redLineIds });
     if (!outcome.ok) return outcome.message;
     setStage({ kind: "result", text, candidates, result: outcome.result });
     return null;
@@ -322,6 +340,24 @@ export function CheckFlow({ accountsOpen, signedIn = false }: Props) {
               problem={partyError}
               disabled={stage.running}
             />
+            {redLines ? (
+              <RedLinePicker
+                idBase={ids.redLines}
+                redLines={redLines}
+                chosen={chosen}
+                onChange={(next) => {
+                  setChosen(next);
+                  if (next.size > 0) setNoneChosen(false);
+                }}
+                signedIn={signedIn}
+                problem={noneChosen}
+                disabled={stage.running}
+              />
+            ) : signedIn ? (
+              <p className="field-hint" role="note">
+                {PICKER_COPY.unavailable}
+              </p>
+            ) : null}
             {stage.source === "ocr" ? (
               <div className="field">
                 <p className="field-hint" role="note">

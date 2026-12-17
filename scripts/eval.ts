@@ -1,14 +1,14 @@
 // Runs every document in the gold set (eval/gold-set/corpus/manifest.json) through the same
 // pipeline npm run smoke uses, scores the result, and saves the run to eval-runs/.
 //
-//   npm run eval                    five default red lines, as smoke runs (loads .env.local)
+//   npm run eval                    the first five product red lines only (loads .env.local)
 //   npm run eval -- --all-red-lines all eleven product red lines switched on (also: npm run eval:all)
 //
-// The all-eleven run is a separate measurement, saved with an "-all-red-lines" suffix. It shows how
-// the analysis does on the gold types the defaults leave out. It is not what a reader gets by
-// default: a reader has to switch six red lines on to get it. Nothing else differs between the two.
+// Since the CONTEXT.md D18 gate held (2026-12-16), all eleven is what a reader gets by default, so
+// the all-eleven run, saved with an "-all-red-lines" suffix, is the headline figure. The
+// five-red-line run is kept to compare with runs made before then. Nothing else differs.
 //
-// Same pipeline as smoke: normaliseText() on the document, defaultEnabledRedLines(), analyse() from
+// Same pipeline as smoke: normaliseText() on the document, the chosen red lines, analyse() from
 // lib/analysis/analyse.ts, and an OpenRouterClient built from OPENROUTER_API_KEY and
 // OPENROUTER_MODEL. No app code, prompt or model setting is changed. The one addition is a wrapper
 // around the model client that keeps a copy of each raw response, so groundedness can be measured
@@ -20,11 +20,18 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { analyse } from "../lib/analysis/analyse.ts";
 import type { ModelClient, ModelRequest } from "../lib/analysis/model.ts";
 import { OpenRouterClient } from "../lib/analysis/openrouter-client.ts";
-import { defaultEnabledRedLines, PRODUCT_RED_LINES } from "../lib/red-lines/defaults.ts";
+import { firstFiveRedLines, PRODUCT_RED_LINES } from "../lib/red-lines/defaults.ts";
 import { inScopeGoldTypes, PARTY_BY_DOCUMENT } from "../eval/config.ts";
 import { loadGoldSet } from "../eval/gold-set.ts";
 import { renderReport } from "../eval/report.ts";
-import { formatCount, quotesFromResponse, scoreRun, type DocumentOutcome, type ReturnedQuote } from "../eval/score.ts";
+import {
+  formatCount,
+  quotesFromResponse,
+  scoreRun,
+  shownFlagsFrom,
+  type DocumentOutcome,
+  type ReturnedQuote,
+} from "../eval/score.ts";
 
 const allRedLines = process.argv.includes("--all-red-lines");
 const unknown = process.argv.slice(2).filter((arg) => arg !== "--all-red-lines");
@@ -59,7 +66,7 @@ class RecordingClient implements ModelClient {
 
 const startedAt = new Date();
 const documents = loadGoldSet();
-const redLines = allRedLines ? [...PRODUCT_RED_LINES] : defaultEnabledRedLines();
+const redLines = allRedLines ? [...PRODUCT_RED_LINES] : firstFiveRedLines();
 const redLineIds = redLines.map((r) => r.id);
 const model = new OpenRouterClient({ apiKey, model: modelName });
 const outcomes = new Map<string, DocumentOutcome>();
@@ -84,7 +91,7 @@ for (const doc of documents) {
           ok: true,
           seconds: took,
           returned: recorder.quotes,
-          flags: result.flags.map(({ redLineId, tier, sourceSentence, offset }) => ({ redLineId, tier, sourceSentence, offset })),
+          flags: shownFlagsFrom(result.flags),
         }
       : { ok: false, seconds: took, error: `${result.error.kind}: ${result.error.message}` };
   } catch (error) {

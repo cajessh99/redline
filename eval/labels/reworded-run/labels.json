@@ -1,0 +1,366 @@
+{
+  "run": "2026-12-16T21-46-39Z-all-red-lines.json",
+  "updatedAt": "2026-12-17T18:28:47.886Z",
+  "changesOfMind": 2,
+  "reflection": "Clause type correct and reader loses something",
+  "flags": {
+    "1": {
+      "label": "PASS",
+      "note": "Clause type correct and reader loses something",
+      "labelledAt": "2026-12-17T17:57:13.341Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "2": {
+      "label": "PASS",
+      "note": "Clause type correct and reader loses something",
+      "labelledAt": "2026-12-17T17:57:53.107Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "3": {
+      "label": "PASS",
+      "note": "Clause type correct and reader loses something",
+      "labelledAt": "2026-12-17T17:58:06.622Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "4": {
+      "label": "PASS",
+      "note": "Clause type correct and reader loses something",
+      "labelledAt": "2026-12-17T17:58:16.660Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "5": {
+      "label": "PASS",
+      "note": "Clause type correct and reader does not have to confirm in writing.",
+      "labelledAt": "2026-12-17T17:58:29.758Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "6": {
+      "label": "PASS",
+      "note": "Clause type correct",
+      "labelledAt": "2026-12-17T17:59:46.038Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "7": {
+      "label": "PASS",
+      "note": "Clause type correct and reader loses rights on any claim",
+      "labelledAt": "2026-12-17T18:00:19.236Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "8": {
+      "label": "FAIL",
+      "note": "Changed to FAIL after reading the judge: on its own the sentence only gives Meridian control of counsel and settlement. The indemnity is the sentence before it (#7).",
+      "labelledAt": "2026-12-17T18:28:47.886Z",
+      "history": [
+        {
+          "label": "PASS",
+          "note": "Clause type correct and reader loses independent right to resolve.",
+          "labelledAt": "2026-12-17T18:00:51.384Z",
+          "changedAt": "2026-12-17T18:28:47.886Z"
+        }
+      ],
+      "severity": null,
+      "severityHistory": []
+    },
+    "9": {
+      "label": "PASS",
+      "note": "Clause type correct and reader loses right to confirm acceptance in writing.",
+      "labelledAt": "2026-12-17T18:01:16.346Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "10": {
+      "label": "PASS",
+      "note": "Clause type correct and reader loses right to compete or solicit its own relationships under these terms.",
+      "labelledAt": "2026-12-17T18:01:38.685Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "11": {
+      "label": "PASS",
+      "note": "Clause type correct",
+      "labelledAt": "2026-12-17T18:02:24.551Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "12": {
+      "label": "PASS",
+      "note": "Clause type correct and reader loses rights to participate in collective, class or group actions.",
+      "labelledAt": "2026-12-17T18:02:46.846Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "13": {
+      "label": "PASS",
+      "note": "Clause type correct and reader loses right to written confirmation",
+      "labelledAt": "2026-12-17T18:03:20.859Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "14": {
+      "label": "PASS",
+      "note": "Clause type correct and reader incurs interest and penalties.",
+      "labelledAt": "2026-12-17T18:04:02.381Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "15": {
+      "label": "PASS",
+      "note": "Clause type correct and reader risks undesired auto-renewal if not managed as required.",
+      "labelledAt": "2026-12-17T18:04:31.536Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "16": {
+      "label": "PASS",
+      "note": "Clause type correct and reader loses right to confirm in writing and must track a website to ensure they understand changes in the policy.",
+      "labelledAt": "2026-12-17T18:05:33.915Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "17": {
+      "label": "PASS",
+      "note": "Clause type correct and reader loses something",
+      "labelledAt": "2026-12-17T18:06:19.893Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "18": {
+      "label": "PASS",
+      "note": "Clause type correct and SaaS Vendor holds sweeping indemnity.",
+      "labelledAt": "2026-12-17T18:06:35.308Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "19": {
+      "label": "PASS",
+      "note": "Clause type correct and reader loses right to participate in collective, class or group legal actions.",
+      "labelledAt": "2026-12-17T18:07:31.050Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "20": {
+      "label": "FAIL",
+      "note": "Changed to FAIL after reading the judge: a right to end that both sides share equally, with nothing left unpaid, is red line 5's own exception.",
+      "labelledAt": "2026-12-17T18:28:47.886Z",
+      "history": [
+        {
+          "label": "PASS",
+          "note": "Clause type correct and reader loses rights",
+          "labelledAt": "2026-12-17T18:08:05.971Z",
+          "changedAt": "2026-12-17T18:28:47.886Z"
+        }
+      ],
+      "severity": null,
+      "severityHistory": []
+    },
+    "21": {
+      "label": "PASS",
+      "note": "Clause type correct and reader loses ability to confirm agreement to the changes and acceptance in writing ",
+      "labelledAt": "2026-12-17T18:08:37.503Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "22": {
+      "label": "PASS",
+      "note": "Clause type correct and reader loses something",
+      "labelledAt": "2026-12-17T18:09:20.847Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "23": {
+      "label": "PASS",
+      "note": "Clause type correct and reader loses something",
+      "labelledAt": "2026-12-17T18:09:55.358Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "24": {
+      "label": "PASS",
+      "note": "Clause type correct and Employer retains sweeping indemnity",
+      "labelledAt": "2026-12-17T18:10:04.544Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "25": {
+      "label": "PASS",
+      "note": "Clause type correct and reader loses rights to trial by jury and ability to participate in collective, class, or group legal actions.",
+      "labelledAt": "2026-12-17T18:10:54.296Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "26": {
+      "label": "PASS",
+      "note": "Clause type correct and reader loses something",
+      "labelledAt": "2026-12-17T18:11:38.315Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "27": {
+      "label": "PASS",
+      "note": "Clause type correct and reader loses right to approve change.",
+      "labelledAt": "2026-12-17T18:11:47.629Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "28": {
+      "label": "PASS",
+      "note": "Clause type correct and reader risks financial penalties.",
+      "labelledAt": "2026-12-17T18:12:12.752Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "29": {
+      "label": "PASS",
+      "note": "Clause type correct and reader has capped ability to recover losses.",
+      "labelledAt": "2026-12-17T18:12:46.716Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "30": {
+      "label": "PASS",
+      "note": "Clause type correct and Operator retains sweeping indemnity.",
+      "labelledAt": "2026-12-17T18:13:33.671Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "31": {
+      "label": "PASS",
+      "note": "Clause type correct and reader loses right to agree to change in hours.",
+      "labelledAt": "2026-12-17T18:14:12.697Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "32": {
+      "label": "PASS",
+      "note": "Clause type correct and reader risks additional charges/fees",
+      "labelledAt": "2026-12-17T18:14:43.641Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "33": {
+      "label": "PASS",
+      "note": "Clause type correct and reader additional charges/fees",
+      "labelledAt": "2026-12-17T18:15:33.989Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "34": {
+      "label": "PASS",
+      "note": "Clause type correct and reader must manage the auto-renewal or risk a full year renewal.",
+      "labelledAt": "2026-12-17T18:16:10.217Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "35": {
+      "label": "PASS",
+      "note": "Clause type correct and reader loses to agree to changes",
+      "labelledAt": "2026-12-17T18:17:06.658Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "36": {
+      "label": "PASS",
+      "note": "Clause type correct and Phone Company retains sweeping indemnity for customer losses.",
+      "labelledAt": "2026-12-17T18:17:25.954Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "37": {
+      "label": "PASS",
+      "note": "Clause type correct and Phone Company retains sweeping indemnity, removing customer's right to any financial recovery or compensation for issues.",
+      "labelledAt": "2026-12-17T18:18:12.444Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "38": {
+      "label": "PASS",
+      "note": "Clause type correct and reader loses right to trial by jury or to participate in collective, class, or group legal action.",
+      "labelledAt": "2026-12-17T18:18:59.865Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "39": {
+      "label": "PASS",
+      "note": "Clause type correct and reader risks increased financial burden.",
+      "labelledAt": "2026-12-17T18:19:41.513Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "40": {
+      "label": "PASS",
+      "note": "Clause type correct and Employee loses write to approve prior to the change.",
+      "labelledAt": "2026-12-17T18:20:16.023Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "41": {
+      "label": "PASS",
+      "note": "Clause type correct and reader loses something",
+      "labelledAt": "2026-12-17T18:20:50.970Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "42": {
+      "label": "PASS",
+      "note": "Clause type correct and Intern loses rights to raise claims of harm and pursue a legal resolution.",
+      "labelledAt": "2026-12-17T18:21:00.242Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "43": {
+      "label": "PASS",
+      "note": "Clause type correct and Intern loses right to trial by jury or to participate in a collective, class or group legal action.",
+      "labelledAt": "2026-12-17T18:21:41.363Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    }
+  }
+}

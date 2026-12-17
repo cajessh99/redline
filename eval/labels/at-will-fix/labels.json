@@ -1,0 +1,63 @@
+{
+  "run": "at-will-fix: unmatched flags from 2026-12-17T18-36-41Z-all-red-lines and 2026-12-17T18-38-23Z-all-red-lines (commit 1277d32)",
+  "updatedAt": "2026-12-17T19:59:35.050Z",
+  "changesOfMind": 1,
+  "reflection": "",
+  "flags": {
+    "1": {
+      "label": "PASS",
+      "note": "This statement states that the auto-renewal is valid no matter the state of the membership which makes the member/customer financially responsible for any renewal charges even if their account is not active.",
+      "labelledAt": "2026-12-17T19:50:31.842Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "2": {
+      "label": "PASS",
+      "note": "agreement of terms is passive not actively agreed to by the member",
+      "labelledAt": "2026-12-17T19:52:23.246Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "3": {
+      "label": "FAIL",
+      "note": "Does not address liability within the statement ",
+      "labelledAt": "2026-12-17T19:54:42.136Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "4": {
+      "label": "PASS",
+      "note": "Specifies non -solicit local",
+      "labelledAt": "2026-12-17T19:55:11.512Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "5": {
+      "label": "PASS",
+      "note": "Bonus awards are discretionary as flagged in the clause type",
+      "labelledAt": "2026-12-17T19:55:33.518Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "6": {
+      "label": "FAIL",
+      "note": "prior notice of one-week",
+      "labelledAt": "2026-12-17T19:59:16.860Z",
+      "history": [
+        {
+          "label": "PASS",
+          "note": "",
+          "labelledAt": "2026-12-17T19:56:20.456Z",
+          "changedAt": "2026-12-17T19:59:16.860Z"
+        }
+      ],
+      "severity": null,
+      "severityHistory": []
+    }
+  }
+}

@@ -4,7 +4,8 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import Landing from "../../app/page.js";
 import { metadata } from "../../app/layout.js";
-import { clauses, flags, parties } from "../../app/sample.js";
+import { clauses, flags, parties, receipt } from "../../app/sample.js";
+import { PRODUCT_RED_LINES } from "../../lib/red-lines/defaults.ts";
 import { findBannedWord } from "../../lib/copy/banned-words.ts";
 import { SCOPE_STATEMENT } from "../../lib/copy/scope.ts";
 
@@ -39,19 +40,34 @@ const contractWording = [parties, ...clauses.map((c) => c.text), ...flags.map((f
 const redlineCopy = contractWording.reduce((rest, quote) => rest.split(quote).join(" "), text);
 
 describe("landing page", () => {
-  it("leads to sign-up and sign-in", () => {
+  it("leads to a check with no account, and offers sign-up only for saving (CONTEXT.md D19)", () => {
+    const actions = [...html.matchAll(/<a[^>]*class="action"[^>]*>[^<]*<\/a>/g)].map((m) => m[0]);
+    expect(actions.length).toBeGreaterThan(0);
+    for (const action of actions) expect(action).toMatch(/href="\/check"[^>]*>Check a contract</);
     expect(html).toContain('href="/sign-up"');
-    expect(html).toContain('href="/sign-in"');
-    expect(html).toMatch(/<a[^>]*href="\/sign-up"[^>]*>Check a contract<\/a>/);
     expect(html).toMatch(/<a[^>]*href="\/sign-in"[^>]*>Sign in<\/a>/);
+    expect(text).toContain("No account needed");
   });
 
-  it("names the five accepted document types", () => {
+  it("lists all eleven red lines as switched on when you start", () => {
+    for (const redLine of PRODUCT_RED_LINES) expect(text).toContain(redLine.title);
+    expect(text).toContain("All eleven are on when you start");
+    expect(text).not.toMatch(/Five are on/);
+  });
+
+  it("uses the product's own red-line titles on every sample flag and receipt line", () => {
+    const titles = PRODUCT_RED_LINES.map((r) => r.title);
+    for (const flag of flags) expect(titles).toContain(flag.redLine);
+    for (const line of receipt) expect(titles).toContain(line);
+  });
+
+  it("names the six accepted document types", () => {
     for (const type of [
       "Client contracts",
       "Vendor and supplier contracts",
       "Employment offers and non-competes",
       "Leases",
+      "Memberships and subscriptions",
       "Terms of service",
     ]) {
       expect(text).toContain(type);

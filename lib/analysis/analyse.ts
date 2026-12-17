@@ -244,6 +244,7 @@ function systemPrompt(party: string): string {
     "For each match:",
     "- tier is one of the tiers the red line describes: Severe, Moderate or Minor.",
     "- sourceSentence is one sentence copied verbatim from the document, character for character, with the same punctuation, quotation marks, capitalisation and spacing. Do not paraphrase, shorten, join or tidy it.",
+    "- Quote the sentence that imposes the term on the reader's party, never a sentence that offers the reader's party a way out of it (an opt-out, a cancellation route or a notice window). If the term and its way out are in separate sentences, quote the term. When a term runs over several sentences, each sentence that imposes part of it is a separate match.",
     "- statement is one plain declarative sentence saying what the clause does to the reader's party. No hedging. Never use these words: safe, standard, normal, unusual, clean, no issues, might, may, could possibly.",
     `- counterOffer is replacement wording for that one sentence only, for ${reader} to propose, changing the sentence in ${reader}'s favour. It states no fact about the parties, the law or the market that the sentence does not contain, and never says anything is normal, standard, customary or required by law. Use a number only in place of a number in the sentence (proposing 30 days instead of 75 days is fine).`,
     `For every red line, whether or not it has a match, also give addressingSentence. ${ADDRESSING_RULE}`,

@@ -2,7 +2,7 @@
 // Node built-in modules only. Start with `npm run label`.
 //
 // GET  /              the page
-// GET  /flags.json    the ten flags to label
+// GET  /flags.json    the flags to label
 // GET  /labels.json   the labels saved so far ({} before the first one)
 // PUT  /labels.json   saves the page's labels, replacing the file
 // GET  /prd.json      PRD.md sections 4 and 5, copied word for word from the file
@@ -17,8 +17,20 @@ import { dirname, join } from "node:path";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..", "..");
 const PAGE = join(HERE, "index.html");
-const FLAGS = join(HERE, "flags.json");
-const LABELS = join(HERE, "labels.json");
+// `npm run label` serves the original ten in this folder. `npm run label -- <set>` serves the
+// flags.json and labels.json in eval/labels/<set>/ instead, such as after-fixes.
+const SET = process.argv[2];
+if (SET !== undefined && !/^[a-z0-9-]+$/.test(SET)) {
+  console.error(`A label set is a folder name of lowercase letters, digits and hyphens, not "${SET}".`);
+  process.exit(1);
+}
+const SET_DIR = SET ? join(HERE, SET) : HERE;
+if (!existsSync(join(SET_DIR, "flags.json"))) {
+  console.error(`No flags.json in ${SET_DIR}.`);
+  process.exit(1);
+}
+const FLAGS = join(SET_DIR, "flags.json");
+const LABELS = join(SET_DIR, "labels.json");
 const PRD = join(ROOT, "PRD.md");
 const HOST = "127.0.0.1";
 const FIRST_PORT = 4317;

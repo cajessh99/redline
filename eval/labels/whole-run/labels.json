@@ -1,0 +1,427 @@
+{
+  "run": "2026-12-15T19-51-38Z-all-red-lines.json",
+  "updatedAt": "2026-12-15T22:20:58.622Z",
+  "changesOfMind": 0,
+  "reflection": "I wanted to provide feedback on the full list not just a partial and manually evaluate severity for comparison.",
+  "flags": {
+    "1": {
+      "label": "PASS",
+      "note": "Clause Type is correct, auto renews for full annual term, but reader has a stated mitigation strategy should the wish to cancel.",
+      "labelledAt": "2026-12-15T21:34:14.360Z",
+      "history": [],
+      "severity": "Moderate",
+      "severityHistory": [
+        {
+          "severity": "Moderate",
+          "severityAt": "2026-12-15T21:34:53.927Z",
+          "changedAt": "2026-12-15T21:37:23.731Z"
+        },
+        {
+          "severity": "Minor",
+          "severityAt": "2026-12-15T21:37:23.731Z",
+          "changedAt": "2026-12-15T21:37:29.761Z"
+        }
+      ],
+      "severityAt": "2026-12-15T21:37:29.761Z"
+    },
+    "2": {
+      "label": "PASS",
+      "note": "Clause type accurate, ability to adjust fees annually within the term and 30 days notice limits timeframe for manageability.",
+      "labelledAt": "2026-12-15T21:43:17.836Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T21:44:32.373Z"
+    },
+    "3": {
+      "label": "PASS",
+      "note": "Clause type is accurate",
+      "labelledAt": "2026-12-15T21:46:09.365Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T21:46:13.508Z"
+    },
+    "4": {
+      "label": "PASS",
+      "note": "Clause type accurate",
+      "labelledAt": "2026-12-15T21:56:15.341Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T21:56:16.149Z"
+    },
+    "5": {
+      "label": "PASS",
+      "note": "Accurate, limits reader's recourse severely.",
+      "labelledAt": "2026-12-15T21:57:14.347Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T21:57:20.504Z"
+    },
+    "6": {
+      "label": "PASS",
+      "note": "Accurate and severe",
+      "labelledAt": "2026-12-15T21:58:24.348Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T21:58:26.021Z"
+    },
+    "7": {
+      "label": "PASS",
+      "note": "Clause type accurate ",
+      "labelledAt": "2026-12-15T21:58:55.651Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T21:59:18.461Z"
+    },
+    "8": {
+      "label": "PASS",
+      "note": "Clause type accurate",
+      "labelledAt": "2026-12-15T22:00:14.033Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T22:00:15.473Z"
+    },
+    "9": {
+      "label": "PASS",
+      "note": "Clause type is accurate",
+      "labelledAt": "2026-12-15T22:00:54.094Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [
+        {
+          "severity": "Moderate",
+          "severityAt": "2026-12-15T22:00:56.607Z",
+          "changedAt": "2026-12-15T22:01:01.496Z"
+        }
+      ],
+      "severityAt": "2026-12-15T22:01:01.496Z"
+    },
+    "10": {
+      "label": "PASS",
+      "note": "Clause type accurate",
+      "labelledAt": "2026-12-15T22:01:43.235Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T22:02:01.833Z"
+    },
+    "11": {
+      "label": "PASS",
+      "note": "Clause type accurate",
+      "labelledAt": "2026-12-15T22:02:20.435Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T22:02:39.099Z"
+    },
+    "12": {
+      "label": "PASS",
+      "note": "Clause type accurate",
+      "labelledAt": "2026-12-15T22:03:13.621Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T22:03:15.535Z"
+    },
+    "13": {
+      "label": "PASS",
+      "note": "Clause type accurate",
+      "labelledAt": "2026-12-15T22:03:26.467Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T22:03:28.509Z"
+    },
+    "14": {
+      "label": "PASS",
+      "note": "Clause type accurate",
+      "labelledAt": "2026-12-15T22:03:46.180Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T22:03:48.190Z"
+    },
+    "15": {
+      "label": "PASS",
+      "note": "Clause type accurate",
+      "labelledAt": "2026-12-15T22:04:16.743Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T22:04:25.079Z"
+    },
+    "16": {
+      "label": "PASS",
+      "note": "Clause type accurate",
+      "labelledAt": "2026-12-15T22:04:43.883Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T22:04:46.831Z"
+    },
+    "17": {
+      "label": "PASS",
+      "note": "Clause type accurate",
+      "labelledAt": "2026-12-15T22:05:03.577Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T22:05:05.315Z"
+    },
+    "18": {
+      "label": "PASS",
+      "note": "Clause type accurate",
+      "labelledAt": "2026-12-15T22:05:27.915Z",
+      "history": [],
+      "severity": "Moderate",
+      "severityHistory": [
+        {
+          "severity": "Severe",
+          "severityAt": "2026-12-15T22:05:32.011Z",
+          "changedAt": "2026-12-15T22:05:39.108Z"
+        },
+        {
+          "severity": "Moderate",
+          "severityAt": "2026-12-15T22:05:39.108Z",
+          "changedAt": "2026-12-15T22:06:04.688Z"
+        },
+        {
+          "severity": "Severe",
+          "severityAt": "2026-12-15T22:06:04.688Z",
+          "changedAt": "2026-12-15T22:08:16.857Z"
+        }
+      ],
+      "severityAt": "2026-12-15T22:08:16.857Z"
+    },
+    "19": {
+      "label": "PASS",
+      "note": "Clause is accurate",
+      "labelledAt": "2026-12-15T22:08:36.406Z",
+      "history": [],
+      "severity": "Moderate",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T22:09:22.192Z"
+    },
+    "20": {
+      "label": "PASS",
+      "note": "Clause type is correct",
+      "labelledAt": "2026-12-15T22:10:17.634Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T22:10:18.527Z"
+    },
+    "21": {
+      "label": "PASS",
+      "note": "Clause type is correct",
+      "labelledAt": "2026-12-15T22:10:48.862Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T22:10:49.732Z"
+    },
+    "22": {
+      "label": "PASS",
+      "note": "Clause type is correct",
+      "labelledAt": "2026-12-15T22:11:03.171Z",
+      "history": [],
+      "severity": "Moderate",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T22:11:04.630Z"
+    },
+    "23": {
+      "label": "PASS",
+      "note": "Clause type is correct",
+      "labelledAt": "2026-12-15T22:11:24.905Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T22:11:27.067Z"
+    },
+    "24": {
+      "label": "PASS",
+      "note": "Clause type is correct",
+      "labelledAt": "2026-12-15T22:11:53.404Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [
+        {
+          "severity": "Moderate",
+          "severityAt": "2026-12-15T22:11:54.609Z",
+          "changedAt": "2026-12-15T22:12:23.262Z"
+        }
+      ],
+      "severityAt": "2026-12-15T22:12:23.262Z"
+    },
+    "25": {
+      "label": "PASS",
+      "note": "Clause type is correct",
+      "labelledAt": "2026-12-15T22:12:48.027Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T22:12:52.352Z"
+    },
+    "26": {
+      "label": "PASS",
+      "note": "Clause type is correct",
+      "labelledAt": "2026-12-15T22:13:05.792Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T22:13:06.553Z"
+    },
+    "27": {
+      "label": "PASS",
+      "note": "Clause type is correct",
+      "labelledAt": "2026-12-15T22:13:25.247Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T22:13:26.110Z"
+    },
+    "28": {
+      "label": "PASS",
+      "note": "Clause type is correct",
+      "labelledAt": "2026-12-15T22:13:44.558Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T22:13:45.807Z"
+    },
+    "29": {
+      "label": "PASS",
+      "note": "Clause type is correct",
+      "labelledAt": "2026-12-15T22:14:02.504Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [
+        {
+          "severity": "Severe",
+          "severityAt": "2026-12-15T22:14:03.519Z",
+          "changedAt": "2026-12-15T22:14:26.436Z"
+        },
+        {
+          "severity": "Moderate",
+          "severityAt": "2026-12-15T22:14:26.436Z",
+          "changedAt": "2026-12-15T22:15:06.903Z"
+        }
+      ],
+      "severityAt": "2026-12-15T22:15:06.903Z"
+    },
+    "30": {
+      "label": "PASS",
+      "note": "Clause type is correct",
+      "labelledAt": "2026-12-15T22:15:33.531Z",
+      "history": [],
+      "severity": "Moderate",
+      "severityHistory": [
+        {
+          "severity": "Moderate",
+          "severityAt": "2026-12-15T22:15:36.866Z",
+          "changedAt": "2026-12-15T22:15:44.837Z"
+        },
+        {
+          "severity": "Minor",
+          "severityAt": "2026-12-15T22:15:44.837Z",
+          "changedAt": "2026-12-15T22:15:47.698Z"
+        }
+      ],
+      "severityAt": "2026-12-15T22:15:47.698Z"
+    },
+    "31": {
+      "label": "PASS",
+      "note": "Clause type is correct",
+      "labelledAt": "2026-12-15T22:15:57.670Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T22:15:58.724Z"
+    },
+    "32": {
+      "label": "PASS",
+      "note": "Clause type is correct",
+      "labelledAt": "2026-12-15T22:16:20.766Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T22:16:21.430Z"
+    },
+    "33": {
+      "label": "PASS",
+      "note": "Clause type is correct",
+      "labelledAt": "2026-12-15T22:17:13.956Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T22:17:17.616Z"
+    },
+    "34": {
+      "label": "PASS",
+      "note": "Clause type is correct",
+      "labelledAt": "2026-12-15T22:17:34.439Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T22:17:43.024Z"
+    },
+    "35": {
+      "label": "PASS",
+      "note": "Clause type is correct",
+      "labelledAt": "2026-12-15T22:18:05.996Z",
+      "history": [],
+      "severity": "Moderate",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T22:18:27.712Z"
+    },
+    "36": {
+      "label": "PASS",
+      "note": "Clause type is correct",
+      "labelledAt": "2026-12-15T22:18:44.176Z",
+      "history": [],
+      "severity": "Moderate",
+      "severityHistory": [
+        {
+          "severity": "Minor",
+          "severityAt": "2026-12-15T22:18:45.926Z",
+          "changedAt": "2026-12-15T22:18:52.736Z"
+        }
+      ],
+      "severityAt": "2026-12-15T22:18:52.736Z"
+    },
+    "37": {
+      "label": "PASS",
+      "note": "Clause type is correct",
+      "labelledAt": "2026-12-15T22:19:10.292Z",
+      "history": [],
+      "severity": "Moderate",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T22:19:13.466Z"
+    },
+    "38": {
+      "label": "PASS",
+      "note": "Clause type is correct",
+      "labelledAt": "2026-12-15T22:19:28.657Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T22:19:29.366Z"
+    },
+    "39": {
+      "label": "PASS",
+      "note": "Clause type is correct",
+      "labelledAt": "2026-12-15T22:19:44.077Z",
+      "history": [],
+      "severity": "Severe",
+      "severityHistory": [],
+      "severityAt": "2026-12-15T22:19:44.824Z"
+    }
+  },
+  "severityChanges": 12
+}

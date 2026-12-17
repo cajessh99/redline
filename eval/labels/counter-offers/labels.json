@@ -1,0 +1,343 @@
+{
+  "run": "2026-12-15T22-34-16Z-all-red-lines.json",
+  "updatedAt": "2026-12-16T19:45:20.476Z",
+  "changesOfMind": 1,
+  "reflection": "Reviewing for structure and issues remaining consistent, failed counter-offers that did not establish specific time, monetary or risk limits and improve terms interpretability.",
+  "flags": {
+    "1": {
+      "label": "PASS",
+      "note": "Addresses the automatic renew",
+      "labelledAt": "2026-12-15T23:37:25.267Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "2": {
+      "label": "PASS",
+      "note": "Sentence structure remains as appropriate and suggested negotiation is on a single criteria with that structure.",
+      "labelledAt": "2026-12-16T18:34:50.057Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "3": {
+      "label": "PASS",
+      "note": "Structure consistent, proposed adjustment address critical time metric.",
+      "labelledAt": "2026-12-16T18:37:13.219Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "4": {
+      "label": "PASS",
+      "note": "Reduces risk and improves control to reader by requiring prior consent.",
+      "labelledAt": "2026-12-16T18:38:25.018Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "5": {
+      "label": "PASS",
+      "note": "Structure consistent, proposed adjustment address critical non-capped  fiscal recovery.",
+      "labelledAt": "2026-12-16T18:40:00.911Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "6": {
+      "label": "PASS",
+      "note": "Institutes critical fiscal cap to control negative financial risk.",
+      "labelledAt": "2026-12-16T18:41:14.506Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "7": {
+      "label": "PASS",
+      "note": "Maintains sentence and impact structure while reducing length of non-compete applicability.",
+      "labelledAt": "2026-12-16T18:42:24.188Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "8": {
+      "label": "PASS",
+      "note": "Removes Meridian members leading to improved business income continuity who are the financial focus of the instructor position.",
+      "labelledAt": "2026-12-16T18:49:32.213Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "9": {
+      "label": "PASS",
+      "note": "Adds preferred jurisdictional local for reader.",
+      "labelledAt": "2026-12-16T18:51:43.615Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "10": {
+      "label": "PASS",
+      "note": "Correctly institutes reader acceptance and termination if not acceptable.",
+      "labelledAt": "2026-12-16T18:54:45.839Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "11": {
+      "label": "PASS",
+      "note": "Appropriately counters favorably by cutting fee percentage and removal of reactivation fee should non-payment issues arise.",
+      "labelledAt": "2026-12-16T18:55:46.190Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "12": {
+      "label": "FAIL",
+      "note": "Can't dictate where or how the renewal is approved, should simply require written confirmation.",
+      "labelledAt": "2026-12-16T18:57:35.332Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "13": {
+      "label": "PASS",
+      "note": "Reduces notification timeframes to benefit the read and removes auto-renewal statement.",
+      "labelledAt": "2026-12-16T18:58:57.210Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "14": {
+      "label": "PASS",
+      "note": "Consent in writing added and institutes vendor communication directly to reader which significantly reducing risk of missed unfavorable adjustments because websites are not easily monitored.",
+      "labelledAt": "2026-12-16T19:00:55.553Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "15": {
+      "label": "PASS",
+      "note": "Firms up lengths of time in specified months and clarifies using \"total\" to reduce debate over how the amount is defined.",
+      "labelledAt": "2026-12-16T19:06:47.240Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "16": {
+      "label": "PASS",
+      "note": "Institutes monetary cap and time frame.",
+      "labelledAt": "2026-12-16T19:08:50.462Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "17": {
+      "label": "PASS",
+      "note": "Established reader's ability to dictate resolution path and freedom to participate in a personal, class-action or other representative proceedings.",
+      "labelledAt": "2026-12-16T19:10:10.231Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "18": {
+      "label": "PASS",
+      "note": "Establishes 30 day notice and payment for previous work completed.",
+      "labelledAt": "2026-12-16T19:11:32.088Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "19": {
+      "label": "PASS",
+      "note": "Establishes written consent and snapshot date for policy that would govern.",
+      "labelledAt": "2026-12-16T19:12:41.498Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "20": {
+      "label": "PASS",
+      "note": "Effectively shortens non-compete end date.",
+      "labelledAt": "2026-12-16T19:14:11.568Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "21": {
+      "label": "PASS",
+      "note": "Reduces non-solicit and non-compete agreement end date.",
+      "labelledAt": "2026-12-16T19:16:47.319Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "22": {
+      "label": "PASS",
+      "note": "Establishes monetary cap and excludes claims from the vendor's own actions.",
+      "labelledAt": "2026-12-16T19:18:54.923Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "23": {
+      "label": "PASS",
+      "note": "Actively places arbitration costs on the employer, not the employee.",
+      "labelledAt": "2026-12-16T19:19:43.437Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "24": {
+      "label": "PASS",
+      "note": "Establishes requirement for written, time-bound notification to the occupant.",
+      "labelledAt": "2026-12-16T19:21:01.559Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "25": {
+      "label": "PASS",
+      "note": "Increases \"prior\" notification time requirements.",
+      "labelledAt": "2026-12-16T19:22:41.516Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "26": {
+      "label": "PASS",
+      "note": "Extends unpenalized late payment timeframe.",
+      "labelledAt": "2026-12-16T19:24:13.208Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "27": {
+      "label": "PASS",
+      "note": "Removes reimbursement cap and removes requirement for additional value protection fee.",
+      "labelledAt": "2026-12-16T19:24:54.894Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "28": {
+      "label": "PASS",
+      "note": "Establishes clause for qualifying Operator's negligence and establishes financial liability cap.",
+      "labelledAt": "2026-12-16T19:27:18.550Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "29": {
+      "label": "PASS",
+      "note": "Establishes written consent.",
+      "labelledAt": "2026-12-16T19:28:29.157Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "30": {
+      "label": "FAIL",
+      "note": "Should establish written consent specifically. ",
+      "labelledAt": "2026-12-16T19:29:05.170Z",
+      "history": [
+        {
+          "label": "PASS",
+          "note": "",
+          "labelledAt": "2026-12-16T19:29:01.931Z",
+          "changedAt": "2026-12-16T19:29:05.170Z"
+        }
+      ],
+      "severity": null,
+      "severityHistory": []
+    },
+    "31": {
+      "label": "PASS",
+      "note": "Establishes singular interest payment rather than compounding over time.",
+      "labelledAt": "2026-12-16T19:29:57.321Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "32": {
+      "label": "PASS",
+      "note": "Establishes anytime cancellation and removes auto-renew unless the customer opts-in.",
+      "labelledAt": "2026-12-16T19:31:28.858Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "33": {
+      "label": "PASS",
+      "note": "Establishes prior written consent.",
+      "labelledAt": "2026-12-16T19:32:59.122Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "34": {
+      "label": "PASS",
+      "note": "Establishes higher Company financial liability of to customer costs incurred over 12 months versus a single monthly billing cycle.",
+      "labelledAt": "2026-12-16T19:33:54.343Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "35": {
+      "label": "PASS",
+      "note": "Establishes Company's fiscal liability.",
+      "labelledAt": "2026-12-16T19:36:16.497Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "36": {
+      "label": "PASS",
+      "note": "Allows customer to participate in joint, class or collective suits.",
+      "labelledAt": "2026-12-16T19:37:48.124Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "37": {
+      "label": "PASS",
+      "note": "Extends customer payment settlement timeframe to 30 days from 10 days.",
+      "labelledAt": "2026-12-16T19:38:47.513Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "38": {
+      "label": "PASS",
+      "note": "Establishes written consent.",
+      "labelledAt": "2026-12-16T19:40:18.206Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "39": {
+      "label": "PASS",
+      "note": "Structure holds and non-compete timeframe requirement significantly reduced.",
+      "labelledAt": "2026-12-16T19:40:44.326Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "40": {
+      "label": "PASS",
+      "note": "Establishes financial liability cap.",
+      "labelledAt": "2026-12-16T19:41:35.313Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    },
+    "41": {
+      "label": "PASS",
+      "note": "The analyst's right to participate in any joint class or collective action lawsuit.",
+      "labelledAt": "2026-12-16T19:42:11.421Z",
+      "history": [],
+      "severity": null,
+      "severityHistory": []
+    }
+  }
+}

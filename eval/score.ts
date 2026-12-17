@@ -9,18 +9,37 @@
 // - Clean documents: flags shown on the documents that should come back clean.
 // - A document whose model call failed is left out of every denominator.
 
+import type { Flag } from "../lib/analysis/analyse.ts";
 import { verifySourceSentence } from "../lib/analysis/verify.ts";
 import { normaliseText } from "../lib/intake/normalise.ts";
 import { goldTypeOf, IN_SCOPE_GOLD_TYPES } from "./config.ts";
 import { CHAR_CLASSES, type CharClass, type GoldClauseType, type GoldDocument } from "./gold-set.ts";
 
-/** A flag the pipeline showed (analyse() result), reduced to what scoring needs. */
+/**
+ * A flag the pipeline showed (analyse() result). Scoring reads only the first four fields. The
+ * statement and counter-offer are kept so a run can be read by hand for PRD T7 and T9. Runs saved
+ * before this was added, which includes every run up to 2026-12-15T19-54-37Z, do not have them.
+ */
 export type ShownFlag = {
   redLineId: string;
   tier: string;
   sourceSentence: string;
   offset: number;
+  statement?: string;
+  counterOffer?: string;
 };
+
+/** The shown flags of one analyse() result, as a run saves them. */
+export function shownFlagsFrom(flags: readonly Flag[]): ShownFlag[] {
+  return flags.map(({ redLineId, tier, sourceSentence, offset, statement, counterOffer }) => ({
+    redLineId,
+    tier,
+    sourceSentence,
+    offset,
+    statement,
+    counterOffer,
+  }));
+}
 
 /** A quote the model returned, before the pipeline's verification. */
 export type ReturnedQuote = {

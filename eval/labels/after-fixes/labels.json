@@ -1,0 +1,56 @@
+{
+  "run": "after-fixes: unmatched flags from 2026-12-15T19-51-38Z-all-red-lines, 2026-12-15T19-53-05Z-all-red-lines and 2026-12-15T19-54-37Z (commit fe3d901)",
+  "updatedAt": "2026-12-15T20:27:51.186Z",
+  "changesOfMind": 0,
+  "reflection": "I labelled the flags that matched no planted clause, because the gold set can't score them. Some are on red lines it has no clause type for, and others are on sentences it didn't plant.",
+  "flags": {
+    "1": {
+      "label": "FAIL",
+      "note": "Clause type is auto-renewal and the reader must manage that proactively based on policy to mitigate",
+      "labelledAt": "2026-12-15T20:05:20.557Z",
+      "history": []
+    },
+    "2": {
+      "label": "PASS",
+      "note": "correctly labelled auto-renewal and details the timing policy regarding auto-renewal",
+      "labelledAt": "2026-12-15T20:06:54.912Z",
+      "history": []
+    },
+    "3": {
+      "label": "FAIL",
+      "note": "auto-renewal clause details not termination without notice or without pay",
+      "labelledAt": "2026-12-15T20:08:36.030Z",
+      "history": []
+    },
+    "4": {
+      "label": "PASS",
+      "note": "Reader holds no right to resolve a claim without indemnified party's written consent.",
+      "labelledAt": "2026-12-15T20:09:24.188Z",
+      "history": []
+    },
+    "5": {
+      "label": "PASS",
+      "note": "Non-solicitation properly identified.",
+      "labelledAt": "2026-12-15T20:18:12.292Z",
+      "history": []
+    },
+    "6": {
+      "label": "PASS",
+      "note": "Bonus are discretionarily control by the drafting party.",
+      "labelledAt": "2026-12-15T20:18:55.189Z",
+      "history": []
+    },
+    "7": {
+      "label": "PASS",
+      "note": "Termination without notice",
+      "labelledAt": "2026-12-15T20:20:09.169Z",
+      "history": []
+    },
+    "8": {
+      "label": "PASS",
+      "note": "Program termination for any reason.",
+      "labelledAt": "2026-12-15T20:20:49.631Z",
+      "history": []
+    }
+  }
+}

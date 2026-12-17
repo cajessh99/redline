@@ -10,7 +10,7 @@ import { ResultView } from "../../app/analysis/result-view.tsx";
 import { rerunWithCurrentRedLines, type RerunOutcome } from "../../lib/analysis/rerun.ts";
 import { runAnalysis, type AnalysisRecord } from "../../lib/analysis/run.ts";
 import { deleteDocument, listLibrary, openStoredResult } from "../../lib/documents/library.ts";
-import { DEFAULT_RED_LINE_IDS } from "../../lib/red-lines/defaults.ts";
+import { PRODUCT_RED_LINES } from "../../lib/red-lines/defaults.ts";
 import { enabledRedLines, redLineStore } from "../../lib/red-lines/store.ts";
 import { FakeModel, fakeModel, favouredSidePayload, loadContract, sidecarPayload } from "../support/fake-model.ts";
 import { createTestDb, type TestDb } from "./harness.ts";
@@ -239,7 +239,7 @@ describe("the library under row-level security", () => {
       const reader = await t.createAuthUser("rerun@example.com");
       const id = await check(reader);
       const before = await analysesOf(id);
-      expect(before[0].red_lines_snapshot.map((r) => r.id)).toEqual([...DEFAULT_RED_LINE_IDS]);
+      expect(before[0].red_lines_snapshot.map((r) => r.id)).toEqual(PRODUCT_RED_LINES.map((r) => r.id));
 
       // The reader switches IP assignment off and arbitration on.
       const store = redLineStore(pgTransport(t, reader));
@@ -320,7 +320,7 @@ describe("the library under row-level security", () => {
       if (!opened) throw new Error("expected the stored result");
       expect(opened.flags).toEqual(stored.rows[0].flags);
       expect(opened.party).toBe("Contractor");
-      expect(opened.checkedRedLines.map((r) => r.id)).toEqual([...DEFAULT_RED_LINE_IDS]);
+      expect(opened.checkedRedLines.map((r) => r.id)).toEqual(PRODUCT_RED_LINES.map((r) => r.id));
 
       const html = renderToStaticMarkup(
         createElement(ResultView, {

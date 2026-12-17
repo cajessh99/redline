@@ -3,7 +3,7 @@
 // for real.
 import { describe, expect, it } from "vitest";
 import { analyse, type AnalysisResult } from "../../lib/analysis/analyse.ts";
-import { DEFAULT_RED_LINE_IDS, PRODUCT_RED_LINES, defaultEnabledRedLines } from "../../lib/red-lines/defaults.ts";
+import { DEFAULT_RED_LINE_IDS, PRODUCT_RED_LINES, firstFiveRedLines } from "../../lib/red-lines/defaults.ts";
 import {
   FakeModel,
   analysisPayload,
@@ -17,7 +17,7 @@ import {
 
 const { text, sidecar } = loadContract("one-sided-services-agreement");
 const benign = loadContract("benign-services-agreement");
-const redLines = defaultEnabledRedLines();
+const redLines = firstFiveRedLines();
 
 type Ok = Extract<AnalysisResult, { ok: true }>;
 
@@ -141,7 +141,7 @@ describe("analyse: the receipt", () => {
     expect(model.calls).toHaveLength(2);
     expect(result.receipt.find((line) => line.redLineId === "non-compete")).toEqual({
       redLineId: "non-compete",
-      redLineTitle: "A non-compete or non-solicit that bars me from other clients",
+      redLineTitle: "A non-compete or non-solicit that limits where else I can work",
       kind: "not_mentioned",
     });
     expect(result.receipt.filter((line) => line.kind === "addressed")).toHaveLength(4);
@@ -192,7 +192,7 @@ describe("analyse: the receipt", () => {
     expect(model.calls).toHaveLength(2);
     expect(result.receipt.find((line) => line.redLineId === "non-compete")).toEqual({
       redLineId: "non-compete",
-      redLineTitle: "A non-compete or non-solicit that bars me from other clients",
+      redLineTitle: "A non-compete or non-solicit that limits where else I can work",
       kind: "addressed",
       sentence: benignNonCompete.addressingSentence,
       offset: benign.text.indexOf(benignNonCompete.addressingSentence),

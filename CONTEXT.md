@@ -13,6 +13,7 @@ PRD is the one to fix, and this file records why the decision was made.
 ## Decisions
 
 ### D1. The primary reader is an occasional freelancer holding a client's contract they have not signed yet (2026-11-13, tightened same day)
+**Superseded 2026-12-16 by D16.** Kept for the reasoning.
 Chosen over renters holding a lease, who have the only first-person dollar loss and the only
 regulator complaint data in the research. Reason: a drafted counter-offer and an editable list
 of red lines presuppose a reader who can push back before signing. A renter facing a standard
@@ -32,6 +33,8 @@ chatbot as the free incumbents and states that Redline wins on verifiability or 
 Given up: the word "business" in the pitch and the easier-to-reach buyer.
 
 ### D2. Redline does not serve consumers holding a membership, subscription, or terms of service (2026-11-13)
+**Retired.** Terms of service were accepted by D12 (2026-12-04), memberships and subscriptions by D17
+(2026-12-16).
 Named in the brief as the segment not served. Terms of service leave the accepted document
 types. Employees with offer letters and renters with leases stay accepted and get the same
 analysis, but every default (starter red lines, counter-offer tone, severity examples) is
@@ -44,6 +47,7 @@ Follow-up, done 2026-11-13 at the owner's request: `CLAUDE.md` line 3 no longer 
 service" and now names the four accepted document types.
 
 ### D3. Within the primary segment, the words are written for the occasional freelancer (2026-11-13)
+**Superseded 2026-12-16 by D16.**
 Someone who signs two or three client contracts a year, does not know what is normal, and needs
 the plain English explanation. The veteran who signs twenty and has their own templates is
 welcome but not who the defaults, examples, or tone are for.
@@ -74,6 +78,7 @@ Given up: "this is standard, relax." It is the sentence the occasional freelance
 the product cannot say it.
 
 ### D6. The default red-line list has five entries; six more are offered but off (2026-11-13)
+**Replaced 2026-12-16 by D18**, which turns all eleven on once its gate holds.
 Default on, the five that take something unrecoverable from a freelancer:
 1. Assignment of IP created before or outside the engagement.
 2. Uncapped indemnity or unlimited liability on the reader.
@@ -128,6 +133,7 @@ Rejected: inferring the party from the text; assuming the reader is always the w
 Given up: one click of friction on every upload.
 
 ### D11. Redline has a landing page that leads to sign-up (2026-11-19)
+**Changed 2026-12-16 by D19:** the main action now leads to a check, not to sign-up.
 Added by the owner after the brief was written, for two reasons. A visitor needs to know what
 Redline does and does not take before creating an account: without that, someone holding a
 scanned document or terms of service signs up for nothing. And T9 needs five readers matching the
@@ -199,6 +205,81 @@ Rejected: OCR on by default (the reader would not know the text was recognised);
 refusal; a confidence percentage (D8, and it would imply precision recognition does not have).
 Given up: "scans are rejected" as a clean, simple promise, and one dependency (`tesseract.js`,
 Q2/Q13).
+Follow-up 2026-12-16: `CLAUDE.md` still listed OCR as excluded, which conflicted with this
+decision. The owner chose D15: `CLAUDE.md` now says recognition runs only when the reader asks, and
+tesseract's files are to be served from the app rather than a public CDN (Q13 A).
+
+### D16. Redline is for anyone holding a contract they have not signed yet (2026-12-16)
+Replaces D1 and D3 as the reader the product is written for. Decided by the owner: Redline is a
+public service, and anyone can use it to check a contract against the red lines they choose. The
+occasional freelancer is one such reader, no longer the one every default is tuned for. There is
+no "accepted, not designed for" tier any more.
+The moment stays the same: before signing, while seeing a sentence can still change something.
+Signed documents are not refused (Redline does not detect them), but nothing is designed for them.
+Rejected: "anyone, signed or not" (it makes notice-window reminders the obvious next step, which
+PRD section 7 excludes); keeping the freelancer as primary and widening only the copy.
+Given up: defaults, examples and tone tuned for one reader. The D1 argument that counter-offers
+and red lines fit a reader who can negotiate still holds for some readers and not others (Q11).
+Note: this moves the product toward the research, which found the clearest losses in leases and
+memberships (`research/summary.md`), and away from the freelancer, for whom it found none.
+
+### D17. Memberships and subscriptions are accepted (2026-12-16)
+Finishes what D12 started and retires D2. Every document type gets the same analysis against the
+reader's red lines. Counter-offers are still drafted for take-it-or-leave-it documents (Q11 A):
+the reader can use the wording to ask, or to decide to walk away before signing.
+Given up: the last named "not served" segment, and the D2 claim that a counter-offer to a gym has no
+one to receive it.
+
+### D18. The reader picks the red lines for every check, and all eleven start on once a gate holds (2026-12-16)
+Replaces D6. The check page shows every red line with a switch before the check runs. A reader
+without an account starts from the product's defaults. A signed-in reader starts from their saved
+list, and a change made on the check page applies to that check only; the saved list changes only
+on the red lines page. The red lines a check used are stored with its result, as today.
+All eleven product red lines start on. Reason, from the owner: a member of the public does not
+know which of the eleven to switch on, and a red line left off is a risk Redline never mentions.
+PRD section 6 already named "the reader who did not know to list something" as the cost of D4;
+for a public reader that is nearly everyone.
+**The gate.** The five stay the only ones on until (1) the neutral rewrite in D20 has shipped, and
+(2) two all-eleven eval runs on the rewritten red lines give 0 flags on the clean documents and
+recall of at least 39 of 40. Evidence before the rewrite: 43 of 43 shown flags passed by the owner in
+`2026-12-15T19-51-38Z-all-red-lines`, 0 flags on clean documents in every all-eleven run, recall
+39 of 40 in both runs after the quote fixes, 39 of 41 counter-offers passed.
+**Gate held 2026-12-16** on the third and fourth runs (`21-44-52Z`, `21-46-39Z`: recall 39 of 40,
+0 clean-document flags in both), after two fixes the owner chose when the first two failed: red
+line 11 widened to any cap on the other party's liability, and red line 5 told that a right to
+end shared equally is not a match. All eleven are now on by default (`eval/REPORT.md`).
+Rejected: keeping five on (the reader would have to know what arbitration or an escalator costs
+them to think of switching it on); no red lines on until the reader picks (a step before every
+first check).
+Given up: shorter results, and some precision. More red lines on means more chances to file a
+sentence under the wrong one: both flags the owner failed after the quote fixes were renewal
+sentences filed as "termination without pay", which can only happen with both switched on. The
+default eval run stops being what a reader gets, and the all-eleven run becomes the headline.
+
+### D19. A check needs no account (2026-12-16)
+Resolves Q3 as option B and changes D11. The landing page's main action goes to the check page.
+An account is asked for only to save a document to the library or to keep an edited red-line
+list. A signed-in reader still lands on the library.
+Given up: the landing page as a sign-up funnel. Nothing is charged, so nothing is lost by it.
+
+### D20. Red lines are worded for any reader, and each says what it matches (2026-12-16)
+Resolves Q6 (option A) and Q8 (option B). The eleven red lines in PRD section 5 and
+`lib/red-lines/defaults.ts` say "the other party" where they said "the client", and drop the
+freelance-only words ("engagement", "portfolio", "invoice" where it means only a freelancer's
+invoice). Each red line has one sentence saying what a clause has to do to match. That sentence is
+what the model receives as "What matches"; the PRD reasoning ("No research data.", the FTC figure)
+stays in the PRD and out of the prompt. Tier sentences say "is barred from" where they said "may
+not". The tiers each red line states are unchanged: rewording is not a change of the owner's
+severity judgment.
+Saved lists are not migrated. A reader who signed up before the rewrite keeps the old wording and
+on/off state until they choose "Restore defaults" on the red lines page.
+Given up: word-for-word PRD text in the prompt for the six offered red lines.
+
+### D21. The test set spans the accepted types (2026-12-16)
+Follows from D16. PRD section 4's twenty real contracts are mixed: at least four each of client
+contracts, leases, employment offers, and memberships or terms of service, with at least five that
+match no red line. T9's five readers are members of the public who each hold one of those types.
+The gold set under `eval/` is unchanged; it already mixes types.
 
 ## Round 1: who this is for (settled: D1, D2, D3)
 

@@ -3,3 +3,7 @@ tests/fixtures/** -text
 # The eval gold set is copied byte for byte from the instructor repo. Its sentences carry
 # non-breaking spaces, ligatures, curly quotes and double spaces, and are matched exactly.
 eval/gold-set/** -text -diff
+
+# Text recognition files copied from tesseract.js, tesseract.js-core and @tesseract.js-data/eng.
+# They are compared byte for byte with the installed packages (tests/intake/ocr-assets.test.ts).
+public/tesseract/** -text -diff

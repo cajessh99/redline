@@ -243,6 +243,17 @@ h1 {
   transform: translateY(0);
 }
 
+.action-note {
+  margin: 0.8rem 0 0;
+  max-width: 30rem;
+  font-size: 0.9375rem;
+  color: var(--toner-soft);
+}
+
+.action-note a {
+  color: inherit;
+}
+
 .types {
   margin: 1.4rem 0 0;
   max-width: 30rem;
@@ -748,6 +759,45 @@ button.action:disabled {
   margin: 0;
 }
 
+.account-acknowledge {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.account-acknowledge-link {
+  margin: 0 0 0 1.6rem;
+}
+
+/* The privacy page (app/privacy): one wider sheet of plain sections. */
+.privacy-sheet {
+  max-width: 42rem;
+}
+
+.privacy-section {
+  margin-top: 1.8rem;
+}
+
+.privacy-section h2 {
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+
+.privacy-section p,
+.privacy-section li {
+  max-width: 62ch;
+  margin-bottom: 0.5rem;
+}
+
+.privacy-section ul {
+  padding-left: 1.2rem;
+}
+
+.privacy-section .privacy-links {
+  list-style: none;
+  padding-left: 0;
+}
+
 .account-alt {
   margin: 1.6rem 0 0;
   padding-top: 1.1rem;
@@ -776,12 +826,14 @@ button.action:disabled {
   .pitch h1,
   .pitch .action,
   .pitch .support,
+  .pitch .action-note,
   .pitch .types {
     grid-column: 1 / -1;
   }
 
   .pitch h1 { order: 1; font-size: clamp(2rem, 8.4vw, 2.6rem); }
   .pitch .action { order: 2; justify-self: start; margin-top: 1.25rem; }
+  .pitch .action-note { order: 2; }
   .desk { order: 3; margin-top: 2rem; }
   .pitch .support { order: 4; margin: 2rem 0 0; }
   .pitch .types { order: 5; }

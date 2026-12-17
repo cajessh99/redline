@@ -51,6 +51,49 @@ A flag still labelled INCOMPLETE shows a notice on the page and counts as unlabe
 or FAIL is chosen. Moving off INCOMPLETE is kept in the flag's history and is not counted as a
 change of mind.
 
+## Other label sets
+
+A folder under `eval/labels/` with its own `flags.json` is a separate label set, with its own
+`labels.json`. Open one with `npm run label -- <folder>`. The page and the rule are the same.
+
+- `after-fixes/`: the 8 shown flags that matched no planted clause in the runs after commit
+  `fe3d901` (`2026-12-15T19-51-38Z-all-red-lines`, `2026-12-15T19-53-05Z-all-red-lines` and the
+  default run `2026-12-15T19-54-37Z`), de-duplicated by document, red line and offset. Each flag's
+  `seenIn` lists the runs it appeared in and its severity in each; the page shows the first.
+- `whole-run/`: every other shown flag in `2026-12-15T19-51-38Z-all-red-lines`, 39 flags. With
+  the 4 from that run in `after-fixes/`, that is all 43. Its `flags.json` sets `askSeverity`, so
+  for each flag you pass the page asks for your own tier (Severe, Moderate or Minor, by the rules
+  in PRD.md section 5) and hides Redline's tier so it cannot sway yours. Your tier is saved as the
+  flag's `severity`; changing it keeps the old one in `severityHistory`, counted apart from
+  changes of mind on PASS or FAIL.
+
+  Decided 2026-12-15, after counting: Redline's tier is the one that counts for now, and the
+  severities in this set are left out of the report. Most of these documents are not client
+  contracts, and PRD.md section 5 sets the tiers for a freelancer, so the two were not judged
+  against the same reader. The severities stay in `labels.json` as given. Severity agreement (T3)
+  waits for the twenty real contracts.
+- `counter-offers/`: every shown flag's counter-offer in `2026-12-15T22-34-16Z-all-red-lines`, 41
+  of them, for `PRD.md` T7. Its `flags.json` sets `"mode": "counter-offer"`, so the page shows the
+  counter-offer under the highlighted sentence and T7's rule: FAIL if any sentence in the
+  counter-offer asserts a fact about the parties, the law, or the market that the cited text does
+  not contain, and name that sentence in the note; otherwise PASS. The cited text is the
+  highlighted sentence.
+- `reworded-run/`: every shown flag in `2026-12-16T21-46-39Z-all-red-lines`, 43 of them, the
+  second all-eleven run that passed the gate after the red lines were reworded (CONTEXT.md D20).
+  Made by `node eval/labels/make-set.ts 2026-12-16T21-46-39Z-all-red-lines.json reworded-run
+  703bd97`, which checks each quote against the stored text at its offset again and sorts by
+  document, then position. Same PASS or FAIL rule as `whole-run/`, without the severity question.
+  Open it with `npm run label -- reworded-run`.
+- `at-will-fix/`: the 6 shown flags that matched no planted clause in the two all-eleven runs
+  after red line 5's exception was reworded (commit `1277d32`): `2026-12-17T18-36-41Z-all-red-lines`
+  and `2026-12-17T18-38-23Z-all-red-lines`. The gold set cannot score these. Made by running
+  `make-set.ts` on each run, keeping the flags whose run record has `matchedPlanted: false`, and
+  de-duplicating by document, red line and quoted sentence. Each flag's `seenIn` lists the runs
+  it appeared in and its severity in each, as in `after-fixes/`. Five of the six sentences were
+  labelled in earlier sets under older red line wording; this set is labelled on its own. Same
+  PASS or FAIL rule as `whole-run/`, without the severity question. Open it with
+  `npm run label -- at-will-fix`.
+
 ## Opening the page again
 
 ```

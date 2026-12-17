@@ -34,7 +34,7 @@ export const flags = [
     key: "pay",
     tier: "Severe",
     clause: "4.2",
-    redLine: "Payment that depends on the client's discretion or on a third party paying first",
+    redLine: "Payment that depends on the other party's discretion or on a third party paying first",
     statement:
       "You get paid only if the client accepts the work, and the client alone decides whether to accept it.",
     source:
@@ -46,7 +46,7 @@ export const flags = [
     key: "ip",
     tier: "Severe",
     clause: "5.1",
-    redLine: "Assignment of IP I created before or outside this engagement",
+    redLine: "Assignment of IP I created before or outside this agreement",
     statement:
       "The client owns work you made before this contract started, as well as what you make for them.",
     source:
@@ -70,13 +70,5 @@ export const flags = [
 
 export const receipt = [
   "Uncapped indemnity or unlimited liability on me",
-  "A non-compete or non-solicit that bars me from other clients",
-];
-
-export const defaultRedLines = [
-  "Assignment of IP I created before or outside this engagement",
-  "Uncapped indemnity or unlimited liability on me",
-  "A non-compete or non-solicit that bars me from other clients",
-  "Payment that depends on the client's discretion or on a third party paying first",
-  "Termination without notice, or without pay for work already done",
+  "A non-compete or non-solicit that limits where else I can work",
 ];

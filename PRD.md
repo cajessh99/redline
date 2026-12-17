@@ -1,36 +1,38 @@
 # Redline: product brief
 
-Date: 2026-11-13, updated 2026-11-19 (landing page added to Section 3) and 2026-12-04 (terms of
-service accepted, scope statement added to Section 3). Owner: Jessica Hill.
+Date: 2026-11-13, updated 2026-11-19 (landing page added to Section 3), 2026-12-04 (terms of
+service accepted, scope statement added to Section 3) and 2026-12-16 (re-established for any
+member of the public, `CONTEXT.md` D16 to D21). Owner: Jessica Hill.
 Status: first version, decisions settled in `CONTEXT.md`.
 Vocabulary in `GLOSSARY.md`. Technical constraints in `CLAUDE.md`. Research in `research/`.
 
 Redline reads a contract the reader has not signed yet and shows them the clauses that match
-their own red lines, each with the exact sentence it came from.
+the red lines they chose, each with the exact sentence it came from.
 
 ## 1. Who this is for
 
-**The primary reader is an occasional freelancer holding a client's contract they have not
-signed yet.** Occasional means two or three contracts a year. They have no baseline for what is
-normal, they do not have a lawyer, and they can still say no. Every default, example, and
-sentence in the product is written for this person.
+**The reader is anyone holding a contract they have not signed yet** (`CONTEXT.md` D16). A
+freelancer with a client's contract, an employee with an offer letter or a non-compete, a renter
+with a lease, a small-business owner with a vendor or supplier contract, someone about to join a
+gym or start a subscription, someone asked to accept terms of service. They get the same analysis
+and the same defaults. No one is tuned for above the others.
 
-Three other readers are accepted but not designed for. They get the same analysis with the same
-defaults, and nothing is tuned for them:
+What the reader has in common, and what every default, example and sentence is written for:
 
-- An employee holding an offer letter or a non-compete.
-- A renter holding a lease.
-- A small-business owner holding a vendor or supplier contract.
+- **They have not signed yet.** Seeing a sentence can still change what they do: ask for a
+  change, or walk away.
+- **They have no baseline.** They don't know what is normal and Redline won't tell them, because
+  that is a claim about other contracts (Section 5).
+- **They have no lawyer for this.** Redline doesn't replace one, and every result says when to
+  see one (`CONTEXT.md` D14).
+- **They don't know which clause types to worry about.** So the check covers every red line
+  Redline offers unless the reader switches some off (Section 3, item 3).
 
-The veteran freelancer who signs twenty contracts a year and has their own templates is welcome
-and is not who the words are written for.
+Someone checking a contract they already signed is not refused, since Redline can't tell, but
+nothing is designed for them. The fix for a signed contract is usually a deadline, and reminders
+are out of scope (Section 7).
 
-One reader is named as not served: a consumer holding a gym membership or a subscription
-agreement. Section 7 says why. Terms of service were in this group until 2026-12-04. They are now
-an accepted document type, checked against the reader's red lines like any other document
-(`CONTEXT.md` D12).
-
-**What the primary reader does today instead.** The research gives four substitutes. It has no
+**What the reader does today instead.** The research gives four substitutes. It has no
 frequency data, so the order below is not a ranking:
 
 1. **Paste the contract into a general chatbot.** The research summary calls this "the real
@@ -55,30 +57,34 @@ frequency data, so the order below is not a ranking:
 
 ## 2. The problem
 
-A freelancer is handed a contract by someone with more leverage and more practice. It contains
-a sentence that takes something they cannot get back, and they do not see it because nothing in
-the document looks different from anything else.
+Someone is handed a contract by a party with more leverage and more practice: a client, an
+employer, a landlord, a gym, a software company. It contains a sentence that takes something
+they cannot get back, and they do not see it because nothing in the document looks different
+from anything else.
 
-The closest the research gets to this reader is a developer who caught the clause in time:
+The research has one case of a reader catching the clause in time, a developer:
 
 > "I almost signed it." The clause covered code "I'd written before the engagement"; "All of it.
 > Theirs. The moment I delivered the project."; "I walked away from the project."
 > Source: https://dev.to/not_varunkv/the-contract-clause-that-almost-cost-me-my-entire-codebase-j9d
 
 That is a near miss, not a loss. The research found no freelancer who signed an IP, indemnity,
-or non-compete clause and reported a dollar figure afterwards. Say that plainly: the primary
-reader's harm is asserted here, not measured.
+or non-compete clause and reported a dollar figure afterwards. For freelancers the harm is
+asserted here, not measured.
 
-The measured harm in the research belongs to a different reader. A renter on BiggerPockets:
+The measured harm in the research belongs to renters and gym members, who are now readers
+Redline serves (`CONTEXT.md` D16, D17). A renter on BiggerPockets:
 
 > "Just found out my lease on the townhome I have leased for a year has an auto renew clause."
 > "...since I didn't give them 60 days notice."
 > Source: https://biggerpockets.com/forums/52/topics/975476-now-what-locked-into-auto-renew-lease-on-townhome-bought-home
 
-They paid a $400 fee and still owed about $14,000 in rent before the unit re-rented. That is the
-one first-person dollar loss in the research, and the research summary's own verdict is that
-that kind of loss is a deadline problem, one "a calendar reminder addresses as well as a
-summary does."
+They paid a $400 fee and still owed about $14,000 in rent before the unit re-rented. The gym
+cases in the research are the same shape: a minimum term or a cancellation fee the member did
+not see. The research summary's verdict is that a loss like this, once the document is signed,
+is a deadline problem, one "a calendar reminder addresses as well as a summary does." Before
+signing it is not: the auto-renewal sentence is there to be read, and Redline's auto-renewal red
+line exists to show it.
 
 What the two cases share is the shape of the problem: one sentence, buried in boilerplate,
 whose effect the reader did not understand until it was too late or almost too late. Redline
@@ -97,17 +103,22 @@ Nothing beyond this list is in the first version.
 1. **Takes an upload and keeps only the text.** The reader uploads a contract. The file is
    parsed in the browser and only the extracted text is stored. A scanned document, meaning one
    with no extractable text layer, is rejected with a message that says why, then offered
-   opt-in text recognition in the browser (`CONTEXT.md` D15). Accepted document
-   types: a client contract, a vendor or supplier contract, an employment offer or non-compete,
-   a lease, terms of service. Terms of service get the same analysis as the others: only the
-   reader's switched-on red lines are checked, and nothing else (item 10).
+   opt-in text recognition in the browser (`CONTEXT.md` D15). The reader can also paste text
+   instead of uploading (`QUESTIONS.md` Q1). Accepted document types: a client contract, a vendor
+   or supplier contract, an employment offer or non-compete, a lease, a membership or
+   subscription agreement, terms of service. All of them get the same analysis: only the red
+   lines switched on for the check are checked, and nothing else (item 10).
 2. **Asks which party the reader is.** Before analysis, Redline shows the party names it found
    in the text (for example "Client" and "Contractor") and the reader picks theirs. If no names
    are found, the reader types their role. Redline never infers it. Everything downstream is
    from that party's side.
-3. **Keeps the reader's red lines.** An editable list of terms the reader will not accept. Five
-   are switched on by default and six more are offered switched off (Section 5). The reader can
-   edit, delete, add, and switch. Nothing is flagged unless it matches a red line on this list.
+3. **Lets the reader choose the red lines for each check.** Before a check runs, the check page
+   shows every red line with a switch (`CONTEXT.md` D18). Redline ships eleven (Section 5), and
+   all eleven start switched on (since 2026-12-16, when the gate in D18 held). A
+   reader without an account starts from those defaults. A signed-in reader starts from their
+   saved list, which they can edit, delete from, add to and switch on the red lines page. A
+   switch flipped on the check page applies to that check only. Nothing is flagged unless it
+   matches a red line switched on for the check, and the result records which ones those were.
 4. **Shows flags, ranked by severity, each with its source sentence.** A flag names the red
    line it matched, its severity tier (Severe, Moderate, Minor), a plain English statement of
    what the clause does, and the exact sentence from the document it came from. Code checks that
@@ -126,11 +137,14 @@ Nothing beyond this list is in the first version.
    is safe.
 8. **Keeps a library of past documents.** The reader's stored texts and their results, listed,
    reopenable, deletable. One reader's library is theirs alone.
-9. **Has a landing page that says what Redline does and leads to sign-up.** Added 2026-11-19 by
-   the owner. A signed-out visitor sees what Redline does, the accepted document types, what it
-   does not take (scanned documents), what it reviews on the reader's behalf (item 10), that
-   every flag shows the exact sentence it came from, and that Redline is not legal advice. A signed-in reader goes straight
-   to the library, which carries the upload action. The page claims nothing this brief does not
+9. **Has a landing page that says what Redline does and leads to a check.** Added 2026-11-19 by
+   the owner, changed 2026-12-16 (`CONTEXT.md` D19). A signed-out visitor sees what Redline does,
+   the accepted document types, what it reads only on request (scanned documents), what it
+   reviews on the reader's behalf (item 10), that every flag shows the exact sentence it came
+   from, and that Redline is not legal advice. The main action goes to the check page, which
+   needs no account. An account is offered for saving a document to the library and keeping an
+   edited red-line list. A signed-in reader goes straight to the library, which carries the
+   upload action. The page claims nothing this brief does not
    support: no testimonials, user counts, accuracy figures, or pricing, and no accuracy claim
    until the Section 4 tests have been run. Page views are counted with Vercel's built-in,
    cookieless analytics only (`CONTEXT.md` D11).
@@ -146,10 +160,12 @@ The analysis is good when a reader can check every claim against their own docum
 it holds. Each test below is specific enough to run. Numbers are the owner's starting
 thresholds, set on 2026-11-13, to be revised against the first test set.
 
-**Test set.** Twenty real freelance contracts, collected before building begins, each hand-marked
-by the owner against the five default red lines: which sentences match, at what tier. The same
-twenty are reused for every test below. At least five of the twenty should contain no match at
-all, so the receipt is tested.
+**Test set.** Twenty real contracts across the accepted types (`CONTEXT.md` D21): at least four
+each of client contracts, leases, employment offers, and memberships or terms of service. Each is
+hand-marked by the owner against the red lines a reader gets by default (Section 3, item 3):
+which sentences match, at what tier. The same twenty are reused for every test below. At least
+five of the twenty should contain no match at all, so the receipt is tested. Changed 2026-12-16
+from twenty freelance contracts; none had been collected yet.
 
 **T1. Citation integrity (hard gate).** Every displayed flag's source sentence is present
 verbatim in the stored text. Target: 100%, enforced in code, with an automated test that feeds a
@@ -192,7 +208,7 @@ that the cited text does not contain. Target: zero.
 
 **T8. Beats the baseline on verifiability, and does not lose badly on recall.** The same test
 contracts go to three arms: Redline; a general chatbot with the plain prompt "what in this
-contract could hurt me as the contractor"; and the same chatbot with a second prompt that adds
+contract could hurt me as the [reader's party]"; and the same chatbot with a second prompt that adds
 "quote the exact sentence for every claim." For each arm, record (1) claims with no traceable
 sentence, (2) the share of the owner's hand-marked Severe sentences that arm surfaced (recall),
 and (3) claims the owner judges wrong or invented. Redline's count for (1) is zero by
@@ -202,8 +218,9 @@ Success criteria are fixed in `outputs/analyses/redline-t8-protocol.md` before a
 If the quote-every-claim arm matches Redline on (1) and beats it on (2), the finding is that the
 product is mainly an interface, and the brief says so. Not yet run.
 
-**T9. A reader can follow it.** Five people matching the primary reader (freelance, a few
-contracts a year, no lawyer) each receive one test contract and Redline's result. Each is asked
+**T9. A reader can follow it.** Five members of the public with no legal training, each holding
+one of the test set's types (a client contract, a lease, an offer letter, a membership or terms
+of service), each receive one test contract of that type and Redline's result. Each is asked
 to find every quoted sentence in their copy and say whether the plain English statement matches
 what they read. Target: every sentence found, and at least 4 of 5 readers agree with every
 statement. Any disagreement is reviewed as a wording bug.
@@ -245,52 +262,75 @@ A document whose model call fails is left out of every count, and the run says h
 out. A failed call is never a miss. Each run is saved under `eval-runs/`.
 
 `npm run eval:all` is a second, separately labelled run with all eleven red lines switched on, so
-all seven gold types are in scope. It shows how the analysis does on the clause types the defaults
-leave out. It is not what a reader gets by default, and the default run stays the headline figure.
+all seven gold types are in scope. Since the gate in `CONTEXT.md` D18 held on 2026-12-16, all
+eleven is what a reader gets by default, so this run is the headline figure and the
+five-red-line run (`npm run eval`) is kept for comparison with earlier runs. The gate is two `eval:all` runs on the rewritten red lines with 0
+flags on the clean documents and recall of at least 39 of 40.
 
 ## 5. My red lines
 
-The default list is where Redline's opinion of what is dangerous lives. It is written for the
-primary reader and it is editable. The research ranked clause types by how loud the complaints
+The red-line list is where Redline's opinion of what is dangerous lives. It is written for any
+reader (Section 1) and it is editable. The research ranked clause types by how loud the complaints
 were, which is not severity, and found no frequency or loss data for liability caps, indemnity,
-IP assignment, or termination without cause. The five defaults below are the owner's judgment,
-and the brief says so.
+IP assignment, or termination without cause. The eleven red lines and their tiers below are the
+owner's judgment, and the brief says so.
 
 Severity measures what the reader cannot get back, as the clause is written. Severe takes
 something unrecoverable. Moderate costs bounded money or time. Minor is friction the reader can
 live with. There is no numeric score. "Unusual" is never a flag, because it is a claim about
 other contracts and Redline states only what this document says.
 
-### Default on
+Each red line has a title (what the reader sees), a **Matches when** sentence (what a clause has
+to do to match; the model receives this, `CONTEXT.md` D20), its tiers, and the reasoning behind
+it. The reasoning stays in this brief and is never sent to the model. Wording is neutral: "the
+other party" is whoever the reader is signing with. Reworded 2026-12-16 from the freelancer
+wording (`CONTEXT.md` D20); the tiers each red line states did not change.
 
-**1. Assignment of IP I created before or outside this engagement.**
-Severe when the assignment reaches work, code, tools, or libraries made before or outside the
-engagement. Moderate when deliverables transfer to the client before payment is received. Minor
-when the reader is barred from showing the work in a portfolio.
+All eleven start switched on for a check. The gate in `CONTEXT.md` D18 held on 2026-12-16
+(`eval/REPORT.md`); before that only the first five did.
+
+### The first five
+
+**1. Assignment of IP I created before or outside this agreement.**
+Matches when: A clause gives the other party ownership of, or rights in, something the reader
+made, including work made before or outside this agreement, work handed over before the reader is
+paid, or the reader's right to show their own work.
+Severe when the assignment reaches work, code, tools or materials the reader made before or
+outside this agreement. Moderate when the reader's work transfers to the other party before the
+reader is paid for it. Minor when the reader is barred from showing their own work, for example
+in a portfolio.
 Why: this is the one clause the research has a first-person account of, the dev.to near miss.
 Losing the right to your own prior work is the largest unrecoverable loss a freelancer faces,
 and the Reddit review of UK contracts notes IP "upon delivery" means a freelancer "can't even use
-it in your portfolio."
+it in your portfolio." Employees with offer letters meet the same clause.
 
 **2. Uncapped indemnity or unlimited liability on me.**
-Severe when the reader indemnifies the client without a cap, or for the client's own acts.
-Moderate when the reader's liability is capped but the client's is not, or the reader's cap
-exceeds the contract value. Minor when indemnity is mutual with narrow carve-outs.
-Why: an uncapped indemnity turns a small project into unlimited exposure. The same Reddit author
+Matches when: A clause makes the reader pay for the other party's losses, claims or legal costs,
+or leaves the reader's liability with no limit or a higher limit than the other party's.
+Severe when the reader indemnifies the other party without a cap, or for the other party's own
+acts. Moderate when the reader's liability is capped but the other party's is not, or the
+reader's cap exceeds what the agreement is worth. Minor when indemnity is mutual with narrow
+carve-outs.
+Why: an uncapped indemnity turns a small agreement into unlimited exposure. The same Reddit author
 wrote that indemnification "makes you liable for their legal costs if anything goes wrong." No
 frequency data exists; this is on the list because the downside has no ceiling.
 
-**3. A non-compete or non-solicit that bars me from other clients.**
-Severe when the reader may not work for other clients, or in their field, during or after the
-engagement. Moderate when the reader may not solicit the client's customers for a fixed period.
-Minor when the reader may not solicit the client's own employees.
-Why: the FTC estimates about 30 million workers are bound by non-competes. That is an employee
-figure, not a freelance one, but a freelancer bound by one has lost their income, not one job.
+**3. A non-compete or non-solicit that limits where else I can work.**
+Matches when: A clause bars the reader, during or after the agreement, from working for others,
+working in their field, or approaching the other party's customers or staff.
+Severe when the reader is barred from working for others, or in their field, during or after the
+agreement. Moderate when the reader is barred from soliciting the other party's customers for a
+fixed period. Minor when the reader is barred from soliciting the other party's own employees.
+Why: the FTC estimates about 30 million workers are bound by non-competes. Someone bound by one
+has lost an income, not one job.
 
-**4. Payment that depends on the client's discretion or on a third party paying first.**
-Severe when payment is conditioned on acceptance at the client's sole discretion, or on the
-client being paid by their own customer first ("pay when paid"). Moderate when payment is due
-later than 30 days after invoice. Minor when invoicing formalities delay payment, such as
+**4. Payment that depends on the other party's discretion or on a third party paying first.**
+Matches when: A clause lets the other party decide whether or when the reader is paid, makes the
+reader's payment wait on someone else paying first, or sets a late due date for the reader's
+payment.
+Severe when payment to the reader depends on acceptance at the other party's sole discretion, or
+on the other party being paid by someone else first ("pay when paid"). Moderate when payment is
+due more than 30 days after the reader invoices. Minor when paperwork rules delay payment, such as
 invoices accepted only on a fixed day.
 Why: the Freelancers Union survey found 91% of New York freelancers "reported experiencing late
 or overdue wages at least once" and 62% "had lost wages at least once." The research notes this
@@ -298,61 +338,86 @@ is payment behavior, not clause wording. The clause forms above are the ones tha
 non-payment legal.
 
 **5. Termination without notice, or without pay for work already done.**
-Severe when the client may terminate and owe nothing for work in progress or delivered. Moderate
-when the client may terminate without notice but must pay for work done, or when there is no
-kill fee on unilateral termination. Minor when the notice period is under seven days.
-Why: no research evidence. The owner's judgment: for an occasional freelancer, one unpaid month
-of work is the difference between a bad quarter and a missed rent payment.
+Matches when: A clause lets the other party end the agreement without notice, or without paying
+the reader for work already done or in progress. A renewal, or the reader's own notice to cancel,
+is not the other party ending the agreement. A right to end that both parties share equally, such
+as employment either side can end at any time, is not a match unless the clause says work already
+done goes unpaid.
+Severe when the other party can end the agreement and owe nothing for work in progress or
+delivered. Moderate when the other party can end the agreement without notice but must pay for
+work done, or owes no cancellation fee when it ends the agreement on its own. Minor when the
+notice period is under seven days.
+Why: no research evidence. The owner's judgment: one unpaid month of work is the difference
+between a bad quarter and a missed rent payment. The last sentence of "Matches when" is there
+because the eval filed renewal sentences under this red line (`eval/REPORT.md`), and the sentence
+after it because a gate run flagged a volunteer agreement either side could end at any time. Its
+example and its "unless" were added 2026-12-17: the earlier wording ended "with nothing left
+unpaid", and the model kept flagging an offer letter's at-will sentence, which says nothing about
+pay, in 16 of 17 eval runs.
 
-### Offered, default off
+### The other six
 
-Each is a real clause type the research surfaced. They are off because for a client contract
-their cost is bounded, or because they matter most to the readers Redline is not designed for.
+Each is a real clause type the research surfaced. They were off by default when the brief was
+written for a freelancer, for whom their cost is bounded. For leases, memberships and
+subscriptions they are often the clauses that matter most, which is why D18 turns them on.
 
-6. **Auto-renewal.** Moderate. The research's top-ranked clause type by complaint volume (FTC:
-   "nearly 70 consumer complaints per day" in 2024), but the evidence is consumers and leases.
-   For a freelancer it is an auto-renewing retainer, an inconvenience.
-7. **Arbitration or class-action waiver.** Moderate for arbitration in a distant forum (cost of
-   pursuing an unpaid invoice), Minor for a class waiver (rarely relevant to a freelancer).
-8. **Unilateral changes to terms.** Moderate. The client may change the agreement without the
-   reader's consent. Research has commentary only.
-9. **Late fees and penalties on me.** Moderate. Fees the reader pays for missing a deadline.
-10. **Fee escalators.** Minor. Prices or rates that rise automatically. No research data.
-11. **A cap on the client's liability to me set below what I am owed.** Moderate. Distinct from
-    red line 2, which is the reader's own exposure.
+6. **Auto-renewal.** Matches when: A clause renews or extends the agreement, or a charge under it,
+   automatically unless the reader acts, such as giving notice by a deadline. Moderate when the
+   agreement or a charge renews unless the reader acts. Why: the research's top-ranked clause
+   type by complaint volume (FTC: "nearly 70 consumer complaints per day" in 2024), with the
+   evidence in consumers and leases, including the $14,000 lease case in Section 2.
+7. **Arbitration or class-action waiver.** Matches when: A clause sends disputes to arbitration
+   instead of a court, or bars the reader from joining a class or group action. Moderate when
+   disputes go to arbitration in a place far from the reader, which raises the cost of pursuing a claim.
+   Minor when the reader gives up joining a class action.
+8. **Unilateral changes to terms.** Matches when: A clause lets the other party change the
+   agreement or its rules without the reader's consent. Moderate when the other party can change
+   the agreement without the reader's consent. Research has commentary only.
+9. **Late fees and penalties on me.** Matches when: A clause makes the reader pay a fee, interest
+   or penalty for paying late or missing a deadline. Moderate when the reader pays a fee or
+   penalty for missing a deadline.
+10. **Fee escalators.** Matches when: A clause raises a price, rate, rent or charge the reader
+    pays, automatically or at the other party's choice. Minor when a price the reader pays rises
+    automatically or at the other party's choice. No research data.
+11. **A cap on what the other party has to pay me if it breaks the agreement.** Matches when: A
+    clause limits what the other party has to pay the reader if it breaks the agreement or causes
+    the reader a loss, for example to the fees the reader paid or to a fixed sum. Moderate when
+    the other party's liability to the reader has a cap. Distinct from red line 2, which is the
+    reader's own exposure. Widened 2026-12-16 from caps "set below what I am owed": for a member or
+    subscriber nothing is owed, and the narrow wording missed a cap set at a year's dues.
 
 ## 6. The calls I made and what I gave up
 
 Each of these is a decision someone could disagree with. Full reasoning is in `CONTEXT.md`.
 
-**Built for the freelancer, not the renter.** Chose against the one segment with a measured
-loss ($14,000) and regulator complaint data, because a counter-offer and a red-line list only
-work for a reader who can negotiate. Worse off: the renter, whose documented harm Redline does
-not address, and the brief, which rests on asserted rather than measured pain.
+**Anyone before signing, not one tuned reader.** Re-established 2026-12-16 (`CONTEXT.md` D16).
+Chose against the brief's first choice, the occasional freelancer, and against a tier of readers
+"accepted but not designed for". Worse off: the freelancer, whose defaults and examples are no
+longer written for them alone, and every reader, whose words are now general rather than tuned.
+The first brief chose the freelancer because a counter-offer only works for a reader who can
+negotiate. That still holds for some readers and not others: a gym member mostly can't, and gets
+counter-offers anyway (`QUESTIONS.md` Q11).
 
-**Freelancer, not small-business owner.** Chose against the broader "small business" pitch after
-finding Rocket Lawyer and LegalZoom already serve vendor and supplier contract review free.
-Worse off: the business owner on the paying side, who gets no tailored defaults, and the product's
-reach, which gives up the word "business."
+**Before signing, not after.** Chose against serving readers checking a contract they already
+signed. Worse off: the renter with the $14,000 loss, who needed a reminder of a deadline after
+signing, which Redline does not give (Section 7).
 
-**The occasional freelancer, not the veteran.** Chose against the reader most likely to pay and
-return. Worse off: the veteran, who finds the plain English explanations slow and would prefer a
-scan.
-
-**Consumers with memberships and subscriptions are not served.** Chose against the loudest pain
-in the research. Worse off: the gym member and the subscriber, who are the people in two of the
-four strongest pain quotes (the other two are lease cases). Terms of service left this group on 2026-12-04 (`CONTEXT.md` D12).
+**Memberships and subscriptions are served.** Reversed 2026-12-16 (`CONTEXT.md` D17). The research
+found the loudest pain there. Worse off: the brief's earlier claim that a counter-offer to a gym
+is pointless, which Redline now accepts as the reader's call.
 
 **Red lines are the whole rulebook.** Chose against a general danger analysis with red lines
-layered on top. Worse off: the reader who deletes a red line and is not flagged on it, and the
-reader who did not know to list something, which by Section 1 is the primary reader.
+layered on top. Worse off: the reader who switches a red line off and is not flagged on it, and the
+reader whose risk is not on the list of eleven.
 
 **Severity by what you cannot get back, three tiers, no score.** Chose against likelihood (needs
-knowledge of the client) and departure from normal (a claim about other contracts). Worse off:
+knowledge of the other party) and departure from normal (a claim about other contracts). Worse off:
 the reader who wants to hear "this is standard, relax," which Redline will never say.
 
-**Five defaults, not eleven.** Chose against covering every clause type the research named.
-Worse off: the reader whose contract has a nasty arbitration clause and gets a receipt.
+**Eleven on, not five.** Changed 2026-12-16 (`CONTEXT.md` D18), after its gate held. Chose
+against a short default list the reader has to know how to extend. Worse off: every reader, by a
+longer result, and precision, since more red lines on means more chances to file a sentence under
+the wrong one.
 
 **Refuse false alarms, accept misses.** Chose against showing weak matches with a hedge. Worse
 off: the reader hurt by a clause Redline did not flag. Redline never says "you are safe," and
@@ -374,14 +439,13 @@ reader, by one click per upload.
 - **Payments and billing.** This version exists to prove the analysis can be trusted. Nothing is
   charged until it is.
 - **OCR by default for scanned documents.** A citation is worthless when the text it points at
-  was misread. Scans are rejected with a clear message. Since 2026-12-05 the reader can choose
-  recognition, with a warning and a required comparison (`CONTEXT.md` D15).
+  was misread. Scans are refused first, with a clear message. Since 2026-12-05 the reader can
+  choose recognition, with a warning and a required comparison (`CONTEXT.md` D15). The
+  recognition files are served by Redline, not a third-party CDN (`QUESTIONS.md` Q13).
 - **Sharing a document between users.** Not needed to prove the analysis.
-- **Memberships and subscriptions.** Take-it-or-leave-it documents. A counter-offer has no one
-  to receive it, and the harm the research found there is a missed deadline. Redline does not
-  detect the document type, so these are not refused; they are not designed or tested for.
-- **Notice-window reminders.** The fix for the renter's $14,000 loss. It is a different product
-  and it would make the renter the primary reader.
+- **Notice-window reminders, or anything for a contract already signed.** The fix for the
+  renter's $14,000 loss once the lease was signed. It is a different product with a different
+  moment (`CONTEXT.md` D16).
 - **A general danger analysis beyond the red lines.** Every flag must trace to a rule the reader
   can read.
 - **"Is this normal," "is this enforceable here," or any jurisdiction-aware statement.** Claims
@@ -406,11 +470,14 @@ auto-renewal and cancellation, which is a deadline problem, and Redline's differ
 features (clause explanation, counter-offers) have the weakest evidence. This PRD proceeds
 because the question is no longer "is there demand" but "can a reader check an AI's claims
 against their own contract." That is testable without users (T1 to T8), and building the
-smallest version is cheaper than arguing about it. The cost of that choice: the primary reader's
-harm is asserted, not measured. Three to five conversations with occasional freelancers are the
-next step, and the answer could end this project.
+smallest version is cheaper than arguing about it. The cost of that choice: for freelancers the
+harm is asserted, not measured. Opening Redline to any reader before signing (2026-12-16) moves it
+toward the evidence, since renters and gym members are now served, but the research's point
+stands that their losses came after signing. Three to five conversations with people about to
+sign a lease, a membership or a client contract are the next step, and the answer could end this
+project.
 
-- **Whether the primary reader has ever lost money.** No first-person account from a freelancer
+- **Whether a freelancer has ever lost money this way.** No first-person account from a freelancer
   who signed an IP, non-compete, indemnity, or payment clause and reported a dollar loss. Only a
   near miss and an advice post.
 - **Whether anyone will pay.** "No end-user stated a price for an AI contract explainer." The
@@ -430,9 +497,9 @@ next step, and the answer could end this project.
 - **Forum evidence for freelancers.** Hacker News and Indie Hackers produced nothing. Quora,
   Trustpilot, and Stack Exchange were not searched. Reddit was read through mirrors.
 
-What would change this brief: a freelancer with a dollar loss from one of the five default red
-lines, a willingness-to-pay figure from someone in the primary segment, or a baseline test
-showing a general chatbot already meets T1 through T8.
+What would change this brief: evidence that readers who see a flagged sentence before signing do
+nothing different, a willingness-to-pay figure from any reader, or a baseline test showing a
+general chatbot already meets T1 through T8.
 
 ## 9. Where the contract text goes
 
@@ -464,13 +531,16 @@ the server.
   questions with it (database cascades, `lib/documents/library.ts`). A signed-out check stores
   nothing.
 
+**The OpenRouter account's settings, confirmed by the owner on 2026-12-17.** Input and output
+logging is off. Zero data retention is on for all other models, set to "ZDR only", and a check run
+with it on still worked.
+
 **Not yet true, so not claimed.**
 - Redline has no "delete my account" action. A reader can delete documents one at a time.
-- The OpenRouter account's logging setting is the owner's to confirm. Turn it off and turn on
-  the zero-data-retention routing option, then record the date here.
 - No sub-processor list, retention period for backups, or data-processing agreement is written.
 
 **What the reader is told.** The check page asks every reader without an account to tick a box
 before a check runs: Redline isn't legal advice, and the contract text is sent to an AI model
-service (`app/check/check-flow.tsx`). Signed-in readers are not asked today. Open question: ask
-them once at sign-up, or on first upload (`QUESTIONS.md` Q12).
+service (`app/check/check-flow.tsx`). A reader who signs up ticks the same notice once at
+sign-up, with a link to a plain-language page that sets out this section and says their text is
+stored until they delete it (`QUESTIONS.md` Q12, decided 2026-12-16).

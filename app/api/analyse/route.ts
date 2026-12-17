@@ -1,7 +1,7 @@
 import { runAnalysis, RUN_ERROR_MESSAGES } from "../../../lib/analysis/run.ts";
-import { rulebookFor } from "../../../lib/analysis/rulebook.ts";
+import { redLineIdsOf, rulebookFor } from "../../../lib/analysis/rulebook.ts";
 import { supabaseAnalysisStore } from "../../../lib/server/analysis-store.ts";
-import { readerEnabledRedLines } from "../../../lib/server/red-line-store.ts";
+import { readerRedLineList } from "../../../lib/server/red-line-store.ts";
 import { serverModelClient } from "../../../lib/server/model.ts";
 import { takeModelCall } from "../../../lib/server/rate-limit.ts";
 import { createSupabaseServerClient } from "../../../lib/supabase/server.ts";
@@ -10,10 +10,12 @@ import { createSupabaseServerClient } from "../../../lib/supabase/server.ts";
 export const maxDuration = 300;
 
 /**
- * POST { text, party }. The text is the normalised text the reader was shown; the file never
- * reaches the server. Signed in, the reader's enabled red lines are the rulebook and the document
- * and analysis are stored together; signed out, or with accounts not configured, the five default
- * red lines held in code are used and nothing is stored (BUILD-REPORT.md B3).
+ * POST { text, party, title?, redLineIds? }. The text is the normalised text the reader was shown;
+ * the file never reaches the server. redLineIds are the red lines the reader switched on for this
+ * check (CONTEXT.md D18), chosen from their saved list when signed in or from the eleven product
+ * red lines when not; without it, the ones switched on are used. Signed in, the document and
+ * analysis are stored together; signed out, or with accounts not configured, nothing is stored
+ * (BUILD-REPORT.md B3).
  */
 export async function POST(request: Request): Promise<Response> {
   let body: unknown;
@@ -35,12 +37,19 @@ export async function POST(request: Request): Promise<Response> {
     if (!error && data.user) {
       readerId = data.user.id;
       store = supabaseAnalysisStore(supabase);
-      loadReaderRedLines = () => readerEnabledRedLines(supabase);
+      loadReaderRedLines = () => readerRedLineList(supabase);
     }
   }
   const limited = await takeModelCall(request, supabase, readerId, (m) => console.error(`[analyse] ${m}`));
   if (limited) return limited;
-  const rulebook = await rulebookFor(loadReaderRedLines);
+  const rulebook = await rulebookFor(loadReaderRedLines, redLineIdsOf(body));
+  if (!rulebook.ok && rulebook.code === "bad_request") {
+    console.error(`[analyse] refused red lines: ${rulebook.error}`);
+    return Response.json(
+      { ok: false, error: { code: "bad_request", message: RUN_ERROR_MESSAGES.bad_request } },
+      { status: 400 },
+    );
+  }
   if (!rulebook.ok) {
     console.error(`[analyse] loading red lines failed: ${rulebook.error}`);
     return Response.json(

@@ -11,11 +11,11 @@ import {
 } from "../../lib/analysis/run.ts";
 import { MAX_DOCUMENT_CHARS } from "../../lib/intake/text-file.ts";
 import { MAX_TITLE_CHARS, suggestTitle } from "../../lib/intake/title.ts";
-import { DEFAULT_RED_LINE_IDS, defaultEnabledRedLines } from "../../lib/red-lines/defaults.ts";
+import { DEFAULT_RED_LINE_IDS, firstFiveRedLines } from "../../lib/red-lines/defaults.ts";
 import { FakeModel, fakeModel, loadContract, sidecarPayload } from "../support/fake-model.ts";
 
 const { text, sidecar } = loadContract("one-sided-services-agreement");
-const redLines = defaultEnabledRedLines();
+const redLines = firstFiveRedLines();
 
 class MemoryStore implements AnalysisStore {
   readonly saved: Array<AnalysisRecord & { id: string }> = [];

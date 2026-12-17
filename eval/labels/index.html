@@ -65,6 +65,10 @@
   .count { font-size: 0.85rem; color: var(--muted); margin: 0 0 10px; text-transform: uppercase; letter-spacing: .04em; }
   .paragraph { font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; line-height: 1.7; background: #fbfbfc; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin: 0 0 18px; white-space: pre-wrap; overflow-wrap: break-word; }
   .paragraph mark { background: var(--mark); padding: 1px 0; border-bottom: 2px solid #e2c200; color: inherit; }
+  .counter { display: none; margin: 0 0 18px; }
+  .counter.show { display: block; }
+  .counter-label { font-size: 0.85rem; color: var(--muted); margin: 0 0 4px; text-transform: uppercase; letter-spacing: .04em; }
+  .counter-text { font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; line-height: 1.7; background: #f3f7f3; border: 1px solid #cfe3d5; border-radius: 8px; padding: 14px 16px; margin: 0; white-space: pre-wrap; overflow-wrap: break-word; }
 
   .choices { display: flex; gap: 10px; margin: 0 0 12px; }
   button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 8px 14px; }
@@ -73,6 +77,12 @@
   .choice { flex: 1; font-weight: 700; letter-spacing: .03em; padding: 12px; font-size: 1rem; }
   .choice.pass[aria-pressed="true"] { background: var(--pass-bg); border-color: var(--pass); color: var(--pass); }
   .choice.fail[aria-pressed="true"] { background: var(--fail-bg); border-color: var(--fail); color: var(--fail); }
+  .sev { display: none; margin: 0 0 12px; }
+  .sev.show { display: block; }
+  .sev-label { font-size: 0.9rem; color: var(--muted); margin: 0 0 4px; }
+  .sev-choices { display: flex; gap: 8px; }
+  .sev-choices button { flex: 1; font-weight: 600; }
+  .sev-choices button[aria-pressed="true"] { background: #eef2fc; border-color: var(--accent); color: var(--accent); }
   .retired { color: var(--retired); font-weight: 600; }
   label.note-label { display: block; font-size: 0.9rem; color: var(--muted); margin: 0 0 4px; }
   textarea { width: 100%; font: inherit; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; resize: vertical; min-height: 2.6em; background: var(--card); color: var(--ink); }
@@ -98,7 +108,7 @@
 <main>
   <div class="top">
     <div>
-      <h1>Label ten flags</h1>
+      <h1 id="title">Label the flags</h1>
       <p class="sub" id="run"></p>
     </div>
     <div>
@@ -117,7 +127,7 @@
     <summary>The brief: what good looks like, which clauses Redline flags, and the rule</summary>
     <div class="brief-body">
       <div id="prd">Loading PRD.md…</div>
-      <p class="rule"><strong>The rule.</strong> PASS if the quoted sentence really is the kind of clause the flag names and really costs the reader something. Otherwise FAIL. Judge only what the quoted sentence itself says, not the other sections or documents it refers to: the product alerts the reader to every reference in code.</p>
+      <p class="rule" id="rule"><strong>The rule.</strong> PASS if the quoted sentence really is the kind of clause the flag names and really costs the reader something. Otherwise FAIL. Judge only what the quoted sentence itself says, not the other sections or documents it refers to: the product alerts the reader to every reference in code.</p>
     </div>
   </details>
 
@@ -126,13 +136,25 @@
     <dl class="meta">
       <dt>Document</dt><dd id="f-document"></dd>
       <dt>Clause type</dt><dd id="f-type"></dd>
-      <dt>Severity</dt><dd id="f-severity"></dd>
+      <dt id="f-severity-label">Severity</dt><dd id="f-severity"></dd>
     </dl>
     <div class="paragraph" id="f-paragraph"></div>
+    <div class="counter" id="counter">
+      <p class="counter-label">Redline's counter-offer for the highlighted sentence</p>
+      <p class="counter-text" id="f-counter"></p>
+    </div>
 
     <div class="choices" role="group" aria-label="Your label">
       <button type="button" class="choice pass" id="btn-pass" aria-pressed="false">PASS</button>
       <button type="button" class="choice fail" id="btn-fail" aria-pressed="false">FAIL</button>
+    </div>
+    <div class="sev" id="sev">
+      <p class="sev-label" id="sev-label">If you passed it: how severe is it, by the tier rules in the brief?</p>
+      <div class="sev-choices" role="group" aria-labelledby="sev-label">
+        <button type="button" id="sev-severe" aria-pressed="false">Severe</button>
+        <button type="button" id="sev-moderate" aria-pressed="false">Moderate</button>
+        <button type="button" id="sev-minor" aria-pressed="false">Minor</button>
+      </div>
     </div>
     <label class="note-label" for="note">One sentence on why</label>
     <textarea id="note" rows="2"></textarea>
@@ -148,7 +170,7 @@
 
   <section class="card finish" id="finish">
     <h2>What changed in how I judge</h2>
-    <label class="note-label" for="reflection">Looking back over the ten</label>
+    <label class="note-label" for="reflection">Looking back over these flags</label>
     <textarea id="reflection" rows="4"></textarea>
     <div class="summary">
       <code id="summary-line"></code>
@@ -162,12 +184,27 @@
 (function () {
   "use strict";
   var STORE_KEY = "redline-eval-labels";
+  // The original ten keep the plain key; any other label set gets its own, so one set's browser
+  // copy never replaces another's.
+  var ORIGINAL_RUN = "2026-12-15T16-06-14Z-all-red-lines.json";
+  function storeKey() {
+    if (!runName || runName === ORIGINAL_RUN) return STORE_KEY;
+    return STORE_KEY + ":" + runName + (counterMode ? ":counter-offer" : "");
+  }
   var LABELS = ["PASS", "FAIL"];
   // INCOMPLETE was a label from 2026-12-15 until it was retired the same day. A flag that still
   // holds it shows it, but counts as unlabelled until PASS or FAIL is chosen.
   var RETIRED = ["INCOMPLETE"];
+  var SEVERITIES = ["Severe", "Moderate", "Minor"];
   var flags = [];
   var runName = "";
+  // A set whose flags.json has "askSeverity": true asks for the labeller's own tier on each flag
+  // they pass, and hides Redline's tier so it cannot anchor theirs.
+  var askSeverity = false;
+  // A set whose flags.json has "mode": "counter-offer" labels each flag's counter-offer for PRD T7
+  // instead of the flag itself, and shows T7's rule.
+  var counterMode = false;
+  var COUNTER_RULE = "<strong>The rule (PRD T7).</strong> Read the counter-offer under the highlighted sentence and mark any sentence in it that asserts a fact about the parties, the law, or the market that the cited text does not contain. FAIL if there is one, and name it in your note. Otherwise PASS. The cited text is the highlighted sentence.";
   var state = null;      // what is saved to labels.json
   var index = 0;
   var serverUp = true;
@@ -178,7 +215,7 @@
 
   function emptyState() {
     var s = { run: runName, updatedAt: null, changesOfMind: 0, reflection: "", flags: {} };
-    flags.forEach(function (f) { s.flags[String(f.number)] = { label: null, note: "", labelledAt: null, history: [] }; });
+    flags.forEach(function (f) { s.flags[String(f.number)] = { label: null, note: "", labelledAt: null, history: [], severity: null, severityHistory: [] }; });
     return s;
   }
 
@@ -193,13 +230,16 @@
           label: LABELS.indexOf(e.label) !== -1 || RETIRED.indexOf(e.label) !== -1 ? e.label : null,
           note: typeof e.note === "string" ? e.note : "",
           labelledAt: e.labelledAt || null,
-          history: Array.isArray(e.history) ? e.history : []
+          history: Array.isArray(e.history) ? e.history : [],
+          severity: SEVERITIES.indexOf(e.severity) !== -1 ? e.severity : null,
+          severityHistory: Array.isArray(e.severityHistory) ? e.severityHistory : []
         };
       }
     });
     base.reflection = typeof s.reflection === "string" ? s.reflection : "";
     base.updatedAt = s.updatedAt || null;
     base.changesOfMind = countChanges(base);
+    if (askSeverity) base.severityChanges = countSeverityChanges(base);
     return base;
   }
 
@@ -212,17 +252,24 @@
     return n;
   }
 
+  function countSeverityChanges(s) {
+    var n = 0;
+    Object.keys(s.flags).forEach(function (k) { n += (s.flags[k].severityHistory || []).length; });
+    return n;
+  }
+
   function readLocal() {
-    try { return JSON.parse(localStorage.getItem(STORE_KEY) || "null"); } catch (e) { return null; }
+    try { return JSON.parse(localStorage.getItem(storeKey()) || "null"); } catch (e) { return null; }
   }
   function writeLocal() {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* private mode: the server copy still works */ }
+    try { localStorage.setItem(storeKey(), JSON.stringify(state)); } catch (e) { /* private mode: the server copy still works */ }
   }
 
   // ---------- saving ----------
   function touch() {
     state.updatedAt = now();
     state.changesOfMind = countChanges(state);
+    if (askSeverity) state.severityChanges = countSeverityChanges(state);
     writeLocal();
     save();
     render();
@@ -283,6 +330,15 @@
     touch();
   }
 
+  function setSeverity(sev) {
+    var e = state.flags[String(flags[index].number)];
+    if (e.severity === sev) return;
+    if (e.severity) e.severityHistory.push({ severity: e.severity, severityAt: e.severityAt || null, changedAt: now() });
+    e.severity = sev;
+    e.severityAt = now();
+    touch();
+  }
+
   function go(i) {
     if (i < 0 || i >= flags.length) return;
     flushNote();
@@ -300,7 +356,10 @@
   }
 
   function isLabelled(e) { return LABELS.indexOf(e.label) !== -1; }
-  function isComplete(e) { return isLabelled(e) && e.note.trim().length > 0; }
+  function isComplete(e) {
+    if (!isLabelled(e) || e.note.trim().length === 0) return false;
+    return !askSeverity || e.label !== "PASS" || e.severity !== null;
+  }
 
   function plural(n) {
     if (n === 0) return "did not change my mind";
@@ -315,7 +374,11 @@
     $("flag-count").textContent = "Flag " + f.number + " of " + flags.length;
     $("f-document").textContent = f.document;
     $("f-type").textContent = f.clauseType;
-    $("f-severity").textContent = f.severity;
+    $("f-severity").textContent = askSeverity ? "" : f.severity;
+    $("f-severity").hidden = askSeverity;
+    $("f-severity-label").hidden = askSeverity;
+    $("sev").className = askSeverity && e.label === "PASS" ? "sev show" : "sev";
+    SEVERITIES.forEach(function (sv) { $("sev-" + sv.toLowerCase()).setAttribute("aria-pressed", e.severity === sv ? "true" : "false"); });
 
     var p = $("f-paragraph");
     p.textContent = "";
@@ -326,6 +389,8 @@
     m.textContent = f.paragraph.slice(at, end);
     p.appendChild(m);
     p.appendChild(document.createTextNode(f.paragraph.slice(end)));
+    $("counter").className = counterMode ? "counter show" : "counter";
+    $("f-counter").textContent = counterMode ? f.counterOffer : "";
 
     $("btn-pass").setAttribute("aria-pressed", e.label === "PASS" ? "true" : "false");
     $("btn-fail").setAttribute("aria-pressed", e.label === "FAIL" ? "true" : "false");
@@ -377,7 +442,8 @@
       finish.className = "card finish show";
       var r = $("reflection");
       if (document.activeElement !== r) r.value = state.reflection;
-      $("summary-line").textContent = pass + " PASS, " + fail + " FAIL, " + plural(state.changesOfMind);
+      $("summary-line").textContent = pass + " PASS, " + fail + " FAIL, " + plural(state.changesOfMind) +
+        (askSeverity ? (state.severityChanges === 0 ? "; changed no severity" : "; changed a severity " + (state.severityChanges === 1 ? "once" : state.severityChanges + " times")) : "");
     } else {
       finish.className = "card finish";
     }
@@ -433,7 +499,13 @@
   getJson("flags.json").then(function (data) {
     flags = data.flags;
     runName = data.run;
+    askSeverity = data.askSeverity === true;
+    counterMode = data.mode === "counter-offer";
+    if (counterMode) {
+      $("rule").innerHTML = COUNTER_RULE;
+    }
     $("run").textContent = "From eval run " + data.run;
+    $("title").textContent = "Label " + (data.flags.length === 10 ? "ten" : String(data.flags.length)) + (counterMode ? " counter-offers" : " flags");
     return getJson("labels.json").catch(function () { setServer(false); return null; });
   }).then(function (fromServer) {
     var local = readLocal();
@@ -460,6 +532,7 @@
 
   $("btn-pass").addEventListener("click", function () { setLabel("PASS"); });
   $("btn-fail").addEventListener("click", function () { setLabel("FAIL"); });
+  SEVERITIES.forEach(function (sv) { $("sev-" + sv.toLowerCase()).addEventListener("click", function () { setSeverity(sv); }); });
   $("prev").addEventListener("click", function () { go(index - 1); });
   $("next").addEventListener("click", function () { go(index + 1); });
 

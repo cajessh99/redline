@@ -14,10 +14,8 @@ import { shownEnabled, SWITCH_COPY, type SwitchEvent, type SwitchState } from ".
 export const RED_LINES_COPY = {
   title: "Your red lines",
   lead: "Redline checks a contract only against the red lines you've switched on. Switch one off and it stops flagging that risk.",
-  defaultsHeading: "Starting red lines",
-  defaultsNote: "Every new account starts with these switched on.",
-  offeredHeading: "More you can switch on",
-  offeredNote: "These start switched off.",
+  productHeading: "The eleven Redline comes with",
+  productNote: "Every new account starts with all eleven switched on. Switch off any you don't want checked.",
   ownHeading: "Red lines you wrote",
   details: "What it looks for",
   matches: "What matches",
@@ -27,9 +25,9 @@ export const RED_LINES_COPY = {
 } as const;
 
 /**
- * Whether the description adds anything beyond the title and tier sentences. A product default's
- * description is its title as a sentence, and each offered item's description is its tier text,
- * so for those the tier sentences alone carry what matches.
+ * Whether the description adds anything beyond the title and tier sentences. Every product red
+ * line's description is its "Matches when" sentence (CONTEXT.md D20), so all eleven show it; a
+ * reader's own red line can repeat its title or tier text, and then it is not shown twice.
  */
 export function showsDescription(redLine: Pick<StoredRedLine, "title" | "description" | "tiers">): boolean {
   if (redLine.description === `${redLine.title}.`) return false;
@@ -216,12 +214,14 @@ type ListProps = {
   footer?: ReactNode;
 };
 
-/** Every red line the reader has: the starting defaults first, then the offered ones, then their own. */
+/**
+ * Every red line the reader has: the eleven product red lines first, as one group (the default and
+ * offered kinds are no longer treated differently, CONTEXT.md D18), then their own.
+ */
 export function RedLineList({ redLines, stateOf, send, editing, footer }: ListProps) {
   const groups = [
-    { key: "default", heading: RED_LINES_COPY.defaultsHeading, note: RED_LINES_COPY.defaultsNote },
-    { key: "offered", heading: RED_LINES_COPY.offeredHeading, note: RED_LINES_COPY.offeredNote },
-    { key: "reader", heading: RED_LINES_COPY.ownHeading, note: null },
+    { key: "product", kinds: ["default", "offered"], heading: RED_LINES_COPY.productHeading, note: RED_LINES_COPY.productNote },
+    { key: "reader", kinds: ["reader"], heading: RED_LINES_COPY.ownHeading, note: null },
   ] as const;
   const on = redLines.filter((redLine) => shownEnabled(stateOf(redLine))).length;
 
@@ -233,7 +233,7 @@ export function RedLineList({ redLines, stateOf, send, editing, footer }: ListPr
       </p>
       <div className="check-sheet red-line-sheet">
         {groups.map((group) => {
-          const items = redLines.filter((redLine) => redLine.kind === group.key);
+          const items = redLines.filter((redLine) => (group.kinds as readonly string[]).includes(redLine.kind));
           if (items.length === 0) return null;
           const headingId = `red-lines-${group.key}`;
           return (

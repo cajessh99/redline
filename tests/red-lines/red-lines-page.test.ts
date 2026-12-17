@@ -50,7 +50,7 @@ function render(states: Record<string, SwitchState> = {}) {
 }
 
 describe("red lines page", () => {
-  it("lists every red line, defaults first then offered, each with a switch showing whether it is on", () => {
+  it("lists the eleven product red lines as one group, in order, each with a switch showing whether it is on", () => {
     const html = render();
     let last = -1;
     for (const redLine of list) {
@@ -58,10 +58,11 @@ describe("red lines page", () => {
       expect(at).toBeGreaterThan(last);
       last = at;
     }
-    expect(html.indexOf(RED_LINES_COPY.defaultsHeading)).toBeLessThan(html.indexOf(RED_LINES_COPY.offeredHeading));
+    expect(html).toContain(RED_LINES_COPY.productHeading);
+    expect(html).toContain(RED_LINES_COPY.productNote);
     const switches = [...html.matchAll(/role="switch" aria-checked="(true|false)"/g)].map((m) => m[1]);
     expect(switches).toEqual(list.map((r) => String(r.enabled)));
-    expect(html).toContain(RED_LINES_COPY.count(5, 11));
+    expect(html).toContain(RED_LINES_COPY.count(11, 11));
   });
 
   it("shows each red line's tier descriptions word for word from PRD section 5, labelled by tier word", () => {
@@ -84,7 +85,9 @@ describe("red lines page", () => {
   });
 
   it("shows a description only when it says more than the title and tier sentences", () => {
-    expect(list.filter(showsDescription)).toEqual([]);
+    // Every product red line has a "Matches when" sentence (CONTEXT.md D20), so all eleven show one.
+    expect(list.filter(showsDescription)).toEqual(list);
+    expect(showsDescription({ title: "Exclusivity", description: "Exclusivity.", tiers: { Severe: "Severe always." } })).toBe(false);
     const own = { title: "Exclusivity", description: "The client is my only client.", tiers: { Severe: "Severe always." } };
     expect(showsDescription(own)).toBe(true);
   });
