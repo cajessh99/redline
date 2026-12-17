@@ -77,17 +77,17 @@
   --severe: #b9381f;
   --severe-on: #ffffff;
   --severe-wash: #2b1612;
-  --moderate: #e2a11b;
+  --moderate: #d9661f;
   --moderate-on: #171716;
-  --moderate-wash: #2a2112;
-  --minor: #2c6f7b;
-  --minor-on: #ffffff;
-  --minor-wash: #12242a;
+  --moderate-wash: #2c1a10;
+  --minor: #e2a11b;
+  --minor-on: #171716;
+  --minor-wash: #2a2112;
 
   /* Tab plastic, as RGB triplets: clear where it lies on the page, dense past the edge */
   --severe-ink: 158 44 21;
-  --moderate-ink: 226 161 27;
-  --minor-ink: 31 85 96;
+  --moderate-ink: 217 102 31;
+  --minor-ink: 226 161 27;
 
   --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
   --display: "Playfair Display", Georgia, serif;
