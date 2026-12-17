@@ -1,7 +1,9 @@
 "use client";
 
 import { useMemo, type ReactNode } from "react";
+import { looksLikeContract } from "../../lib/intake/contract-signals.ts";
 import { FullText } from "./full-text.tsx";
+import { NotAContract } from "./not-a-contract.tsx";
 import { citedSources, ResultView, type ResultViewProps } from "./result-view.tsx";
 import { SourceProvider } from "./source-links.tsx";
 
@@ -16,13 +18,15 @@ export function ReadingDesk({ questions, ...result }: ResultViewProps & { questi
     () => citedSources(storedText, flags, receipt, checkedRedLines),
     [storedText, flags, receipt, checkedRedLines],
   );
+  const isContract = useMemo(() => looksLikeContract(storedText), [storedText]);
   return (
     <SourceProvider sources={sources}>
       <div className="reading-desk">
         <div className="check-sheet reading-result">
+          {isContract ? null : <NotAContract when="result" />}
           <ResultView {...result} />
         </div>
-        <FullText storedText={storedText} sources={sources} />
+        <FullText storedText={storedText} sources={sources} isContract={isContract} />
         <div className="check-sheet question-sheet reading-questions">{questions}</div>
       </div>
     </SourceProvider>

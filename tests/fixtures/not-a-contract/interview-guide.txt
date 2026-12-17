@@ -1,0 +1,21 @@
+Product Design Interview Framework | 7-Step Reference Guide
+
+© LandPMJob.com | Page 1
+
+PM INTERVIEW PREPARATION
+
+A reference guide for internalizing each step: what it is doing, why it is ordered this way, and what separates a 7/10 answer from a 9/10.
+
+Step 1: Clarify the goal. Ask the interviewer what success looks like. You must not jump to solutions before you understand the user. Strong candidates agree on scope before moving on.
+
+Step 2: Pick a user segment. Choose one segment and explain why. Mention who pays and who uses the product, because they are often different people.
+
+Step 3: List pain points. Rank them by frequency and severity.
+
+Step 4: Brainstorm solutions. Generate at least three. Avoid committing to the first idea.
+
+Step 5: Prioritise. Use impact versus effort. Cancel ideas that do not serve the chosen segment.
+
+Step 6: Define metrics. Name a north star metric and two guardrails, such as retention and support tickets.
+
+Step 7: Summarise. Restate the goal, the user, the solution and the metric in under a minute. Interviewers sign off on candidates who close clearly.

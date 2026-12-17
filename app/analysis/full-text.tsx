@@ -4,7 +4,7 @@ import { useId, useMemo, type ReactNode } from "react";
 import { paragraphs, segmentText, type Segment } from "../../lib/analysis/segments.ts";
 import { isVerbatimAt } from "../../lib/analysis/stored.ts";
 import { useReading } from "./source-links.tsx";
-import { FULL_TEXT_COPY, sourceSpan, type Active, type CitedSource } from "./source-jump.ts";
+import { FULL_DOCUMENT_COPY, FULL_TEXT_COPY, sourceSpan, type Active, type CitedSource } from "./source-jump.ts";
 
 type SheetProps = {
   storedText: string;
@@ -15,6 +15,8 @@ type SheetProps = {
   open: boolean;
   onToggle?: () => void;
   onBack?: () => void;
+  /** False when the text doesn't read like a contract: the panel then calls it "the full document". */
+  isContract?: boolean;
 };
 
 function Piece({ segment, active, back }: { segment: Segment; active: Active | null; back: ReactNode }) {
@@ -46,7 +48,8 @@ function Piece({ segment, active, back }: { segment: Segment; active: Active | n
  * well as the highlighter, so it doesn't rely on colour, and a link back to where the reader came
  * from follows it. Without hooks, so it renders the same on the server and in tests.
  */
-export function FullTextSheet({ storedText, sources: given, active, open, onToggle, onBack, idBase = "full-text" }: SheetProps & { idBase?: string }) {
+export function FullTextSheet({ storedText, sources: given, active, open, onToggle, onBack, isContract = true, idBase = "full-text" }: SheetProps & { idBase?: string }) {
+  const copy = isContract ? FULL_TEXT_COPY : { ...FULL_TEXT_COPY, ...FULL_DOCUMENT_COPY };
   // Every source was checked before it reached the page; checking again here means a sentence
   // that isn't verbatim at its offset is never highlighted (ADR-0001).
   const sources = given.filter((source) => isVerbatimAt(storedText, source.sentence, source.offset));
@@ -77,7 +80,7 @@ export function FullTextSheet({ storedText, sources: given, active, open, onTogg
       <div className="sheet full-text-sheet">
         <div className="full-text-head">
           <h2 id={ids.heading} className="full-text-heading">
-            {FULL_TEXT_COPY.heading}
+            {copy.heading}
           </h2>
           <p className="full-text-note">{FULL_TEXT_COPY.note}</p>
           <button
@@ -87,10 +90,10 @@ export function FullTextSheet({ storedText, sources: given, active, open, onTogg
             aria-controls={ids.body}
             onClick={onToggle}
           >
-            {open ? FULL_TEXT_COPY.close : FULL_TEXT_COPY.open}
+            {open ? copy.close : copy.open}
           </button>
         </div>
-        <div id={ids.body} className="full-text-body" tabIndex={0} role="region" aria-label={FULL_TEXT_COPY.regionLabel}>
+        <div id={ids.body} className="full-text-body" tabIndex={0} role="region" aria-label={copy.regionLabel}>
           {shown.map((paragraph) => (
             <p key={paragraph.start}>
               {paragraph.segments.map((segment) => (
@@ -105,7 +108,7 @@ export function FullTextSheet({ storedText, sources: given, active, open, onTogg
 }
 
 /** The full-text sheet on the result page, wired to the links under each quoted sentence. */
-export function FullText({ storedText, sources }: { storedText: string; sources: CitedSource[] }) {
+export function FullText({ storedText, sources, isContract = true }: { storedText: string; sources: CitedSource[]; isContract?: boolean }) {
   const reading = useReading();
   const idBase = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const all = useMemo(() => [...sources, ...(reading?.questionSources ?? [])], [sources, reading?.questionSources]);
@@ -117,6 +120,7 @@ export function FullText({ storedText, sources }: { storedText: string; sources:
       open={reading?.state.open ?? false}
       onToggle={reading?.toggle}
       onBack={reading?.back}
+      isContract={isContract}
       idBase={`full-text${idBase}`}
     />
   );
