@@ -1,7 +1,7 @@
 {
   "run": "2026-12-16T21-46-39Z-all-red-lines.json",
-  "updatedAt": "2026-12-17T18:22:17.984Z",
-  "changesOfMind": 0,
+  "updatedAt": "2026-12-17T18:28:47.886Z",
+  "changesOfMind": 2,
   "reflection": "Clause type correct and reader loses something",
   "flags": {
     "1": {
@@ -61,10 +61,17 @@
       "severityHistory": []
     },
     "8": {
-      "label": "PASS",
-      "note": "Clause type correct and reader loses independent right to resolve.",
-      "labelledAt": "2026-12-17T18:00:51.384Z",
-      "history": [],
+      "label": "FAIL",
+      "note": "Changed to FAIL after reading the judge: on its own the sentence only gives Meridian control of counsel and settlement. The indemnity is the sentence before it (#7).",
+      "labelledAt": "2026-12-17T18:28:47.886Z",
+      "history": [
+        {
+          "label": "PASS",
+          "note": "Clause type correct and reader loses independent right to resolve.",
+          "labelledAt": "2026-12-17T18:00:51.384Z",
+          "changedAt": "2026-12-17T18:28:47.886Z"
+        }
+      ],
       "severity": null,
       "severityHistory": []
     },
@@ -157,10 +164,17 @@
       "severityHistory": []
     },
     "20": {
-      "label": "PASS",
-      "note": "Clause type correct and reader loses rights",
-      "labelledAt": "2026-12-17T18:08:05.971Z",
-      "history": [],
+      "label": "FAIL",
+      "note": "Changed to FAIL after reading the judge: a right to end that both sides share equally, with nothing left unpaid, is red line 5's own exception.",
+      "labelledAt": "2026-12-17T18:28:47.886Z",
+      "history": [
+        {
+          "label": "PASS",
+          "note": "Clause type correct and reader loses rights",
+          "labelledAt": "2026-12-17T18:08:05.971Z",
+          "changedAt": "2026-12-17T18:28:47.886Z"
+        }
+      ],
       "severity": null,
       "severityHistory": []
     },

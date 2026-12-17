@@ -1,6 +1,6 @@
 # Redline eval report
 
-Draft, 2026-12-15. Every number here comes from files in this repository, and each section names
+Draft, 2026-12-15, updated 2026-12-17. Every number here comes from files in this repository, and each section names
 the file. Where something I would want is missing, I have written TODO and said what is missing.
 
 ## What Redline does
@@ -17,7 +17,8 @@ and a drafted counter-offer. Nothing is flagged unless it matches a red line the
 on. Code checks every quoted sentence against the stored text as an exact match before a flag is
 shown, and a flag that fails the check is never shown.
 
-The product ships with eleven red lines (`PRD.md` section 5). Five are on by default:
+The product ships with eleven red lines (`PRD.md` section 5). Until 2026-12-16 five were on by
+default, and the runs before that date were made with these:
 
 1. Assignment of IP I created before or outside this engagement.
 2. Uncapped indemnity or unlimited liability on me.
@@ -25,9 +26,10 @@ The product ships with eleven red lines (`PRD.md` section 5). Five are on by def
 4. Payment that depends on the client's discretion or on a third party paying first.
 5. Termination without notice, or without pay for work already done.
 
-Six more are offered but switched off: auto-renewal, arbitration or class-action waiver,
+Six more were offered but switched off: auto-renewal, arbitration or class-action waiver,
 unilateral changes to terms, late fees and penalties on me, fee escalators, and a cap on the
-client's liability to me set below what I am owed.
+client's liability to me set below what I am owed. Since 2026-12-16 all eleven are on by default,
+reworded for any reader (see "Rewording the red lines and turning all eleven on" below).
 
 ## What I measured, and on what
 
@@ -188,7 +190,8 @@ other side ending the agreement. Across both sets, the judge has now agreed with
 flags I passed and 3 of the 3 I failed. All three failed flags are the same kind of mistake: a real
 sentence that is not the kind of clause its flag names. Three is still a small base.
 
-TODO: the judge has not been run on every shown flag in a run after the fixes, only on these 8.
+I then ran it on every shown flag in two whole runs, both of which I had labelled in full. See
+"Precision" below.
 
 ## What I fixed, and what moved
 
@@ -335,8 +338,71 @@ The first two runs failed the gate, both because of the rewrite:
 After those two fixes both runs passed, and all eleven are now on by default. The gym tuition
 renewal, missed in every all-eleven run before the rewrite, was found in all four. Auto-renewal
 was missed once in each passing run, a different clause each time (the phone plan's P-03 in
-`21-44-52Z`, the software subscription's P-03 in `21-46-39Z`). Nobody has labelled the flags in these four runs yet, so there is no
-precision figure for the reworded red lines.
+`21-44-52Z`, the software subscription's P-03 in `21-46-39Z`). I labelled every shown flag in
+`21-46-39Z`; the result is in the next section.
+
+## Precision
+
+I have labelled every flag a reader was shown in two all-eleven runs, by the same rule as before:
+PASS if the quoted sentence is the kind of clause the flag names and costs the reader something.
+
+| | Before the rewording (`19-51-38Z`) | After the rewording (`21-46-39Z`) |
+|---|---|---|
+| Red line wording | freelancer, commit `fe3d901` | any reader, commit `703bd97` |
+| Shown flags | 43 | 43 |
+| I passed | **43 of 43** | **41 of 43** |
+| Flags that matched a planted clause | 39 | 39 |
+| Flags the gold set cannot score | 4, all passed | 4, 2 passed |
+| Judge passed | 43 of 43 | **41 of 43** |
+| Judge agreed with me | 43 of 43 | 43 of 43, after I changed two labels |
+
+The labels are in `eval/labels/whole-run/` with the 4 from that run in `eval/labels/after-fixes/`,
+and in `eval/labels/reworded-run/`. The judge records are `eval/judge/whole-run-run-1.json` and
+`eval/judge/reworded-run-run-1.json`.
+
+The 4 flags the gold set cannot score in `21-46-39Z` are the ones only my labels decide. The
+last two in this list are the failures:
+
+- the gym's "Your continued use of any facility after an amended version is posted is your
+  acceptance of it.", as unilateral changes;
+- the gym's ban on soliciting members for instruction outside Meridian, as a non-solicit;
+- the gym's "Meridian will select counsel, and you will not settle a claim covered by this Section
+  without Meridian's written consent.", as uncapped indemnity;
+- the offer letter's "Either you or Ardent may end it at any time, with or without cause and with
+  or without notice.", as termination without notice.
+
+No renewal sentence was flagged as termination in `21-46-39Z`, the mistake behind both of my
+earlier FAILs.
+
+**I first passed all four, and the judge failed two.** I read its reasons, agreed, and changed
+both labels to FAIL (`changesOfMind` is 2 in `eval/labels/reworded-run/labels.json`, and each
+flag's `history` keeps the PASS):
+
+- **The gym's counsel and settlement sentence, as uncapped indemnity.** The judge: "On its own, the
+  sentence only gives Meridian control of counsel and settlement, so it is a defense-control term
+  and not a clause that makes the reader pay losses or leaves the reader's liability unlimited."
+  The indemnity is the sentence before it, which Redline flagged separately and both of us passed.
+  This sentence follows the indemnity in a term that runs over several sentences, the case the
+  second fix (`fe3d901`) addressed. Whether that fix led to this flag is not known from one run.
+- **The offer letter's at-will sentence, as termination without notice.** The judge: "This is an
+  at-will right to end the employment that both sides hold equally, and the sentence leaves nothing
+  unpaid, so the rubric says it is not a match." That is the exception I added to red line 5 on
+  2026-12-16, after the volunteer agreement. The model received that exception and flagged the
+  sentence anyway.
+
+Both failures are a real sentence filed under a clause type it is not, the same kind as all three
+earlier failures.
+
+**The judge's rubric changed for the second run.** Its clause-type section quoted the freelancer
+wording of `PRD.md` section 5. For `21-46-39Z` I replaced that section with the reworded "Matches
+when" lines and tiers (rubric sha256 `70074f4c...`, was `a364d416...`). The rule, the meaning of
+"costs the reader something" and the edge cases did not change. The judge results before and
+after the change were made against different definitions, so they are not a like-for-like
+comparison.
+
+`PRD.md` T2 asks for at least 95% precision. Before the rewording it was 43 of 43; after it, 41 of
+43 (95.3%), which meets the target by less than one flag. On this gold set, that is 86 flags on
+nine synthetic documents, and the limits below apply to every one of them.
 
 ## The limits
 
@@ -346,13 +412,15 @@ precision figure for the reworded red lines.
   figures is a promise to a reader, and none goes into product copy.
 - **It is not the test set my PRD asks for.** `PRD.md` section 4 measures precision and Severe recall
   over twenty real freelance contracts I mark by hand. I have not collected those yet.
-- **18 labels is a start.** I have labelled 10 of the 38 shown flags from before the fixes, chosen
-  to find problems rather than at random, and the 8 flags after the fixes that the gold set cannot
-  score. No one has labelled the 39 flags in each all-eleven run after both fixes that matched a
-  planted clause, so I have no precision figure for the product as it is now.
-- **The judge has seen only three bad flags.** It agreed with me on 3 of 3, but in all three the
+- **Two runs labelled in full.** I labelled every shown flag in one all-eleven run before the
+  rewording and one after (43 of 43 and 41 of 43 passed), plus 10 chosen flags from before the fixes and the
+  8 after the fixes that the gold set cannot score. Two runs is few when the model's answers change
+  between runs, and 39 of each 43 flags were on sentences the gold set had already placed.
+- **The judge has seen only five bad flags.** Before the rewording it agreed with me on 3 of 3, but in all three the
   quoted sentence is not the kind of clause its flag names, which says little about whether it
-  catches other kinds of bad flag.
+  catches other kinds of bad flag. In the reworded run it failed two flags I had passed, and I
+  changed my labels to agree. Five bad flags now, all of one kind, and I have not tested whether it
+  catches a flag that is the right type but costs the reader nothing.
 - **Two runs per change is few.** The model's answers change between runs. In the two runs after
   the first fix, one of the software subscription's two renewal clauses was missed in each, a
   different one each time. One clause takes a type
@@ -367,17 +435,21 @@ comprehension) have no results in this repository. Counter-offers have one run's
 
 ## What I would fix next
 
-1. **Renewal sentences flagged as termination without notice or pay.** Both flags I failed after
-   the fixes are this. The numbers to watch are my FAIL count on the flags the gold set cannot
-   score (2 of 8 now), without auto-renewal recall falling from 5 of 6.
-2. **Auto-renewal, still the weakest type at 5 of 6.** The text the model gets for this red line
-   is the PRD's research note about complaint volume, not a description of the clause
-   (`eval/README.md`). The clause still missed is the programme that "renews on each anniversary".
-   The number to watch is auto-renewal recall, 5 of 6.
-3. **Label every shown flag in one run after the fixes, and run the judge on it.** That would give
-   a precision figure for the product as it is now, and test the judge on more kinds of bad flag.
-   The numbers that should move are flags labelled in that run (4 of 43 in the first run after
-   both fixes now) and failed flags the judge has been tested on (3 now).
+1. **The at-will sentence flagged as termination.** Red line 5's "Matches when" already excludes a
+   right to end that both parties share with nothing left unpaid, and the model flagged one anyway.
+   The number to watch is flags under red line 5 on a shared right to end, 1 in `21-46-39Z`. The
+   gold set plants no termination clause, so it cannot show whether a fix also stops real
+   one-sided termination clauses being found; that needs a document with one.
+2. **A sentence that supports a term flagged as the term.** The counsel and settlement sentence
+   follows the indemnity it belongs to, in a term over several sentences, the case the second fix
+   (`fe3d901`) addressed. One option is to add to that rule that each sentence has to impose part
+   of the term on its own. The number to watch is my FAIL count in a whole run, 2 of 43 now, without
+   the offer letter's non-solicit going missing again.
+3. **Auto-renewal, missed once in each passing run.** A different clause each time (the phone
+   plan's P-03 in `21-44-52Z`, the software subscription's P-03 in `21-46-39Z`). The number to
+   watch is auto-renewal recall, 5 of 6 in each passing run.
+4. **Counter-offers that add a fact.** One of 41 (#12 in `eval/labels/counter-offers/`) invents an
+   account settings page. The number to watch is T7 failures, 1 of 41 by the strict rule.
 
 TODO: the twenty real contracts and a severity check, before any of this is quoted outside the
 repository.
