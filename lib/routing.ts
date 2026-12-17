@@ -6,8 +6,6 @@ export function requiresAccount(pathname: string): boolean {
   return (
     pathname === "/library" ||
     pathname.startsWith("/library/") ||
-    pathname === "/red-lines" ||
-    pathname.startsWith("/red-lines/") ||
     pathname.startsWith("/documents/")
   );
 }

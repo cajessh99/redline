@@ -9,5 +9,5 @@ export const NOT_A_CONTRACT_COPY = {
     "redline couldn't find the usual parts of a contract, such as named parties, promises each side makes, payment terms or how it ends. Check that you picked the right file. You can still run the check if this is the document you meant.",
   /** Above the result. */
   result:
-    "redline couldn't find the usual parts of a contract in this document, so your redlines had little to match. Read any \u201cno flag\u201d below with that in mind.",
+    "redline couldn't find the usual parts of a contract in this document, so the redlines had little to match. Read any \u201cno flag\u201d below with that in mind.",
 } as const;

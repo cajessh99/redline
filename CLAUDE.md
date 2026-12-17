@@ -2,15 +2,15 @@
 
 Web app: anyone holding a contract they have not signed yet (a client contract, vendor or
 supplier contract, employment offer or non-compete, lease, membership or subscription, or terms of
-service) uploads it and gets a plain English summary of the clauses that match the red lines they
-chose. Every type is checked only against those red lines (CONTEXT.md D12, D16, D17).
+service) uploads it and gets a plain English summary of the clauses that match its eleven red lines.
+Every type is checked only against those red lines (CONTEXT.md D12, D16, D17, D22).
 
 ## Capabilities (the complete scope)
 - Clauses that could hurt the user, ranked by severity, each showing its exact source sentence
 - A drafted counter-offer for each flagged clause
 - A question box that answers only from the uploaded document
-- An editable list of the user's own red lines, which drives the analysis, with the red lines
-  chosen again on each check (CONTEXT.md D18)
+- A fixed list of eleven red lines that every check uses; the reader does not choose, switch off,
+  edit or add red lines (CONTEXT.md D22)
 - A saved library of past documents
 - A landing page that says what Redline does and leads to a check, which needs no account
   (CONTEXT.md D19)

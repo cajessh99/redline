@@ -57,9 +57,9 @@ export const NEXT_STEPS_ALWAYS: readonly string[] = [
 export const NEXT_STEP_WITH_FLAGS =
   "If a flagged sentence matters to you, ask the other side to change it. The counter-offer under each flag is a draft to start from.";
 
-export const NOT_CHECKED_HEADING = "Redlines available but switched off";
-export const NOT_CHECKED_LEAD = "This check didn't look for these. Switch one on and check again to include it.";
-export const NOT_CHECKED_LINK = "Open your redlines";
+export const NOT_CHECKED_HEADING = "Redlines this check didn't include";
+export const NOT_CHECKED_LEAD = "This check ran before redline checked all eleven redlines every time. Check again to include them.";
+export const NOT_CHECKED_LINK = "See all eleven redlines";
 
 function flagCount(n: number): string {
   return n === 1 ? "1 flag" : `${n} flags`;

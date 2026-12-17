@@ -62,7 +62,7 @@ Capabilities (the complete scope, per CLAUDE.md and PRD.md section 3):
 - Flags ranked by severity tier (Severe, Moderate, Minor), each with its exact source sentence.
 - A drafted counter-offer for each flag.
 - A question box that answers only from the document, otherwise "the document does not say."
-- An editable list of red lines: five on by default, six offered and switched off.
+- A fixed list of eleven red lines that every check uses (CONTEXT.md D22). The reader does not choose them.
 - A receipt, one line per red line, when few or no flags match.
 - A saved library of past documents, private to each reader.
 - A landing page (confirmed by the owner 2026-11-19; CONTEXT.md D11), with a not-legal-advice

@@ -287,6 +287,18 @@ contracts, leases, employment offers, and memberships or terms of service, with 
 match no red line. T9's five readers are members of the public who each hold one of those types.
 The gold set under `eval/` is unchanged; it already mixes types.
 
+### D22. Every check uses the same eleven red lines; the reader does not choose (2026-12-17)
+Replaces the choosing in D18 and the editable list in D4 and ticket 09. The check page no longer
+shows switches, and the red lines page is a read-only list of the eleven, open to everyone. A
+signed-in reader can no longer switch off, reword, delete or add a red line. Every check, rerun and
+party change sends all eleven, worded as PRD section 5 words them.
+Reason, from the owner: a member of the public does not know which clauses matter, so asking them
+to choose makes no sense. D18 already turned all eleven on for that reason; this removes the choice.
+Kept: the stored red line rows and the snapshot of red lines on each analysis. The rows are no
+longer read; removing the table is a separate step the owner decides on, since it deletes data.
+Given up: a reader who knows what matters to them can't narrow a check or add their own concern.
+The all-eleven eval run is now exactly what every reader gets.
+
 ## Round 1: who this is for (settled: D1, D2, D3)
 
 Segments the research surfaced:
