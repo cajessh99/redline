@@ -3054,3 +3054,33 @@ h1.account-title,
     grid-template-columns: 1fr;
   }
 }
+
+/* Hero: one line, then what redline does as a short list. The list sits centred as a block
+   with its lines read from the left. */
+.support p {
+  margin: 0 0 0.9rem;
+}
+
+.support-list {
+  display: inline-grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.support-list li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+
+.support-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 0.7rem;
+  height: 1px;
+  background: var(--red);
+}

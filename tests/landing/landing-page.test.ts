@@ -85,7 +85,7 @@ describe("landing page", () => {
   });
 
   it("says every flag quotes the sentence it came from", () => {
-    expect(text).toContain("quotes the sentence word for word");
+    expect(text).toContain("Quotes the sentence word for word");
   });
 
   it("says it is not legal advice and makes no claim about the law where the reader lives", () => {

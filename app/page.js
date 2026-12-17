@@ -30,11 +30,14 @@ export default function Landing() {
           <div className="hero-copy">
             <ScalesIcon className="hero-icon" />
             <h1 id="headline">Understand what you&apos;re signing</h1>
-            <p className="support">
-              Upload a contract you haven&apos;t signed, or paste its text. redline flags each clause
-              that matches one of your redlines, ranks it by what you couldn&apos;t get back, and quotes the sentence
-              word for word so you can find it in your own copy.
-            </p>
+            <div className="support">
+              <p>Upload a contract you haven&apos;t signed, or paste its text.</p>
+              <ul className="support-list">
+                <li>Flags the wording that works against you</li>
+                <li>Ranks each flag by what you couldn&apos;t get back</li>
+                <li>Quotes the sentence word for word, so you can find it in your own copy</li>
+              </ul>
+            </div>
             <Link href="/check" className="action">
               Check a contract
             </Link>
