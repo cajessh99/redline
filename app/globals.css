@@ -100,7 +100,9 @@
   --sheet-pad: clamp(20px, 3.4vw, 52px);
   --sheet-pad-r: clamp(44px, 4vw, 60px);
   --tab-in: clamp(32px, 3vw, 44px);
-  --tab-out: clamp(66px, 6vw, 88px);
+  /* One width for every flag, wide enough for the longest tier word (MODERATE) with room on both
+     sides; it no longer shrinks with the window, which cut the word off on narrower screens. */
+  --tab-out: 108px;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -922,6 +924,10 @@ button.action:disabled {
     height: 36px;
     font-size: 0.75rem;
     letter-spacing: 0.04em;
+  }
+
+  :root {
+    --tab-out: 94px;
   }
 }
 
