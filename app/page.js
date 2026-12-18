@@ -15,9 +15,10 @@ export default function Landing() {
     <>
       <header className="masthead">
         <Wordmark />
-        <Link href="/sign-in" className="quiet-link">
-          Sign in
-        </Link>
+        <nav aria-label="Site" className="masthead-nav">
+          <Link href={PRIVACY_PATH}>Data Policies &amp; Disclaimers</Link>
+          <Link href="/sign-in">Sign in</Link>
+        </nav>
       </header>
 
       <main>
