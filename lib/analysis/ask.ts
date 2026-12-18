@@ -103,13 +103,13 @@ export const ASK_ERROR_MESSAGES: Record<AskErrorCode, string> = {
   empty_text: RUN_ERROR_MESSAGES.empty_text,
   text_too_long: RUN_ERROR_MESSAGES.text_too_long,
   not_normalised:
-    "The text Redline received doesn't match the text you were shown, so it hasn't answered. Reload the page and try again.",
+    "The text redline received doesn't match the text you were shown, so it hasn't answered. Reload the page and try again.",
   missing_party: RUN_ERROR_MESSAGES.missing_party,
   party_too_long: RUN_ERROR_MESSAGES.party_too_long,
-  not_found: "Redline can't find this contract in your account.",
-  load_failed: "Redline couldn't open this contract, so it hasn't answered. Try again in a minute.",
-  model_unavailable: "Redline can't answer questions right now. Try again later.",
-  answer_failed: "Redline couldn't finish answering that question. Nothing was saved. Try again in a minute.",
+  not_found: "redline can't find this contract in your account.",
+  load_failed: "redline couldn't open this contract, so it hasn't answered. Try again in a minute.",
+  model_unavailable: "redline can't answer questions right now. Try again later.",
+  answer_failed: "redline couldn't finish answering that question. Nothing was saved. Try again in a minute.",
 };
 
 function refuse(status: number, code: AskErrorCode): AskOutcome {

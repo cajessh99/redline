@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Brand, brand } from "../brand";
 import { useId, useRef, useState, type FormEvent } from "react";
 import { RUN_ERROR_MESSAGES, type SavedState } from "../../lib/analysis/run.ts";
 import { looksLikeContract } from "../../lib/intake/contract-signals.ts";
@@ -9,7 +10,6 @@ import { CONTRACT_FILE_ACCEPT } from "../../lib/intake/formats.ts";
 import { OCR_COPY, OCR_FAILURE_MESSAGES } from "../../lib/intake/ocr-copy.ts";
 import { INTAKE_REFUSAL_MESSAGES, normalisePastedText } from "../../lib/intake/text-file.ts";
 import { checkTitle, MAX_TITLE_CHARS, suggestTitle } from "../../lib/intake/title.ts";
-import { SCOPE_STATEMENT } from "../../lib/copy/scope.ts";
 import { CheckError } from "../analysis/check-error.tsx";
 import { NotAContract } from "../analysis/not-a-contract.tsx";
 import { QuestionBox } from "../analysis/question-box.tsx";
@@ -58,8 +58,8 @@ type Props = {
 /** The box a reader without an account ticks before a check runs (QUESTIONS Q3, review conflict 3). */
 export const ACKNOWLEDGE_COPY = {
   label:
-    "I understand Redline isn't legal advice, and that the text of this contract is sent to an AI model service to be checked.",
-  problem: "Tick the box first. Redline won't check the contract until you do.",
+    "I understand redline isn't legal advice, and that the text of this contract is sent to an AI model service to be checked.",
+  problem: "Tick the box first. redline won't check the contract until you do.",
 } as const;
 
 export const TITLE_FIELD_COPY = {
@@ -158,7 +158,7 @@ export function CheckFlow({ accountsOpen, signedIn = false, redLines = null }: P
           },
         }),
       )
-      .catch(() => current() && refuse("Redline couldn't read that file. Try again, or paste the text below."));
+      .catch(() => current() && refuse("redline couldn't read that file. Try again, or paste the text below."));
   }
 
   function startOver() {
@@ -289,14 +289,14 @@ export function CheckFlow({ accountsOpen, signedIn = false, redLines = null }: P
         <div className="check-intro">
           <h1 className="check-title">Is this the right contract?</h1>
           <p className="check-lead">
-            This is the text Redline will check. Every sentence it quotes comes from here, word for word.
+            This is the text <Brand /> will check. Every sentence it quotes comes from here, word for word.
           </p>
         </div>
         <div className="check-columns">
           <section
             className="text-preview"
             tabIndex={0}
-            aria-label="The contract text Redline will check"
+            aria-label="The contract text redline will check"
           >
             {paragraphs.map((paragraph, i) => (
               <p key={i}>{paragraph}</p>
@@ -366,7 +366,7 @@ export function CheckFlow({ accountsOpen, signedIn = false, redLines = null }: P
             {stage.source === "ocr" ? (
               <div className="field">
                 <p className="field-hint" role="note">
-                  {OCR_COPY.notice}
+                  {brand(OCR_COPY.notice)}
                 </p>
                 <label htmlFor={ids.ocr} className="check-acknowledge">
                   <input
@@ -383,11 +383,11 @@ export function CheckFlow({ accountsOpen, signedIn = false, redLines = null }: P
                       if (e.target.checked) setOcrCheckError(false);
                     }}
                   />{" "}
-                  {OCR_COPY.acknowledge}
+                  {brand(OCR_COPY.acknowledge)}
                 </label>
                 {ocrCheckError ? (
                   <p id={`${ids.ocr}-error`} className="field-error">
-                    {OCR_COPY.acknowledgeProblem}
+                    {brand(OCR_COPY.acknowledgeProblem)}
                   </p>
                 ) : null}
               </div>
@@ -409,11 +409,11 @@ export function CheckFlow({ accountsOpen, signedIn = false, redLines = null }: P
                       if (e.target.checked) setAcknowledgeError(false);
                     }}
                   />{" "}
-                  {ACKNOWLEDGE_COPY.label}
+                  {brand(ACKNOWLEDGE_COPY.label)}
                 </label>
                 {acknowledgeError ? (
                   <p id={`${ids.ack}-error`} className="field-error">
-                    {ACKNOWLEDGE_COPY.problem}
+                    {brand(ACKNOWLEDGE_COPY.problem)}
                   </p>
                 ) : null}
               </div>
@@ -423,7 +423,7 @@ export function CheckFlow({ accountsOpen, signedIn = false, redLines = null }: P
             </button>
             <p className="check-status" role="status">
               {stage.running
-                ? "Checking the contract against your red lines. This can take a minute or two."
+                ? "Checking the contract against your redlines. This can take a minute or two."
                 : ""}
             </p>
             <button type="button" className="quiet-button" onClick={startOver} disabled={stage.running}>
@@ -441,19 +441,18 @@ export function CheckFlow({ accountsOpen, signedIn = false, redLines = null }: P
         <h1 className="check-title">Check a contract</h1>
         <p className="check-lead">
           Choose a PDF, Word (.docx) or .txt file, or paste the contract&apos;s text. Your file stays
-          on your computer. Redline sends only the text.
+          on your computer. <Brand /> sends only the text.
         </p>
-        <p className="check-lead">{SCOPE_STATEMENT}</p>
       </div>
       <div className="check-sheet check-intake">
         {stage.refusal ? (
           <p className="account-error" role="alert">
-            {stage.refusal}
+            {brand(stage.refusal)}
           </p>
         ) : null}
         {stage.ocrOffer ? (
           <div className="field">
-            <p className="field-hint">{OCR_COPY.offer}</p>
+            <p className="field-hint">{brand(OCR_COPY.offer)}</p>
             <button type="button" className="action action-secondary" onClick={() => void readScan()}>
               {OCR_COPY.button}
             </button>
@@ -519,16 +518,16 @@ function SavedLine({ saved, accountsOpen }: { saved: SavedState; accountsOpen: b
   if (saved.kind === "save_failed") {
     return (
       <p className="saved-line" role="alert">
-        Redline couldn&apos;t save this result, so it won&apos;t be in your library. The result below is complete.
+        <Brand /> couldn&apos;t save this result, so it won&apos;t be in your library. The result below is complete.
       </p>
     );
   }
   if (!accountsOpen) {
-    return <p className="saved-line">Redline isn&apos;t keeping this result. Accounts aren&apos;t open yet.</p>;
+    return <p className="saved-line"><Brand /> isn&apos;t keeping this result. Accounts aren&apos;t open yet.</p>;
   }
   return (
     <p className="saved-line">
-      Redline isn&apos;t keeping this result. <Link href="/sign-up">Create an account</Link> to keep it.
+      <Brand /> isn&apos;t keeping this result. <Link href="/sign-up">Create an account</Link> to keep it.
     </p>
   );
 }

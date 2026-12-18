@@ -101,21 +101,21 @@ export function redLinesSnapshot(redLines: readonly RedLine[]): RedLine[] {
 
 /** What the reader is told when a request is refused or the analysis fails. */
 export const RUN_ERROR_MESSAGES: Record<RunErrorCode, string> = {
-  bad_request: "Redline couldn't read that request. Reload the page and try again.",
+  bad_request: "redline couldn't read that request. Reload the page and try again.",
   empty_text: "There's no contract text to check. Choose a file or paste the text first.",
-  text_too_long: `That's longer than Redline reads in one go (${MAX_DOCUMENT_CHARS.toLocaleString("en-US")} characters).`,
+  text_too_long: `That's longer than redline reads in one go (${MAX_DOCUMENT_CHARS.toLocaleString("en-US")} characters).`,
   not_normalised:
-    "The text Redline received doesn't match the text you were shown, so it hasn't checked it. Reload the page and try again.",
-  missing_party: "Pick or type your party before Redline checks the contract.",
+    "The text redline received doesn't match the text you were shown, so it hasn't checked it. Reload the page and try again.",
+  missing_party: "Pick or type your party before redline checks the contract.",
   party_too_long: `Keep your party to ${MAX_PARTY_CHARS} characters or fewer.`,
   missing_title: "Give the contract a title so you can find it in your library.",
   title_too_long: `Keep the title to ${MAX_TITLE_CHARS} characters or fewer.`,
   no_red_lines: NO_RED_LINES_MESSAGE,
   red_lines_unavailable:
-    "Redline couldn't load your red lines, so it hasn't checked this contract. Nothing was saved. Try again in a minute.",
-  model_unavailable: "Redline can't check contracts right now. Nothing was saved. Try again later.",
+    "redline couldn't load your redlines, so it hasn't checked this contract. Nothing was saved. Try again in a minute.",
+  model_unavailable: "redline can't check contracts right now. Nothing was saved. Try again later.",
   analysis_failed:
-    "Redline couldn't finish reading this contract. It shows a result only when the whole check finishes. Nothing was saved. Try again in a minute.",
+    "redline couldn't finish reading this contract. It shows a result only when the whole check finishes. Nothing was saved. Try again in a minute.",
 };
 
 function refuse(status: number, code: RunErrorCode): RunOutcome {

@@ -44,14 +44,14 @@ export async function POST(request: Request): Promise<Response> {
   if (limited) return limited;
   const rulebook = await rulebookFor(loadReaderRedLines, redLineIdsOf(body));
   if (!rulebook.ok && rulebook.code === "bad_request") {
-    console.error(`[analyse] refused red lines: ${rulebook.error}`);
+    console.error(`[analyse] refused redlines: ${rulebook.error}`);
     return Response.json(
       { ok: false, error: { code: "bad_request", message: RUN_ERROR_MESSAGES.bad_request } },
       { status: 400 },
     );
   }
   if (!rulebook.ok) {
-    console.error(`[analyse] loading red lines failed: ${rulebook.error}`);
+    console.error(`[analyse] loading redlines failed: ${rulebook.error}`);
     return Response.json(
       { ok: false, error: { code: "red_lines_unavailable", message: RUN_ERROR_MESSAGES.red_lines_unavailable } },
       { status: 500 },

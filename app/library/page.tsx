@@ -8,8 +8,9 @@ import { signOut } from "../auth/actions.ts";
 import { MastheadLinks, SIGNED_IN_LINKS } from "../auth/masthead-links.tsx";
 import Link from "next/link";
 import { LIBRARY_COPY, LibraryView } from "./library-view.tsx";
+import { Wordmark } from "../wordmark";
 
-export const metadata = { title: "Library · Redline" };
+export const metadata = { title: "Library · redline" };
 
 /** The first language tag the request prefers, for dates before the browser takes over. */
 function preferredLocale(acceptLanguage: string | null): string {
@@ -44,9 +45,7 @@ export default async function LibraryPage({
   return (
     <>
       <header className="masthead">
-        <Link href="/" className="wordmark">
-          Redline
-        </Link>
+        <Wordmark />
         <MastheadLinks links={[SIGNED_IN_LINKS.redLines]} />
       </header>
       <main className="check">

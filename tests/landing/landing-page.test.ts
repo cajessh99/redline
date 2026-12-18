@@ -6,8 +6,9 @@ import Landing from "../../app/page.js";
 import { metadata } from "../../app/layout.js";
 import { clauses, flags, parties, receipt } from "../../app/sample.js";
 import { PRODUCT_RED_LINES } from "../../lib/red-lines/defaults.ts";
+import { LANDING_NAMES } from "../../lib/red-lines/landing-names.ts";
 import { findBannedWord } from "../../lib/copy/banned-words.ts";
-import { SCOPE_STATEMENT } from "../../lib/copy/scope.ts";
+import { TIER_MEANINGS } from "../../app/try-sample.js";
 
 const html = renderToStaticMarkup(createElement(Landing));
 
@@ -46,17 +47,17 @@ describe("landing page", () => {
     for (const action of actions) expect(action).toMatch(/href="\/check"[^>]*>Check a contract</);
     expect(html).toContain('href="/sign-up"');
     expect(html).toMatch(/<a[^>]*href="\/sign-in"[^>]*>Sign in<\/a>/);
-    expect(text).toContain("No account needed");
+    expect(text).toContain("No account required");
   });
 
   it("lists all eleven red lines as switched on when you start", () => {
-    for (const redLine of PRODUCT_RED_LINES) expect(text).toContain(redLine.title);
-    expect(text).toContain("All eleven are on when you start");
+    for (const redLine of PRODUCT_RED_LINES) expect(text).toContain(LANDING_NAMES[redLine.id]);
+    expect(text).toContain("These eleven redline reviews help clarify details");
     expect(text).not.toMatch(/Five are on/);
   });
 
-  it("uses the product's own red-line titles on every sample flag and receipt line", () => {
-    const titles = PRODUCT_RED_LINES.map((r) => r.title);
+  it("uses the landing page's redline names on every sample flag and receipt line", () => {
+    const titles = Object.values(LANDING_NAMES);
     for (const flag of flags) expect(titles).toContain(flag.redLine);
     for (const line of receipt) expect(titles).toContain(line);
   });
@@ -75,23 +76,23 @@ describe("landing page", () => {
   });
 
   it("says scanned documents are not accepted, and no longer says terms of service are refused", () => {
-    expect(text).toContain("Won't read");
-    expect(text).toMatch(/Scanned or photographed documents\./);
+    expect(text).toContain("What redline evaluates");
+    expect(text).toMatch(/Scans and photos are read only if you ask/);
+    expect(text).toMatch(/too unclear to read reliably is turned away/);
     expect(text).not.toMatch(/Terms of service and memberships/);
   });
 
-  it("says Redline checks only against the reader's switched-on red lines", () => {
-    expect(text).toContain(SCOPE_STATEMENT);
-    expect(findBannedWord(SCOPE_STATEMENT)).toBeNull();
+  it("no longer carries the scope statement the owner removed", () => {
+    expect(text).not.toContain("redline checks the document only against");
   });
 
   it("says every flag quotes the sentence it came from", () => {
-    expect(text).toContain("quotes the sentence word for word");
+    expect(text).toContain("Quotes the exact sentence");
   });
 
   it("says it is not legal advice and makes no claim about the law where the reader lives", () => {
-    expect(text).toContain("Redline isn't legal advice.");
-    expect(text).toContain("It doesn't say what the law allows where you live");
+    expect(text).toContain("Not legal advice. redline reports what your contract says");
+    expect(text).toContain("not what the law allows where you live or whether you should sign");
   });
 
   it("shows each sample flag with its source sentence taken word for word from its clause", () => {
@@ -107,7 +108,9 @@ describe("landing page", () => {
   it("prints the tier word on every tab", () => {
     const tabs = [...html.matchAll(/<button[^>]*class="tab"[^>]*>(.*?)<\/button>/g)];
     expect(tabs).toHaveLength(flags.length);
-    tabs.forEach((tab, i) => expect(tab[1]).toContain(`<span class="tab-word">${flags[i].tier}</span>`));
+    // Tabs follow the contract's clause order, not the ranking.
+    const inPageOrder = clauses.filter((c) => c.flag).map((c) => flags.find((f) => f.key === c.flag));
+    tabs.forEach((tab, i) => expect(tab[1]).toContain(`<span class="tab-word">${inPageOrder[i]?.tier}</span>`));
   });
 
   it("uses no banned word in Redline's own copy", () => {
@@ -142,5 +145,17 @@ describe("landing page", () => {
       ),
     );
     expect(trackers).toEqual(["@vercel/analytics"]);
+  });
+
+  it("says once, in Try it, what each tier means", () => {
+    for (const [tier, meaning] of Object.entries(TIER_MEANINGS)) {
+      expect(text).toContain(meaning);
+      expect(text.split(meaning).length - 1, tier).toBe(1);
+      expect(findBannedWord(meaning), tier).toBeNull();
+    }
+  });
+
+  it("never names a redline as I or me", () => {
+    for (const name of Object.values(LANDING_NAMES)) expect(name).not.toMatch(/\b(I|me|my)\b/);
   });
 });

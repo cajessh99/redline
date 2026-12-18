@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type FormEvent } from "react";
+import { brand } from "../brand";
 import { DOES_NOT_SAY, MAX_QUESTION_CHARS } from "../../lib/analysis/answer.ts";
 import { ASK_ERROR_MESSAGES, type AskedQuestion } from "../../lib/analysis/ask.ts";
 import { isVerbatimAt } from "../../lib/analysis/stored.ts";
@@ -12,18 +13,18 @@ import { SourceLink, useReportQuestionSources } from "./source-links.tsx";
 export const QUESTION_COPY = {
   heading: "Ask about this contract",
   lead: (party: string) =>
-    `Redline answers only from this contract's text, read as ${party}, and quotes the sentence each answer comes from. If the text doesn't answer your question, you'll see "${DOES_NOT_SAY}"`,
+    `redline answers only from this contract's text, read as ${party}, and quotes the sentence each answer comes from. If the text doesn't answer your question, you'll see "${DOES_NOT_SAY}"`,
   label: "Your question",
   hint: "For example: how many days does the client have to pay an invoice?",
   submit: "Ask",
   running: "Asking…",
   status: "Looking for the answer in the contract. This can take a minute.",
-  notKept: "Redline isn't keeping these questions or their answers.",
+  notKept: "redline isn't keeping these questions or their answers.",
   listLabel: "Your questions",
   sourceLabel: "Source sentence",
   answeredAs: (party: string) => `Answered as ${party}.`,
-  saveFailed: "Redline couldn't save this question, so it won't be here when you come back.",
-  networkError: "Redline couldn't reach its server. Check your connection and try again.",
+  saveFailed: "redline couldn't save this question, so it won't be here when you come back.",
+  networkError: "redline couldn't reach its server. Check your connection and try again.",
 } as const;
 
 /** One question as listed: the stored or returned question, plus whether its save failed. */
@@ -144,8 +145,8 @@ export function QuestionBox({ storedText, party, initial = [], endpoint, kept }:
   return (
     <section className="question-box" aria-labelledby={ids.heading}>
       <h2 id={ids.heading}>{QUESTION_COPY.heading}</h2>
-      <p className="result-meta question-lead">{QUESTION_COPY.lead(party)}</p>
-      {kept ? null : <p className="question-note">{QUESTION_COPY.notKept}</p>}
+      <p className="result-meta question-lead">{brand(QUESTION_COPY.lead(party))}</p>
+      {kept ? null : <p className="question-note">{brand(QUESTION_COPY.notKept)}</p>}
 
       <form className="question-form" onSubmit={submit} noValidate>
         {error ? <CheckError message={error} /> : null}
@@ -200,7 +201,7 @@ export function QuestionBox({ storedText, party, initial = [], endpoint, kept }:
                 ) : (
                   <p className="question-answer">{DOES_NOT_SAY}</p>
                 )}
-                {asked.saveFailed ? <p className="question-note">{QUESTION_COPY.saveFailed}</p> : null}
+                {asked.saveFailed ? <p className="question-note">{brand(QUESTION_COPY.saveFailed)}</p> : null}
               </li>
             );
           })}

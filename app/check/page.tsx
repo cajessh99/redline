@@ -7,8 +7,9 @@ import { createSupabaseServerClient, currentReader } from "../../lib/supabase/se
 import type { PickableRedLine } from "./red-line-picker.tsx";
 import { MastheadLinks, SIGNED_IN_LINKS } from "../auth/masthead-links.tsx";
 import { CheckFlow } from "./check-flow.tsx";
+import { Wordmark } from "../wordmark";
 
-export const metadata = { title: "Check a contract · Redline" };
+export const metadata = { title: "Check a contract · redline" };
 
 /**
  * The red lines the check page offers (CONTEXT.md D18): the saved list when signed in, the product
@@ -21,7 +22,7 @@ async function redLinesForPicker(signedIn: boolean): Promise<PickableRedLine[] |
   try {
     return (await readerRedLineList(supabase)).map(({ id, title, enabled }) => ({ id, title, enabled }));
   } catch (error) {
-    console.error(`[check] loading red lines failed: ${error instanceof Error ? error.message : String(error)}`);
+    console.error(`[check] loading redlines failed: ${error instanceof Error ? error.message : String(error)}`);
     return null;
   }
 }
@@ -35,9 +36,7 @@ export default async function CheckPage() {
   return (
     <>
       <header className="masthead">
-        <Link href="/" className="wordmark">
-          Redline
-        </Link>
+        <Wordmark />
         {reader ? (
           <MastheadLinks links={[SIGNED_IN_LINKS.library, SIGNED_IN_LINKS.redLines]} />
         ) : (

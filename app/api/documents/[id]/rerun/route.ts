@@ -39,7 +39,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   try {
     redLines = await readerEnabledRedLines(supabase);
   } catch (loadError) {
-    console.error(`[rerun] loading red lines failed: ${loadError instanceof Error ? loadError.message : String(loadError)}`);
+    console.error(`[rerun] loading redlines failed: ${loadError instanceof Error ? loadError.message : String(loadError)}`);
     return refuse(500, "red_lines_unavailable", RERUN_ERROR_MESSAGES.red_lines_unavailable);
   }
 

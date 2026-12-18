@@ -23,7 +23,6 @@ import { analyse, type Flag, type ReceiptLine } from "../../lib/analysis/analyse
 import { RUN_ERROR_MESSAGES } from "../../lib/analysis/run.ts";
 import { parseCheckedRedLines, parseStoredFlags, parseStoredReceipt } from "../../lib/analysis/stored.ts";
 import { findBannedWord } from "../../lib/copy/banned-words.ts";
-import { SCOPE_STATEMENT } from "../../lib/copy/scope.ts";
 import { INTAKE_REFUSAL_MESSAGES } from "../../lib/intake/text-file.ts";
 import { firstFiveRedLines, PRODUCT_RED_LINES } from "../../lib/red-lines/defaults.ts";
 import { analysisPayload, fakeModel, loadContract, sidecarPayload } from "../support/fake-model.ts";
@@ -146,7 +145,7 @@ describe("ResultView", () => {
   it("carries both fixed statements word for word", () => {
     const seen = readerText(render([]));
     expect(seen).toContain(
-      "Redline shows only what it can prove. A receipt means no red line matched, not that the document is safe.",
+      "redline shows only what it can prove. A receipt means no redline matched, not that the document is safe.",
     );
     expect(seen).toContain(LEGAL_STATEMENT);
     expect(LEGAL_STATEMENT).toMatch(/isn't legal advice/);
@@ -158,8 +157,8 @@ describe("ResultView", () => {
     const html = render(flags, receipt);
     const seen = readerText(html);
     for (const redLine of checked) expect(seen).toContain(redLine.title);
-    expect(seen).toContain("Red lines with no flag");
-    expect(seen).not.toContain("Red lines checked");
+    expect(seen).toContain("Redlines with no flag");
+    expect(seen).not.toContain("Redlines checked");
 
     const rows = receiptRows(html);
     expect(rows).toHaveLength(1);
@@ -180,7 +179,7 @@ describe("ResultView", () => {
     const html = render(flags, receipt, benign.text);
     const seen = readerText(html);
     expect(seen).toContain("No flags");
-    expect(seen).toContain("Checked against your 5 red lines. None of them matched a sentence in this document.");
+    expect(seen).toContain("Checked against your 5 redlines. None of them matched a sentence in this document.");
     const rows = receiptRows(html);
     expect(rows.map(([kind]) => kind)).toEqual(["addressed", "addressed", "addressed", "addressed", "addressed"]);
     rows.forEach(([, body], i) => {
@@ -198,10 +197,11 @@ describe("ResultView", () => {
     expect(rows).toHaveLength(5);
     for (const [kind, body] of rows) {
       expect(kind).toBe("not_mentioned");
-      expect(decode(body)).toContain(`<p class="receipt-note">${NOTHING_FOUND}</p>`);
+      // The product name inside the note is wrapped in its brand style; the words are unchanged.
+      expect(decode(body).replace(/<span class="brand-name">(redline)<\/span>/g, "$1")).toContain(`<p class="receipt-note">${NOTHING_FOUND}</p>`);
     }
-    expect(NOTHING_FOUND).toBe("Redline found no sentence about this.");
-    expect(readerText(html)).toContain("Redline found no sentence about this");
+    expect(NOTHING_FOUND).toBe("redline found no sentence about this.");
+    expect(readerText(html)).toContain("redline found no sentence about this");
     expect(readerText(html)).not.toContain("does not mention");
   });
 
@@ -213,7 +213,7 @@ describe("ResultView", () => {
     const rows = receiptRows(html);
     expect(rows).toEqual([[expect.any(String), expect.any(String)]]);
     expect(rows[0][0]).toBe("unavailable");
-    expect(decode(rows[0][1])).toContain(RESULT_UNAVAILABLE);
+    expect(decode(rows[0][1]).replace(/<span class="brand-name">(redline)<\/span>/g, "$1")).toContain(RESULT_UNAVAILABLE);
     expect(decode(rows[0][1])).not.toContain(line.sentence);
     expect(decode(rows[0][1])).not.toContain(NOTHING_FOUND);
     expect(decode(html)).not.toContain(line.sentence);
@@ -237,7 +237,7 @@ describe("ResultView", () => {
     for (const [result, storedText] of cases) {
       const html = render(result.flags, result.receipt, storedText);
       expect(readerText(html)).toContain(PROOF_STATEMENT);
-      expect(readerText(html)).toContain(SCOPE_STATEMENT);
+      expect(readerText(html)).not.toContain("redline checks the document only against");
       const own = redlineCopy(html, quoted(result));
       expect(findBannedWord(own), own).toBeNull();
       expect(own).not.toMatch(/\bno issues\b/i);
@@ -357,7 +357,7 @@ describe("check flow copy", () => {
   it("uses no banned word in the intake screen, refusals or errors", () => {
     const intake = readerText(renderToStaticMarkup(createElement(CheckFlow, { accountsOpen: true })));
     expect(intake).toContain("Check a contract");
-    expect(intake).toContain(SCOPE_STATEMENT);
+    expect(intake).not.toContain("redline checks the document only against");
     for (const copy of [intake, ...Object.values(INTAKE_REFUSAL_MESSAGES), ...Object.values(RUN_ERROR_MESSAGES)]) {
       expect(findBannedWord(copy), copy).toBeNull();
     }

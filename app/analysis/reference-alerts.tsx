@@ -2,6 +2,7 @@ import type { Flag } from "../../lib/analysis/analyse.ts";
 import { referenceAlerts, type ReferenceAlert } from "../../lib/analysis/references.ts";
 import { JumpLink } from "./source-links.tsx";
 import { flagOriginId, type CitedSource } from "./source-jump.ts";
+import { brand } from "../brand";
 
 /**
  * Every line a reference alert shows (ticket 16). Run through the humanizer skill; checked for
@@ -11,9 +12,9 @@ import { flagOriginId, type CitedSource } from "./source-jump.ts";
 export const REFERENCE_COPY = {
   label: "Mentioned in this sentence",
   read: (label: string) => `Read ${label}`,
-  missing: (label: string) => `Redline couldn't find ${label} in this document.`,
+  missing: (label: string) => `redline couldn't find ${label} in this document.`,
   askForCopy: "Ask the other side for a copy.",
-  ambiguous: (label: string) => `This document has more than one ${label}, so Redline can't tell which one this sentence means.`,
+  ambiguous: (label: string) => `This document has more than one ${label}, so redline can't tell which one this sentence means.`,
 } as const;
 
 /** The DOM id of the link to a flag's `index`th reference. "Back to the flag" returns here. */
@@ -65,10 +66,10 @@ export function ReferenceAlerts({ storedText, flag }: { storedText: string; flag
                   <q className="reference-heading">{resolution.heading}</q>
                 </>
               ) : resolution.status === "ambiguous" ? (
-                <p className="reference-note">{REFERENCE_COPY.ambiguous(reference.kind === "document" ? reference.name : reference.label)}</p>
+                <p className="reference-note">{brand(REFERENCE_COPY.ambiguous(reference.kind === "document" ? reference.name : reference.label))}</p>
               ) : (
                 <p className="reference-note">
-                  {REFERENCE_COPY.missing(reference.label)}
+                  {brand(REFERENCE_COPY.missing(reference.label))}
                   {reference.kind === "document" ? ` ${REFERENCE_COPY.askForCopy}` : null}
                 </p>
               )}

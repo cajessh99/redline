@@ -1,5 +1,7 @@
 "use client";
 
+import { brand } from "../brand";
+
 // The party picker (spec stories 7-9, D10). The names Redline found in the contract's opening are
 // offered as radio options, none selected, with one more option to type a different name. With no
 // names found, the reader types their party. Nothing is ever selected or filled in for them.
@@ -16,17 +18,17 @@ export type PartyProblem = "not_picked" | "not_typed";
 
 export const PARTY_COPY = {
   legend: "Which party are you?",
-  hint: "These are the names the contract gives each side. Pick yours, and Redline reads every clause from that side.",
+  hint: "These are the names the contract gives each side. Pick yours, and redline reads every clause from that side.",
   other: "A different name",
   otherLabel: "The name the contract uses for you",
   typedLabel: "Your party",
   typedHint:
-    "Redline didn't find the names this contract gives each side. Type the name it uses for yours, such as Contractor or Tenant.",
+    "redline didn't find the names this contract gives each side. Type the name it uses for yours, such as Contractor or Tenant.",
 };
 
 export const PARTY_PROBLEM_MESSAGES: Record<PartyProblem, string> = {
-  not_picked: "Pick your party first. Redline won't guess which side you're on.",
-  not_typed: "Type your party first. Redline won't guess which side you're on.",
+  not_picked: "Pick your party first. redline won't guess which side you're on.",
+  not_typed: "Type your party first. redline won't guess which side you're on.",
 };
 
 /** The party the reader chose, trimmed, or "" when they have not chosen one. */
@@ -66,7 +68,7 @@ export function PartyPicker({ idBase, candidates, choice, onChange, problem, dis
   const describedBy = problem ? `${hintId} ${errorId}` : hintId;
   const error = problem ? (
     <p className="field-error" id={errorId}>
-      {PARTY_PROBLEM_MESSAGES[problem]}
+      {brand(PARTY_PROBLEM_MESSAGES[problem])}
     </p>
   ) : null;
 
@@ -101,7 +103,7 @@ export function PartyPicker({ idBase, candidates, choice, onChange, problem, dis
     <fieldset className="party-picker" aria-describedby={describedBy} disabled={disabled}>
       <legend>{PARTY_COPY.legend}</legend>
       <p className="field-hint" id={hintId}>
-        {PARTY_COPY.hint}
+        {brand(PARTY_COPY.hint)}
       </p>
       <div className="party-options">
         {options.map((option, i) => {

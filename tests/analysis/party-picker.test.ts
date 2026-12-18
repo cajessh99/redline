@@ -78,7 +78,7 @@ describe("PartyPicker", () => {
   it("ties the error to the group and marks the typed field invalid", () => {
     const html = picker(NO_PARTY, candidates, "not_picked");
     expect(html).toMatch(/<fieldset[^>]*aria-describedby="p-hint p-error"/);
-    expect(html).toContain(`<p class="field-error" id="p-error">${PARTY_PROBLEM_MESSAGES.not_picked.replace(/'/g, "&#x27;")}</p>`);
+    expect(html.replace(/<span class="brand-name">(redline)<\/span>/g, "$1")).toContain(`<p class="field-error" id="p-error">${PARTY_PROBLEM_MESSAGES.not_picked.replace(/'/g, "&#x27;")}</p>`);
     const typed = picker(NO_PARTY, [], "not_typed");
     expect(typed).toMatch(/<input id="p-typed"[^>]*aria-invalid="true"[^>]*aria-describedby="p-hint p-error"/);
   });

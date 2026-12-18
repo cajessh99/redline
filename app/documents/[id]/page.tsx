@@ -9,8 +9,9 @@ import { supabaseQuestionStore } from "../../../lib/server/question-store.ts";
 import { createSupabaseServerClient } from "../../../lib/supabase/server.ts";
 import { MastheadLinks, SIGNED_IN_LINKS } from "../../auth/masthead-links.tsx";
 import { DocumentResult } from "./document-result.tsx";
+import { Wordmark } from "../../wordmark";
 
-export const metadata = { title: "Saved result · Redline" };
+export const metadata = { title: "Saved result · redline" };
 
 /**
  * A stored document and its latest analysis, exactly as stored and with no model call (story 48),
@@ -34,9 +35,7 @@ export default async function DocumentPage({ params }: { params: Promise<{ id: s
   return (
     <>
       <header className="masthead">
-        <Link href="/" className="wordmark">
-          Redline
-        </Link>
+        <Wordmark />
         <MastheadLinks links={[SIGNED_IN_LINKS.library, SIGNED_IN_LINKS.redLines]} />
       </header>
       <main className="check">

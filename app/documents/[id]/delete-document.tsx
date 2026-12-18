@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 import { deleteDocumentAction, type DeleteState } from "./actions.ts";
 import { DOCUMENT_COPY } from "./document-copy.ts";
+import { brand } from "../../brand";
 
 const OPENER_ID = "document-delete";
 const WARNING_ID = "document-delete-warning";
@@ -48,7 +49,7 @@ export function DeleteDocument({ documentId }: { documentId: string }) {
       </button>
       {state.error && !confirming ? (
         <p className="account-error" role="alert">
-          {state.error}
+          {brand(state.error)}
         </p>
       ) : null}
       {confirming ? (

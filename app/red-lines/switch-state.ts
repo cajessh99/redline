@@ -28,12 +28,12 @@ export const SWITCH_COPY = {
   on: "On",
   off: "Off",
   warning:
-    "If you switch this off, Redline stops flagging this risk in contracts you check from now on, and nothing else in Redline looks for it.",
+    "If you switch this off, redline stops flagging this risk in contracts you check from now on, and nothing else in redline looks for it.",
   confirm: "Switch it off",
   cancel: "Keep it on",
   saving: "Saving…",
   failed: (wasOn: boolean) =>
-    `Redline couldn't save that, so this red line is still ${wasOn ? "on" : "off"}. Try again.`,
+    `redline couldn't save that, so this redline is still ${wasOn ? "on" : "off"}. Try again.`,
 } as const;
 
 export function initialSwitch(enabled: boolean): SwitchState {

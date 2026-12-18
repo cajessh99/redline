@@ -7,8 +7,9 @@ import { createSupabaseServerClient } from "../../lib/supabase/server.ts";
 import { MastheadLinks, SIGNED_IN_LINKS } from "../auth/masthead-links.tsx";
 import { RED_LINES_COPY } from "./red-line-list.tsx";
 import { RedLinesEditor } from "./red-lines-editor.tsx";
+import { Wordmark } from "../wordmark";
 
-export const metadata = { title: "Red lines · Redline" };
+export const metadata = { title: "Redlines · redline" };
 
 // Account required. With accounts not configured, the proxy has already sent the visitor to
 // sign-in, which says accounts aren't open; the redirects here are the same rule again.
@@ -30,9 +31,7 @@ export default async function RedLinesPage() {
   return (
     <>
       <header className="masthead">
-        <Link href="/" className="wordmark">
-          Redline
-        </Link>
+        <Wordmark />
         <MastheadLinks links={[SIGNED_IN_LINKS.library, SIGNED_IN_LINKS.check]} />
       </header>
       <main className="check">

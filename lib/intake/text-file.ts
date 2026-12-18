@@ -17,10 +17,10 @@ export type IntakeResult = { ok: true; text: string } | { ok: false; reason: Int
 /** What the reader is told for each refusal. */
 export const INTAKE_REFUSAL_MESSAGES: Record<IntakeRefusal, string> = {
   unsupported_format:
-    "Redline reads PDF, Word (.docx) and plain text (.txt) files. Save the contract as one of those, or paste its text below.",
+    "redline reads PDF, Word (.docx) and plain text (.txt) files. Save the contract as one of those, or paste its text below.",
   empty: "There's no text in that. Choose another file or paste the contract.",
   not_text: "That file isn't plain text. Choose a .txt file or paste the contract.",
-  too_long: `That's longer than Redline reads in one go (${MAX_DOCUMENT_CHARS.toLocaleString("en-US")} characters).`,
+  too_long: `That's longer than redline reads in one go (${MAX_DOCUMENT_CHARS.toLocaleString("en-US")} characters).`,
 };
 
 function isPlainTextFile(file: File): boolean {

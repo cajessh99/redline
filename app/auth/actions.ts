@@ -37,7 +37,7 @@ export async function signIn(_prev: SignInState, formData: FormData): Promise<Si
   const { error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) {
     return {
-      error: authErrorMessage(error.code, "Redline couldn't sign you in. Try again in a minute."),
+      error: authErrorMessage(error.code, "redline couldn't sign you in. Try again in a minute."),
       email,
     };
   }
@@ -72,7 +72,7 @@ export async function signUp(_prev: SignUpState, formData: FormData): Promise<Si
   if (error) {
     return {
       status: "form",
-      error: authErrorMessage(error.code, "Redline couldn't create your account. Try again in a minute."),
+      error: authErrorMessage(error.code, "redline couldn't create your account. Try again in a minute."),
       email,
     };
   }

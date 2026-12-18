@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import { copyText, type CopyOutcome } from "./copy-text.ts";
+import { brand } from "../brand";
 
 export const COPY_LABEL = "Copy counter-offer";
 export const COPIED_MESSAGE = "Copied. Paste it into your reply.";
 export const COPY_FAILED_MESSAGE =
-  "Your browser didn't let Redline copy this. Select the counter-offer above and copy it yourself.";
+  "Your browser didn't let redline copy this. Select the counter-offer above and copy it yourself.";
 
 type Props = {
   /** Exactly what goes on the clipboard. */
@@ -46,7 +47,7 @@ export function CopyButton({ text, redLineTitle, targetId }: Props) {
         <span className="visually-hidden">: {redLineTitle}</span>
       </button>
       <p className="copy-status" role="status" aria-live="polite" data-outcome={outcome ?? undefined}>
-        {outcome === "copied" ? COPIED_MESSAGE : outcome === "failed" ? COPY_FAILED_MESSAGE : ""}
+        {brand(outcome === "copied" ? COPIED_MESSAGE : outcome === "failed" ? COPY_FAILED_MESSAGE : "")}
       </p>
     </div>
   );

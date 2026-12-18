@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { NO_RED_LINES_MESSAGE, RED_LINES_LINK } from "../../lib/red-lines/messages.ts";
+import { brand } from "../brand";
 
 /**
  * A refused or failed check, said in place. When the refusal is that every red line is switched
@@ -8,7 +9,7 @@ import { NO_RED_LINES_MESSAGE, RED_LINES_LINK } from "../../lib/red-lines/messag
 export function CheckError({ message }: { message: string }) {
   return (
     <p className="account-error" role="alert">
-      {message}
+      {brand(message)}
       {message === NO_RED_LINES_MESSAGE ? (
         <>
           {" "}

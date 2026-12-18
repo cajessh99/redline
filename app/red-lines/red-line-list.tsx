@@ -12,16 +12,16 @@ import { RedLineForm } from "./red-line-form.tsx";
 import { shownEnabled, SWITCH_COPY, type SwitchEvent, type SwitchState } from "./switch-state.ts";
 
 export const RED_LINES_COPY = {
-  title: "Your red lines",
-  lead: "Redline checks a contract only against the red lines you've switched on. Switch one off and it stops flagging that risk.",
-  productHeading: "The eleven Redline comes with",
+  title: "Your redlines",
+  lead: "redline checks a contract only against the redlines you've switched on. Switch one off and it stops flagging that risk.",
+  productHeading: "The eleven redline comes with",
   productNote: "Every new account starts with all eleven switched on. Switch off any you don't want checked.",
-  ownHeading: "Red lines you wrote",
+  ownHeading: "Redlines you wrote",
   details: "What it looks for",
   matches: "What matches",
   count: (on: number, total: number) => `${on} of ${total} switched on.`,
-  noneOn: "Everything is switched off, so Redline can't check a contract until you switch at least one on.",
-  loadFailed: "Redline couldn't load your red lines. Reload the page to try again.",
+  noneOn: "Everything is switched off, so redline can't check a contract until you switch at least one on.",
+  loadFailed: "redline couldn't load your redlines. Reload the page to try again.",
 } as const;
 
 /**

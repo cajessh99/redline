@@ -46,11 +46,11 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
 
   const rulebook = await rulebookFor(() => readerRedLineList(supabase), redLineIdsOf(body));
   if (!rulebook.ok && rulebook.code === "bad_request") {
-    console.error(`[rerun] refused red lines: ${rulebook.error}`);
+    console.error(`[rerun] refused redlines: ${rulebook.error}`);
     return refuse(400, "bad_request", RERUN_ERROR_MESSAGES.bad_request);
   }
   if (!rulebook.ok) {
-    console.error(`[rerun] loading red lines failed: ${rulebook.error}`);
+    console.error(`[rerun] loading redlines failed: ${rulebook.error}`);
     return refuse(500, "red_lines_unavailable", RERUN_ERROR_MESSAGES.red_lines_unavailable);
   }
 

@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { signIn, type SignInState } from "./actions.ts";
+import { brand } from "../brand";
 
 const initial: SignInState = { error: null, email: "" };
 
@@ -11,7 +12,7 @@ export function SignInForm() {
     <form action={action} className="account-form" noValidate>
       {state.error ? (
         <p className="account-error" role="alert">
-          {state.error}
+          {brand(state.error)}
         </p>
       ) : null}
       <div className="field">

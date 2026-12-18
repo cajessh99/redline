@@ -148,11 +148,9 @@ Nothing beyond this list is in the first version.
    support: no testimonials, user counts, accuracy figures, or pricing, and no accuracy claim
    until the Section 4 tests have been run. Page views are counted with Vercel's built-in,
    cookieless analytics only (`CONTEXT.md` D11).
-10. **Says what it reviews on the reader's behalf.** Added 2026-12-04 by the owner. The landing
-    page, the check page and every result say that Redline checks the document only against the
-    red lines the reader has switched on, and that a clause matching none of them is not flagged.
-    The sentence is worded the same in all three places and kept in one place in code
-    (`lib/copy/scope.ts`) (`CONTEXT.md` D12).
+10. **Says what it reviews on the reader's behalf.** Added 2026-12-04 by the owner. Removed
+    2026-12-17 by the owner: the landing page, the check page and results no longer carry the
+    scope sentence. The landing page's redlines section says what gets checked instead.
 
 ## 4. What good looks like
 

@@ -32,9 +32,9 @@ export type DraftErrors = Partial<Record<DraftField, string>>;
 export type ValidationResult = { ok: true; value: RedLineWording } | { ok: false; errors: DraftErrors };
 
 export const VALIDATION_COPY = {
-  titleRequired: "Give this red line a title.",
+  titleRequired: "Give this redline a title.",
   descriptionRequired: "Say what a clause has to do to match.",
-  tierRequired: "Describe at least one tier. A red line with no tiers can't flag anything.",
+  tierRequired: "Describe at least one tier. A redline with no tiers can't flag anything.",
   tooLong: (max: number) => `Keep this to ${max} characters or fewer.`,
 } as const;
 

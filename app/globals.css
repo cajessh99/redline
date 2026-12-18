@@ -1,35 +1,33 @@
 @font-face {
-  font-family: "Archivo";
+  font-family: "Jost";
   font-style: normal;
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
+  font-weight: 300 600;
   font-display: swap;
-  src: url("/fonts/archivo-latin.woff2") format("woff2");
+  src: url("/fonts/jost-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Archivo";
+  font-family: "Jost";
   font-style: normal;
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
+  font-weight: 300 600;
   font-display: swap;
-  src: url("/fonts/archivo-latin-ext.woff2") format("woff2");
+  src: url("/fonts/jost-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "Archivo Narrow";
+  font-family: "Playfair Display";
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url("/fonts/archivo-narrow-latin.woff2") format("woff2");
+  src: url("/fonts/playfair-display-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Archivo Narrow";
+  font-family: "Playfair Display";
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url("/fonts/archivo-narrow-latin-ext.woff2") format("woff2");
+  src: url("/fonts/playfair-display-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
@@ -58,34 +56,42 @@
 }
 
 :root {
-  /* Desk and paper */
-  --desk: #d6d5cf;
-  --desk-deep: #c9c8c1;
-  --paper: #f7f6f1;
-  --paper-bright: #fcfbf7;
-  --toner: #171716;
-  --toner-soft: #4a4944;
-  --rule: #c7c5bc;
-  --highlight: #f1e15a;
+  /* Night desk: a dark room, panels lying on it, light ink. The old names stay so every rule
+     keeps working: desk is the page, paper is a panel, toner is the ink. */
+  --desk: #0b0b0c;
+  --desk-deep: #1c1c1f;
+  --paper: #141416;
+  --paper-bright: #0f0f11;
+  --toner: #f2efe9;
+  --toner-soft: #a19d95;
+  --rule: #2a2a2e;
+  --highlight: rgb(241 225 90 / 0.13);
+
+  /* The one accent outside the tiers: warm stone for the primary action and the law icons. */
+  --stone: #b8a58c;
+  --stone-hover: #cdbba2;
+  --stone-ink: #16130f;
+  --red: #d0412b;
 
   /* Tier inks: always paired with the tier word */
   --severe: #b9381f;
   --severe-on: #ffffff;
-  --severe-wash: #f4ddd6;
-  --moderate: #e2a11b;
+  --severe-wash: #2b1612;
+  --moderate: #d9661f;
   --moderate-on: #171716;
-  --moderate-wash: #f7e9c9;
-  --minor: #2c6f7b;
-  --minor-on: #ffffff;
-  --minor-wash: #dbe9eb;
+  --moderate-wash: #2c1a10;
+  --minor: #e2a11b;
+  --minor-on: #171716;
+  --minor-wash: #2a2112;
 
   /* Tab plastic, as RGB triplets: clear where it lies on the page, dense past the edge */
   --severe-ink: 158 44 21;
-  --moderate-ink: 226 161 27;
-  --minor-ink: 31 85 96;
+  --moderate-ink: 217 102 31;
+  --minor-ink: 226 161 27;
 
-  --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --display: "Archivo Narrow", "Arial Narrow", sans-serif;
+  --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
+  --display: "Playfair Display", Georgia, serif;
+  --label: "Jost", "Helvetica Neue", Arial, sans-serif;
   --serif: "Source Serif 4", Georgia, serif;
 
   --gutter: clamp(16px, 4vw, 64px);
@@ -95,9 +101,10 @@
   --tab-out: clamp(66px, 6vw, 88px);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --paper-shadow: 0 1px 2px rgb(23 23 22 / 0.12), 0 14px 36px -10px rgb(23 23 22 / 0.28);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --paper-shadow: 0 0 0 1px var(--rule), 0 30px 60px -30px rgb(0 0 0 / 0.8);
 
-  color-scheme: light;
+  color-scheme: dark;
   scrollbar-color: var(--toner-soft) var(--desk);
 }
 
@@ -117,7 +124,7 @@ body {
   background: var(--desk);
   color: var(--toner);
   font-family: var(--sans);
-  font-weight: 450;
+  font-weight: 350;
   font-size: 1.0625rem;
   line-height: 1.55;
   overflow-x: clip;
@@ -250,7 +257,8 @@ h1 {
   color: var(--toner-soft);
 }
 
-.action-note a {
+.action-note a,
+.close-note a {
   color: inherit;
 }
 
@@ -349,10 +357,10 @@ mark {
   border: 0;
   border-radius: 0 3px 3px 0;
   cursor: pointer;
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 0.875rem;
-  letter-spacing: 0.08em;
+  font-family: var(--label);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   box-shadow: 0 1px 1px rgb(23 23 22 / 0.18), 2px 3px 6px -2px rgb(23 23 22 / 0.3);
   transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
@@ -498,10 +506,10 @@ mark {
 .stamp {
   display: inline-block;
   padding: 3px 8px 2px;
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 0.8125rem;
-  letter-spacing: 0.08em;
+  font-family: var(--label);
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   border-radius: 2px;
   white-space: nowrap;
@@ -654,19 +662,71 @@ h3 {
 .close {
   max-width: 1400px;
   margin: 0 auto;
-  padding: clamp(56px, 8vw, 112px) var(--gutter) clamp(72px, 10vw, 140px);
+  padding: clamp(40px, 5vw, 64px) var(--gutter) clamp(48px, 6vw, 80px);
   border-top: 1px solid var(--desk-deep);
 }
 
+/* The section above the closing call keeps a shorter bottom margin, so the close follows soon after. */
+.band:has(+ .close) {
+  padding-bottom: clamp(40px, 5vw, 64px);
+}
+
+.close {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(20px, 3vw, 48px);
+  align-items: center;
+}
+
 .close h2 {
+  grid-column: 1 / span 6;
   max-width: 18ch;
-  margin-bottom: 1.6rem;
+  margin: 0;
+}
+
+/* The button and its note sit on the right, across from the question. */
+.close-action {
+  grid-column: 8 / span 5;
+  justify-self: end;
+  text-align: right;
 }
 
 .close-note {
   margin: 1.2rem 0 0;
   color: var(--toner-soft);
   font-size: 0.9375rem;
+}
+
+/* Lifts up out of the dark the first time it scrolls into view (set by RiseOnView). */
+.close[data-rise] {
+  transition: opacity 1.4s var(--ease-soft), transform 1.4s var(--ease-soft);
+}
+
+.close[data-rise="waiting"] {
+  opacity: 0;
+  transform: translateY(72px);
+}
+
+.close[data-rise="up"] {
+  opacity: 1;
+  transform: none;
+}
+
+.close[data-rise="up"] .close-action {
+  animation: fade-in 1.4s var(--ease-soft) 0.35s both;
+}
+
+@media (max-width: 900px) {
+  .close h2,
+  .close-action {
+    grid-column: 1 / -1;
+  }
+
+  .close-action {
+    justify-self: start;
+    text-align: left;
+    margin-top: 1.6rem;
+  }
 }
 
 /* Account screens: one sheet of paper on the desk, a plain familiar form on it */
@@ -732,7 +792,7 @@ button.action:disabled {
   font-size: 0.9375rem;
 }
 
-.field input {
+.field input:not([type="checkbox"]):not([type="radio"]) {
   width: 100%;
   min-height: 48px;
   padding: 0 0.85rem;
@@ -2164,5 +2224,1079 @@ h2.full-text-heading {
 @media (max-width: 560px) {
   .full-text-sheet {
     padding: 18px 16px;
+  }
+}
+
+/* ------------------------------------------------------------------------------------------------
+   Night theme (2026-12-17). A dark room, light ink, a warm stone action, a red strike through the
+   wordmark, and thin law icons (scales, a column) as quiet accents. Rules above keep their layout;
+   this section sets the type, controls and motion that the theme changes.
+   ------------------------------------------------------------------------------------------------ */
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgb(241 225 90 / 0.35);
+  color: var(--toner);
+}
+
+:focus-visible {
+  outline: 2px solid var(--toner);
+  outline-offset: 4px;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+h1 {
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+/* The wordmark: lowercase, letters rise in, then a red line strikes through. */
+.masthead {
+  align-items: center;
+  padding-top: 28px;
+}
+
+.wordmark {
+  position: relative;
+  display: inline-block;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.875rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  padding: 0 2px 4px;
+}
+
+.wordmark-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.4em);
+  animation: rise 0.9s var(--ease-soft) forwards;
+}
+
+.wordmark-strike {
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: 52%;
+  height: 2px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: strike 0.9s var(--ease-soft) 0.75s forwards;
+}
+
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes strike {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.quiet-link {
+  font-weight: 400;
+  transition: color 0.3s;
+}
+
+.masthead .quiet-link,
+.masthead-nav a {
+  letter-spacing: 0.04em;
+  color: var(--toner-soft);
+  text-decoration: none;
+}
+
+.masthead .quiet-link:hover,
+.masthead-nav a:hover {
+  color: var(--toner);
+}
+
+/* The primary action: warm stone, tracked capitals, lifts on hover. */
+.action {
+  min-height: 54px;
+  padding: 0 32px;
+  background: var(--stone);
+  color: var(--stone-ink);
+  font-family: var(--label);
+  font-weight: 500;
+  font-stretch: normal;
+  font-size: 0.9375rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background 0.35s var(--ease-soft), transform 0.35s var(--ease-soft);
+}
+
+.action:hover {
+  background: var(--stone-hover);
+  box-shadow: none;
+}
+
+.action-secondary,
+.action-secondary:hover {
+  background: transparent;
+  color: var(--toner);
+  box-shadow: inset 0 0 0 1px var(--toner-soft);
+}
+
+.action-secondary:hover {
+  box-shadow: inset 0 0 0 1px var(--toner);
+}
+
+/* Panels lie flat with a hairline edge. */
+.sheet,
+.check-sheet,
+.account-sheet,
+.text-preview,
+.check-form,
+.result,
+.red-lines-sheet {
+  border-radius: 0;
+}
+
+/* Cited sentences: a soft highlighter glow on the dark panel, no multiply. */
+.clause mark,
+mark {
+  mix-blend-mode: normal;
+  background: var(--highlight);
+  color: inherit;
+}
+
+/* Form fields */
+.field label,
+.field legend {
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.field input:not([type="checkbox"]):not([type="radio"]),
+.field textarea {
+  border-color: #3a3a3f;
+  border-radius: 0;
+  transition: border-color 0.25s;
+}
+
+.field input:not([type="checkbox"]):not([type="radio"]):hover,
+.field textarea:hover {
+  border-color: var(--toner-soft);
+}
+
+/* Tick boxes: a small square beside its words. Ticked fills with the red of the wordmark and a
+   check draws in. Used by the red-line list, the acknowledgements and the sign-up notice. */
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  margin: 0.15em 0 0;
+  padding: 0;
+  display: inline-grid;
+  place-content: center;
+  background: transparent;
+  border: 1px solid #5a5853;
+  border-radius: 0;
+  cursor: pointer;
+  vertical-align: top;
+  transition: background 0.25s var(--ease-soft), border-color 0.25s var(--ease-soft);
+}
+
+input[type="checkbox"]::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: var(--toner);
+  clip-path: polygon(12% 52%, 0 66%, 40% 100%, 100% 18%, 86% 5%, 38% 72%);
+  transform: scale(0);
+  transition: transform 0.3s var(--ease-soft);
+}
+
+input[type="checkbox"]:checked {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+input[type="checkbox"]:checked::before {
+  transform: scale(1);
+}
+
+input[type="checkbox"]:hover:not(:disabled) {
+  border-color: var(--toner);
+}
+
+input[type="checkbox"]:checked:hover:not(:disabled) {
+  border-color: var(--red);
+}
+
+input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+input[type="checkbox"][aria-invalid="true"] {
+  border-color: var(--red);
+}
+
+input[type="radio"] {
+  accent-color: var(--red);
+}
+
+/* The red-line picker on /check: one ruled row per red line, box beside its words. */
+.red-line-picker {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.red-line-picker legend {
+  padding: 0;
+  margin-bottom: 0.35rem;
+  font-size: 0.9375rem;
+}
+
+.picker-count {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0.9rem 0 0;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.9375rem;
+}
+
+.picker-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.picker-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.8rem 0.25rem;
+  border-bottom: 1px solid var(--rule);
+  font-weight: 400;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+
+.picker-list li:last-child .picker-item {
+  border-bottom: 0;
+}
+
+.picker-item:hover {
+  background: rgb(255 255 255 / 0.03);
+}
+
+.picker-item:has(input:not(:checked)) {
+  color: #75726b;
+}
+
+.check-acknowledge {
+  gap: 0.85rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.check-acknowledge input {
+  margin-top: 0.15em;
+}
+
+/* Law icons: thin stone line drawings, decorative only. */
+.law-icon {
+  display: block;
+  fill: none;
+  stroke: var(--stone);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.law-icon-scales {
+  width: 56px;
+  height: 56px;
+}
+
+.law-icon-scales .beam {
+  transform-origin: 32px 16px;
+  animation: tip 7s ease-in-out 2.4s infinite;
+}
+
+.law-icon-column {
+  width: 32px;
+  height: 32px;
+}
+
+@keyframes tip {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  30% {
+    transform: rotate(-4deg);
+  }
+  70% {
+    transform: rotate(3deg);
+  }
+}
+
+/* Smooth arrival: each page's main content rises in once. */
+main,
+.check,
+.account,
+.privacy-sheet {
+  animation: arrive 0.8s var(--ease-soft) both;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark-letter,
+  .wordmark-strike,
+  .law-icon-scales .beam,
+  main,
+  .check,
+  .account,
+  .privacy-sheet {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  input[type="checkbox"],
+  input[type="checkbox"]::before,
+  .action,
+  .picker-item {
+    transition: none;
+  }
+}
+
+/* Landing hero: a dim contract behind, the flagged clauses struck through in red, the headline in
+   tracked capitals over it. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  min-height: calc(100svh - 90px);
+  padding: clamp(40px, 8vh, 96px) var(--gutter);
+  text-align: center;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at center, rgb(11 11 12 / 0.55) 0%, rgb(11 11 12 / 0.88) 60%, var(--desk) 100%);
+}
+
+.hero-sheet {
+  position: absolute;
+  z-index: -2;
+  left: 50%;
+  top: 50%;
+  width: min(920px, 120vw);
+  padding: 64px 80px;
+  background: #1b1a18;
+  color: #5d5a54;
+  font-family: var(--serif);
+  font-size: 1.1875rem;
+  line-height: 1.9;
+  text-align: left;
+  filter: blur(0.5px);
+  box-shadow: 0 40px 120px #000;
+  transform: translate(-50%, -48%) rotate(-4deg) scale(1.05);
+  animation: drift 24s ease-in-out infinite alternate;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-sheet p {
+  margin: 0 0 0.6em;
+}
+
+.hero-sheet-title {
+  font-weight: 600;
+  text-align: center;
+}
+
+.hero-sheet-parties {
+  font-style: italic;
+  text-align: center;
+}
+
+.hero-strike {
+  background: linear-gradient(var(--red), var(--red)) no-repeat 0 58% / 0 2px;
+  animation: strike-through 1.3s var(--ease-soft) forwards;
+}
+
+.hero-sheet p:nth-of-type(6) .hero-strike { animation-delay: 2.2s; }
+.hero-sheet p:nth-of-type(7) .hero-strike { animation-delay: 2.6s; }
+.hero-sheet p:nth-of-type(8) .hero-strike { animation-delay: 3s; }
+
+@keyframes strike-through {
+  to {
+    background-size: 100% 2px;
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translate(-50%, -52%) rotate(-3deg) scale(1.1);
+  }
+}
+
+.hero-copy {
+  max-width: 62rem;
+  display: grid;
+  justify-items: center;
+}
+
+.hero-icon {
+  margin-bottom: 1.75rem;
+  opacity: 0;
+  animation: rise 1.1s var(--ease-soft) 1.2s forwards;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 6vw, 4.6rem);
+  line-height: 1.12;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 1.75rem;
+  opacity: 0;
+  animation: rise 1.1s var(--ease-soft) 1.4s forwards;
+}
+
+.hero .support {
+  max-width: 36rem;
+  margin: 0 auto 2.5rem;
+  color: #d6d1c8;
+}
+
+.hero .support p {
+  opacity: 0;
+  animation: rise 1.4s var(--ease-soft) 2s forwards;
+}
+
+/* The button and the note under it fade in together, last, after the list. */
+.hero .action,
+.hero .action-note {
+  opacity: 0;
+  animation: fade-in 1.6s ease 6.6s forwards;
+}
+
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+.hero .action-note {
+  margin-top: 1.25rem;
+}
+
+/* A thin rule with a column in its middle, between the hero and the sections. */
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 24px var(--gutter) 8px;
+}
+
+.ornament::before,
+.ornament::after {
+  content: "";
+  height: 1px;
+  width: min(28vw, 320px);
+  background: linear-gradient(90deg, transparent, rgb(184 165 140 / 0.45));
+}
+
+.ornament::after {
+  transform: scaleX(-1);
+}
+
+.ornament .law-icon-column {
+  width: 40px;
+  height: 40px;
+}
+
+.ornament + .opening {
+  padding-top: clamp(40px, 6vw, 72px);
+}
+
+.band-icon {
+  margin-bottom: 1.25rem;
+}
+
+h2 {
+  font-weight: 400;
+  font-size: clamp(1.85rem, 3.2vw, 2.6rem);
+  line-height: 1.15;
+  letter-spacing: 0;
+  margin-bottom: 1.1rem;
+}
+
+h3 {
+  font-family: var(--label);
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+}
+
+.band-text p,
+.pitch .types {
+  color: var(--toner-soft);
+}
+
+.result-line,
+.red-lines li {
+  font-weight: 400;
+}
+
+.legal {
+  font-weight: 400;
+  border-top: 1px solid var(--stone);
+}
+
+@media (max-width: 900px) {
+  .pitch .band-icon,
+  .pitch h2 {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+
+  .hero h1 {
+    letter-spacing: 0.08em;
+  }
+
+  .hero-sheet {
+    font-size: 0.95rem;
+    padding: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-sheet,
+  .hero-icon,
+  .hero h1,
+  .hero .support,
+  .hero .action,
+  .hero .action-note,
+  .hero .support p,
+  .hero .support-list li,
+  .hero .support-list li::before {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-strike {
+    animation: none;
+    background-size: 100% 2px;
+  }
+}
+
+/* Cited sentences read as marked, not muddy: a faint wash and a thin highlighter underline. */
+.clause mark,
+mark {
+  box-shadow: inset 0 -1px 0 rgb(241 225 90 / 0.55);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Labels and options in forms stay light; weight comes from the headings. */
+.field .picker-item,
+.field .check-acknowledge {
+  font-weight: 400;
+}
+
+.party-option {
+  background: transparent;
+  border-color: #3a3a3f;
+  border-radius: 0;
+  font-weight: 400;
+  transition: border-color 0.25s, background 0.25s;
+}
+
+.party-option:hover {
+  border-color: var(--toner-soft);
+}
+
+.party-option:has(input:checked) {
+  border-color: var(--red);
+  box-shadow: inset 0 0 0 1px var(--red);
+  background: rgb(208 65 43 / 0.06);
+}
+
+input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  display: inline-grid;
+  place-content: center;
+  border: 1px solid #5a5853;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="radio"]::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  transform: scale(0);
+  transition: transform 0.25s var(--ease-soft);
+}
+
+input[type="radio"]:checked {
+  border-color: var(--red);
+}
+
+input[type="radio"]:checked::before {
+  transform: scale(1);
+}
+
+/* Headings on account screens and the privacy page: the display serif at its regular weight. */
+h1.account-title,
+.check-title {
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.12;
+}
+
+/* The privacy page: one centred reading column with a column icon above the title. */
+.privacy-sheet {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 64px);
+}
+
+.privacy-sheet .law-icon-column {
+  margin-bottom: 1.5rem;
+}
+
+.privacy-sheet .account-lead {
+  font-size: 1.125rem;
+  color: #d6d1c8;
+}
+
+.privacy-section {
+  margin-top: 2.4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+
+.privacy-section h2 {
+  font-weight: 400;
+  font-size: 1.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.privacy-section p,
+.privacy-section li {
+  color: #d6d1c8;
+  line-height: 1.7;
+}
+
+.privacy-section li {
+  margin-bottom: 0.7rem;
+}
+
+.privacy-section ul {
+  padding-left: 1.1rem;
+}
+
+.privacy-section li::marker {
+  color: var(--stone);
+}
+
+.privacy-section .privacy-links {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.privacy-section .privacy-links a {
+  color: var(--stone);
+  text-decoration-color: rgb(184 165 140 / 0.5);
+}
+
+.privacy-section .privacy-links a:hover {
+  text-decoration-color: var(--stone);
+}
+
+/* "Try it": the sample contract and its ranked answer share one space and cross-fade. */
+.try-band {
+  row-gap: 1.5rem;
+}
+
+.try-head {
+  grid-column: 1 / span 4;
+  grid-row: 1;
+}
+
+.try {
+  display: contents;
+}
+
+.try-text {
+  grid-column: 1 / span 4;
+  grid-row: 2;
+  align-self: start;
+}
+
+.try-stage {
+  grid-column: 6 / span 7;
+  grid-row: 1 / span 2;
+  display: grid;
+  position: relative;
+}
+
+.try-stage .try-view {
+  grid-area: 1 / 1;
+  min-width: 0;
+  transition: opacity 0.7s var(--ease-soft), transform 0.7s var(--ease-soft), visibility 0s linear 0s;
+}
+
+.try-stage .try-view.desk {
+  padding-right: var(--tab-out);
+}
+
+.try-stage .try-view .result {
+  margin: 0;
+}
+
+.try[data-view="contract"] #try-view-answer,
+.try[data-view="answer"] #try-view-contract {
+  opacity: 0;
+  transform: translateY(16px);
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.5s var(--ease-soft), transform 0.5s var(--ease-soft), visibility 0s linear 0.5s;
+  /* Out of the flow, so the panel takes the height of the view on show and the short answer list
+     leaves no empty space under it. */
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.try-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border: 1px solid var(--rule);
+  margin-bottom: 1.5rem;
+}
+
+.try-switch-button {
+  min-height: 44px;
+  padding: 0 1rem;
+  background: transparent;
+  color: var(--toner-soft);
+  border: 0;
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: background 0.3s var(--ease-soft), color 0.3s var(--ease-soft);
+}
+
+.try-switch-button + .try-switch-button {
+  border-left: 1px solid var(--rule);
+}
+
+.try-switch-button[aria-selected="true"] {
+  background: rgb(184 165 140 / 0.14);
+  color: var(--toner);
+}
+
+.try-switch-button:hover,
+.try-switch-button:focus-visible {
+  background: rgb(184 165 140 / 0.26);
+  color: var(--toner);
+}
+
+.try-captions {
+  display: grid;
+}
+
+.try-caption {
+  grid-area: 1 / 1;
+  margin: 0;
+  max-width: 32rem;
+  color: var(--toner-soft);
+  transition: opacity 0.5s var(--ease-soft);
+}
+
+.try-caption[aria-hidden="true"] {
+  opacity: 0;
+}
+
+@media (max-width: 900px) {
+  .try-head,
+  .try-text,
+  .try-stage {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .try-stage .try-view,
+  .try-caption {
+    transition: none !important;
+  }
+}
+
+.try-band {
+  grid-template-rows: auto 1fr;
+}
+
+.result-row .stamp {
+  justify-self: start;
+}
+
+.ornament + .band {
+  border-top: 0;
+  padding-top: clamp(40px, 6vw, 72px);
+}
+
+/* Try it: a short meaning beside the first stamp of each tier. */
+.try .result-row {
+  grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 1.4fr);
+}
+
+.result-tier {
+  display: grid;
+  gap: 0.45rem;
+  justify-items: start;
+  align-self: start;
+}
+
+.tier-meaning {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--toner-soft);
+}
+
+@media (max-width: 900px) {
+  .try .result-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Hero: one line, then what redline does as three short lines that arrive one at a time, slowly,
+   each with its red mark drawn in from the left. The list sits centred as a block and reads from
+   the left. */
+.support p {
+  margin: 0 0 1.4rem;
+}
+
+.support-list {
+  display: inline-grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  font-size: clamp(1.125rem, 1.5vw, 1.3rem);
+}
+
+.support-list li {
+  position: relative;
+  padding-left: 2rem;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: rise 1.5s var(--ease-soft) forwards;
+}
+
+.support-list li:nth-child(1) { animation-delay: 3s; }
+.support-list li:nth-child(2) { animation-delay: 4s; }
+.support-list li:nth-child(3) { animation-delay: 5s; }
+
+.support-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.68em;
+  width: 1.1rem;
+  height: 2px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: draw 1.2s var(--ease-soft) forwards;
+  animation-delay: inherit;
+}
+
+.support-list strong {
+  font-family: var(--label);
+  font-weight: 500;
+  font-size: 0.8em;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-right: 0.35em;
+}
+
+@keyframes draw {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* The product's name in running text: the wordmark's serif, with a thin red underline that echoes
+   the wordmark's strike without crossing the word out. */
+.brand-name {
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: max(1.5px, 0.07em);
+  text-underline-offset: 0.22em;
+  white-space: nowrap;
+}
+
+/* The note under the landing button stays on one line where there is room for it. */
+@media (min-width: 720px) {
+  .hero .action-note {
+    max-width: none;
+    white-space: nowrap;
+  }
+}
+
+/* What redline evaluates: the document types in two columns, then one short disclaimer that
+   covers scans and legal advice. */
+.reads-panel {
+  grid-column: 6 / span 7;
+  display: grid;
+  gap: 2rem;
+}
+
+.reads-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reads-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+/* A red check before each contract type. */
+.reads-list li::before {
+  content: "";
+  flex: none;
+  width: 0.38em;
+  height: 0.72em;
+  margin-left: 0.15em;
+  border-right: 2px solid var(--red);
+  border-bottom: 2px solid var(--red);
+  transform: translateY(-0.05em) rotate(42deg);
+}
+
+.disclaimer {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 1.1rem;
+  align-items: start;
+  padding: 1.1rem 1.25rem 1.1rem 0.9rem;
+  border-left: 2px solid var(--stone);
+  background: var(--paper);
+  color: var(--toner-soft);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.disclaimer p {
+  margin: 0;
+}
+
+.disclaimer-body {
+  display: grid;
+  gap: 0.6rem;
+  align-self: center;
+}
+
+/* Upright letters stacked top to bottom down the box's left side. */
+.disclaimer .disclaimer-label {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  align-self: stretch;
+  padding-right: 0.9rem;
+  border-right: 1px solid var(--rule);
+  font-family: var(--label);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: -0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--stone);
+  text-align: center;
+}
+
+.disclaimer strong {
+  color: var(--toner);
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .reads-panel {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .reads-list {
+    grid-template-columns: 1fr;
   }
 }

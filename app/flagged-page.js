@@ -8,7 +8,7 @@ const byKey = Object.fromEntries(flags.map((f) => [f.key, f]));
 export default function FlaggedPage() {
   const [open, setOpen] = useState(null);
 
-  // On wide screens the last flag starts pulled out, below every tab, so all three tabs stay in
+  // On wide screens the last flag starts pulled out, below every tab, so every tab stays in
   // the first viewport. On phones the tabs invite the tap.
   useEffect(() => {
     if (window.matchMedia("(min-width: 901px)").matches) setOpen("term");
@@ -17,7 +17,7 @@ export default function FlaggedPage() {
   return (
     <>
     <figure className="sheet" aria-label="Sample contract with flags">
-      <figcaption className="sheet-note">Sample contract, written for this page.</figcaption>
+      <figcaption className="sheet-note">Sample contract language</figcaption>
       <p className="sheet-title">Independent Contractor Agreement</p>
       <p className="sheet-parties">Between {parties}.</p>
       <ol className="clauses">
@@ -61,7 +61,6 @@ export default function FlaggedPage() {
         })}
       </ol>
     </figure>
-    <p className="sheet-hint">Choose a tab to read its flag.</p>
     </>
   );
 }
