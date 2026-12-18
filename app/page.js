@@ -71,7 +71,7 @@ export default function Landing() {
           </div>
           <div className="red-lines-sheet">
             <p className="sheet-note" id="red-lines-note">
-              redline targets:
+              <Brand /> targets:
             </p>
             <ul className="red-lines" aria-labelledby="red-lines-note">
               {PRODUCT_RED_LINES.map((r) => (
