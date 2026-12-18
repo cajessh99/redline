@@ -12,9 +12,30 @@ export const OCR_MAX_PAGES = 30;
  */
 export const OCR_MIN_CONFIDENCE = 85;
 
-/** True when any page was read with less confidence than OCR_MIN_CONFIDENCE. */
-export function tooUnclear(pageConfidences: readonly number[]): boolean {
-  return pageConfidences.some((c) => !(c >= OCR_MIN_CONFIDENCE));
+/**
+ * Pages with fewer words than this are left out of the clarity check, as long as some page has
+ * at least this many. A blank page, or a signature page with a few lines on it, reads with low
+ * confidence because there is almost nothing to recognise, not because the scan is unclear.
+ */
+export const OCR_MIN_WORDS = 20;
+
+/** One page as recognition returned it. */
+export type RecognisedPage = { text: string; confidence: number };
+
+function wordCount(text: string): number {
+  return text.split(/\s+/).filter(Boolean).length;
+}
+
+/**
+ * True when a page that carries text was read with less confidence than OCR_MIN_CONFIDENCE.
+ * Pages with no words never count. Pages under OCR_MIN_WORDS count only when no page reaches it,
+ * so a short scan is still checked.
+ */
+export function tooUnclear(pages: readonly RecognisedPage[]): boolean {
+  const withWords = pages.filter((p) => wordCount(p.text) > 0);
+  const full = withWords.filter((p) => wordCount(p.text) >= OCR_MIN_WORDS);
+  const checked = full.length > 0 ? full : withWords;
+  return checked.some((p) => !(p.confidence >= OCR_MIN_CONFIDENCE));
 }
 
 export const OCR_COPY = {

@@ -33,7 +33,7 @@ export async function ocrPdf(
     // Every file comes from Redline's own origin, never the CDN (lib/intake/ocr-assets.ts).
     worker = await createWorker("eng", undefined, ocrAssetPaths(window.location.origin));
     const pages: string[] = [];
-    const confidences: number[] = [];
+    const read: { text: string; confidence: number }[] = [];
     for (let n = 1; n <= doc.numPages; n++) {
       onPage(n, doc.numPages);
       const page = await doc.getPage(n);
@@ -46,15 +46,16 @@ export async function ocrPdf(
       await page.render({ canvas, canvasContext: context, viewport }).promise;
       const { data } = await worker.recognize(canvas);
       pages.push(data.text);
-      confidences.push(data.confidence);
+      read.push({ text: data.text, confidence: data.confidence });
       page.cleanup();
       canvas.width = 0;
       canvas.height = 0;
     }
     const text = normaliseText(pages.join("\n\n"));
     if (text.replace(/\s/g, "").length === 0) return { ok: false, reason: "no_text" };
-    // A page read with low confidence comes back garbled; refuse it rather than show it.
-    if (tooUnclear(confidences)) return { ok: false, reason: "unclear" };
+    // A page read with low confidence comes back garbled; refuse it rather than show it. Blank and
+    // near-empty pages (a signature page) are left out: see tooUnclear.
+    if (tooUnclear(read)) return { ok: false, reason: "unclear" };
     return { ok: true, text, pages: doc.numPages };
   } catch {
     return { ok: false, reason: "failed" };

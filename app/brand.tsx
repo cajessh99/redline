@@ -3,7 +3,7 @@ import { Fragment, type ReactNode } from "react";
 // "redline" where it names the product is set in the wordmark's serif with a thin red underline,
 // so it reads as a name, not a word (owner, 2026-12-17). Where "redline" means one of the checks
 // ("a redline", "this redline", "redlines") it stays plain text.
-const NAME = /(?<!\b(?:a|this|no|one|each|every|your|that) )\bredline\b(?!s\b|'s\b| reviews\b| targets\b)/g;
+const NAME = /(?<!\b(?:[Aa]|[Tt]his|[Nn]o|[Oo]ne|[Ee]ach|[Ee]very|[Yy]our|[Tt]hat) )\bredline\b(?!s\b|'s\b| reviews\b| targets\b)/g;
 
 /** Returns the text with every product-name "redline" wrapped in the brand style. */
 export function brand(text: string): ReactNode {
