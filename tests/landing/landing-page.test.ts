@@ -90,6 +90,13 @@ describe("landing page", () => {
     expect(text).toContain("Quotes the exact sentence");
   });
 
+  it("says under Disclaimers what happens to the contract text, and links to the privacy page", () => {
+    expect(text).toContain("Disclaimers");
+    expect(text).toContain("Without an account, redline keeps nothing");
+    expect(text).toContain("With an account, it keeps them until you delete the document");
+    expect(html).toMatch(/<a[^>]*href="\/privacy"[^>]*>Where your contract text goes<\/a>/);
+  });
+
   it("says it is not legal advice and makes no claim about the law where the reader lives", () => {
     expect(text).toContain("Not legal advice. redline reports what your contract says");
     expect(text).toContain("not what the law allows where you live or whether you should sign");

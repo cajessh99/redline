@@ -3260,11 +3260,21 @@ h1.account-title,
 }
 
 .disclaimer-item {
-  grid-column: span 6;
+  grid-column: span 4;
   margin: 0;
   max-width: 40rem;
   color: var(--toner-soft);
   line-height: 1.6;
+}
+
+.disclaimer-item a {
+  color: var(--stone);
+  text-decoration-color: rgb(196 164 108 / 0.5);
+  text-underline-offset: 0.2em;
+}
+
+.disclaimer-item a:hover {
+  text-decoration-color: var(--stone);
 }
 
 .disclaimer-item strong {

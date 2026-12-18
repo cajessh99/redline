@@ -7,6 +7,7 @@ import { LANDING_NAMES } from "../lib/red-lines/landing-names.ts";
 import { Wordmark } from "./wordmark";
 import { Brand } from "./brand";
 import { RiseOnView } from "./rise-on-view";
+import { PRIVACY_PATH } from "../lib/copy/privacy.ts";
 import { ScalesIcon } from "./law-icons";
 
 export default function Landing() {
@@ -119,6 +120,13 @@ export default function Landing() {
             <strong>Scans and photos</strong> are read only if you ask. Text recognition can misread
             words, so you&apos;ll check the text against your pages first, and a scan too unclear to
             read reliably is turned away.
+          </p>
+          <p className="disclaimer-item">
+            <strong>Your contract text.</strong> Your file stays on your computer. <Brand /> sends
+            only its text to an AI model, through a service with logging off and zero data
+            retention on. Without an account, <Brand /> keeps nothing, and the text and result are
+            gone when you leave the page. With an account, it keeps them until you delete the
+            document. <Link href={PRIVACY_PATH}>Where your contract text goes</Link>
           </p>
         </RiseOnView>
 
