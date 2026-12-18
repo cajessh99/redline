@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type FormEvent } from "react";
+import { brand } from "../brand";
 import { DOES_NOT_SAY, MAX_QUESTION_CHARS } from "../../lib/analysis/answer.ts";
 import { ASK_ERROR_MESSAGES, type AskedQuestion } from "../../lib/analysis/ask.ts";
 import { isVerbatimAt } from "../../lib/analysis/stored.ts";
@@ -144,8 +145,8 @@ export function QuestionBox({ storedText, party, initial = [], endpoint, kept }:
   return (
     <section className="question-box" aria-labelledby={ids.heading}>
       <h2 id={ids.heading}>{QUESTION_COPY.heading}</h2>
-      <p className="result-meta question-lead">{QUESTION_COPY.lead(party)}</p>
-      {kept ? null : <p className="question-note">{QUESTION_COPY.notKept}</p>}
+      <p className="result-meta question-lead">{brand(QUESTION_COPY.lead(party))}</p>
+      {kept ? null : <p className="question-note">{brand(QUESTION_COPY.notKept)}</p>}
 
       <form className="question-form" onSubmit={submit} noValidate>
         {error ? <CheckError message={error} /> : null}

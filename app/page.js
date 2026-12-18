@@ -5,6 +5,7 @@ import { clauses, parties } from "./sample";
 import { PRODUCT_RED_LINES } from "../lib/red-lines/defaults.ts";
 import { LANDING_NAMES } from "../lib/red-lines/landing-names.ts";
 import { Wordmark } from "./wordmark";
+import { Brand, brand } from "./brand";
 import { ColumnIcon, ScalesIcon } from "./law-icons";
 
 export default function Landing() {
@@ -85,7 +86,7 @@ export default function Landing() {
             <ColumnIcon className="band-icon" />
             <h2 id="try">Try it</h2>
             <p className="types">
-              redline reads client contracts, vendor and supplier contracts, employment offers and
+              <Brand /> reads client contracts, vendor and supplier contracts, employment offers and
               non-competes, leases, memberships and subscriptions, and terms of service.
             </p>
           </div>
@@ -95,7 +96,7 @@ export default function Landing() {
         <section className="band band-split" aria-labelledby="reads">
           <div className="band-text">
             <ColumnIcon className="band-icon" />
-            <h2 id="reads">What redline reads, and what it won&apos;t</h2>
+            <h2 id="reads">What <Brand /> reads, and what it won&apos;t</h2>
           </div>
           <div className="reads">
             <div>
@@ -113,14 +114,14 @@ export default function Landing() {
               <h3>Won&apos;t read unless you ask</h3>
               <ul>
                 <li>
-                  Scanned or photographed documents. redline reads them only if you choose to, with
+                  Scanned or photographed documents. <Brand /> reads them only if you choose to, with
                   text recognition that can misread words.
                 </li>
               </ul>
             </div>
           </div>
           <p className="legal">
-            redline isn&apos;t legal advice. It reports what your contract says. It doesn&apos;t say
+            <Brand /> isn&apos;t legal advice. It reports what your contract says. It doesn&apos;t say
             what the law allows where you live, or whether you should sign.
           </p>
         </section>

@@ -5,6 +5,7 @@
 // No tier ink here (Ink Is Earned, DESIGN.md): a count is a number and its tier word.
 
 import Link from "next/link";
+import { brand } from "../brand";
 import type { LibraryEntry, TierCounts } from "../../lib/documents/library.ts";
 import { LocalDate } from "./local-date.tsx";
 
@@ -50,7 +51,7 @@ export function LibraryView({ entries, notice, locale }: Props) {
         <h1 className="check-title" id={TITLE_ID}>
           {LIBRARY_COPY.title}
         </h1>
-        <p className="check-lead">{LIBRARY_COPY.lead}</p>
+        <p className="check-lead">{brand(LIBRARY_COPY.lead)}</p>
         <p className="library-upload">
           <Link href="/check" className="action">
             {LIBRARY_COPY.upload}
@@ -69,7 +70,7 @@ export function LibraryView({ entries, notice, locale }: Props) {
       ) : entries.length === 0 ? (
         <section className="check-sheet library-empty" aria-labelledby="library-empty-title">
           <h2 id="library-empty-title">{LIBRARY_COPY.emptyTitle}</h2>
-          <p>{LIBRARY_COPY.emptyBody}</p>
+          <p>{brand(LIBRARY_COPY.emptyBody)}</p>
           <Link href="/check" className="action action-secondary">
             {LIBRARY_COPY.emptyAction}
           </Link>

@@ -1,4 +1,5 @@
 import type { Flag, ReceiptLine } from "../../lib/analysis/analyse.ts";
+import { brand } from "../brand";
 import type { CheckedRedLine } from "../../lib/analysis/run.ts";
 import { isVerbatimAt } from "../../lib/analysis/stored.ts";
 import Link from "next/link";
@@ -222,7 +223,7 @@ export function ResultView({ storedText, party, flags, receipt, checkedRedLines 
                     <SourceLink source={receiptSource(row)} />
                   </>
                 ) : (
-                  <p className="receipt-note">{row.kind === "not_mentioned" ? NOTHING_FOUND : RESULT_UNAVAILABLE}</p>
+                  <p className="receipt-note">{brand(row.kind === "not_mentioned" ? NOTHING_FOUND : RESULT_UNAVAILABLE)}</p>
                 )}
               </li>
             ))}
@@ -236,7 +237,7 @@ export function ResultView({ storedText, party, flags, receipt, checkedRedLines 
       <ul className="next-steps" aria-labelledby="next-steps-heading">
         {shown.length > 0 ? <li>{NEXT_STEP_WITH_FLAGS}</li> : null}
         {NEXT_STEPS_ALWAYS.map((step) => (
-          <li key={step}>{step}</li>
+          <li key={step}>{brand(step)}</li>
         ))}
       </ul>
 
@@ -257,8 +258,8 @@ export function ResultView({ storedText, party, flags, receipt, checkedRedLines 
         </>
       ) : null}
 
-      <p className="proof-statement">{PROOF_STATEMENT}</p>
-      <p className="legal result-legal">{LEGAL_STATEMENT}</p>
+      <p className="proof-statement">{brand(PROOF_STATEMENT)}</p>
+      <p className="legal result-legal">{brand(LEGAL_STATEMENT)}</p>
     </section>
   );
 }

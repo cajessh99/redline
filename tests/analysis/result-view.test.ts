@@ -197,7 +197,8 @@ describe("ResultView", () => {
     expect(rows).toHaveLength(5);
     for (const [kind, body] of rows) {
       expect(kind).toBe("not_mentioned");
-      expect(decode(body)).toContain(`<p class="receipt-note">${NOTHING_FOUND}</p>`);
+      // The product name inside the note is wrapped in its brand style; the words are unchanged.
+      expect(decode(body).replace(/<span class="brand-name">(redline)<\/span>/g, "$1")).toContain(`<p class="receipt-note">${NOTHING_FOUND}</p>`);
     }
     expect(NOTHING_FOUND).toBe("redline found no sentence about this.");
     expect(readerText(html)).toContain("redline found no sentence about this");
@@ -212,7 +213,7 @@ describe("ResultView", () => {
     const rows = receiptRows(html);
     expect(rows).toEqual([[expect.any(String), expect.any(String)]]);
     expect(rows[0][0]).toBe("unavailable");
-    expect(decode(rows[0][1])).toContain(RESULT_UNAVAILABLE);
+    expect(decode(rows[0][1]).replace(/<span class="brand-name">(redline)<\/span>/g, "$1")).toContain(RESULT_UNAVAILABLE);
     expect(decode(rows[0][1])).not.toContain(line.sentence);
     expect(decode(rows[0][1])).not.toContain(NOTHING_FOUND);
     expect(decode(html)).not.toContain(line.sentence);

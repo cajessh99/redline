@@ -3146,3 +3146,16 @@ h1.account-title,
     transform: scaleX(1);
   }
 }
+
+/* The product's name in running text: the wordmark's serif, with a thin red underline that echoes
+   the wordmark's strike without crossing the word out. */
+.brand-name {
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: max(1.5px, 0.07em);
+  text-underline-offset: 0.22em;
+  white-space: nowrap;
+}

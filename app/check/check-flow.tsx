@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Brand } from "../brand";
 import { useId, useRef, useState, type FormEvent } from "react";
 import { RUN_ERROR_MESSAGES, type SavedState } from "../../lib/analysis/run.ts";
 import { looksLikeContract } from "../../lib/intake/contract-signals.ts";
@@ -288,7 +289,7 @@ export function CheckFlow({ accountsOpen, signedIn = false, redLines = null }: P
         <div className="check-intro">
           <h1 className="check-title">Is this the right contract?</h1>
           <p className="check-lead">
-            This is the text redline will check. Every sentence it quotes comes from here, word for word.
+            This is the text <Brand /> will check. Every sentence it quotes comes from here, word for word.
           </p>
         </div>
         <div className="check-columns">
@@ -440,7 +441,7 @@ export function CheckFlow({ accountsOpen, signedIn = false, redLines = null }: P
         <h1 className="check-title">Check a contract</h1>
         <p className="check-lead">
           Choose a PDF, Word (.docx) or .txt file, or paste the contract&apos;s text. Your file stays
-          on your computer. redline sends only the text.
+          on your computer. <Brand /> sends only the text.
         </p>
       </div>
       <div className="check-sheet check-intake">
@@ -517,7 +518,7 @@ function SavedLine({ saved, accountsOpen }: { saved: SavedState; accountsOpen: b
   if (saved.kind === "save_failed") {
     return (
       <p className="saved-line" role="alert">
-        redline couldn&apos;t save this result, so it won&apos;t be in your library. The result below is complete.
+        <Brand /> couldn&apos;t save this result, so it won&apos;t be in your library. The result below is complete.
       </p>
     );
   }
@@ -526,7 +527,7 @@ function SavedLine({ saved, accountsOpen }: { saved: SavedState; accountsOpen: b
   }
   return (
     <p className="saved-line">
-      redline isn&apos;t keeping this result. <Link href="/sign-up">Create an account</Link> to keep it.
+      <Brand /> isn&apos;t keeping this result. <Link href="/sign-up">Create an account</Link> to keep it.
     </p>
   );
 }

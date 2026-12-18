@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import FlaggedPage from "./flagged-page";
+import { brand, Brand } from "./brand";
 import { flags, receipt } from "./sample";
 
 // "Try it": one panel that holds the sample contract with its tabs and the ranked answer for every
@@ -65,7 +66,7 @@ export default function TrySample() {
         <div className="try-captions">
           {VIEWS.map((v) => (
             <p key={v.key} className="try-caption" aria-hidden={view !== v.key}>
-              {v.text}
+              {brand(v.text)}
             </p>
           ))}
         </div>
@@ -109,7 +110,9 @@ export default function TrySample() {
               <li key={r} className="result-row result-receipt">
                 <Stamp tier="No flag" plain first={i === 0} />
                 <span className="result-line">{r}</span>
-                <span className="result-source">redline found no sentence about this.</span>
+                <span className="result-source">
+                  <Brand /> found no sentence about this.
+                </span>
               </li>
             ))}
           </ol>
