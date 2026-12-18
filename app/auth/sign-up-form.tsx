@@ -25,7 +25,7 @@ export function SignUpForm() {
   return (
     <>
       <h1 className="account-title">Create an account</h1>
-      <p className="account-lead">An account keeps your documents and your redlines.</p>
+      <p className="account-lead">An account keeps every contract you check in your own library.</p>
       <form action={action} className="account-form" noValidate>
         {state.error ? (
           <p className="account-error" role="alert">

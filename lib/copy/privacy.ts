@@ -77,7 +77,7 @@ export const PRIVACY_PAGE: {
     {
       heading: "redline isn't legal advice",
       paragraphs: [
-        "redline points to the sentences that match your redlines and drafts wording you could ask for instead. It doesn't tell you whether to sign.",
+        "redline points to the sentences that match its redlines and drafts wording you could ask for instead. It doesn't tell you whether to sign.",
       ],
     },
   ],

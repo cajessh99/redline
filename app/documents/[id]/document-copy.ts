@@ -3,12 +3,12 @@
 import { RERUN_ERROR_MESSAGES } from "../../../lib/analysis/rerun.ts";
 
 export const DOCUMENT_COPY = {
-  rerun: "Check again with my current redlines",
+  rerun: "Check again",
   rerunHint:
-    "redline checks the saved text again against the redlines you have switched on now. The new result replaces this one on this page.",
+    "redline checks the saved text again against all eleven redlines as they're worded now. The new result replaces this one on this page.",
   rerunRunning: "Checking…",
-  rerunStatus: "Checking the contract against your current redlines. This can take a minute or two.",
-  rerunDone: "Showing the new result, checked against your current redlines.",
+  rerunStatus: "Checking the contract again. This can take a minute or two.",
+  rerunDone: "Showing the new result.",
   delete: "Delete this contract",
   deleteWarning:
     "This deletes the contract's text, every result and any questions you asked about it. You can't undo it.",

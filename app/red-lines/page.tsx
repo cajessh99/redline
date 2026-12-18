@@ -1,51 +1,38 @@
 import Link from "next/link";
 import { connection } from "next/server";
-import { redirect } from "next/navigation";
-import type { StoredRedLine } from "../../lib/red-lines/store.ts";
-import { supabaseRedLineStore } from "../../lib/server/red-line-store.ts";
-import { createSupabaseServerClient } from "../../lib/supabase/server.ts";
+import { currentReader } from "../../lib/supabase/server.ts";
 import { MastheadLinks, SIGNED_IN_LINKS } from "../auth/masthead-links.tsx";
-import { RED_LINES_COPY } from "./red-line-list.tsx";
-import { RedLinesEditor } from "./red-lines-editor.tsx";
+import { ColumnIcon } from "../law-icons";
 import { Wordmark } from "../wordmark";
+import { RedlineList, REDLINES_PAGE_COPY } from "./redline-list.tsx";
+import { brand } from "../brand";
 
-export const metadata = { title: "Redlines · redline" };
+export const metadata = { title: "What redline checks · redline" };
 
-// Account required. With accounts not configured, the proxy has already sent the visitor to
-// sign-in, which says accounts aren't open; the redirects here are the same rule again.
+// Open to everyone (CONTEXT.md D22): the fixed list every check uses, read only.
 export default async function RedLinesPage() {
   await connection(); // depends on the request: the session cookie
-  const supabase = await createSupabaseServerClient();
-  if (!supabase) redirect("/sign-in");
-  const { data, error } = await supabase.auth.getUser();
-  if (error || !data.user) redirect("/sign-in");
-
-  let redLines: StoredRedLine[] | null = null;
-  try {
-    // Seeds the eleven product red lines the first time a reader gets here.
-    redLines = await supabaseRedLineStore(supabase).listForReader();
-  } catch (loadError) {
-    console.error(`[red-lines] ${loadError instanceof Error ? loadError.message : String(loadError)}`);
-  }
+  const reader = await currentReader();
 
   return (
     <>
       <header className="masthead">
         <Wordmark />
-        <MastheadLinks links={[SIGNED_IN_LINKS.library, SIGNED_IN_LINKS.check]} />
-      </header>
-      <main className="check">
-        <div className="check-intro">
-          <h1 className="check-title">{RED_LINES_COPY.title}</h1>
-          <p className="check-lead">{RED_LINES_COPY.lead}</p>
-        </div>
-        {redLines ? (
-          <RedLinesEditor initial={redLines} />
+        {reader ? (
+          <MastheadLinks links={[SIGNED_IN_LINKS.library, SIGNED_IN_LINKS.check]} />
         ) : (
-          <p className="account-error" role="alert">
-            {RED_LINES_COPY.loadFailed}
-          </p>
+          <Link href="/check" className="quiet-link">
+            Check a contract
+          </Link>
         )}
+      </header>
+      <main className="account">
+        <article className="account-sheet privacy-sheet redlines-sheet">
+          <ColumnIcon />
+          <h1 className="account-title">{brand(REDLINES_PAGE_COPY.title)}</h1>
+          <p className="account-lead">{brand(REDLINES_PAGE_COPY.lead)}</p>
+          <RedlineList />
+        </article>
       </main>
     </>
   );

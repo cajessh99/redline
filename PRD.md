@@ -112,13 +112,11 @@ Nothing beyond this list is in the first version.
    in the text (for example "Client" and "Contractor") and the reader picks theirs. If no names
    are found, the reader types their role. Redline never infers it. Everything downstream is
    from that party's side.
-3. **Lets the reader choose the red lines for each check.** Before a check runs, the check page
-   shows every red line with a switch (`CONTEXT.md` D18). Redline ships eleven (Section 5), and
-   all eleven start switched on (since 2026-12-16, when the gate in D18 held). A
-   reader without an account starts from those defaults. A signed-in reader starts from their
-   saved list, which they can edit, delete from, add to and switch on the red lines page. A
-   switch flipped on the check page applies to that check only. Nothing is flagged unless it
-   matches a red line switched on for the check, and the result records which ones those were.
+3. **Checks every contract against the same eleven red lines.** Redline ships eleven (Section 5)
+   and every check uses all of them (`CONTEXT.md` D22, which replaces D18's choosing). Nobody
+   picks, switches off, edits or adds a red line, signed in or not. A read-only page lists the
+   eleven with what each matches and its tiers. Nothing is flagged unless it matches one of the
+   eleven, and the result records which ones were checked.
 4. **Shows flags, ranked by severity, each with its source sentence.** A flag names the red
    line it matched, its severity tier (Severe, Moderate, Minor), a plain English statement of
    what the clause does, and the exact sentence from the document it came from. Code checks that

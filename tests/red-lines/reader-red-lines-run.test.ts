@@ -2,7 +2,7 @@
 // validation, analysis, verification and the snapshot run for real.
 import { describe, expect, it } from "vitest";
 import { rerunWithParty, type DocumentStore, type RerunRecord } from "../../lib/analysis/rerun.ts";
-import { rulebookFor } from "../../lib/analysis/rulebook.ts";
+import { checkRedLines } from "../../lib/analysis/rulebook.ts";
 import { runAnalysis, RUN_ERROR_MESSAGES, type AnalysisRecord, type AnalysisStore } from "../../lib/analysis/run.ts";
 import { DEFAULT_RED_LINE_IDS, PRODUCT_RED_LINES } from "../../lib/red-lines/defaults.ts";
 import { NO_RED_LINES_MESSAGE } from "../../lib/red-lines/messages.ts";
@@ -117,71 +117,11 @@ describe("analysis with the reader's red lines", () => {
   });
 });
 
-describe("rulebookFor", () => {
-  it("uses the product red lines switched on by default when nobody is signed in", async () => {
-    const rulebook = await rulebookFor(null);
-    if (!rulebook.ok) throw new Error("expected defaults");
-    expect(rulebook.redLines.map((r) => r.id)).toEqual(
-      PRODUCT_RED_LINES.filter((r) => r.enabledByDefault).map((r) => r.id),
-    );
-  });
-
-  it("uses exactly the signed-in reader's enabled red lines when the check names none", async () => {
-    const list = readerList(["late-fees"]);
-    expect(await rulebookFor(async () => list)).toEqual({ ok: true, redLines: enabledRedLines(list) });
-  });
-
-  it("returns an error, never the defaults, when a signed-in reader's list can't be loaded", async () => {
-    const rulebook = await rulebookFor(async () => {
-      throw new Error("network down");
-    });
-    expect(rulebook).toEqual({ ok: false, code: "red_lines_unavailable", error: "network down" });
-  });
-});
-
-describe("rulebookFor with red lines chosen for one check (CONTEXT.md D18)", () => {
-  it("uses the chosen product red lines when nobody is signed in, including ones off by default, in list order", async () => {
-    const rulebook = await rulebookFor(null, ["arbitration", "ip-assignment"]);
-    if (!rulebook.ok) throw new Error("expected a rulebook");
-    expect(rulebook.redLines.map((r) => r.id)).toEqual(["ip-assignment", "arbitration"]);
-    expect(rulebook.redLines[0]).not.toHaveProperty("enabledByDefault");
-  });
-
-  it("lets a signed-in reader use a red line that is off in their saved list, for this check only", async () => {
-    const list = readerList(["late-fees"]);
-    const rulebook = await rulebookFor(async () => list, ["auto-renewal"]);
-    if (!rulebook.ok) throw new Error("expected a rulebook");
-    expect(rulebook.redLines.map((r) => r.id)).toEqual(["auto-renewal"]);
-    expect(list.find((r) => r.id === "auto-renewal")?.enabled).toBe(false);
-  });
-
-  it("finds a reader's own red line by its id", async () => {
-    const own = fromRow({
-      id: "00000000-0000-4000-8000-0000000000aa",
-      product_id: null,
-      kind: "reader",
-      title: "Exclusivity",
-      description: "Exclusivity.",
-      tiers: { Severe: "Severe always." },
-      enabled: false,
-      position: 20,
-    });
-    const rulebook = await rulebookFor(async () => [...readerList([]), own], [own.id]);
-    expect(rulebook.ok && rulebook.redLines.map((r) => r.id)).toEqual([own.id]);
-  });
-
-  it("gives an empty rulebook for an empty choice, which the run refuses as no red lines", async () => {
-    expect(await rulebookFor(null, [])).toEqual({ ok: true, redLines: [] });
-  });
-
-  it("refuses an id the reader doesn't have, never quietly dropping it", async () => {
-    const rulebook = await rulebookFor(null, ["ip-assignment", "not-a-red-line"]);
-    expect(rulebook).toMatchObject({ ok: false, code: "bad_request" });
-  });
-
-  it("refuses a choice that isn't a list of ids", async () => {
-    for (const bad of ["ip-assignment", [1], [null], {}]) {
-      expect(await rulebookFor(null, bad)).toMatchObject({ ok: false, code: "bad_request" });
-    }
+describe("checkRedLines (CONTEXT.md D22)", () => {
+  it("is always all eleven product redlines, in PRD order, with only the fields analysis needs", () => {
+    const redLines = checkRedLines();
+    expect(redLines.map((r) => r.id)).toEqual(PRODUCT_RED_LINES.map((r) => r.id));
+    expect(redLines).toHaveLength(11);
+    for (const redLine of redLines) expect(Object.keys(redLine).sort()).toEqual(["description", "id", "kind", "tiers", "title"]);
   });
 });

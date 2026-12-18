@@ -13,19 +13,19 @@ describe("routeRequest", () => {
   });
 
   it("sends a visitor at an account page to sign-in", () => {
-    for (const path of ["/library", "/library/x", "/red-lines", "/red-lines/edit", "/documents/abc"]) {
+    for (const path of ["/library", "/library/x", "/documents/abc"]) {
       expect(routeRequest(path, false), path).toEqual({ kind: "redirect", to: "/sign-in" });
     }
   });
 
   it("serves account pages to a signed-in reader", () => {
-    for (const path of ["/library", "/red-lines", "/documents/abc"]) {
+    for (const path of ["/library", "/documents/abc"]) {
       expect(routeRequest(path, true), path).toEqual({ kind: "continue" });
     }
   });
 
   it("serves open pages to everyone", () => {
-    for (const path of ["/sign-in", "/sign-up", "/check", "/documents"]) {
+    for (const path of ["/sign-in", "/sign-up", "/check", "/documents", "/red-lines"]) {
       expect(routeRequest(path, false), path).toEqual({ kind: "continue" });
       expect(routeRequest(path, true), path).toEqual({ kind: "continue" });
     }
