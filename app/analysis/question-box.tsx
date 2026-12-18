@@ -201,7 +201,7 @@ export function QuestionBox({ storedText, party, initial = [], endpoint, kept }:
                 ) : (
                   <p className="question-answer">{DOES_NOT_SAY}</p>
                 )}
-                {asked.saveFailed ? <p className="question-note">{QUESTION_COPY.saveFailed}</p> : null}
+                {asked.saveFailed ? <p className="question-note">{brand(QUESTION_COPY.saveFailed)}</p> : null}
               </li>
             );
           })}

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CheckError } from "../../analysis/check-error.tsx";
 import { DOCUMENT_COPY } from "./document-copy.ts";
+import { brand } from "../../brand";
 
 type Props = {
   /** Runs the check again and shows the new result. Resolves to an error message, or null. */
@@ -33,7 +34,7 @@ export function RerunCurrent({ rerun, disabled = false }: Props) {
 
   return (
     <div className="document-rerun">
-      <p className="check-lead">{DOCUMENT_COPY.rerunHint}</p>
+      <p className="check-lead">{brand(DOCUMENT_COPY.rerunHint)}</p>
       {error ? <CheckError message={error} /> : null}
       <button type="button" className="action action-secondary" onClick={() => void run()} disabled={running || disabled}>
         {running ? DOCUMENT_COPY.rerunRunning : DOCUMENT_COPY.rerun}

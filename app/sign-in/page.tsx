@@ -4,6 +4,7 @@ import { supabaseConfig } from "../../lib/env.ts";
 import { currentReader } from "../../lib/supabase/server.ts";
 import { AccountPage, AccountsClosed } from "../auth/account-page.tsx";
 import { SignInForm } from "../auth/sign-in-form.tsx";
+import { brand } from "../brand";
 
 export const metadata = { title: "Sign in · redline" };
 
@@ -32,7 +33,7 @@ export default async function SignInPage({
       <h1 className="account-title">Sign in</h1>
       {signedOut ? (
         <p className="account-notice" role="status">
-          {signedOut}
+          {brand(signedOut)}
         </p>
       ) : null}
       {confirmFailed ? (

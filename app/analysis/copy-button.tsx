@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { copyText, type CopyOutcome } from "./copy-text.ts";
+import { brand } from "../brand";
 
 export const COPY_LABEL = "Copy counter-offer";
 export const COPIED_MESSAGE = "Copied. Paste it into your reply.";
@@ -46,7 +47,7 @@ export function CopyButton({ text, redLineTitle, targetId }: Props) {
         <span className="visually-hidden">: {redLineTitle}</span>
       </button>
       <p className="copy-status" role="status" aria-live="polite" data-outcome={outcome ?? undefined}>
-        {outcome === "copied" ? COPIED_MESSAGE : outcome === "failed" ? COPY_FAILED_MESSAGE : ""}
+        {brand(outcome === "copied" ? COPIED_MESSAGE : outcome === "failed" ? COPY_FAILED_MESSAGE : "")}
       </p>
     </div>
   );

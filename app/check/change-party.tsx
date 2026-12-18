@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState, type FormEvent } from "react";
 import { CheckError } from "../analysis/check-error.tsx";
+import { brand } from "../brand";
 import {
   chosenParty,
   NO_PARTY,
@@ -107,7 +108,7 @@ export function ChangeParty({ candidates, currentParty, rerun }: Props) {
       </p>
       {open ? (
         <form id={panelId} className="check-form party-change-form" onSubmit={submit} noValidate>
-          <p className="check-lead">{CHANGE_PARTY_COPY.lead(currentParty)}</p>
+          <p className="check-lead">{brand(CHANGE_PARTY_COPY.lead(currentParty))}</p>
           {error ? <CheckError message={error} /> : null}
           <PartyPicker
             idBase={`${idBase}-picker`}

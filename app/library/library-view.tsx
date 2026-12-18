@@ -65,7 +65,7 @@ export function LibraryView({ entries, notice, locale }: Props) {
 
       {entries === null ? (
         <p className="account-error" role="alert">
-          {LIBRARY_COPY.loadFailed}
+          {brand(LIBRARY_COPY.loadFailed)}
         </p>
       ) : entries.length === 0 ? (
         <section className="check-sheet library-empty" aria-labelledby="library-empty-title">

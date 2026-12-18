@@ -2,6 +2,7 @@ import type { Flag } from "../../lib/analysis/analyse.ts";
 import { referenceAlerts, type ReferenceAlert } from "../../lib/analysis/references.ts";
 import { JumpLink } from "./source-links.tsx";
 import { flagOriginId, type CitedSource } from "./source-jump.ts";
+import { brand } from "../brand";
 
 /**
  * Every line a reference alert shows (ticket 16). Run through the humanizer skill; checked for
@@ -65,10 +66,10 @@ export function ReferenceAlerts({ storedText, flag }: { storedText: string; flag
                   <q className="reference-heading">{resolution.heading}</q>
                 </>
               ) : resolution.status === "ambiguous" ? (
-                <p className="reference-note">{REFERENCE_COPY.ambiguous(reference.kind === "document" ? reference.name : reference.label)}</p>
+                <p className="reference-note">{brand(REFERENCE_COPY.ambiguous(reference.kind === "document" ? reference.name : reference.label))}</p>
               ) : (
                 <p className="reference-note">
-                  {REFERENCE_COPY.missing(reference.label)}
+                  {brand(REFERENCE_COPY.missing(reference.label))}
                   {reference.kind === "document" ? ` ${REFERENCE_COPY.askForCopy}` : null}
                 </p>
               )}

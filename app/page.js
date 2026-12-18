@@ -5,7 +5,7 @@ import { clauses, parties } from "./sample";
 import { PRODUCT_RED_LINES } from "../lib/red-lines/defaults.ts";
 import { LANDING_NAMES } from "../lib/red-lines/landing-names.ts";
 import { Wordmark } from "./wordmark";
-import { Brand, brand } from "./brand";
+import { Brand } from "./brand";
 import { ColumnIcon, ScalesIcon } from "./law-icons";
 
 export default function Landing() {

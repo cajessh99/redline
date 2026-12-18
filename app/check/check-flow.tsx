@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Brand } from "../brand";
+import { Brand, brand } from "../brand";
 import { useId, useRef, useState, type FormEvent } from "react";
 import { RUN_ERROR_MESSAGES, type SavedState } from "../../lib/analysis/run.ts";
 import { looksLikeContract } from "../../lib/intake/contract-signals.ts";
@@ -366,7 +366,7 @@ export function CheckFlow({ accountsOpen, signedIn = false, redLines = null }: P
             {stage.source === "ocr" ? (
               <div className="field">
                 <p className="field-hint" role="note">
-                  {OCR_COPY.notice}
+                  {brand(OCR_COPY.notice)}
                 </p>
                 <label htmlFor={ids.ocr} className="check-acknowledge">
                   <input
@@ -383,11 +383,11 @@ export function CheckFlow({ accountsOpen, signedIn = false, redLines = null }: P
                       if (e.target.checked) setOcrCheckError(false);
                     }}
                   />{" "}
-                  {OCR_COPY.acknowledge}
+                  {brand(OCR_COPY.acknowledge)}
                 </label>
                 {ocrCheckError ? (
                   <p id={`${ids.ocr}-error`} className="field-error">
-                    {OCR_COPY.acknowledgeProblem}
+                    {brand(OCR_COPY.acknowledgeProblem)}
                   </p>
                 ) : null}
               </div>
@@ -409,11 +409,11 @@ export function CheckFlow({ accountsOpen, signedIn = false, redLines = null }: P
                       if (e.target.checked) setAcknowledgeError(false);
                     }}
                   />{" "}
-                  {ACKNOWLEDGE_COPY.label}
+                  {brand(ACKNOWLEDGE_COPY.label)}
                 </label>
                 {acknowledgeError ? (
                   <p id={`${ids.ack}-error`} className="field-error">
-                    {ACKNOWLEDGE_COPY.problem}
+                    {brand(ACKNOWLEDGE_COPY.problem)}
                   </p>
                 ) : null}
               </div>
@@ -447,12 +447,12 @@ export function CheckFlow({ accountsOpen, signedIn = false, redLines = null }: P
       <div className="check-sheet check-intake">
         {stage.refusal ? (
           <p className="account-error" role="alert">
-            {stage.refusal}
+            {brand(stage.refusal)}
           </p>
         ) : null}
         {stage.ocrOffer ? (
           <div className="field">
-            <p className="field-hint">{OCR_COPY.offer}</p>
+            <p className="field-hint">{brand(OCR_COPY.offer)}</p>
             <button type="button" className="action action-secondary" onClick={() => void readScan()}>
               {OCR_COPY.button}
             </button>
@@ -523,7 +523,7 @@ function SavedLine({ saved, accountsOpen }: { saved: SavedState; accountsOpen: b
     );
   }
   if (!accountsOpen) {
-    return <p className="saved-line">redline isn&apos;t keeping this result. Accounts aren&apos;t open yet.</p>;
+    return <p className="saved-line"><Brand /> isn&apos;t keeping this result. Accounts aren&apos;t open yet.</p>;
   }
   return (
     <p className="saved-line">

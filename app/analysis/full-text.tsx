@@ -5,6 +5,7 @@ import { paragraphs, segmentText, type Segment } from "../../lib/analysis/segmen
 import { isVerbatimAt } from "../../lib/analysis/stored.ts";
 import { useReading } from "./source-links.tsx";
 import { FULL_DOCUMENT_COPY, FULL_TEXT_COPY, sourceSpan, type Active, type CitedSource } from "./source-jump.ts";
+import { brand } from "../brand";
 
 type SheetProps = {
   storedText: string;
@@ -82,7 +83,7 @@ export function FullTextSheet({ storedText, sources: given, active, open, onTogg
           <h2 id={ids.heading} className="full-text-heading">
             {copy.heading}
           </h2>
-          <p className="full-text-note">{FULL_TEXT_COPY.note}</p>
+          <p className="full-text-note">{brand(FULL_TEXT_COPY.note)}</p>
           <button
             type="button"
             className="quiet-button full-text-toggle"

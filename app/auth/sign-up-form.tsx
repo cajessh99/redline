@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { PRIVACY_PATH, SIGN_UP_NOTICE } from "../../lib/copy/privacy.ts";
 import { signUp, type SignUpState } from "./actions.ts";
+import { brand, Brand } from "../brand";
 
 const initial: SignUpState = { status: "form", error: null, email: "" };
 
@@ -15,7 +16,7 @@ export function SignUpForm() {
       <div role="status">
         <h1 className="account-title">Check your email</h1>
         <p className="account-lead">
-          redline sent a link to <strong>{state.email}</strong>. Open it to confirm your account.
+          <Brand /> sent a link to <strong>{state.email}</strong>. Open it to confirm your account.
         </p>
       </div>
     );
@@ -28,7 +29,7 @@ export function SignUpForm() {
       <form action={action} className="account-form" noValidate>
         {state.error ? (
           <p className="account-error" role="alert">
-            {state.error}
+            {brand(state.error)}
           </p>
         ) : null}
         <div className="field">

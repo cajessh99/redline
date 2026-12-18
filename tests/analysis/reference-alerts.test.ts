@@ -79,7 +79,8 @@ describe("reference alerts on the result page", () => {
     const doc = document("offer-letter");
     const flag = flagFor("offer-letter", "P-02", "non-compete");
     const html = decode(render(doc.text, [flag]));
-    expect(html).toContain(`${REFERENCE_COPY.missing("Exhibit B")} ${REFERENCE_COPY.askForCopy}`);
+    // The product name is wrapped in its brand style; the words are unchanged.
+    expect(html.replace(/<span class="brand-name">(redline)<\/span>/g, "$1")).toContain(`${REFERENCE_COPY.missing("Exhibit B")} ${REFERENCE_COPY.askForCopy}`);
     expect(html).not.toContain(">Read Exhibit B<");
   });
 

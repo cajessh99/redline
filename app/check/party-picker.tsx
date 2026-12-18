@@ -1,5 +1,7 @@
 "use client";
 
+import { brand } from "../brand";
+
 // The party picker (spec stories 7-9, D10). The names Redline found in the contract's opening are
 // offered as radio options, none selected, with one more option to type a different name. With no
 // names found, the reader types their party. Nothing is ever selected or filled in for them.
@@ -66,7 +68,7 @@ export function PartyPicker({ idBase, candidates, choice, onChange, problem, dis
   const describedBy = problem ? `${hintId} ${errorId}` : hintId;
   const error = problem ? (
     <p className="field-error" id={errorId}>
-      {PARTY_PROBLEM_MESSAGES[problem]}
+      {brand(PARTY_PROBLEM_MESSAGES[problem])}
     </p>
   ) : null;
 
@@ -101,7 +103,7 @@ export function PartyPicker({ idBase, candidates, choice, onChange, problem, dis
     <fieldset className="party-picker" aria-describedby={describedBy} disabled={disabled}>
       <legend>{PARTY_COPY.legend}</legend>
       <p className="field-hint" id={hintId}>
-        {PARTY_COPY.hint}
+        {brand(PARTY_COPY.hint)}
       </p>
       <div className="party-options">
         {options.map((option, i) => {
