@@ -21,4 +21,9 @@ describe("brand", () => {
     );
     expect(branded("Your redlines")).not.toContain(NAME);
   });
+
+  it("styles the product's possessive, but not a check's", () => {
+    expect(branded("redline's server passes the text on.")).toBe(`${NAME}&#x27;s server passes the text on.`);
+    expect(branded("Each redline's wording is yours.")).not.toContain(NAME);
+  });
 });

@@ -68,7 +68,7 @@ that list is set to the production domain (and localhost for dev), not a wildcar
 in Supabase, Authentication, URL Configuration. A code fix would be to read the origin from a
 server environment variable instead.
 
-### F3. No security headers (Low, open)
+### F3. No security headers (Low, fixed 2026-12-18)
 
 There is no `next.config` and no header setup, so responses carry no Content-Security-Policy,
 `X-Frame-Options` / `frame-ancestors`, `Referrer-Policy`, or `Permissions-Policy`. The app renders
@@ -76,6 +76,11 @@ contract text and model output as React text (no `dangerouslySetInnerHTML` anywh
 is low today, but a CSP and frame-ancestors would cap the damage of any future slip and stop
 clickjacking of the signed-in pages. Adding a CSP needs testing with pdf.js workers and Vercel
 Analytics, so it is a behaviour change to confirm first.
+
+Fixed: `next.config.ts` sends a Content-Security-Policy (no nonces, per Next's own guide),
+`X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy` and `X-Content-Type-Options` on
+every response. Tested on a local production build: upload, pdf.js reading, text recognition (blob
+worker and WebAssembly) and a full check, with no policy violations in the console.
 
 ### F4. Prompt injection through uploaded documents (Informational)
 
