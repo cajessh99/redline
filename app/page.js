@@ -65,7 +65,22 @@ export default function Landing() {
               get paid, how the contract can end, or additional fees.
             </p>
           </div>
-          <div className="red-lines-sheet">
+          {/* What redline reads first, then what it looks for in those contracts. */}
+          <div className="rules-panel">
+            <div className="rules-reads">
+              <p className="rules-reads-label">
+                <Brand /> reads
+              </p>
+              <ul className="reads-inline">
+                <li>Client contracts</li>
+                <li>Vendor and supplier contracts</li>
+                <li>Employment offers and non-competes</li>
+                <li>Leases</li>
+                <li>Memberships and subscriptions</li>
+                <li>Terms of service</li>
+              </ul>
+            </div>
+            <div className="red-lines-sheet">
             <p className="sheet-note" id="red-lines-note">
               <Brand /> targets
             </p>
@@ -80,6 +95,7 @@ export default function Landing() {
                 </li>
               ))}
             </ol>
+            </div>
           </div>
         </section>
 
@@ -88,29 +104,22 @@ export default function Landing() {
             <h2 id="try">Try it</h2>
           </div>
           <TrySample />
-          {/* What redline reads and its limits, set as the small print under the sample. */}
-          <div className="try-notes">
-            <p className="try-reads">
-              <Brand /> reads
-            </p>
-            <ul className="reads-inline">
-              <li>Client contracts</li>
-              <li>Vendor and supplier contracts</li>
-              <li>Employment offers and non-competes</li>
-              <li>Leases</li>
-              <li>Memberships and subscriptions</li>
-              <li>Terms of service</li>
-            </ul>
-            <p>
-              <strong>Scans and photos</strong> are read only if you ask. Text recognition can
-              misread words, so you&apos;ll check the text against your pages first, and a scan too
-              unclear to read reliably is turned away.
-            </p>
-            <p>
-              <strong>Not legal advice.</strong> <Brand /> reports what your contract says, not what
-              the law allows where you live or whether you should sign.
-            </p>
-          </div>
+        </section>
+
+        {/* Set apart across the full width, under its own title, so no visitor can miss it. */}
+        <section className="band disclaimers" aria-labelledby="disclaimers">
+          <h2 id="disclaimers" className="disclaimers-title">
+            Disclaimers
+          </h2>
+          <p className="disclaimer-item">
+            <strong>Not legal advice.</strong> <Brand /> reports what your contract says, not what
+            the law allows where you live or whether you should sign.
+          </p>
+          <p className="disclaimer-item">
+            <strong>Scans and photos</strong> are read only if you ask. Text recognition can misread
+            words, so you&apos;ll check the text against your pages first, and a scan too unclear to
+            read reliably is turned away.
+          </p>
         </section>
 
         <RiseOnView className="close" aria-labelledby="close">

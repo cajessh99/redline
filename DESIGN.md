@@ -208,8 +208,9 @@ components:
 > (400) because light text on a dark ground reads thinner. On the landing page the column icon no
 > longer sits above every heading or as a divider (the scales in the hero is the one icon); the
 > eleven redlines are numbered like contract clauses in brass serif numerals; "What redline
-> evaluates" is folded into "Try it" as the small print under the sample, with no boxed or
-> side-barred disclaimer; and the short left-hand text stays in view beside the long sheets on wide
+> evaluates" is gone as a section: the document types sit as one line above the redline list, and
+> the scans and legal-advice notes sit under a "Disclaimers" title across the full width before the
+> closing call (the owner wants them called out by title for legal protection); and the short left-hand text stays in view beside the long sheets on wide
 > screens. Mood references were the owner's photos of law libraries and brass scales in low light,
 > used for colour and light only: no photographs on the page.
 >
