@@ -8,6 +8,8 @@ import { Wordmark } from "./wordmark";
 import { Brand } from "./brand";
 import { RiseOnView } from "./rise-on-view";
 import { PRIVACY_PATH } from "../lib/copy/privacy.ts";
+import { sitePassword } from "../lib/access.ts";
+import { SiteGate } from "./site-gate";
 import { ScalesIcon } from "./law-icons";
 
 export default function Landing() {
@@ -143,6 +145,8 @@ export default function Landing() {
           </div>
         </RiseOnView>
       </main>
+      {/* The site password, when one is set (lib/access.ts): the page shows blurred behind it. */}
+      {sitePassword() ? <SiteGate /> : null}
       <LandingAnalytics />
     </>
   );
