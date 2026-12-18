@@ -57,7 +57,7 @@ export default function Landing() {
           </div>
         </section>
 
-        <section className="band band-split" aria-labelledby="rules">
+        <RiseOnView className="band band-split rise" threshold={0.12} aria-labelledby="rules">
           <div className="band-text">
             <h2 id="rules">Protect yourself before you sign</h2>
             <p>
@@ -97,17 +97,17 @@ export default function Landing() {
             </ol>
             </div>
           </div>
-        </section>
+        </RiseOnView>
 
-        <section className="band try-band" aria-labelledby="try">
+        <RiseOnView className="band try-band rise" threshold={0.08} aria-labelledby="try">
           <div className="try-head">
             <h2 id="try">Try it</h2>
           </div>
           <TrySample />
-        </section>
+        </RiseOnView>
 
         {/* Set apart across the full width, under its own title, so no visitor can miss it. */}
-        <section className="band disclaimers" aria-labelledby="disclaimers">
+        <RiseOnView className="band disclaimers rise" aria-labelledby="disclaimers">
           <h2 id="disclaimers" className="disclaimers-title">
             Disclaimers
           </h2>
@@ -120,7 +120,7 @@ export default function Landing() {
             words, so you&apos;ll check the text against your pages first, and a scan too unclear to
             read reliably is turned away.
           </p>
-        </section>
+        </RiseOnView>
 
         <RiseOnView className="close" aria-labelledby="close">
           <h2 id="close">Have a contract you haven&apos;t signed yet?</h2>

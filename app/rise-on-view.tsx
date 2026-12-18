@@ -7,10 +7,13 @@ import { useEffect, useRef, type ReactNode } from "react";
 export function RiseOnView({
   as: Tag = "section",
   className,
+  threshold = 0.25,
   children,
   ...rest
 }: {
   as?: "section" | "div";
+  /** How much of the section must be on screen before it rises. Tall sections need less. */
+  threshold?: number;
   className?: string;
   children: ReactNode;
   [attr: string]: unknown;
@@ -31,11 +34,11 @@ export function RiseOnView({
           observer.disconnect();
         }
       },
-      { threshold: 0.25 },
+      { threshold },
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [threshold]);
 
   return (
     <Tag ref={ref as never} className={className} {...rest}>

@@ -3294,3 +3294,47 @@ h1.account-title,
 body {
   font-weight: 400;
 }
+
+/* Between sections: no ruled lines. The page reads as one dark room; Try it sits in a warmer pool
+   of lamp light that fades in above and out below, so the sections change by light, not borders. */
+.hero ~ .band,
+.hero ~ .close {
+  border-top: 0;
+}
+
+.hero ~ .band {
+  padding-block: clamp(48px, 6vw, 88px);
+}
+
+.try-band {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(72px, 8vw, 120px);
+}
+
+.try-band::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw);
+  background:
+    radial-gradient(ellipse 60% 55% at 62% 45%, rgb(214 185 132 / 0.06), transparent 70%),
+    linear-gradient(180deg, transparent, #221d18 22%, #221d18 78%, transparent);
+  pointer-events: none;
+}
+
+/* Each section lifts gently into place the first time it scrolls into view (set by RiseOnView;
+   nothing is hidden without script or under reduced motion). */
+.rise[data-rise] {
+  transition: opacity 1.1s var(--ease-soft), transform 1.1s var(--ease-soft);
+}
+
+.rise[data-rise="waiting"] {
+  opacity: 0;
+  transform: translateY(32px);
+}
+
+.rise[data-rise="up"] {
+  opacity: 1;
+  transform: none;
+}
