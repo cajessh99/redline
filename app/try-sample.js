@@ -18,7 +18,7 @@ const VIEWS = [
   {
     key: "answer",
     label: "Flags explained",
-    text: "Flags come first, Severe before Moderate before Minor. A redline with no match still gets a line of its own, showing the sentence that covers it or \u201credline found no sentence about this.\u201d",
+    text: "One example of each flag, Severe before Moderate before Minor. A redline with no match still gets a line of its own, showing the sentence that covers it or \u201credline found no sentence about this.\u201d",
   },
 ];
 
@@ -31,6 +31,9 @@ export const TIER_MEANINGS = {
   Minor: "A hassle you can live with.",
   "No flag": "Nothing in the contract crosses this redline.",
 };
+
+// One example of each tier: the first flag of each, in the order the sample ranks them.
+const examples = flags.filter((f, i) => flags.findIndex((g) => g.tier === f.tier) === i);
 
 function Stamp({ tier, first, plain }) {
   return (
@@ -70,15 +73,6 @@ export default function TrySample() {
             </p>
           ))}
         </div>
-        {view === "contract" ? (
-          <button type="button" className="action action-secondary try-next" onClick={() => setView("answer")}>
-            See every answer
-          </button>
-        ) : (
-          <button type="button" className="action action-secondary try-next" onClick={() => setView("contract")}>
-            Back to the contract
-          </button>
-        )}
       </div>
 
       <div className="try-stage">
@@ -99,16 +93,16 @@ export default function TrySample() {
           inert={view !== "answer" ? true : undefined}
         >
           <ol className="result" aria-label="Result for the sample contract">
-            {flags.map((f, i) => (
+            {examples.map((f) => (
               <li key={f.key} className="result-row" data-tier={f.tier.toLowerCase()}>
-                <Stamp tier={f.tier} first={i === 0 || flags[i - 1].tier !== f.tier} />
+                <Stamp tier={f.tier} first />
                 <span className="result-line">{f.redLine}</span>
                 <q className="result-source">{f.source}</q>
               </li>
             ))}
-            {receipt.map((r, i) => (
+            {receipt.slice(0, 1).map((r) => (
               <li key={r} className="result-row result-receipt">
-                <Stamp tier="No flag" plain first={i === 0} />
+                <Stamp tier="No flag" plain first />
                 <span className="result-line">{r}</span>
                 <span className="result-source">
                   <Brand /> found no sentence about this.

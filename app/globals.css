@@ -3013,10 +3013,6 @@ h1.account-title,
   opacity: 0;
 }
 
-.try-next {
-  margin-top: 1.75rem;
-}
-
 @media (max-width: 900px) {
   .try-head,
   .try-text,
