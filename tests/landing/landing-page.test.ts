@@ -76,8 +76,9 @@ describe("landing page", () => {
   });
 
   it("says scanned documents are not accepted, and no longer says terms of service are refused", () => {
-    expect(text).toContain("Won't read");
-    expect(text).toMatch(/Scanned or photographed documents\./);
+    expect(text).toContain("What redline evaluates");
+    expect(text).toMatch(/Scans and photos are read only if you ask/);
+    expect(text).toMatch(/too unclear to read reliably is turned away/);
     expect(text).not.toMatch(/Terms of service and memberships/);
   });
 
@@ -90,8 +91,8 @@ describe("landing page", () => {
   });
 
   it("says it is not legal advice and makes no claim about the law where the reader lives", () => {
-    expect(text).toContain("redline isn't legal advice.");
-    expect(text).toContain("It doesn't say what the law allows where you live");
+    expect(text).toContain("Not legal advice. redline reports what your contract says");
+    expect(text).toContain("not what the law allows where you live or whether you should sign");
   });
 
   it("shows each sample flag with its source sentence taken word for word from its clause", () => {

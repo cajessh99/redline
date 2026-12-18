@@ -3148,3 +3148,57 @@ h1.account-title,
     white-space: nowrap;
   }
 }
+
+/* What redline evaluates: the document types in two columns, then one short disclaimer that
+   covers scans and legal advice. */
+.reads-panel {
+  grid-column: 6 / span 7;
+  display: grid;
+  gap: 2rem;
+}
+
+.reads-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reads-list li {
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.disclaimer {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.1rem 1.25rem;
+  border-left: 2px solid var(--stone);
+  background: var(--paper);
+  color: var(--toner-soft);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.disclaimer p {
+  margin: 0;
+}
+
+.disclaimer strong {
+  color: var(--toner);
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .reads-panel {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .reads-list {
+    grid-template-columns: 1fr;
+  }
+}

@@ -96,34 +96,29 @@ export default function Landing() {
         <section className="band band-split" aria-labelledby="reads">
           <div className="band-text">
             <ColumnIcon className="band-icon" />
-            <h2 id="reads">What <Brand /> reads, and what it won&apos;t</h2>
+            <h2 id="reads">What <Brand /> evaluates</h2>
           </div>
-          <div className="reads">
-            <div>
-              <h3>Reads</h3>
-              <ul>
-                <li>Client contracts</li>
-                <li>Vendor and supplier contracts</li>
-                <li>Employment offers and non-competes</li>
-                <li>Leases</li>
-                <li>Memberships and subscriptions</li>
-                <li>Terms of service</li>
-              </ul>
-            </div>
-            <div>
-              <h3>Won&apos;t read unless you ask</h3>
-              <ul>
-                <li>
-                  Scanned or photographed documents. <Brand /> reads them only if you choose to, with
-                  text recognition that can misread words.
-                </li>
-              </ul>
+          <div className="reads-panel">
+            <ul className="reads-list">
+              <li>Client contracts</li>
+              <li>Vendor and supplier contracts</li>
+              <li>Employment offers and non-competes</li>
+              <li>Leases</li>
+              <li>Memberships and subscriptions</li>
+              <li>Terms of service</li>
+            </ul>
+            <div className="disclaimer">
+              <p>
+                <strong>Scans and photos</strong> are read only if you ask. Text recognition can
+                misread words, so you&apos;ll check the text against your pages first, and a scan
+                too unclear to read reliably is turned away.
+              </p>
+              <p>
+                <strong>Not legal advice.</strong> <Brand /> reports what your contract says, not
+                what the law allows where you live or whether you should sign.
+              </p>
             </div>
           </div>
-          <p className="legal">
-            <Brand /> isn&apos;t legal advice. It reports what your contract says. It doesn&apos;t say
-            what the law allows where you live, or whether you should sign.
-          </p>
         </section>
 
         <section className="close" aria-labelledby="close">
