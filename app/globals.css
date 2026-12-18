@@ -3140,3 +3140,11 @@ h1.account-title,
   text-underline-offset: 0.22em;
   white-space: nowrap;
 }
+
+/* The note under the landing button stays on one line where there is room for it. */
+@media (min-width: 720px) {
+  .hero .action-note {
+    max-width: none;
+    white-space: nowrap;
+  }
+}
