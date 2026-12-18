@@ -3338,3 +3338,43 @@ body {
   opacity: 1;
   transform: none;
 }
+
+/* Try it: the flags invite a click. When the section comes into view, a soft glow in each flag's
+   own colour passes down them, one after another, a few times, like light catching tabs on a desk;
+   then they rest. Pointing at a flag, or at its highlighted sentence, makes it glow and slide out. */
+.try .tab::after {
+  transition: box-shadow 0.4s var(--ease-soft), filter 0.4s var(--ease-soft);
+}
+
+.try-band:not([data-rise="waiting"]) .try .tab:not([aria-expanded="true"])::after {
+  animation: flag-glow 3.2s ease-in-out 1s 3 both;
+}
+
+.try .clauses > li:nth-child(4) .tab::after { animation-delay: 1.35s; }
+.try .clauses > li:nth-child(5) .tab::after { animation-delay: 1.7s; }
+.try .clauses > li:nth-child(6) .tab::after { animation-delay: 2.05s; }
+.try .clauses > li:nth-child(7) .tab::after { animation-delay: 2.4s; }
+
+@keyframes flag-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(var(--ink) / 0);
+    filter: none;
+  }
+  45% {
+    box-shadow: 0 0 22px 3px rgb(var(--ink) / 0.55);
+    filter: brightness(1.15);
+  }
+}
+
+.try .tab:hover::after,
+.try .tab:focus-visible::after,
+.try .clause-flagged:hover .tab::after {
+  animation: none;
+  box-shadow: 0 0 26px 4px rgb(var(--ink) / 0.6);
+  filter: brightness(1.18);
+}
+
+.try .clause-flagged:hover .tab:not([aria-expanded="true"]) {
+  transform: translateX(4px);
+}
