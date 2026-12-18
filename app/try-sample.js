@@ -13,11 +13,11 @@ const VIEWS = [
   {
     key: "contract",
     label: "The contract",
-    text: "Choose a tab at the edge of the page to pull out its flag: what the clause does, the sentence it came from, and wording you could ask for instead.",
+    text: "Choose a colored flag at the right edge of the page to see: what the clause does, the sentence it came from, and wording you could ask for instead.",
   },
   {
     key: "answer",
-    label: "Every redline gets an answer",
+    label: "Flags explained",
     text: "Flags come first, Severe before Moderate before Minor. A redline with no match still gets a line of its own, showing the sentence that covers it or \u201credline found no sentence about this.\u201d",
   },
 ];

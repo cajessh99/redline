@@ -2991,7 +2991,9 @@ h1.account-title,
   color: var(--toner);
 }
 
-.try-switch-button:hover {
+.try-switch-button:hover,
+.try-switch-button:focus-visible {
+  background: rgb(184 165 140 / 0.26);
   color: var(--toner);
 }
 
