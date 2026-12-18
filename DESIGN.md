@@ -186,7 +186,7 @@ components:
 > "redline" wordmark that animates on arrival, smooth transitions, and law icons (scales of justice,
 > a classical column) as accents. This replaces the grey desk and laser paper below. What changed:
 >
-> - **Colour:** page `#0b0b0c`, panels `#141416` with a `#2a2a2e` hairline edge, ink `#f2efe9`,
+> - **Colour (first pass, since softened; see below):** page `#0b0b0c`, panels `#141416` with a `#2a2a2e` hairline edge, ink `#f2efe9`,
 >   soft ink `#a19d95`. The primary action is warm stone `#b8a58c` with dark text. A red
 >   `#d0412b` strikes through the wordmark, fills ticked boxes and marks the chosen party.
 >   Tier inks and their words are unchanged; the slip washes are dark tints of each tier.
@@ -199,6 +199,19 @@ components:
 >   reduced motion.
 > - **Highlighter:** a faint yellow wash with a thin yellow underline, no multiply.
 > - **Shapes:** square corners everywhere; the 2px and 3px radii are gone except the tab's free end.
+>
+> **Softened, 2026-12-18 (owner's direction).** The near-black read as harsh. The page is now a
+> lamp-lit study: warm dark wood `#1a1612`, panels `#231e19` with a `#3a322a` edge, ink `#f3ede2`,
+> soft ink `#b8ad9c`. The accent moves from stone to aged brass `#c4a46c` (hover `#d6b984`), used for
+> the primary action, the scales, the redline numbers and the dots in the reading list. The hero
+> carries one faint diagonal shaft of warm light over its vignette. Body text is one weight heavier
+> (400) because light text on a dark ground reads thinner. On the landing page the column icon no
+> longer sits above every heading or as a divider (the scales in the hero is the one icon); the
+> eleven redlines are numbered like contract clauses in brass serif numerals; "What redline
+> evaluates" is folded into "Try it" as the small print under the sample, with no boxed or
+> side-barred disclaimer; and the short left-hand text stays in view beside the long sheets on wide
+> screens. Mood references were the owner's photos of law libraries and brass scales in low light,
+> used for colour and light only: no photographs on the page.
 >
 > The rules about severity words, quoted serif, exact source sentences and tier order still hold.
 > The tokens in the front matter above are the old light values; `app/globals.css` is the source

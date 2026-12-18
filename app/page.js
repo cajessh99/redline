@@ -7,7 +7,7 @@ import { LANDING_NAMES } from "../lib/red-lines/landing-names.ts";
 import { Wordmark } from "./wordmark";
 import { Brand } from "./brand";
 import { RiseOnView } from "./rise-on-view";
-import { ColumnIcon, ScalesIcon } from "./law-icons";
+import { ScalesIcon } from "./law-icons";
 
 export default function Landing() {
   return (
@@ -57,13 +57,8 @@ export default function Landing() {
           </div>
         </section>
 
-        <div className="ornament" aria-hidden="true">
-          <ColumnIcon />
-        </div>
-
         <section className="band band-split" aria-labelledby="rules">
           <div className="band-text">
-            <ColumnIcon className="band-icon" />
             <h2 id="rules">Protect yourself before you sign</h2>
             <p>
               These eleven redline reviews help clarify details like who owns your work, when you
@@ -72,35 +67,33 @@ export default function Landing() {
           </div>
           <div className="red-lines-sheet">
             <p className="sheet-note" id="red-lines-note">
-              <Brand /> targets:
+              <Brand /> targets
             </p>
-            <ul className="red-lines" aria-labelledby="red-lines-note">
-              {PRODUCT_RED_LINES.map((r) => (
-                <li key={r.id}>{LANDING_NAMES[r.id]}</li>
+            {/* Numbered like the clauses of a contract: the list reads as part of an agreement. */}
+            <ol className="red-lines" aria-labelledby="red-lines-note">
+              {PRODUCT_RED_LINES.map((r, i) => (
+                <li key={r.id}>
+                  <span className="red-line-no" aria-hidden="true">
+                    {i + 1}.
+                  </span>
+                  {LANDING_NAMES[r.id]}
+                </li>
               ))}
-            </ul>
+            </ol>
           </div>
         </section>
 
         <section className="band try-band" aria-labelledby="try">
           <div className="try-head">
-            <ColumnIcon className="band-icon" />
             <h2 id="try">Try it</h2>
-            <p className="types">
-              <Brand /> reads client contracts, vendor and supplier contracts, employment offers and
-              non-competes, leases, memberships and subscriptions, and terms of service.
-            </p>
           </div>
           <TrySample />
-        </section>
-
-        <section className="band band-split" aria-labelledby="reads">
-          <div className="band-text">
-            <ColumnIcon className="band-icon" />
-            <h2 id="reads">What <Brand /> evaluates</h2>
-          </div>
-          <div className="reads-panel">
-            <ul className="reads-list">
+          {/* What redline reads and its limits, set as the small print under the sample. */}
+          <div className="try-notes">
+            <p className="try-reads">
+              <Brand /> reads
+            </p>
+            <ul className="reads-inline">
               <li>Client contracts</li>
               <li>Vendor and supplier contracts</li>
               <li>Employment offers and non-competes</li>
@@ -108,20 +101,15 @@ export default function Landing() {
               <li>Memberships and subscriptions</li>
               <li>Terms of service</li>
             </ul>
-            <div className="disclaimer">
-              <p className="disclaimer-label">Disclaimers</p>
-              <div className="disclaimer-body">
-                <p>
-                  <strong>Scans and photos</strong> are read only if you ask. Text recognition can
-                  misread words, so you&apos;ll check the text against your pages first, and a scan
-                  too unclear to read reliably is turned away.
-                </p>
-                <p>
-                  <strong>Not legal advice.</strong> <Brand /> reports what your contract says, not
-                  what the law allows where you live or whether you should sign.
-                </p>
-              </div>
-            </div>
+            <p>
+              <strong>Scans and photos</strong> are read only if you ask. Text recognition can
+              misread words, so you&apos;ll check the text against your pages first, and a scan too
+              unclear to read reliably is turned away.
+            </p>
+            <p>
+              <strong>Not legal advice.</strong> <Brand /> reports what your contract says, not what
+              the law allows where you live or whether you should sign.
+            </p>
           </div>
         </section>
 

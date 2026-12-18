@@ -76,7 +76,7 @@ describe("landing page", () => {
   });
 
   it("says scanned documents are not accepted, and no longer says terms of service are refused", () => {
-    expect(text).toContain("What redline evaluates");
+    expect(text).toContain("redline reads Client contracts");
     expect(text).toMatch(/Scans and photos are read only if you ask/);
     expect(text).toMatch(/too unclear to read reliably is turned away/);
     expect(text).not.toMatch(/Terms of service and memberships/);
