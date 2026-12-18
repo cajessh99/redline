@@ -131,7 +131,10 @@ export default function Landing() {
             <Link href="/check" className="action">
               Check a contract
             </Link>
-            <p className="close-note">Your file is read in your browser, and only its text is kept.</p>
+            <p className="close-note">
+              Your file is read in your browser, and only its text is kept, or{" "}
+              <Link href="/sign-in">Sign in</Link>
+            </p>
           </div>
         </RiseOnView>
       </main>

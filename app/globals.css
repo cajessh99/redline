@@ -257,7 +257,8 @@ h1 {
   color: var(--toner-soft);
 }
 
-.action-note a {
+.action-note a,
+.close-note a {
   color: inherit;
 }
 
