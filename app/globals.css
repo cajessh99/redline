@@ -2937,6 +2937,7 @@ h1.account-title,
   grid-column: 6 / span 7;
   grid-row: 1 / span 2;
   display: grid;
+  position: relative;
 }
 
 .try-stage .try-view {
@@ -2960,6 +2961,12 @@ h1.account-title,
   visibility: hidden;
   pointer-events: none;
   transition: opacity 0.5s var(--ease-soft), transform 0.5s var(--ease-soft), visibility 0s linear 0.5s;
+  /* Out of the flow, so the panel takes the height of the view on show and the short answer list
+     leaves no empty space under it. */
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
 }
 
 .try-switch {
