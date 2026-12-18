@@ -17,7 +17,7 @@ export default function FlaggedPage() {
   return (
     <>
     <figure className="sheet" aria-label="Sample contract with flags">
-      <figcaption className="sheet-note">Sample contract, written for this page.</figcaption>
+      <figcaption className="sheet-note">Sample contract language</figcaption>
       <p className="sheet-title">Independent Contractor Agreement</p>
       <p className="sheet-parties">Between {parties}.</p>
       <ol className="clauses">
