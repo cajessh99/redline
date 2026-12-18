@@ -108,15 +108,18 @@ export default function Landing() {
               <li>Terms of service</li>
             </ul>
             <div className="disclaimer">
-              <p>
-                <strong>Scans and photos</strong> are read only if you ask. Text recognition can
-                misread words, so you&apos;ll check the text against your pages first, and a scan
-                too unclear to read reliably is turned away.
-              </p>
-              <p>
-                <strong>Not legal advice.</strong> <Brand /> reports what your contract says, not
-                what the law allows where you live or whether you should sign.
-              </p>
+              <p className="disclaimer-label">Disclaimers:</p>
+              <div className="disclaimer-body">
+                <p>
+                  <strong>Scans and photos</strong> are read only if you ask. Text recognition can
+                  misread words, so you&apos;ll check the text against your pages first, and a scan
+                  too unclear to read reliably is turned away.
+                </p>
+                <p>
+                  <strong>Not legal advice.</strong> <Brand /> reports what your contract says, not
+                  what the law allows where you live or whether you should sign.
+                </p>
+              </div>
             </div>
           </div>
         </section>

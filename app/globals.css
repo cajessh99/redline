@@ -3172,14 +3172,31 @@ h1.account-title,
 }
 
 .reads-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
   padding: 0.75rem 0;
   border-top: 1px solid var(--rule);
 }
 
+/* A red check before each contract type. */
+.reads-list li::before {
+  content: "";
+  flex: none;
+  width: 0.38em;
+  height: 0.72em;
+  margin-left: 0.15em;
+  border-right: 2px solid var(--red);
+  border-bottom: 2px solid var(--red);
+  transform: translateY(-0.05em) rotate(42deg);
+}
+
 .disclaimer {
   display: grid;
-  gap: 0.6rem;
-  padding: 1.1rem 1.25rem;
+  grid-template-columns: auto 1fr;
+  column-gap: 1.1rem;
+  align-items: start;
+  padding: 1.1rem 1.25rem 1.1rem 0.9rem;
   border-left: 2px solid var(--stone);
   background: var(--paper);
   color: var(--toner-soft);
@@ -3189,6 +3206,26 @@ h1.account-title,
 
 .disclaimer p {
   margin: 0;
+}
+
+.disclaimer-body {
+  display: grid;
+  gap: 0.6rem;
+}
+
+/* Runs top to bottom down the box's left side. */
+.disclaimer .disclaimer-label {
+  writing-mode: vertical-rl;
+  align-self: stretch;
+  padding-right: 0.9rem;
+  border-right: 1px solid var(--rule);
+  font-family: var(--label);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--stone);
+  text-align: center;
 }
 
 .disclaimer strong {
