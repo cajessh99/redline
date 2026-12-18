@@ -3211,18 +3211,21 @@ h1.account-title,
 .disclaimer-body {
   display: grid;
   gap: 0.6rem;
+  align-self: center;
 }
 
-/* Runs top to bottom down the box's left side. */
+/* Upright letters stacked top to bottom down the box's left side. */
 .disclaimer .disclaimer-label {
   writing-mode: vertical-rl;
+  text-orientation: upright;
   align-self: stretch;
   padding-right: 0.9rem;
   border-right: 1px solid var(--rule);
   font-family: var(--label);
-  font-size: 0.7rem;
+  font-size: 0.62rem;
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: -0.12em;
+  line-height: 1;
   text-transform: uppercase;
   color: var(--stone);
   text-align: center;
