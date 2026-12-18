@@ -3362,17 +3362,27 @@ body {
     filter: none;
   }
   45% {
-    box-shadow: 0 0 22px 3px rgb(var(--ink) / 0.55);
-    filter: brightness(1.15);
+    box-shadow: 0 0 18px 3px rgb(var(--ink) / 0.75), 0 0 40px 10px rgb(214 185 132 / 0.16);
+    filter: brightness(1.25);
   }
 }
 
+/* The hover glow: a bright rim, the flag's own colour, then a wide warm halo of lamp light, so
+   even the deep red of a severe flag lifts clearly off the dark page. */
 .try .tab:hover::after,
 .try .tab:focus-visible::after,
 .try .clause-flagged:hover .tab::after {
   animation: none;
-  box-shadow: 0 0 26px 4px rgb(var(--ink) / 0.6);
-  filter: brightness(1.18);
+  box-shadow:
+    0 0 0 1px rgb(255 236 204 / 0.35),
+    0 0 18px 4px rgb(var(--ink) / 0.85),
+    0 0 48px 14px rgb(214 185 132 / 0.22);
+  filter: brightness(1.35) saturate(1.1);
+}
+
+.try .tab:hover .tab-word,
+.try .tab:focus-visible .tab-word {
+  text-shadow: 0 0 10px rgb(255 240 215 / 0.55);
 }
 
 .try .clause-flagged:hover .tab:not([aria-expanded="true"]) {
