@@ -11,7 +11,7 @@ export const PRIVACY_PATH = "/privacy";
 export const SIGN_UP_NOTICE = {
   label:
     "I understand redline isn't legal advice. The text of each contract I check is sent to an AI model, and redline keeps it until I delete it.",
-  link: "Where your contract text goes",
+  link: "Data Policies & Disclaimers",
   problem: "Tick the box first. redline won't create your account until you do.",
 } as const;
 
@@ -27,7 +27,7 @@ export const PRIVACY_PAGE: {
   lead: string;
   sections: readonly PrivacySection[];
 } = {
-  title: "Where your contract text goes",
+  title: "Data Policies & Disclaimers",
   lead: "redline sends the text of your contract to an AI model to check it. The file stays on your computer.",
   sections: [
     {

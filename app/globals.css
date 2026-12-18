@@ -56,21 +56,23 @@
 }
 
 :root {
-  /* Night desk: a dark room, panels lying on it, light ink. The old names stay so every rule
-     keeps working: desk is the page, paper is a panel, toner is the ink. */
-  --desk: #0b0b0c;
-  --desk-deep: #1c1c1f;
-  --paper: #141416;
-  --paper-bright: #0f0f11;
-  --toner: #f2efe9;
-  --toner-soft: #a19d95;
-  --rule: #2a2a2e;
+  /* Night desk: a lamp-lit study, warm dark wood, panels lying on it, light ink (softened from
+     near-black on 2026-12-18). The old names stay so every rule keeps working: desk is the page,
+     paper is a panel, toner is the ink. */
+  --desk: #1a1612;
+  --desk-deep: #2b251f;
+  --paper: #231e19;
+  --paper-bright: #1f1a16;
+  --toner: #f3ede2;
+  --toner-soft: #b8ad9c;
+  --rule: #3a322a;
   --highlight: rgb(241 225 90 / 0.13);
 
-  /* The one accent outside the tiers: warm stone for the primary action and the law icons. */
-  --stone: #b8a58c;
-  --stone-hover: #cdbba2;
-  --stone-ink: #16130f;
+  /* The one accent outside the tiers: aged brass for the primary action, the law icons and the
+     clause numbers, like the fittings on a desk lamp or a set of scales. */
+  --stone: #c4a46c;
+  --stone-hover: #d6b984;
+  --stone-ink: #1a1612;
   --red: #d0412b;
 
   /* Tier inks: always paired with the tier word */
@@ -98,11 +100,13 @@
   --sheet-pad: clamp(20px, 3.4vw, 52px);
   --sheet-pad-r: clamp(44px, 4vw, 60px);
   --tab-in: clamp(32px, 3vw, 44px);
-  --tab-out: clamp(66px, 6vw, 88px);
+  /* One width for every flag, wide enough for the longest tier word (MODERATE) with room on both
+     sides; it no longer shrinks with the window, which cut the word off on narrower screens. */
+  --tab-out: 108px;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  --paper-shadow: 0 0 0 1px var(--rule), 0 30px 60px -30px rgb(0 0 0 / 0.8);
+  --paper-shadow: 0 0 0 1px var(--rule), 0 2px 4px rgb(10 8 6 / 0.35), 0 30px 60px -28px rgb(10 8 6 / 0.85);
 
   color-scheme: dark;
   scrollbar-color: var(--toner-soft) var(--desk);
@@ -364,7 +368,8 @@ mark {
   text-transform: uppercase;
   box-shadow: 0 1px 1px rgb(23 23 22 / 0.18), 2px 3px 6px -2px rgb(23 23 22 / 0.3);
   transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
-  animation: stick 0.5s var(--ease-out) both;
+  /* backwards, not both: once stuck on, the flag lets go of transform so hover can lift it. */
+  animation: stick 0.5s var(--ease-out) backwards;
 }
 
 .tab {
@@ -920,6 +925,10 @@ button.action:disabled {
     height: 36px;
     font-size: 0.75rem;
     letter-spacing: 0.04em;
+  }
+
+  :root {
+    --tab-out: 94px;
   }
 }
 
@@ -2622,7 +2631,11 @@ main,
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(ellipse at center, rgb(11 11 12 / 0.55) 0%, rgb(11 11 12 / 0.88) 60%, var(--desk) 100%);
+  /* One faint shaft of warm lamp light falls across the page, over a vignette that keeps the
+     headline readable. */
+  background:
+    linear-gradient(118deg, transparent 22%, rgb(214 185 132 / 0.07) 38%, rgb(214 185 132 / 0.03) 52%, transparent 64%),
+    radial-gradient(ellipse at center, rgb(26 22 18 / 0.5) 0%, rgb(26 22 18 / 0.86) 60%, var(--desk) 100%);
 }
 
 .hero-sheet {
@@ -2632,8 +2645,8 @@ main,
   top: 50%;
   width: min(920px, 120vw);
   padding: 64px 80px;
-  background: #1b1a18;
-  color: #5d5a54;
+  background: #2a241d;
+  color: #75695a;
   font-family: var(--serif);
   font-size: 1.1875rem;
   line-height: 1.9;
@@ -2665,9 +2678,9 @@ main,
   animation: strike-through 1.3s var(--ease-soft) forwards;
 }
 
-.hero-sheet p:nth-of-type(6) .hero-strike { animation-delay: 2.2s; }
-.hero-sheet p:nth-of-type(7) .hero-strike { animation-delay: 2.6s; }
-.hero-sheet p:nth-of-type(8) .hero-strike { animation-delay: 3s; }
+.hero-sheet p:nth-of-type(6) .hero-strike { animation-delay: 1.4s; }
+.hero-sheet p:nth-of-type(7) .hero-strike { animation-delay: 1.7s; }
+.hero-sheet p:nth-of-type(8) .hero-strike { animation-delay: 2s; }
 
 @keyframes strike-through {
   to {
@@ -2690,7 +2703,7 @@ main,
 .hero-icon {
   margin-bottom: 1.75rem;
   opacity: 0;
-  animation: rise 1.1s var(--ease-soft) 1.2s forwards;
+  animation: rise 0.9s var(--ease-soft) 0.6s forwards;
 }
 
 .hero h1 {
@@ -2700,7 +2713,7 @@ main,
   text-transform: uppercase;
   margin-bottom: 1.75rem;
   opacity: 0;
-  animation: rise 1.1s var(--ease-soft) 1.4s forwards;
+  animation: rise 0.9s var(--ease-soft) 0.75s forwards;
 }
 
 .hero .support {
@@ -2711,14 +2724,14 @@ main,
 
 .hero .support p {
   opacity: 0;
-  animation: rise 1.4s var(--ease-soft) 2s forwards;
+  animation: rise 1s var(--ease-soft) 1.2s forwards;
 }
 
 /* The button and the note under it fade in together, last, after the list. */
 .hero .action,
 .hero .action-note {
   opacity: 0;
-  animation: fade-in 1.6s ease 6.6s forwards;
+  animation: fade-in 1s ease 3.6s forwards;
 }
 
 @keyframes fade-in {
@@ -2729,40 +2742,6 @@ main,
 
 .hero .action-note {
   margin-top: 1.25rem;
-}
-
-/* A thin rule with a column in its middle, between the hero and the sections. */
-.ornament {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 22px;
-  padding: 24px var(--gutter) 8px;
-}
-
-.ornament::before,
-.ornament::after {
-  content: "";
-  height: 1px;
-  width: min(28vw, 320px);
-  background: linear-gradient(90deg, transparent, rgb(184 165 140 / 0.45));
-}
-
-.ornament::after {
-  transform: scaleX(-1);
-}
-
-.ornament .law-icon-column {
-  width: 40px;
-  height: 40px;
-}
-
-.ornament + .opening {
-  padding-top: clamp(40px, 6vw, 72px);
-}
-
-.band-icon {
-  margin-bottom: 1.25rem;
 }
 
 h2 {
@@ -2783,6 +2762,8 @@ h3 {
 .band-text p,
 .pitch .types {
   color: var(--toner-soft);
+  font-size: 1.125rem;
+  line-height: 1.6;
 }
 
 .result-line,
@@ -2959,7 +2940,7 @@ h1.account-title,
 
 .privacy-section .privacy-links a {
   color: var(--stone);
-  text-decoration-color: rgb(184 165 140 / 0.5);
+  text-decoration-color: rgb(196 164 108 / 0.5);
 }
 
 .privacy-section .privacy-links a:hover {
@@ -3047,13 +3028,13 @@ h1.account-title,
 }
 
 .try-switch-button[aria-selected="true"] {
-  background: rgb(184 165 140 / 0.14);
+  background: rgb(196 164 108 / 0.14);
   color: var(--toner);
 }
 
 .try-switch-button:hover,
 .try-switch-button:focus-visible {
-  background: rgb(184 165 140 / 0.26);
+  background: rgb(196 164 108 / 0.26);
   color: var(--toner);
 }
 
@@ -3097,7 +3078,7 @@ h1.account-title,
   justify-self: start;
 }
 
-.ornament + .band {
+.hero + .band {
   border-top: 0;
   padding-top: clamp(40px, 6vw, 72px);
 }
@@ -3149,12 +3130,12 @@ h1.account-title,
   padding-left: 2rem;
   opacity: 0;
   transform: translateY(10px);
-  animation: rise 1.5s var(--ease-soft) forwards;
+  animation: rise 1s var(--ease-soft) forwards;
 }
 
-.support-list li:nth-child(1) { animation-delay: 3s; }
-.support-list li:nth-child(2) { animation-delay: 4s; }
-.support-list li:nth-child(3) { animation-delay: 5s; }
+.support-list li:nth-child(1) { animation-delay: 1.8s; }
+.support-list li:nth-child(2) { animation-delay: 2.4s; }
+.support-list li:nth-child(3) { animation-delay: 3s; }
 
 .support-list li::before {
   content: "";
@@ -3166,7 +3147,7 @@ h1.account-title,
   background: var(--red);
   transform: scaleX(0);
   transform-origin: left;
-  animation: draw 1.2s var(--ease-soft) forwards;
+  animation: draw 0.9s var(--ease-soft) forwards;
   animation-delay: inherit;
 }
 
@@ -3207,96 +3188,217 @@ h1.account-title,
   }
 }
 
-/* What redline evaluates: the document types in two columns, then one short disclaimer that
-   covers scans and legal advice. */
-.reads-panel {
-  grid-column: 6 / span 7;
+/* The eleven redlines, numbered like the clauses of a contract: brass numerals in the document
+   serif, the name beside them. */
+.red-lines li {
   display: grid;
-  gap: 2rem;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  align-items: baseline;
 }
 
-.reads-list {
+.red-line-no {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  color: var(--stone);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Protect yourself: what redline reads sits above the list of what it looks for. */
+.rules-panel {
+  grid-column: 6 / span 7;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 2.5rem;
+  gap: 1.75rem;
+  align-content: start;
+}
+
+.rules-panel .red-lines-sheet {
+  grid-column: auto;
+}
+
+.rules-reads {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.rules-reads-label {
+  margin: 0;
+  color: var(--toner-soft);
+  font-size: 0.9375rem;
+}
+
+.reads-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0;
   margin: 0;
   padding: 0;
   list-style: none;
+  color: var(--toner);
+  font-size: 1.0625rem;
 }
 
-.reads-list li {
-  display: flex;
-  align-items: baseline;
-  gap: 0.7rem;
-  padding: 0.75rem 0;
-  border-top: 1px solid var(--rule);
-}
-
-/* A red check before each contract type. */
-.reads-list li::before {
+/* A brass dot after each type but the last. */
+.reads-inline li:not(:last-child)::after {
   content: "";
-  flex: none;
-  width: 0.38em;
-  height: 0.72em;
-  margin-left: 0.15em;
-  border-right: 2px solid var(--red);
-  border-bottom: 2px solid var(--red);
-  transform: translateY(-0.05em) rotate(42deg);
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  margin: 0 0.75rem;
+  vertical-align: middle;
+  border-radius: 50%;
+  background: var(--stone);
 }
 
-.disclaimer {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  column-gap: 1.1rem;
-  align-items: start;
-  padding: 1.1rem 1.25rem 1.1rem 0.9rem;
-  border-left: 2px solid var(--stone);
-  background: var(--paper);
-  color: var(--toner-soft);
-  font-size: 0.92rem;
-  line-height: 1.55;
+.try-band {
+  grid-template-rows: auto 1fr;
 }
 
-.disclaimer p {
+/* Disclaimers: their own titled block across the full width, the two notes side by side. */
+.disclaimers {
+  row-gap: 1.25rem;
+}
+
+.disclaimers .disclaimers-title {
+  grid-column: 1 / -1;
   margin: 0;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--stone);
+  font-size: clamp(1.5rem, 2.2vw, 1.875rem);
 }
 
-.disclaimer-body {
-  display: grid;
-  gap: 0.6rem;
-  align-self: center;
+.disclaimer-item {
+  grid-column: span 4;
+  margin: 0;
+  max-width: 40rem;
+  color: var(--toner-soft);
+  line-height: 1.6;
 }
 
-/* Upright letters stacked top to bottom down the box's left side. */
-.disclaimer .disclaimer-label {
-  writing-mode: vertical-rl;
-  text-orientation: upright;
-  align-self: stretch;
-  padding-right: 0.9rem;
-  border-right: 1px solid var(--rule);
-  font-family: var(--label);
-  font-size: 0.62rem;
-  font-weight: 500;
-  letter-spacing: -0.12em;
-  line-height: 1;
-  text-transform: uppercase;
+.disclaimer-item a {
   color: var(--stone);
-  text-align: center;
+  text-decoration-color: rgb(196 164 108 / 0.5);
+  text-underline-offset: 0.2em;
 }
 
-.disclaimer strong {
+.disclaimer-item a:hover {
+  text-decoration-color: var(--stone);
+}
+
+.disclaimer-item strong {
   color: var(--toner);
   font-weight: 500;
 }
 
 @media (max-width: 900px) {
-  .reads-panel {
+  .rules-panel,
+  .disclaimer-item {
     grid-column: 1 / -1;
   }
 }
 
-@media (max-width: 560px) {
-  .reads-list {
-    grid-template-columns: 1fr;
+/* On wide screens the short left-hand text stays in view while the long sheet beside it scrolls
+   past, so the columns read as a pair instead of leaving an empty gutter. */
+@media (min-width: 901px) {
+  .band-split > .band-text,
+  .try-text {
+    position: sticky;
+    top: 2.5rem;
+    align-self: start;
   }
+}
+
+/* Light text on a dark ground looks thinner than it is: one step heavier for comfortable reading. */
+body {
+  font-weight: 400;
+}
+
+/* Between sections: no ruled lines. The page reads as one dark room; Try it sits in a warmer pool
+   of lamp light that fades in above and out below, so the sections change by light, not borders. */
+.hero ~ .band,
+.hero ~ .close {
+  border-top: 0;
+}
+
+.hero ~ .band {
+  padding-block: clamp(48px, 6vw, 88px);
+}
+
+.try-band {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(72px, 8vw, 120px);
+}
+
+.try-band::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw);
+  background:
+    radial-gradient(ellipse 60% 55% at 62% 45%, rgb(214 185 132 / 0.06), transparent 70%),
+    linear-gradient(180deg, transparent, #221d18 22%, #221d18 78%, transparent);
+  pointer-events: none;
+}
+
+/* Each section lifts gently into place the first time it scrolls into view (set by RiseOnView;
+   nothing is hidden without script or under reduced motion). */
+.rise[data-rise] {
+  transition: opacity 1.1s var(--ease-soft), transform 1.1s var(--ease-soft);
+}
+
+.rise[data-rise="waiting"] {
+  opacity: 0;
+  transform: translateY(32px);
+}
+
+.rise[data-rise="up"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hover on a flag: a lift, after Material's elevated button. A light tint (8%) over the flag and a
+   deeper shadow under it as it rises 4px, eased over 200ms. Pressing sets it back down. Applies
+   wherever flags appear. */
+.tab,
+.tab::before,
+.tab::after {
+  transition:
+    transform 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tab {
+  box-shadow: 0 1px 2px rgb(10 8 6 / 0.45), 0 1px 3px 1px rgb(10 8 6 / 0.2);
+}
+
+.tab:hover:not([aria-expanded="true"]),
+.tab:focus-visible:not([aria-expanded="true"]) {
+  transform: translateY(-4px);
+}
+
+.tab:hover,
+.tab:focus-visible {
+  box-shadow: 0 4px 6px rgb(10 8 6 / 0.5), 0 10px 20px 2px rgb(10 8 6 / 0.5);
+}
+
+.tab:hover::before,
+.tab:hover::after,
+.tab:focus-visible::before,
+.tab:focus-visible::after {
+  box-shadow: inset 0 0 0 200px rgb(255 255 255 / 0.08);
+}
+
+.tab:active:not([aria-expanded="true"]) {
+  transform: none;
+  box-shadow: 0 1px 2px rgb(10 8 6 / 0.45);
+}
+
+/* Pointing at a flagged sentence lifts its flag the same way, tying the words to the action. */
+.try .clause-flagged:hover .tab:not([aria-expanded="true"]) {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 6px rgb(10 8 6 / 0.5), 0 10px 20px 2px rgb(10 8 6 / 0.5);
+}
+
+.try .clause-flagged:hover .tab::after {
+  box-shadow: inset 0 0 0 200px rgb(255 255 255 / 0.08);
 }

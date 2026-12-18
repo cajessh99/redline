@@ -76,7 +76,7 @@ describe("landing page", () => {
   });
 
   it("says scanned documents are not accepted, and no longer says terms of service are refused", () => {
-    expect(text).toContain("What redline evaluates");
+    expect(text).toContain("redline reads Client contracts");
     expect(text).toMatch(/Scans and photos are read only if you ask/);
     expect(text).toMatch(/too unclear to read reliably is turned away/);
     expect(text).not.toMatch(/Terms of service and memberships/);
@@ -88,6 +88,13 @@ describe("landing page", () => {
 
   it("says every flag quotes the sentence it came from", () => {
     expect(text).toContain("Quotes the exact sentence");
+  });
+
+  it("says under Disclaimers what happens to the contract text, and links to the privacy page", () => {
+    expect(text).toContain("Disclaimers");
+    expect(text).toContain("With an account, redline keeps the text and result until you delete the document");
+    expect(text).not.toContain("Without an account, redline keeps nothing");
+    expect(html).toMatch(/<a[^>]*href="\/privacy"[^>]*>Data Policies &amp; Disclaimers<\/a>/);
   });
 
   it("says it is not legal advice and makes no claim about the law where the reader lives", () => {
