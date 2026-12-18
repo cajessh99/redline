@@ -6,6 +6,7 @@ import { PRODUCT_RED_LINES } from "../lib/red-lines/defaults.ts";
 import { LANDING_NAMES } from "../lib/red-lines/landing-names.ts";
 import { Wordmark } from "./wordmark";
 import { Brand } from "./brand";
+import { RiseOnView } from "./rise-on-view";
 import { ColumnIcon, ScalesIcon } from "./law-icons";
 
 export default function Landing() {
@@ -124,13 +125,15 @@ export default function Landing() {
           </div>
         </section>
 
-        <section className="close" aria-labelledby="close">
+        <RiseOnView className="close" aria-labelledby="close">
           <h2 id="close">Have a contract you haven&apos;t signed yet?</h2>
-          <Link href="/check" className="action">
-            Check a contract
-          </Link>
-          <p className="close-note">Your file is read in your browser, and only its text is kept.</p>
-        </section>
+          <div className="close-action">
+            <Link href="/check" className="action">
+              Check a contract
+            </Link>
+            <p className="close-note">Your file is read in your browser, and only its text is kept.</p>
+          </div>
+        </RiseOnView>
       </main>
       <LandingAnalytics />
     </>

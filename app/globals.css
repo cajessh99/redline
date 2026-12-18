@@ -670,15 +670,62 @@ h3 {
   padding-bottom: clamp(40px, 5vw, 64px);
 }
 
+.close {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(20px, 3vw, 48px);
+  align-items: center;
+}
+
 .close h2 {
+  grid-column: 1 / span 6;
   max-width: 18ch;
-  margin-bottom: 1.6rem;
+  margin: 0;
+}
+
+/* The button and its note sit on the right, across from the question. */
+.close-action {
+  grid-column: 8 / span 5;
+  justify-self: end;
+  text-align: right;
 }
 
 .close-note {
   margin: 1.2rem 0 0;
   color: var(--toner-soft);
   font-size: 0.9375rem;
+}
+
+/* Lifts up out of the dark the first time it scrolls into view (set by RiseOnView). */
+.close[data-rise] {
+  transition: opacity 1.4s var(--ease-soft), transform 1.4s var(--ease-soft);
+}
+
+.close[data-rise="waiting"] {
+  opacity: 0;
+  transform: translateY(72px);
+}
+
+.close[data-rise="up"] {
+  opacity: 1;
+  transform: none;
+}
+
+.close[data-rise="up"] .close-action {
+  animation: fade-in 1.4s var(--ease-soft) 0.35s both;
+}
+
+@media (max-width: 900px) {
+  .close h2,
+  .close-action {
+    grid-column: 1 / -1;
+  }
+
+  .close-action {
+    justify-self: start;
+    text-align: left;
+    margin-top: 1.6rem;
+  }
 }
 
 /* Account screens: one sheet of paper on the desk, a plain familiar form on it */
