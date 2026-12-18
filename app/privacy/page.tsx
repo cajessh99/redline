@@ -3,7 +3,7 @@ import { PRIVACY_PAGE } from "../../lib/copy/privacy.ts";
 import { Wordmark } from "../wordmark";
 import { ColumnIcon } from "../law-icons";
 
-export const metadata = { title: "Where your contract text goes · redline" };
+export const metadata = { title: "Data Policies & Disclaimers · redline" };
 
 // The plain-language page behind the sign-up notice (PRD section 9; QUESTIONS.md Q12). Open to
 // everyone, signed in or not. The words live in lib/copy/privacy.ts.

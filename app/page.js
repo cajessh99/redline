@@ -124,9 +124,8 @@ export default function Landing() {
           <p className="disclaimer-item">
             <strong>Your contract text.</strong> Your file stays on your computer. <Brand /> sends
             only its text to an AI model, through a service with logging off and zero data
-            retention on. Without an account, <Brand /> keeps nothing, and the text and result are
-            gone when you leave the page. With an account, it keeps them until you delete the
-            document. <Link href={PRIVACY_PATH}>Where your contract text goes</Link>
+            retention on. With an account, <Brand /> keeps the text and result until you delete the
+            document. <Link href={PRIVACY_PATH}>Data Policies &amp; Disclaimers</Link>
           </p>
         </RiseOnView>
 
