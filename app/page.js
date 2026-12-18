@@ -108,7 +108,7 @@ export default function Landing() {
               <li>Terms of service</li>
             </ul>
             <div className="disclaimer">
-              <p className="disclaimer-label">Disclaimers:</p>
+              <p className="disclaimer-label">Disclaimers</p>
               <div className="disclaimer-body">
                 <p>
                   <strong>Scans and photos</strong> are read only if you ask. Text recognition can
