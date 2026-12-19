@@ -1,99 +1,111 @@
 ---
 name: Redline
-description: A printed contract on a grey desk, flagged with plastic index tabs at every sentence that crosses a red line.
+description: A contract lying on a lamp-lit desk at night, warm dark wood and brass fittings, flagged with plastic index tabs at every sentence that crosses a red line.
 colors:
-  desk: "#d6d5cf"
-  desk-deep: "#c9c8c1"
-  paper: "#f7f6f1"
-  paper-bright: "#fcfbf7"
-  toner: "#171716"
-  toner-press: "#000000"
-  toner-soft: "#4a4944"
-  rule: "#c7c5bc"
-  highlighter: "#f1e15a"
+  desk: "#1a1612"
+  desk-deep: "#2b251f"
+  paper: "#231e19"
+  paper-bright: "#1f1a16"
+  toner: "#f3ede2"
+  toner-soft: "#b8ad9c"
+  rule: "#3a322a"
+  highlight: "rgb(241 225 90 / 0.13)"
+  stone: "#c4a46c"
+  stone-hover: "#d6b984"
+  stone-ink: "#1a1612"
+  red: "#d0412b"
   severe: "#b9381f"
   severe-on: "#ffffff"
-  severe-wash: "#f4ddd6"
+  severe-wash: "#2b1612"
   severe-ink: "rgb(158 44 21)"
-  moderate: "#e2a11b"
+  moderate: "#d9661f"
   moderate-on: "#171716"
-  moderate-wash: "#f7e9c9"
-  moderate-ink: "rgb(226 161 27)"
-  minor: "#2c6f7b"
-  minor-on: "#ffffff"
-  minor-wash: "#dbe9eb"
-  minor-ink: "rgb(31 85 96)"
+  moderate-wash: "#2c1a10"
+  moderate-ink: "rgb(217 102 31)"
+  minor: "#e2a11b"
+  minor-on: "#171716"
+  minor-wash: "#2a2112"
+  minor-ink: "rgb(226 161 27)"
 typography:
   display:
-    fontFamily: "Archivo Narrow, Arial Narrow, sans-serif"
-    fontSize: "clamp(2.6rem, 5vw, 4.9rem)"
-    fontWeight: 700
-    lineHeight: 0.98
-    letterSpacing: "-0.015em"
-  display-phone:
-    fontFamily: "Archivo Narrow, Arial Narrow, sans-serif"
-    fontSize: "clamp(2rem, 8.4vw, 2.6rem)"
-    fontWeight: 700
-    lineHeight: 0.98
-    letterSpacing: "-0.015em"
-  wordmark:
-    fontFamily: "Archivo Narrow, Arial Narrow, sans-serif"
-    fontSize: "1.625rem"
-    fontWeight: 700
-    letterSpacing: "-0.01em"
-  headline:
-    fontFamily: "Archivo Narrow, Arial Narrow, sans-serif"
+    fontFamily: "Playfair Display, Georgia, serif"
+    fontSize: "clamp(2.2rem, 6vw, 4.6rem)"
+    fontWeight: 400
+    lineHeight: 1.12
+    letterSpacing: "0.08em"
+    textTransform: "uppercase"
+  page-title:
+    fontFamily: "Playfair Display, Georgia, serif"
     fontSize: "clamp(1.85rem, 3vw, 2.75rem)"
-    fontWeight: 800
-    lineHeight: 1.05
-    letterSpacing: "-0.02em"
+    fontWeight: 400
+    lineHeight: 1.12
+  wordmark:
+    fontFamily: "Playfair Display, Georgia, serif"
+    fontSize: "1.875rem"
+    fontWeight: 400
+    lineHeight: 1
+    letterSpacing: "0.01em"
+  brand-name:
+    fontFamily: "Playfair Display, Georgia, serif"
+    fontWeight: 500
+    letterSpacing: "0.01em"
+  headline:
+    fontFamily: "Playfair Display, Georgia, serif"
+    fontSize: "clamp(1.85rem, 3.2vw, 2.6rem)"
+    fontWeight: 400
+    lineHeight: 1.15
   title:
-    fontFamily: "Archivo Narrow, Arial Narrow, sans-serif"
-    fontSize: "1.125rem"
-    fontWeight: 700
+    fontFamily: "Jost, Helvetica Neue, Arial, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 500
+    letterSpacing: "0.02em"
   body:
-    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "Jost, Helvetica Neue, Arial, sans-serif"
     fontSize: "1.0625rem"
-    fontWeight: 450
+    fontWeight: 400
     lineHeight: 1.55
     fontFeature: "tnum"
   lead:
-    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
-    fontSize: "clamp(1.0625rem, 1.25vw, 1.1875rem)"
-    fontWeight: 450
-    lineHeight: 1.55
+    fontFamily: "Jost, Helvetica Neue, Arial, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.6
   action:
-    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
-    fontSize: "1.1875rem"
-    fontWeight: 700
-    letterSpacing: "0.01em"
-    fontVariation: "'wdth' 90"
-  small:
-    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "Jost, Helvetica Neue, Arial, sans-serif"
     fontSize: "0.9375rem"
-    fontWeight: 450
+    fontWeight: 500
+    letterSpacing: "0.14em"
+    textTransform: "uppercase"
+  small:
+    fontFamily: "Jost, Helvetica Neue, Arial, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 400
     lineHeight: 1.5
   caption:
-    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "Jost, Helvetica Neue, Arial, sans-serif"
     fontSize: "0.875rem"
-    fontWeight: 450
+    fontWeight: 400
   document:
     fontFamily: "Source Serif 4, Georgia, serif"
     fontSize: "clamp(0.98rem, 1.15vw, 1.0625rem)"
     fontWeight: 400
     lineHeight: 1.62
+  clause-number:
+    fontFamily: "Source Serif 4, Georgia, serif"
+    fontSize: "0.95rem"
+    fontFeature: "tnum"
   label:
-    fontFamily: "Archivo Narrow, Arial Narrow, sans-serif"
-    fontSize: "0.8125rem"
-    fontWeight: 700
-    letterSpacing: "0.08em"
+    fontFamily: "Jost, Helvetica Neue, Arial, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 500
+    letterSpacing: "0.12em"
   tab-label:
-    fontFamily: "Archivo Narrow, Arial Narrow, sans-serif"
-    fontSize: "0.875rem"
-    fontWeight: 700
-    letterSpacing: "0.08em"
+    fontFamily: "Jost, Helvetica Neue, Arial, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 500
+    letterSpacing: "0.12em"
   field-label:
-    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "Jost, Helvetica Neue, Arial, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 700
     letterSpacing: "0.06em"
@@ -105,43 +117,63 @@ spacing:
   gutter: "clamp(16px, 4vw, 64px)"
   column-gap: "clamp(20px, 3vw, 48px)"
   band: "clamp(56px, 8vw, 112px)"
+  band-landing: "clamp(48px, 6vw, 88px)"
   sheet-pad: "clamp(20px, 3.4vw, 52px)"
   sheet-pad-r: "clamp(44px, 4vw, 60px)"
   tab-in: "clamp(32px, 3vw, 44px)"
-  tab-out: "clamp(66px, 6vw, 88px)"
+  tab-out: "108px"
+  tab-out-phone: "94px"
 components:
   button-primary:
-    backgroundColor: "{colors.toner}"
-    textColor: "{colors.paper-bright}"
-    rounded: "{rounded.stamp}"
-    padding: "0 30px"
+    backgroundColor: "{colors.stone}"
+    textColor: "{colors.stone-ink}"
+    typography: "{typography.action}"
+    rounded: "{rounded.none}"
+    padding: "0 32px"
     height: "56px"
   button-primary-hover:
-    backgroundColor: "{colors.toner-press}"
+    backgroundColor: "{colors.stone-hover}"
+  button-secondary:
+    backgroundColor: "transparent"
+    textColor: "{colors.toner}"
+    typography: "{typography.action}"
+    rounded: "{rounded.none}"
   sheet:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.toner}"
     typography: "{typography.document}"
     rounded: "{rounded.none}"
     padding: "{spacing.sheet-pad}"
+  field:
+    backgroundColor: "{colors.paper-bright}"
+    textColor: "{colors.toner}"
+    rounded: "{rounded.none}"
+  checkbox-checked:
+    backgroundColor: "{colors.red}"
   tab-severe:
     backgroundColor: "{colors.severe-ink}"
     textColor: "{colors.severe-on}"
     typography: "{typography.tab-label}"
     rounded: "{rounded.tab}"
+    width: "{spacing.tab-out}"
     height: "42px"
   tab-moderate:
     backgroundColor: "{colors.moderate-ink}"
     textColor: "{colors.moderate-on}"
     typography: "{typography.tab-label}"
     rounded: "{rounded.tab}"
+    width: "{spacing.tab-out}"
     height: "42px"
   tab-minor:
     backgroundColor: "{colors.minor-ink}"
     textColor: "{colors.minor-on}"
     typography: "{typography.tab-label}"
     rounded: "{rounded.tab}"
+    width: "{spacing.tab-out}"
     height: "42px"
+  tab-hover:
+    transform: "translateY(-4px)"
+    transition: "200ms cubic-bezier(0.4, 0, 0.2, 1)"
   slip-severe:
     backgroundColor: "{colors.severe-wash}"
     textColor: "{colors.toner}"
@@ -177,6 +209,12 @@ components:
     typography: "{typography.label}"
     rounded: "{rounded.stamp}"
     padding: "3px 8px 2px"
+  password-card:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.toner}"
+    rounded: "{rounded.none}"
+    padding: "2rem 2rem 2.25rem"
+    backdrop: "blur(14px) over rgb(26 22 18 / 0.55)"
 ---
 
 # Design System: Redline
