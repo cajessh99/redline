@@ -3,8 +3,9 @@
 // The password lives in the SITE_PASSWORD environment variable, never in code. With it unset (local
 // development, tests) the gate is off.
 //
-// The proxy enforces it on the server: every page except the landing page, the Data Policies page
-// and the password form itself, and every API call, needs the access cookie. The landing page
+// The proxy enforces it on the server: every page except the landing page and the password form
+// itself, and every API call, needs the access cookie. Data Policies is locked too (owner,
+// 2026-12-19): it carries the owner's email for deletion requests. The landing page
 // shows blurred behind the password form; the blur is only the look, the proxy is the lock.
 
 export const ACCESS_COOKIE = "redline_access";
@@ -20,7 +21,7 @@ export function sitePassword(env: Record<string, string | undefined> = process.e
 
 /** Paths anyone can open without the password. */
 export function isOpenPath(pathname: string): boolean {
-  return pathname === "/" || pathname === "/privacy" || pathname === ACCESS_PATH;
+  return pathname === "/" || pathname === ACCESS_PATH;
 }
 
 /**

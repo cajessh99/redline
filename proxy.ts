@@ -3,7 +3,7 @@ import { ACCESS_COOKIE, gateRequest, sitePassword } from "./lib/access.ts";
 import { updateSession } from "./lib/supabase/session.ts";
 
 // First the site password (lib/access.ts): without the access cookie, a page other than the landing
-// and Data Policies pages goes to the landing page, and an API call is refused. Then the session is
+// page goes to the landing page, and an API call is refused. Then the session is
 // refreshed and `routeRequest` (lib/routing.ts) applied: a signed-in reader at the root goes to the
 // library, a visitor at an account page goes to sign-in.
 export async function proxy(request: NextRequest) {
