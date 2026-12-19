@@ -558,14 +558,12 @@ get in has the owner's email).
 
 **Not yet true, so not claimed.**
 - No sub-processor list, retention period for backups, or data-processing agreement is written.
-- Data Policies says that without an account Redline keeps nothing. That is true of the contract
-  text and the result; it leaves out the day-long, hashed rate-limit bucket above.
 
 **What the reader is told.** The check page asks every reader without an account to tick a box
 before a check runs: Redline isn't legal advice, and the contract text is sent to an AI model
 service (`app/check/check-flow.tsx`). A reader who signs up ticks the same notice once at
 sign-up, with a link to Data Policies & Disclaimers (`lib/copy/privacy.ts`), which sets out this
-section in plain language (`QUESTIONS.md` Q12, decided 2026-12-16). The landing page repeats
+section in plain language, including the day-long rate-limit code (`QUESTIONS.md` Q12, decided 2026-12-16). The landing page repeats
 three disclaimers under a "Disclaimers" title: not legal advice, scans, and where the text goes.
 
 **Legal review.** The 2026-12-05 version asked for a lawyer to read this section before any real

@@ -75,6 +75,9 @@ describe("the privacy page", () => {
     expect(text).toContain("Data deletion");
     expect(text).toContain("To delete your account and everything redline keeps for it, email jessijhill@gmail.com.");
     expect(text).not.toContain("delete your account from inside redline");
+    // Without an account the text isn't kept, but the hashed rate-limit code is, for a day.
+    expect(text).not.toContain("redline keeps nothing");
+    expect(text).toContain("it keeps a code made from your IP address for a day, then deletes it.");
     expect(text).toContain("logging is off on its OpenRouter account and that zero data retention is on");
     expect(text).toContain("OpenRouter still keeps the details about each request");
   });
