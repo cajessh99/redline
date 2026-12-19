@@ -18,8 +18,8 @@ describe("the gate", () => {
     expect(await gateRequest("/api/analyse", undefined, null)).toEqual({ kind: "pass" });
   });
 
-  it("leaves the landing page, the Data Policies page and the password form open", async () => {
-    for (const path of ["/", "/privacy", "/api/access"]) {
+  it("leaves only the landing page and the password form open", async () => {
+    for (const path of ["/", "/api/access"]) {
       expect(isOpenPath(path)).toBe(true);
       expect(await gateRequest(path, undefined, PASSWORD)).toEqual({ kind: "pass" });
     }
@@ -27,6 +27,8 @@ describe("the gate", () => {
 
   it("sends a page to the landing page and refuses an API call without the cookie", async () => {
     expect(await gateRequest("/check", undefined, PASSWORD)).toEqual({ kind: "redirect", to: "/" });
+    expect(isOpenPath("/privacy")).toBe(false);
+    expect(await gateRequest("/privacy", undefined, PASSWORD)).toEqual({ kind: "redirect", to: "/" });
     expect(await gateRequest("/library", "wrong", PASSWORD)).toEqual({ kind: "redirect", to: "/" });
     expect(await gateRequest("/api/analyse", undefined, PASSWORD)).toEqual({ kind: "deny" });
     expect(await gateRequest("/api/questions", "wrong", PASSWORD)).toEqual({ kind: "deny" });

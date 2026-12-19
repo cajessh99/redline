@@ -69,9 +69,11 @@ export const PRIVACY_PAGE: {
       ],
     },
     {
-      heading: "What redline can't do yet",
+      // Deleting an account is done by hand on request (owner, 2026-12-19): redline isn't marketed,
+      // and the people who can get in have the owner's email from their resume.
+      heading: "Data deletion",
       paragraphs: [
-        "You can't delete your account from inside redline yet. You can delete your documents one at a time from your library.",
+        "You can delete your documents one at a time from your library. To delete your account and everything redline keeps for it, email jessijhill@gmail.com.",
       ],
     },
     {
