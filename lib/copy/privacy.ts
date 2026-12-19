@@ -64,7 +64,9 @@ export const PRIVACY_PAGE: {
     {
       heading: "What redline keeps",
       items: [
-        "Without an account, redline keeps nothing. The text and the result are gone when you leave the page.",
+        // The rate-limit bucket (lib/limits/model-calls.ts): an HMAC of the IP address, cleared after a
+        // day by supabase/migrations/0008_model_call_limits.sql.
+        "Without an account, redline doesn't keep your contract text or the result; they're gone when you leave the page. To limit how many checks one person can run in an hour, it keeps a code made from your IP address for a day, then deletes it. The address itself isn't stored.",
         "With an account, redline keeps the text, the result and your questions until you delete the document. Deleting a document deletes its results and questions with it.",
       ],
     },
