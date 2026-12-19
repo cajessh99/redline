@@ -502,44 +502,73 @@ general chatbot already meets T1 through T8.
 
 ## 9. Where the contract text goes
 
-Added 2026-12-05 after the PRD review panel (blocker 5). Contracts hold other people's names and
-often an NDA, so this section says who sees the text. Provider statements below come from the
-providers' own documentation as read through search summaries on 2026-12-05. Open the linked
-pages and confirm them before relying on any line, and have a lawyer read this section before
-any real user uploads a contract.
+Added 2026-12-05 after the PRD review panel (blocker 5); updated 2026-12-19 to match the product.
+Contracts hold other people's names and often an NDA, so this section says who sees the text and
+what Redline keeps. The provider statements below were re-read on the providers' own pages on
+2026-12-19.
+
+**Who can reach it.** Production is behind a site password (`SITE_PASSWORD`, `lib/access.ts`),
+shared only on the owner's resume. Without the access cookie the proxy refuses every page except
+the landing page and the password form, and refuses every API call, so nobody without the password
+can run a check, open Data Policies or reach the model. Redline is not marketed.
 
 **The path.** The file is read in the browser. Only the extracted text leaves the computer. The
 text goes to Redline's server, then to the model through OpenRouter, pinned to the Fireworks
 provider with no fallback to another one (`lib/analysis/openrouter-client.ts`). The key stays on
-the server.
+the server. Questions about a contract take the same route.
 
 **What each party says it keeps.**
-- *OpenRouter:* does not retain prompts or responses unless the account opts in to logging. It
-  stores metadata for each request, such as token counts and latency. It says it does not sell
-  or license prompt data. Its docs separate this from the inference provider's own retention.
+- *OpenRouter:* with zero data retention on, it says there is no routine storage of prompts or
+  responses after processing. Its zero data retention page lists exceptions that do not apply to
+  Redline's text-only requests (generated media URLs, plugins and tools such as web search) and a
+  planned screening of flagged abuse content for human review. It keeps metadata for each request,
+  such as token counts and latency, and says it does not sell prompt data.
   ([privacy and logging](https://openrouter.ai/docs/guides/features/privacy-and-logging),
   [zero data retention](https://openrouter.ai/docs/guides/privacy/zero-data-retention))
-- *Fireworks:* says inference on open models is zero data retention by default, with prompt and
-  generation data held in memory only for the request, and that it does not train on API inputs
-  without opt-in. Exceptions: batch jobs, and the Responses API when `store=True`. Prompt
-  caching can keep data in memory for several minutes.
+- *Fireworks:* says it does not log or store prompt or generation data for open models without
+  opt-in; the data sits in memory only for the request. It logs metadata such as token counts.
+  Exceptions: the Batch API and the Responses API with `store=True` (Redline uses neither), prompt
+  caching that can keep data in memory for several minutes, and retry buffers held up to 5 minutes
+  during platform maintenance. Its privacy policy (last modified 2026-09-16) says it does not train
+  on API inputs without opt-in and does not sell or share personal information.
   ([data handling](https://docs.fireworks.ai/guides/security_compliance/data_handling),
   [privacy policy](https://fireworks.ai/privacy-policy))
-- *Supabase (Redline's database):* a signed-in reader's extracted text, results and questions are
-  stored until the reader deletes the document. Deleting a document removes its analyses and
-  questions with it (database cascades, `lib/documents/library.ts`). A signed-out check stores
-  nothing.
+- *Supabase (Redline's database):* a signed-in reader's email, the time they ticked the sign-up
+  notice, their extracted text, results, questions and red lines. Text, results and questions stay
+  until the reader deletes the document; deleting a document removes its analyses and questions
+  with it (`lib/documents/library.ts`). Every table hangs off the reader's account with
+  `on delete cascade`, so deleting the user in Supabase removes everything Redline holds for them.
+- *Rate limiting:* every model call takes one from a bucket in `model_call_counts`. The bucket is
+  an HMAC of the caller's IP address (or reader id when signed in) keyed with a server-only secret,
+  so the address itself is not stored. Buckets older than a day are cleared
+  (`supabase/migrations/0008_model_call_limits.sql`).
+- *A signed-out check* stores no text or result.
+- *Analytics:* Vercel's cookieless page-view analytics, on the landing page only
+  (`app/landing-analytics.tsx`).
 
 **The OpenRouter account's settings, confirmed by the owner on 2026-12-17.** Input and output
 logging is off. Zero data retention is on for all other models, set to "ZDR only", and a check run
 with it on still worked.
 
+**Deleting data.** A reader deletes documents one at a time from the library. To delete an
+account, the reader emails the owner (the address is on Data Policies, behind the password), and
+the owner deletes the user in Supabase, which cascades to everything above. There is no in-app
+"delete my account" action (decided 2026-12-19: the product is not marketed, and everyone who can
+get in has the owner's email).
+
 **Not yet true, so not claimed.**
-- Redline has no "delete my account" action. A reader can delete documents one at a time.
 - No sub-processor list, retention period for backups, or data-processing agreement is written.
+- Data Policies says that without an account Redline keeps nothing. That is true of the contract
+  text and the result; it leaves out the day-long, hashed rate-limit bucket above.
 
 **What the reader is told.** The check page asks every reader without an account to tick a box
 before a check runs: Redline isn't legal advice, and the contract text is sent to an AI model
 service (`app/check/check-flow.tsx`). A reader who signs up ticks the same notice once at
-sign-up, with a link to a plain-language page that sets out this section and says their text is
-stored until they delete it (`QUESTIONS.md` Q12, decided 2026-12-16).
+sign-up, with a link to Data Policies & Disclaimers (`lib/copy/privacy.ts`), which sets out this
+section in plain language (`QUESTIONS.md` Q12, decided 2026-12-16). The landing page repeats
+three disclaimers under a "Disclaimers" title: not legal advice, scans, and where the text goes.
+
+**Legal review.** The 2026-12-05 version asked for a lawyer to read this section before any real
+user uploads a contract. That was a precaution added during development, not an owner
+requirement. While Redline stays behind the password as a portfolio piece, it is optional; have a
+lawyer read this section before opening Redline to the public.

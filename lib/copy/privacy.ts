@@ -1,7 +1,7 @@
 // What a reader is told about where their contract text goes (PRD section 9; QUESTIONS.md Q12,
 // decided 2026-12-16: a tick box once at sign-up, linked to a plain-language page). Every line
 // here has to be true of the product now. PRD section 9 "Not yet true, so not claimed" lists what
-// must stay out until it is, such as account deletion. The owner confirmed on 2026-12-17 that
+// must stay out until it is, such as a sub-processor list. The owner confirmed on 2026-12-17 that
 // input and output logging is off on the OpenRouter account, and that zero data retention ("ZDR
 // only", all other models) is on; a check run with it on still worked.
 
