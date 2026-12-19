@@ -122,12 +122,12 @@ confirm the product works end to end. Those runs were not scored.
 | Test | Status |
 |---|---|
 | T1 citation integrity | **Met**, enforced and tested in code |
-| T2 precision and Severe recall on 20 real contracts | Not run. The gold-set precision above is a stand-in |
+| T2 precision and Severe recall | **Precision measured by the owner on the gold set:** every shown flag hand-labelled pass or fail in two full runs (43 of 43, then 41 of 43), plus the fix rounds (`eval/labels/`). Not repeated on 20 real contracts |
 | T3 severity agreement | Not measured |
 | T4 honest receipt | Clean-document half: 0 flags on the gold set. Manual miss rate: not run |
 | T5 party inversion | Not run |
 | T6 question box, 30 questions | Not run as specified. Spot-checked in the skeptical-reader test |
-| T7 counter-offers claim nothing extra | One run: 39 of 41, target is zero |
+| T7 counter-offers claim nothing extra | **Owner read and labelled all 41 counter-offers in one run:** 39 passed (40 under the strict rule). Target is zero |
 | T8 beats a chatbot baseline | Not run |
 | T9 five members of the public follow it | Not run |
 | T10 scanned documents: word accuracy | Refusal and opt-in recognition work. Accuracy not measured |
