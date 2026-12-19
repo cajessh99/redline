@@ -287,6 +287,15 @@ contracts, leases, employment offers, and memberships or terms of service, with 
 match no red line. T9's five readers are members of the public who each hold one of those types.
 The gold set under `eval/` is unchanged; it already mixes types.
 
+### D22. This version is finished as a portfolio piece; the hand-marked tests are not run (2026-12-19)
+Overrides the test set in D21 for this version. The owner decided Redline is a portfolio example
+and is finished as it stands. The twenty hand-marked real contracts will not be collected, so PRD
+section 4's T2 to T10 are not run in this version. What stands as the evidence: T1 enforced and
+tested in code, the automated suite, the gold-set eval under `eval/`, the skeptical-reader test in
+`FINDINGS.md`, and the owner's functional check of a few real contracts on production on
+2026-12-18 (not scored). The tests stay written in the PRD as the plan for any public release.
+No accuracy claim is made in product copy, which was already the rule until those tests run.
+
 ## Round 1: who this is for (settled: D1, D2, D3)
 
 Segments the research surfaced:

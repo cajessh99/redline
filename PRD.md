@@ -3,7 +3,7 @@
 Date: 2026-11-13, updated 2026-11-19 (landing page added to Section 3), 2026-12-04 (terms of
 service accepted, scope statement added to Section 3) and 2026-12-16 (re-established for any
 member of the public, `CONTEXT.md` D16 to D21). Owner: Jessica Hill.
-Status: first version, decisions settled in `CONTEXT.md`.
+Status: first version, finished as a portfolio piece on 2026-12-19 (`CONTEXT.md` D22). Decisions settled in `CONTEXT.md`.
 Vocabulary in `GLOSSARY.md`. Technical constraints in `CLAUDE.md`. Research in `research/`.
 
 Redline reads a contract the reader has not signed yet and shows them the clauses that match
@@ -157,6 +157,12 @@ Nothing beyond this list is in the first version.
 The analysis is good when a reader can check every claim against their own document and finds
 it holds. Each test below is specific enough to run. Numbers are the owner's starting
 thresholds, set on 2026-11-13, to be revised against the first test set.
+
+**Status for this version (2026-12-19, `CONTEXT.md` D22).** Redline is finished as a portfolio
+piece. The twenty-contract test set will not be collected, so T2 to T10 are not run in this
+version and stay here as the plan for a public release. T1 is enforced and tested in code. The
+evidence that stands is the gold-set eval below, `FINDINGS.md`, and the owner's unscored check of a
+few real contracts on production on 2026-12-18.
 
 **Test set.** Twenty real contracts across the accepted types (`CONTEXT.md` D21): at least four
 each of client contracts, leases, employment offers, and memberships or terms of service. Each is
