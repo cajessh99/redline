@@ -69,9 +69,12 @@ describe("the privacy page", () => {
   });
 
   it("claims nothing PRD section 9 lists as not yet true", () => {
-    // No account deletion. Logging off and zero data retention on were confirmed 2026-12-17;
-    // OpenRouter still keeps request metadata, so the page must say so.
-    expect(text).toContain("You can't delete your account from inside redline yet.");
+    // No account deletion in the app: it is done on request by email (owner, 2026-12-19). Logging
+    // off and zero data retention on were confirmed 2026-12-17; OpenRouter still keeps request
+    // metadata, so the page must say so.
+    expect(text).toContain("Data deletion");
+    expect(text).toContain("To delete your account and everything redline keeps for it, email jessijhill@gmail.com.");
+    expect(text).not.toContain("delete your account from inside redline");
     expect(text).toContain("logging is off on its OpenRouter account and that zero data retention is on");
     expect(text).toContain("OpenRouter still keeps the details about each request");
   });
