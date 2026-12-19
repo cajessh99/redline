@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PRIVACY_PAGE } from "../../lib/copy/privacy.ts";
 import { Wordmark } from "../wordmark";
 import { ColumnIcon } from "../law-icons";
+import { brand } from "../brand";
 
 export const metadata = { title: "Data Policies & Disclaimers · redline" };
 
@@ -20,15 +21,15 @@ export default function PrivacyPage() {
         <article className="account-sheet privacy-sheet">
           <ColumnIcon />
           <h1 className="account-title">{PRIVACY_PAGE.title}</h1>
-          <p className="account-lead">{PRIVACY_PAGE.lead}</p>
+          <p className="account-lead">{brand(PRIVACY_PAGE.lead)}</p>
           {PRIVACY_PAGE.sections.map((section) => (
             <section key={section.heading} className="privacy-section">
-              <h2>{section.heading}</h2>
-              {section.paragraphs?.map((text) => <p key={text}>{text}</p>)}
+              <h2>{brand(section.heading)}</h2>
+              {section.paragraphs?.map((text) => <p key={text}>{brand(text)}</p>)}
               {section.items ? (
                 <ul>
                   {section.items.map((text) => (
-                    <li key={text}>{text}</li>
+                    <li key={text}>{brand(text)}</li>
                   ))}
                 </ul>
               ) : null}

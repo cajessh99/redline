@@ -76,6 +76,13 @@ describe("the privacy page", () => {
     expect(text).toContain("OpenRouter still keeps the details about each request");
   });
 
+  it("sets the product name redline in the brand style wherever it names the product", () => {
+    const plain = text.match(/\bredline\b/g)?.length ?? 0;
+    const branded = html.match(/<span class="brand-name">redline<\/span>/g)?.length ?? 0;
+    expect(branded).toBeGreaterThan(0);
+    expect(branded).toBe(plain);
+  });
+
   it("uses no banned word, here or in the sign-up notice", () => {
     expect(findBannedWord(text)).toBeNull();
     expect(findBannedWord(Object.values(SIGN_UP_NOTICE).join(" "))).toBeNull();
