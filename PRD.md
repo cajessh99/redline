@@ -161,7 +161,9 @@ thresholds, set on 2026-11-13, to be revised against the first test set.
 **Status for this version (2026-12-19, `CONTEXT.md` D22).** Redline is finished as a portfolio
 piece. The twenty-contract test set will not be collected, so T2 to T10 are not run in this
 version and stay here as the plan for a public release. T1 is enforced and tested in code. The
-evidence that stands is the gold-set eval below, `FINDINGS.md`, and the owner's unscored check of a
+evidence that stands is the gold-set eval below, with the owner's hand labels on every shown flag in
+two full runs (precision, T2's first half) and on all 41 counter-offers in one run (T7), plus
+`FINDINGS.md` and the owner's unscored check of a
 few real contracts on production on 2026-12-18.
 
 **Test set.** Twenty real contracts across the accepted types (`CONTEXT.md` D21): at least four
