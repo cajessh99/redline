@@ -68,3 +68,4 @@ Thumbs.db
 
 # The PRD section 4 test set: contracts, hand marks and runs that quote them (eval/TEST-PLAN.md)
 test-set/
+redline-test-set/
