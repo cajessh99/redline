@@ -244,7 +244,10 @@ detect the document type, so it cannot treat terms of service differently withou
 - **C. Add a document-type check** and hide counter-offers when it says terms of service. Rejected
   in D12 for refusals; the same costs apply here.
 
-## Q14. Do the twenty templates count as the PRD's test set? (2026-12-23)
+## Q14. Do the twenty templates count as the PRD's test set? (2026-12-23) — Resolved
+
+**Resolved 2026-12-23: yes.** The owner uses the twenty templates as the test set (`CONTEXT.md` D23).
+The text below is the original question.
 
 The owner supplied twenty contracts in one PDF for the final scoring report. This reopens
 `CONTEXT.md` D22, which said the twenty would not be collected. The PDF is a library of drafting

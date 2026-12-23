@@ -298,6 +298,13 @@ labels on every shown flag in two full runs and on all 41 counter-offers in one 
 2026-12-18 (not scored). The tests stay written in the PRD as the plan for any public release.
 No accuracy claim is made in product copy, which was already the rule until those tests run.
 
+### D23. The test set is twenty contract templates (2026-12-23)
+Replaces "twenty real contracts" in D21 and reopens the testing that D22 closed. Real contracts are
+often confidential and the owner has none to use, and Redline is a portfolio project, not a product
+for sale. The set is a library of twenty templates across the accepted types, with the blanks left
+unfilled. It has three leases, and D21's minimum of four no longer applies.
+Given up: a figure for signed contracts. Reports say the set is templates.
+
 ## Round 1: who this is for (settled: D1, D2, D3)
 
 Segments the research surfaced:

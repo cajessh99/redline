@@ -166,6 +166,9 @@ two full runs (precision, T2's first half) and on all 41 counter-offers in one r
 `FINDINGS.md` and the owner's unscored check of a
 few real contracts on production on 2026-12-18.
 
+**Update 2026-12-23 (`CONTEXT.md` D23).** The tests are being run after all, on twenty contract
+templates in place of the twenty real contracts described below. How is in `eval/TEST-PLAN.md`.
+
 **Test set.** Twenty real contracts across the accepted types (`CONTEXT.md` D21): at least four
 each of client contracts, leases, employment offers, and memberships or terms of service. Each is
 hand-marked by the owner against the red lines a reader gets by default (Section 3, item 3):

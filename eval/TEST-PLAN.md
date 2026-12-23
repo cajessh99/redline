@@ -17,42 +17,32 @@ This writes `test-set/`, which is gitignored:
 | File | What it is |
 |---|---|
 | `texts/NN-title.txt` | One contract each, as Redline would store it. The library's page header, contract number and category line are removed |
-| `manifest.json` | Each contract's number, title, category, pages, checksum, blank count, party names found, and an empty `party` for the owner to fill in |
+| `manifest.json` | Each contract's number, title, category, pages, checksum and blank count |
 | `marks.csv` | All 549 sentences under their section headings, with empty `red_line`, `tier` and `note` columns |
 
 A contract starts at a numbered title set larger than the rest of its page with a `Category:` line
 under it. The result has to match the PDF's contents page or nothing is written.
 
-### What this set can and cannot show
+### What to know about this set
 
-| PRD section 4 asks for | This set | Met? |
-|---|---|---|
-| Twenty real contracts | Twenty templates. The cover calls them "educational drafting samples" | **No** |
-| At least 4 client contracts | 4 | Yes |
-| At least 4 leases | 3 | **No, one short** |
-| At least 4 employment | 4 | Yes |
-| At least 4 memberships or terms of service | 6 | Yes |
-| At least 5 that match no red line | Known only after marking | Open |
+The set is twenty templates, by the owner's decision (`CONTEXT.md` D23): 4 client contracts, 3
+vendor or supplier, 4 employment, 3 leases, 3 memberships or subscriptions and 3 terms of service.
+The report says they are templates. Two things affect the scores:
 
-Two things about the text affect the scores:
-
-- **The terms are blank.** There are 282 bracketed blanks outside the signature blocks, at least 7
-  in every contract. "Invoices are due within [PAYMENT PERIOD] days" cannot be given a tier,
-  because the red line turns on whether the number is over 30.
+- **The terms are blank.** There are 282 bracketed blanks outside the signature blocks. "Invoices
+  are due within [PAYMENT PERIOD] days" cannot be given a tier, because the red line turns on
+  whether the number is over 30.
 - **Some sentences are advice to the person drafting, not terms.** One example is "Confirm
   enforceability and restrictions under relevant state law before use." A flag on one of these is
   a wrong flag.
-
-So call the result a **template-set score**. It does not meet the PRD's "twenty real contracts",
-and the report has to say so beside the numbers. `QUESTIONS.md` Q14 has the options.
 
 ## Where to run it
 
 | Work | Where | Why |
 |---|---|---|
 | Hand marking | The owner's computer, in `marks.csv` | The marks have to be made before anyone sees Redline's output |
-| Scored runs (T2, T3, T4, T5, T6, T7) | A local checkout, from a script like `npm run eval:all` | Same analysis code as the product, a fixed commit, every raw answer saved, and no hourly limit |
-| Labelling flags and counter-offers | The owner's computer, `npm run label` | It serves on that computer only |
+| Scored runs (T2, T3, T4, T5, T6, T7) | A local checkout, with `npm run test-set` | Same analysis code as the product, a fixed commit, every raw answer saved, and no hourly limit |
+| Answering y or n on unmarked flags | The owner's computer, in the review file | It quotes the contracts, so it stays in the ignored folder |
 | A final check of 3 contracts | The production site, signed out | Shows the live site gives the same kind of result. Signed out, no text is stored |
 | T9, five readers | In person or on a call | They read a contract and its result side by side |
 | T10, scans | A browser on `/check`, with three real scans | Text recognition runs only in the browser. This PDF has real text, so it cannot be used for T10 |
@@ -62,31 +52,26 @@ save the raw answers. Do not run the scoring in CI: the repository is public.
 
 ## What has to be in place first
 
-1. **A scoring script for this set. Not built.** `npm run eval` reads only the nine gold-set
-   documents and scores by gold clause type. The new one has to read `test-set/`, take the party
-   from the manifest, match flags to `marks.csv` by red line and overlapping position, and save
-   runs inside `test-set/`. `eval/labels/make-set.ts` also reads only the gold set and needs the
-   same change.
+1. **The hand marks** in `marks.csv`. `npm run test-set -- check` says whether they are ready.
 2. **`.env.local`** with `OPENROUTER_API_KEY` and `OPENROUTER_MODEL`. Every earlier figure used
    `z-ai/glm-5.3-flash`, pinned to Fireworks. Zero data retention stays on in OpenRouter.
 3. **The T8 protocol.** The PRD points to `outputs/analyses/redline-t8-protocol.md`, which is not in
    this repository. Find it or write it before running any arm of T8.
 4. **Thirty questions for T6**, ten of each kind, written before the runs.
 5. **Five readers for T9**, and three real scans for T10.
-6. **A decision on Q14.**
 
 ## Steps
 
 ### 1. Mark the contracts, before any run
 
-1. Fill in `party` in the manifest for each contract: the side the reader is on.
+1. Read each contract as the side given in `eval/test-set-parties.ts`.
 2. In `marks.csv`, put the red line id (`lib/red-lines/defaults.ts`) and your tier beside each
    sentence that matches. Copy the row if a sentence matches two red lines. Leave the rest empty.
 3. Judge the sentence as written. Where a blank decides the tier, write `blank` for the tier. Those
    sentences count for T2 and are left out of T3 (**proposed**).
 4. A week later, mark four of the contracts again from a clean sheet and report how often you agreed
    with yourself (**proposed**). There is only one marker, so this is the only check on the marks.
-5. T5 runs each contract from both sides. Mark the other side too, or T5 has nothing to compare with.
+5. For T5, copy the unmarked file to `marks-other-side.csv` and mark it as the other party.
 
 ### 2. Check that the marks can support a score
 
@@ -105,9 +90,14 @@ score in the report and give the later one separately, because the set is no lon
 
 ### 4. Run
 
-Three runs of every contract from each side: 20 x 2 x 3 = 120 analyses. Each makes one model call,
-or two when a quote has to be sent back. Name one run as the headline before starting; the other
-two show how much the answers move. A failed call is run again and logged, never counted as a miss.
+```bash
+npm run test-set -- run
+```
+
+This makes three runs of every contract, 60 analyses. Add `--side other` for T5's other 60. Each
+analysis makes one model call, or two when a quote has to be sent back. Run 1 is the headline; the
+other two show how much the answers move. A failed call is tried again and logged, never counted as
+a miss. The screen shows progress and not flags.
 
 ### 5. Label and score
 
@@ -126,8 +116,13 @@ two show how much the answers move. A failed call is run again and logged, never
 | T9 readers | Every quote found; readers who agree with every statement | All; 4 of 5 |
 | T10 scans | Refused by default; share of words read correctly | 3 of 3; a rate |
 
-Label a flag without looking at Redline's tier. The label page hides it when the set has
-`askSeverity`.
+```bash
+npm run test-set -- score
+```
+
+This scores T1 to T4 and writes the report, plus a review file of the flags no mark covers. Put y or
+n beside each and score again. The review file leaves out Redline's tier. For T5, compare the two
+sides' reports. T6 to T10 are scored by hand.
 
 ### 6. Report
 
@@ -138,6 +133,6 @@ Label a flag without looking at Redline's tier. The label page hides it when the
 - Say which tests were not run, and why.
 - Keep these scores apart from the gold-set scores in `REPORT.md`. The documents differ, so the two
   cannot be averaged.
-- State the limits: templates and not signed contracts, one marker who also built the product, one
+- State the limits: templates with blank terms, one marker who also built the product, one
   model on one date.
 - None of these figures goes into product copy (`PRD.md` section 4).

@@ -156,7 +156,7 @@ async function main() {
       characters: text.length,
       placeholders: (text.match(/\[[^\]]+\]/g) ?? []).length,
       partyCandidates: findPartyCandidates(text),
-      // Which side the reader is on. The owner fills this in; Redline never infers it (D10).
+      // Which side the reader is on. Left empty, eval/test-set-parties.ts is used.
       party: null,
     };
   });
