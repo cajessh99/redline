@@ -6,7 +6,7 @@ import { formatCount, type Count } from "./score.ts";
 
 export type TestDocument = { id: string; category: string; party: string; text: string };
 /** One marked sentence. "blank" means an unfilled blank decides the tier: in T2, left out of T3. */
-export type Mark = { document: string; redLineId: string; offset: number; sentence: string; tier: Tier | "blank" };
+export type Mark = { document: string; redLineId: string; offset: number; sentence: string; tier: Tier | "blank"; aiDraft: boolean; confirmed: boolean };
 export type RunFlag = { document: string; redLineId: string; offset: number; sentence: string; tier: Tier };
 export type Outcomes = Record<string, AnalysisResult>;
 /** The owner's answers for flags no mark covers, by flagKey. */
@@ -62,7 +62,15 @@ export function parseMarks(csv: string, documents: readonly TestDocument[]): Mar
     else if (!tier) problems.push(`${where}: tier "${row.tier}" is not Severe, Moderate, Minor or blank`);
     else if (!row.sentence || !texts.get(row.contract)?.startsWith(row.sentence, offset)) {
       problems.push(`${where}: the sentence is not in the contract at its offset (was the file saved as CSV UTF-8?)`);
-    } else marks.push({ document: row.contract, redLineId, offset, sentence: row.sentence, tier });
+    } else marks.push({
+      document: row.contract,
+      redLineId,
+      offset,
+      sentence: row.sentence,
+      tier,
+      aiDraft: (row.note ?? "").trim().startsWith("AI draft"),
+      confirmed: /^y(es)?$/i.test((row.confirmed ?? "").trim()),
+    });
   }
   if (problems.length) throw new Error(`${problems.length} row(s) to fix in the marks:\n${problems.join("\n")}`);
   return marks;
@@ -176,6 +184,14 @@ export function scoreTestRun(
   };
 }
 
+/** Who made the answer key. Null when no mark is an AI draft. */
+export function answerKeyNote(marks: readonly Mark[]): string | null {
+  const drafts = marks.filter((mark) => mark.aiDraft);
+  if (drafts.length === 0) return null;
+  const confirmed = drafts.filter((mark) => mark.confirmed).length;
+  return `**An AI (Claude) drafted ${drafts.length} of the ${marks.length} marks these scores are measured against. The owner has confirmed ${confirmed} of those ${drafts.length}.**`;
+}
+
 export type ReportHeader = {
   startedAt: string;
   model: string;
@@ -183,6 +199,7 @@ export type ReportHeader = {
   side: string;
   marksSha256: string;
   marksChanged: boolean;
+  answerKey: string | null;
 };
 
 const percent = ({ count: n, of }: Count) => (of === 0 ? 0 : (n / of) * 100);
@@ -212,6 +229,7 @@ export function renderTestReport(header: ReportHeader, scores: readonly RunScore
     "",
     `Started ${header.startedAt}. Model ${header.model}. Commit ${header.commit}. Marks SHA-256 ${header.marksSha256}.`,
     "",
+    ...(header.answerKey ? [header.answerKey, ""] : []),
     ...(header.marksChanged ? ["**The marks changed after these runs started, so this score is not blind.**", ""] : []),
     ...(unreviewed ? [`**Not final:** ${unreviewed} flag(s) across the runs still need a yes or no in the review file. They are left out of precision.`, ""] : []),
     `| Test | ${scores.map((_, i) => (i === 0 ? "Run 1 (headline)" : `Run ${i + 1}`)).join(" | ")} | Target |`,

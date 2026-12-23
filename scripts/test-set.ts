@@ -22,6 +22,7 @@ import { OpenRouterClient } from "../lib/analysis/openrouter-client.ts";
 import { normaliseText } from "../lib/intake/normalise.ts";
 import { PRODUCT_RED_LINES } from "../lib/red-lines/defaults.ts";
 import {
+  answerKeyNote,
   flagKey,
   flagsToReview,
   parseCsv,
@@ -165,6 +166,8 @@ async function main() {
     const clean = documents.filter((d) => !marks.some((mark) => mark.document === d.id)).length;
     const untested = PRODUCT_RED_LINES.filter((r) => !marks.some((mark) => mark.redLineId === r.id)).map((r) => r.id);
     console.log(`Ready. ${documents.length} contracts, ${marks.length} marks, ${side} side.`);
+    const note = answerKeyNote(marks);
+    if (note) console.log(note.replaceAll("*", ""));
     console.log(`Severe marks: ${severe}${severe < 10 ? " (fewer than 10, so Severe recall is reported without a percentage)" : ""}`);
     console.log(`Contracts with no match: ${clean}${clean < 5 ? " (T4 needs at least 5)" : ""}`);
     console.log(`Red lines with no marks, so recall is not tested: ${untested.join(", ") || "none"}`);
@@ -196,7 +199,7 @@ async function main() {
   const base = join(runsDir, newest.replace(/\.json$/, ""));
   const review = updateReview(`${base}-review.csv`, saved.runs, marks);
   const scores = saved.runs.map((outcomes) => scoreTestRun(documents, marks, outcomes, review));
-  const report = renderTestReport({ ...saved, marksChanged: saved.marksSha256 !== marksSha256 }, scores);
+  const report = renderTestReport({ ...saved, marksChanged: saved.marksSha256 !== marksSha256, answerKey: answerKeyNote(marks) }, scores);
   writeFileSync(`${base}-report.md`, report);
   console.log(report);
   console.log(`Saved ${base}-report.md`);

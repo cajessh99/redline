@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import type { AnalysisResult } from "../../lib/analysis/analyse.ts";
 import type { ModelClient } from "../../lib/analysis/model.ts";
 import { PRODUCT_RED_LINES, type Tier } from "../../lib/red-lines/defaults.ts";
-import { flagKey, parseCsv, parseMarks, renderTestReport, scoreTestRun, type TestDocument } from "../../eval/test-set.ts";
+import { answerKeyNote, flagKey, parseCsv, parseMarks, renderTestReport, scoreTestRun, type TestDocument } from "../../eval/test-set.ts";
 import { runAll, updateReview } from "../../scripts/test-set.ts";
 
 const RENEWS = "The plan renews unless “you” cancel.";
@@ -42,6 +42,14 @@ describe("marks", () => {
   });
 });
 
+it("says how much of the answer key an AI drafted and the owner confirmed", () => {
+  expect(answerKeyNote(parseMarks(MARKS, documents))).toBeNull();
+  const drafted = MARKS.replace(HEADER, `${HEADER},confirmed`)
+    .replace('"moderate",""', '"moderate","AI draft: renews","y"')
+    .replace('"blank",""', '"blank","AI draft (check this one): fee",""');
+  expect(answerKeyNote(parseMarks(drafted, documents))).toContain("drafted 2 of the 2 marks these scores are measured against. The owner has confirmed 1 of those 2");
+});
+
 describe("scoreTestRun", () => {
   const marks = parseMarks(MARKS, documents);
   const wrong = flag("arbitration", "Rent is due monthly.", 0, "Minor");
@@ -68,7 +76,7 @@ describe("scoreTestRun", () => {
     const score = scoreTestRun(documents, marks, outcomes, new Map());
     expect(score.precision).toEqual({ count: 1, of: 1 });
     expect(score.unreviewed).toBe(1);
-    const header = { startedAt: "", model: "", commit: "", side: "reader", marksSha256: "", marksChanged: true };
+    const header = { startedAt: "", model: "", commit: "", side: "reader", marksSha256: "", marksChanged: true, answerKey: null };
     expect(renderTestReport(header, [score])).toMatch(/not blind[\s\S]*Not final:\*\* 1 flag/);
   });
 

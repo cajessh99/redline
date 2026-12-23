@@ -30,8 +30,8 @@ vendor or supplier, 4 employment, 3 leases, 3 memberships or subscriptions and 3
 The report says they are templates. Two things affect the scores:
 
 - **The terms are blank.** There are 282 bracketed blanks outside the signature blocks. "Invoices
-  are due within [PAYMENT PERIOD] days" cannot be given a tier, because the red line turns on
-  whether the number is over 30.
+  are due within [PAYMENT PERIOD] days" matches only if the number is late, over 30, so as
+  written it is not a match.
 - **Some sentences are advice to the person drafting, not terms.** One example is "Confirm
   enforceability and restrictions under relevant state law before use." A flag on one of these is
   a wrong flag.
@@ -67,11 +67,17 @@ save the raw answers. Do not run the scoring in CI: the repository is public.
 1. Read each contract as the side given in `eval/test-set-parties.ts`.
 2. In `marks.csv`, put the red line id (`lib/red-lines/defaults.ts`) and your tier beside each
    sentence that matches. Copy the row if a sentence matches two red lines. Leave the rest empty.
-3. Judge the sentence as written. Where a blank decides the tier, write `blank` for the tier. Those
-   sentences count for T2 and are left out of T3 (**proposed**).
+3. Judge the sentence as written. Where a blank decides only the tier, write `blank` for the tier:
+   the sentence counts for T2 and is left out of T3. Where a blank decides whether it matches at
+   all, leave it unmarked (**proposed**).
 4. A week later, mark four of the contracts again from a clean sheet and report how often you agreed
    with yourself (**proposed**). There is only one marker, so this is the only check on the marks.
 5. For T5, copy the unmarked file to `marks-other-side.csv` and mark it as the other party.
+
+**The first marks are an AI draft.** On 2026-12-23 the owner asked Claude to draft them, before any
+run. Each drafted row says so in its `note`. Put `y` in `confirmed` to accept one, change it if it
+is wrong, or clear `red_line` and `tier` to reject it. Finish before the first run. The report says
+how many were drafted and how many the owner confirmed.
 
 ### 2. Check that the marks can support a score
 
@@ -133,6 +139,6 @@ sides' reports. T6 to T10 are scored by hand.
 - Say which tests were not run, and why.
 - Keep these scores apart from the gold-set scores in `REPORT.md`. The documents differ, so the two
   cannot be averaged.
-- State the limits: templates with blank terms, one marker who also built the product, one
+- State the limits: templates with blank terms, an answer key an AI drafted, one owner who checked it and also built the product, one
   model on one date.
 - None of these figures goes into product copy (`PRD.md` section 4).
