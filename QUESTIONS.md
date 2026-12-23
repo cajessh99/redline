@@ -243,3 +243,22 @@ detect the document type, so it cannot treat terms of service differently withou
   counter-offers for it. A small UI and schema change.
 - **C. Add a document-type check** and hide counter-offers when it says terms of service. Rejected
   in D12 for refusals; the same costs apply here.
+
+## Q14. Do the twenty templates count as the PRD's test set? (2026-12-23)
+
+The owner supplied twenty contracts in one PDF for the final scoring report. This reopens
+`CONTEXT.md` D22, which said the twenty would not be collected. The PDF is a library of drafting
+templates: the names, amounts and periods are blank, and some sentences are advice to the drafter.
+PRD section 4 asks for twenty real contracts, at least four of them leases. This set has three.
+Details are in `eval/TEST-PLAN.md`.
+
+- **A. Score the templates as they are, under their own name (recommended default).** Report a
+  "template-set score", and keep saying that the test on real contracts has not been run. D22 stays
+  true for real contracts.
+- **B. Replace them with twenty real contracts**, then run the same plan. This is the only option
+  that meets the PRD. Published terms of service, and contracts companies have filed publicly, avoid
+  using anyone's private agreement.
+- **C. Fill in the blanks first.** The tiers become decidable, but whoever fills them in writes the
+  answers being tested, the same limit the gold set has.
+
+Until answered, the plan assumes A. PRD section 4 and D22 are unchanged.

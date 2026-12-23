@@ -5,6 +5,8 @@ npm run eval:all    # all eleven red lines, what a reader gets by default (the h
 npm run eval        # the first five red lines only, kept to compare with runs before 2026-12-16
 ```
 
+The plan for scoring the twenty-contract set is in `TEST-PLAN.md`.
+
 Each runs the nine documents in `gold-set/corpus/manifest.json` through Redline's analysis and saves
 the run to `eval-runs/<start time>.txt` and `.json`. It needs `OPENROUTER_API_KEY` and
 `OPENROUTER_MODEL` in `.env.local`. What the numbers mean is in `PRD.md` section 4, "How we

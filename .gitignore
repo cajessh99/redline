@@ -65,3 +65,6 @@ Thumbs.db
 # Python virtual environment
 .venv/
 .env*
+
+# The PRD section 4 test set: contracts, hand marks and runs that quote them (eval/TEST-PLAN.md)
+test-set/
