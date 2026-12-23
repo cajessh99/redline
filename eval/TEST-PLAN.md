@@ -36,6 +36,14 @@ The report says they are templates. Two things affect the scores:
   enforceability and restrictions under relevant state law before use." A flag on one of these is
   a wrong flag.
 
+After editing a file in `texts/`, such as filling in a blank, run this before anything else. It
+moves the marks onto the new wording, rebuilds that contract's PDF and updates its checksum. The
+report names every contract edited this way.
+
+```bash
+npm run test-set -- update
+```
+
 ## Where to run it
 
 | Work | Where | Why |

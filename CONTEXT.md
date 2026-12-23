@@ -302,7 +302,7 @@ No accuracy claim is made in product copy, which was already the rule until thos
 Replaces "twenty real contracts" in D21 and reopens the testing that D22 closed. Real contracts are
 often confidential and the owner has none to use, and Redline is a portfolio project, not a product
 for sale. The set is a library of twenty templates across the accepted types, with the blanks left
-unfilled. It has three leases, and D21's minimum of four no longer applies.
+unfilled except where the owner fills one in, which the report names. It has three leases, and D21's minimum of four no longer applies.
 Given up: a figure for signed contracts. Reports say the set is templates.
 
 ## Round 1: who this is for (settled: D1, D2, D3)

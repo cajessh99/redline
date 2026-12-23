@@ -200,6 +200,8 @@ export type ReportHeader = {
   marksSha256: string;
   marksChanged: boolean;
   answerKey: string | null;
+  /** Contracts whose text the owner edited after the split. */
+  edited: string[];
 };
 
 const percent = ({ count: n, of }: Count) => (of === 0 ? 0 : (n / of) * 100);
@@ -225,7 +227,10 @@ export function renderTestReport(header: ReportHeader, scores: readonly RunScore
   return [
     `# Twenty-contract score, ${header.side} side`,
     "",
-    "Twenty contract templates with their blanks left unfilled (CONTEXT.md D23). These figures describe Redline on this set.",
+    "Twenty contract templates (CONTEXT.md D23). These figures describe Redline on this set.",
+    header.edited.length
+      ? `The owner filled in or changed wording in: ${header.edited.join(", ")}. The others are as published, blanks included.`
+      : "Their blanks are left unfilled.",
     "",
     `Started ${header.startedAt}. Model ${header.model}. Commit ${header.commit}. Marks SHA-256 ${header.marksSha256}.`,
     "",

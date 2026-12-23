@@ -1,6 +1,7 @@
 // Runs and scores the PRD section 4 test set (eval/TEST-PLAN.md).
 //
 //   npm run test-set -- check              are the marks ready?
+//   npm run test-set -- update             after editing a file in texts/: its marks and PDF follow
 //   npm run test-set -- run                three runs of every contract (calls the model)
 //   npm run test-set -- score              scores the newest runs and writes the review file
 //
@@ -20,6 +21,7 @@ import { analyse, type AnalysisResult } from "../lib/analysis/analyse.ts";
 import type { ModelClient } from "../lib/analysis/model.ts";
 import { OpenRouterClient } from "../lib/analysis/openrouter-client.ts";
 import { normaliseText } from "../lib/intake/normalise.ts";
+import { readPdf } from "../lib/intake/pdf.ts";
 import { PRODUCT_RED_LINES } from "../lib/red-lines/defaults.ts";
 import {
   answerKeyNote,
@@ -34,6 +36,7 @@ import {
   type Review,
   type TestDocument,
 } from "../eval/test-set.ts";
+import { carryMarks, contractPdf, marksCsv } from "../eval/test-set-edits.ts";
 import { TEST_SET_PARTIES } from "../eval/test-set-parties.ts";
 
 const RUNS = 3;
@@ -47,6 +50,7 @@ type RunFile = {
   commit: string;
   side: Side;
   marksSha256: string;
+  textsSha256: string;
   retries: string[];
   runs: Outcomes[];
 };
@@ -65,26 +69,71 @@ export function load(dir: string, side: Side) {
   const field = side === "other" ? "otherParty" : "party";
   const problems: string[] = [];
   const documents: TestDocument[] = manifest.documents.map((d: Record<string, string | null>) => {
-    const text = normaliseText(readFileSync(join(dir, d.file!), "utf8"));
-    if (sha256(text) !== d.sha256) problems.push(`${d.id}: the text file has changed since the split`);
+    const text = normaliseText(readFileSync(join(dir, d.file!), "utf8").replace(/^\uFEFF/, ""));
+    if (sha256(text) !== d.sha256) problems.push(`${d.id}: the text file has changed. Run: npm run test-set -- update`);
     const party = d[field]?.trim() || TEST_SET_PARTIES[d.id!]?.[field] || "";
     if (!party) problems.push(`${d.id}: "${field}" is not set in manifest.json or eval/test-set-parties.ts`);
     return { id: d.id!, category: d.category!, party, text };
   });
   const marksFile = join(dir, side === "other" ? "marks-other-side.csv" : "marks.csv");
-  let marksCsv = "";
+  let marksText = "";
   let marks: Mark[] = [];
   if (!existsSync(marksFile)) problems.push(`${marksFile} does not exist`);
   else {
-    marksCsv = readFileSync(marksFile, "utf8");
+    marksText = readFileSync(marksFile, "utf8");
     try {
-      marks = parseMarks(marksCsv, documents);
+      marks = parseMarks(marksText, documents);
       if (marks.length === 0) problems.push(`${marksFile} has no marks yet. Mark it before running anything.`);
     } catch (error) {
       problems.push((error as Error).message);
     }
   }
-  return { documents, marks, marksSha256: sha256(marksCsv), problems };
+  const edited: string[] = manifest.documents.filter((d: { edited?: boolean }) => d.edited).map((d: { id: string }) => d.id);
+  const textsSha256 = sha256(documents.map((d) => sha256(d.text)).join());
+  return { documents, marks, marksSha256: sha256(marksText), textsSha256, edited, problems };
+}
+
+/**
+ * After the owner edits files in texts/: moves the marks onto the new sentences, rebuilds each
+ * edited contract's PDF, and records the new checksum. Writes nothing if any mark would be lost.
+ */
+export async function update(dir: string, log: (line: string) => void = console.log): Promise<void> {
+  const manifestFile = join(dir, "manifest.json");
+  const manifest = JSON.parse(readFileSync(manifestFile, "utf8").replace(/^\uFEFF/, ""));
+  const files = ["marks.csv", "marks-other-side.csv"].map((name) => join(dir, name)).filter((file) => existsSync(file));
+  const marks = new Map(files.map((file) => [file, parseCsv(readFileSync(file, "utf8"))]));
+  const pdfs = new Map<string, Uint8Array>();
+  const lost: string[] = [];
+  const notes: string[] = [];
+  for (const d of manifest.documents) {
+    const text = normaliseText(readFileSync(join(dir, d.file), "utf8").replace(/^\uFEFF/, ""));
+    if (sha256(text) === d.sha256) continue;
+    if (text.includes("\uFFFD")) throw new Error(`${d.file} is not saved as UTF-8. Save it again with UTF-8 encoding.`);
+    for (const [file, rows] of marks) {
+      const carried = carryMarks(rows, d.id, text);
+      marks.set(file, carried.rows);
+      lost.push(...carried.lost.map((mark) => `${d.id}: ${mark}`));
+      notes.push(...carried.check.map((mark) => `  check this mark, its sentence changed: ${mark}`));
+    }
+    const pdf = contractPdf(text);
+    const read = await readPdf(pdf);
+    // The PDF has to say exactly what the text says. Paragraph breaks at a page edge can differ.
+    const flat = (s: string) => s.replace(/\s+/g, " ");
+    if (!read.ok || flat(read.text) !== flat(text)) throw new Error(`${d.id}: the new PDF does not read back as the text file.`);
+    pdfs.set(join(dir, "pdfs", `${d.id}.pdf`), pdf);
+    Object.assign(d, { sha256: sha256(text), characters: text.length, placeholders: (text.match(/\[[^\]]+\]/g) ?? []).length, edited: true });
+    notes.unshift(`${d.id}: marks, checksum and PDF updated, ${d.placeholders} blanks left`);
+  }
+  if (lost.length) {
+    throw new Error(`Nothing was written. These marks have no matching sentence in the edited text; clear them in the marks file, then mark the new wording:\n${lost.join("\n")}`);
+  }
+  if (pdfs.size === 0) return log("No text file has changed.");
+  mkdirSync(join(dir, "pdfs"), { recursive: true });
+  // The marks go first: they are what a locked file (open in Excel) would stop.
+  for (const [file, rows] of marks) writeFileSync(file, marksCsv(rows));
+  for (const [file, pdf] of pdfs) writeFileSync(file, pdf);
+  writeFileSync(manifestFile, JSON.stringify(manifest, null, 2) + "\n");
+  for (const note of notes) log(note);
 }
 
 /** Runs every contract `runs` times. A failed call is tried again and logged; `save` runs after each contract. */
@@ -152,12 +201,13 @@ async function main() {
   });
   const command = positionals[0];
   const side = values.side as Side;
-  if (!["check", "run", "score"].includes(command) || !["reader", "other"].includes(side)) {
-    throw new Error("Usage: npm run test-set -- check|run|score [--side other] [--dir <folder>]");
+  if (!["check", "update", "run", "score"].includes(command) || !["reader", "other"].includes(side)) {
+    throw new Error("Usage: npm run test-set -- check|update|run|score [--side other] [--dir <folder>]");
   }
   const root = fileURLToPath(new URL("..", import.meta.url));
   const dir = findFolder(root, values.dir);
-  const { documents, marks, marksSha256, problems } = load(dir, side);
+  if (command === "update") return update(dir);
+  const { documents, marks, marksSha256, textsSha256, edited, problems } = load(dir, side);
   if (problems.length) throw new Error(`Not ready (${dir}):\n${problems.join("\n")}`);
   const runsDir = join(dir, "runs");
 
@@ -179,7 +229,7 @@ async function main() {
     const modelName = process.env.OPENROUTER_MODEL?.trim();
     if (!apiKey || !modelName) throw new Error("OPENROUTER_API_KEY and OPENROUTER_MODEL have to be set in .env.local.");
     const startedAt = new Date().toISOString();
-    const header = { startedAt, model: modelName, commit: currentCommit(root), side, marksSha256 };
+    const header = { startedAt, model: modelName, commit: currentCommit(root), side, marksSha256, textsSha256 };
     const file = join(runsDir, `${startedAt.replace(/\.\d+Z$/, "Z").replaceAll(":", "-")}-${side}.json`);
     mkdirSync(runsDir, { recursive: true });
     console.log(`Model ${modelName}. Commit ${header.commit}. ${documents.length} contracts, ${RUNS} runs, ${side} side.`);
@@ -196,10 +246,11 @@ async function main() {
   if (saved.runs.length !== RUNS || saved.runs.some((run) => Object.keys(run).length !== documents.length)) {
     throw new Error(`${newest} stopped before it finished. Run it again.`);
   }
+  if (saved.textsSha256 !== textsSha256) throw new Error(`The contracts have changed since ${newest}. Run it again.`);
   const base = join(runsDir, newest.replace(/\.json$/, ""));
   const review = updateReview(`${base}-review.csv`, saved.runs, marks);
   const scores = saved.runs.map((outcomes) => scoreTestRun(documents, marks, outcomes, review));
-  const report = renderTestReport({ ...saved, marksChanged: saved.marksSha256 !== marksSha256, answerKey: answerKeyNote(marks) }, scores);
+  const report = renderTestReport({ ...saved, marksChanged: saved.marksSha256 !== marksSha256, answerKey: answerKeyNote(marks), edited }, scores);
   writeFileSync(`${base}-report.md`, report);
   console.log(report);
   console.log(`Saved ${base}-report.md`);

@@ -76,7 +76,7 @@ describe("scoreTestRun", () => {
     const score = scoreTestRun(documents, marks, outcomes, new Map());
     expect(score.precision).toEqual({ count: 1, of: 1 });
     expect(score.unreviewed).toBe(1);
-    const header = { startedAt: "", model: "", commit: "", side: "reader", marksSha256: "", marksChanged: true, answerKey: null };
+    const header = { startedAt: "", model: "", commit: "", side: "reader", marksSha256: "", marksChanged: true, answerKey: null, edited: [] };
     expect(renderTestReport(header, [score])).toMatch(/not blind[\s\S]*Not final:\*\* 1 flag/);
   });
 
