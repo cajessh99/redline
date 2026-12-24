@@ -72,7 +72,14 @@ export type MatchPayload = {
   statement: string;
   sourceSentence: string;
   counterOffer: string;
+  /** Default: the reader loses. */
+  losingParty?: string;
+  hurts?: string;
 };
+
+/** The names the fake gives the two sides. */
+export const FAKE_SIDES = { reader: "Reader Co", other: "Other Co" };
+export const side = ({ losingParty = FAKE_SIDES.reader, hurts = "checkingFor" }: Partial<MatchPayload>) => ({ losingParty, hurts });
 
 export type CandidatePayload = MatchPayload & { redLineId: string };
 
@@ -94,7 +101,8 @@ export function candidateFromSidecar(
 function matchesFor(redLineId: string, candidates: CandidatePayload[]): MatchPayload[] {
   return candidates
     .filter((candidate) => candidate.redLineId === redLineId)
-    .map(({ tier, statement, sourceSentence, counterOffer }) => ({
+    .map(({ tier, statement, sourceSentence, counterOffer, ...rest }) => ({
+      ...side(rest),
       tier,
       statement,
       sourceSentence,
@@ -113,6 +121,7 @@ export function analysisPayload(
 ) {
   const ids = [...new Set([...redLineIds, ...candidates.map((candidate) => candidate.redLineId)])];
   return {
+    parties: { checkingFor: FAKE_SIDES.reader, otherSide: FAKE_SIDES.other },
     redLines: ids.map((redLineId) => ({
       redLineId,
       matches: matchesFor(redLineId, candidates),
@@ -143,10 +152,10 @@ export type AddressingPayload = { redLineId: string; addressingSentence: string 
 export function regenerationPayload(corrections: CorrectionPayload[] = [], addressing: AddressingPayload[] = []) {
   const counts = new Map<string, number>();
   return {
-    corrections: corrections.map(({ failureId, redLineId, tier, statement, sourceSentence, counterOffer }) => {
+    corrections: corrections.map(({ failureId, redLineId, tier, statement, sourceSentence, counterOffer, ...rest }) => {
       const n = (counts.get(redLineId) ?? 0) + 1;
       counts.set(redLineId, n);
-      return { failureId: failureId ?? `${redLineId}#${n}`, matches: [{ tier, statement, sourceSentence, counterOffer }] };
+      return { failureId: failureId ?? `${redLineId}#${n}`, matches: [{ ...side(rest), tier, statement, sourceSentence, counterOffer }] };
     }),
     addressing,
   };

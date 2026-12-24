@@ -65,6 +65,9 @@ The targets are the ones in `PRD.md` section 4.
 - `judgements.json` holds the owner's judgements of run 1, made on 2026-12-24.
   One was changed that day: the flag on contract 15 went from a match to not a match, because the
   owner had confirmed that contract as clean.
+- `judgements-side-check.json` holds the owner's judgements of the run made after the side check
+  (`CONTEXT.md` D24). Three flags and one sentence in it were already judged in run 1 and carry the
+  same answer.
 - Added after the run, before the owner judged anything: when the owner agrees with a flag they had
   not marked, they also choose its severity without seeing Redline's, and it joins severity
   agreement. `PRD.md` T3 counts every flag the owner agrees with, and the first rules left these out.

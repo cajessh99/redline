@@ -1,0 +1,92 @@
+{
+  "run": "2026-12-24T18-28-14Z-real",
+  "judgedOn": "2026-12-24",
+  "flags": [
+    {
+      "contract": 1,
+      "redLine": "client-liability-cap",
+      "sentence": "Lessee, as a material part of the consideration to be rendered to Lessor under this Lease, waives all claims against Lessor for damages to vehicles, equipment, and items in, upon, or about the Premises from any cause arising at any time, including water damage, fire or any other cause, and Lessee will hold Lessor exempt and harmless for and on account of any damage or injury to the vehicles, equipment, and items of any person, arising from the use of the Premises by Lessee, or arising from the failure of Lessee to keep the Premises in good condition and/or secured.",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 1,
+      "redLine": "uncapped-indemnity",
+      "sentence": "Should Lessor at any time terminate this Lease for any breach, in addition to any other remedy it may have, it may recover from Lessee all damages it may incur by reason of such breach.",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 6,
+      "redLine": "late-fees",
+      "sentence": "Late charge if rent not paid within grace period.",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 6,
+      "redLine": "termination-without-pay",
+      "sentence": "If default shall at any time be made by Tenant in the payment of rent when due to Landlord as herein provided, and if said default shall continue for five (5) days after written notice thereof shall have been given to Tenant by Landlord, or if default shall be made in any of the other covenants or conditions to be kept, observed and performed by Tenant, and such default shall continue for fifteen (15) days after notice thereof in writing to Tenant by Landlord without correction thereof then having been commenced and thereafter diligently prosecuted, Landlord may declare the term of this Lease ended and terminated by giving Tenant written notice of such intention, and if possession of the Leased Premises is not surrendered, Landlord may reenter said premises.",
+      "agrees": true,
+      "severity": "Minor"
+    },
+    {
+      "contract": 9,
+      "redLine": "non-compete",
+      "sentence": "Consultant agrees that he will continue to abide by all provisions of the Invitae Corporation At-Will Employment, Confidential Information, Invention Assignment and Arbitration Agreement, which was executed in connection with Consultant’s employment with the Company.",
+      "agrees": true,
+      "severity": "Severe"
+    },
+    {
+      "contract": 9,
+      "redLine": "discretionary-payment",
+      "sentence": "Consultant shall be reimbursed for reasonable expenses (including travel expenses) incurred by Consultant in the performance of Services hereunder within sixty (60) days of invoice; provided, however, that expenses shall be (i) invoiced on a monthly basis, (ii) consistent with the policies of the Company therefore, and (iii) incurred only with the prior written consent of the Company.",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 12,
+      "redLine": "non-compete",
+      "sentence": "If the Employee violates the provisions of Section 1, the Employee shall continue to be bound by the restrictions set forth in Section 1 until a period of one year has expired without any violation of such provisions.",
+      "agrees": true,
+      "severity": "Severe"
+    },
+    {
+      "contract": 14,
+      "redLine": "termination-without-pay",
+      "sentence": "The CITY of Fairfield reserves the right to terminate this agreement upon written notification within 30 days, if, in the CITY’s opinion, Fairfield Farmers Market VENDOR fails to meet any portion of its commitment or obligation.",
+      "agrees": true,
+      "severity": "Severe"
+    },
+    {
+      "contract": 14,
+      "redLine": "termination-without-pay",
+      "sentence": "The CITY reserves the right to terminate this agreement, after written notification, if, in the CITY’s opinion, Fairfield Farmers Market VENDOR fails to meet any portion of its commitment or obligation.",
+      "agrees": true,
+      "severity": "Severe"
+    },
+    {
+      "contract": 16,
+      "redLine": "fee-escalators",
+      "sentence": "Rates are subject to change, pending City Council approval, and notice will be posted at all Recreation Centers.",
+      "agrees": true,
+      "severity": "Minor"
+    },
+    {
+      "contract": 20,
+      "redLine": "fee-escalators",
+      "sentence": "However, we may choose to change the prices for existing customers.",
+      "agrees": true,
+      "severity": "Minor"
+    }
+  ],
+  "bothSides": [
+    {
+      "contract": 8,
+      "redLine": "arbitration",
+      "sentence": "Consultant and the Company further agree that such claims shall be resolved on an individual basis only, and not on a class, collective, representative, or private attorney general act representative basis on behalf of others (“Class Waiver”), to the fullest extent permitted by applicable law.",
+      "costsBothSides": false
+    }
+  ],
+  "answers": []
+}

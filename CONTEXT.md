@@ -304,6 +304,17 @@ contracts, and T1 to T6 were run on them once under scoring rules fixed beforeha
 to list T8, T9 and T10 as not run. Results, including the targets missed, are in `eval/REPORT.md`.
 No accuracy claim is made in product copy.
 
+### D24. Code drops a flag that costs only the other side (2026-12-24)
+The first run on real contracts (D23) showed 17 clauses to a party they do not hurt. The prompt
+already said to flag only clauses against the reader, and nothing checked it. The model now names
+the two sides and who loses by each match, and code drops a match that costs only the other side.
+A clause that costs both sides is kept. The reader still picks their party, and Redline never
+infers it (D10): the model only says what the document calls that party.
+In 2 of 44 checks the model took the other side for the reader's party. Code now looks for that in
+the names it gives, and asks the whole question once more when the sides look swapped.
+Given up: a real flag is lost if the model names the wrong loser. Not chosen: a second model call
+to check each flag (slower and dearer), or rewording the prompt alone (still unchecked).
+
 ## Round 1: who this is for (settled: D1, D2, D3)
 
 Segments the research surfaced:

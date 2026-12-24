@@ -3,12 +3,14 @@ import { analyse, type AnalysisResult, type Flag } from "../../lib/analysis/anal
 import { verifySourceSentence } from "../../lib/analysis/verify.ts";
 import { DEFAULT_RED_LINE_IDS, TIERS, firstFiveRedLines } from "../../lib/red-lines/defaults.ts";
 import {
+  FAKE_SIDES,
   FakeModel,
   analysisPayload,
   candidateFromSidecar,
   fakeModel,
   loadContract,
   regenerationPayload,
+  side,
   sidecarPayload,
   type SidecarFlag,
 } from "../support/fake-model.ts";
@@ -169,11 +171,13 @@ describe("analyse: misquotes are regenerated once, then dropped", () => {
     expect(model.calls).toHaveLength(2);
     expect(flags).toHaveLength(6);
     expect(result.ok && result.diagnostics).toEqual({
+      sidesAskedAgain: 0,
       candidates: 7,
       verifiedFirstPass: 6,
       regenerated: 1,
       verifiedAfterRegeneration: 0,
       dropped: 1,
+      wrongSide: 0,
       extrasIgnored: 0,
       duplicates: 0,
       flags: 6,
@@ -205,6 +209,7 @@ describe("analyse: misquotes are regenerated once, then dropped", () => {
     // A second match under the one failure id: asked for at most one, so never checked or shown.
     const minor = planted("ip-assignment", "Minor");
     payload.corrections[0].matches.push({
+      ...side({}),
       tier: minor.tier,
       statement: minor.statement,
       sourceSentence: minor.sentence,
@@ -340,6 +345,59 @@ describe("analyse: the enabled red lines are the whole rulebook", () => {
   });
 });
 
+describe("analyse: a clause that costs only the other side is not flagged (D24)", () => {
+  const only = (overrides: Parameters<typeof candidateFromSidecar>[1]) =>
+    fakeModel(analysisPayload(DEFAULT_RED_LINE_IDS, [candidateFromSidecar(ipSevere, overrides)]));
+
+  it("drops it without asking again, and the receipt still shows the sentence", async () => {
+    const model = only({ losingParty: FAKE_SIDES.other, hurts: "otherSide" });
+    const result = await run(model);
+    expect(flagsOf(result)).toEqual([]);
+    expect(model.calls).toHaveLength(1);
+    expect(result.ok && result.diagnostics).toMatchObject({ candidates: 1, wrongSide: 1, regenerated: 0 });
+    expect(result.ok && result.receipt.find((line) => line.redLineId === "ip-assignment")).toMatchObject({
+      kind: "addressed",
+      sentence: ipSevere.sentence,
+    });
+  });
+
+  it("drops it when the model names the other side as the loser but still blames the reader", async () => {
+    expect(flagsOf(await run(only({ losingParty: `the ${FAKE_SIDES.other}`, hurts: "checkingFor" })))).toEqual([]);
+  });
+
+  it("keeps a clause that costs both sides", async () => {
+    expect(flagsOf(await run(only({ losingParty: FAKE_SIDES.other, hurts: "both" })))).toHaveLength(1);
+  });
+
+  it("drops a corrected quote that turns out to cost only the other side", async () => {
+    const model = fakeModel(
+      analysisPayload(DEFAULT_RED_LINE_IDS, [candidateFromSidecar(ipSevere, { sourceSentence: misquotedIp })]),
+      regenerationPayload([candidateFromSidecar(ipSevere, { hurts: "otherSide" })]),
+    );
+    const result = await run(model);
+    expect(flagsOf(result)).toEqual([]);
+    expect(result.ok && result.diagnostics).toMatchObject({ regenerated: 1, dropped: 1, wrongSide: 0 });
+  });
+});
+
+describe("analyse: swapped sides (D24)", () => {
+  const swapped = () => ({ ...sidecarPayload(sidecar), parties: { checkingFor: FAKE_SIDES.other, otherSide: `the ${party}` } });
+
+  it("asks once more and uses only the second answer", async () => {
+    const model = fakeModel(swapped(), analysisPayload(DEFAULT_RED_LINE_IDS, [candidateFromSidecar(ipSevere)]));
+    const result = await run(model);
+    expect(flagsOf(result)).toHaveLength(1);
+    expect(model.calls).toHaveLength(2);
+    expect(result.ok && result.diagnostics).toMatchObject({ sidesAskedAgain: 1, candidates: 1 });
+  });
+
+  it("never asks a third time", async () => {
+    const model = fakeModel(swapped(), swapped());
+    expect((await run(model)).ok).toBe(true);
+    expect(model.calls).toHaveLength(2);
+  });
+});
+
 describe("analyse: model failures give an error and no partial flags", () => {
   const withIp = (overrides: Record<string, unknown>) => {
     const payload = sidecarPayload(sidecar);
@@ -357,16 +415,18 @@ describe("analyse: model failures give an error and no partial flags", () => {
     ["a tier is unknown", fakeModel(withIp({ tier: "High" })), "malformed_output"],
     ["a counterOffer is missing", fakeModel(withIp({ counterOffer: undefined })), "malformed_output"],
     ["a counterOffer is empty", fakeModel(withIp({ counterOffer: "  " })), "malformed_output"],
+    ["the parties are missing", fakeModel({ ...sidecarPayload(sidecar), parties: undefined }), "malformed_output"],
+    ["who a match hurts is unknown", fakeModel(withIp({ hurts: "nobody" })), "malformed_output"],
     ["a statement is not a string", fakeModel(withIp({ statement: 42 })), "malformed_output"],
     ["a sourceSentence is empty", fakeModel(withIp({ sourceSentence: "" })), "malformed_output"],
     [
       "addressingSentence is missing",
-      fakeModel({ redLines: [{ redLineId: "ip-assignment", matches: [] }] }),
+      fakeModel({ parties: { checkingFor: "A", otherSide: "B" }, redLines: [{ redLineId: "ip-assignment", matches: [] }] }),
       "malformed_output",
     ],
     [
       "matches is not an array",
-      fakeModel({ redLines: [{ redLineId: "ip-assignment", matches: {}, addressingSentence: null }] }),
+      fakeModel({ parties: { checkingFor: "A", otherSide: "B" }, redLines: [{ redLineId: "ip-assignment", matches: {}, addressingSentence: null }] }),
       "malformed_output",
     ],
   ];
