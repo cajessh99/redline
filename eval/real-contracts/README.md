@@ -77,5 +77,6 @@ The second prices the run without calling the model. The third is the paid run.
 
 On 2026-12-23 all 22 texts were collected and the 79 marks checked against them in code. 73 match
 exactly and two differ only in spacing, case or punctuation. Two in contract 9 are cut by a printed
-page number, which the loader now removes. The other two, in contracts 3 and 5, differ by a few
-letters or words at the start of the sentence.
+page number, which the loader now removes. The other two, in contracts 3 and 5, had
+copying slips in their first words. The owner approved changing both to the contract's wording
+before the run.
