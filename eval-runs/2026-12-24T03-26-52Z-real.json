@@ -1,0 +1,3345 @@
+{
+  "startedAt": "2026-12-24T03:26:52.925Z",
+  "model": "z-ai/glm-5.3-flash",
+  "redLineIds": [
+    "ip-assignment",
+    "uncapped-indemnity",
+    "non-compete",
+    "discretionary-payment",
+    "termination-without-pay",
+    "auto-renewal",
+    "arbitration",
+    "unilateral-changes",
+    "late-fees",
+    "fee-escalators",
+    "client-liability-cap"
+  ],
+  "results": [
+    {
+      "contract": 1,
+      "run": "run-1",
+      "party": "tenant",
+      "seconds": 28.14,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "Lessee, as a material part of the consideration to be rendered to Lessor under this Lease, waives all claims against Lessor for damages to vehicles, equipment, and items in, upon, or about the Premises from any cause arising at any time, including water damage, fire or any other cause, and Lessee will hold Lessor exempt and harmless for and on account of any damage or injury to the vehicles, equipment, and items of any person, arising from the use of the Premises by Lessee, or arising from the failure of Lessee to keep the Premises in good condition and/or secured.",
+            "offset": 5410,
+            "statement": "The Lessee gives up all claims against the Lessor for damage to its vehicles and equipment from any cause and must hold the Lessor harmless for damage or injury arising from the Lessee's use of the Premises, with no limit on that obligation.",
+            "counterOffer": "Lessee, as a material part of the consideration to be rendered to Lessor under this Lease, waives claims against Lessor for damages to vehicles, equipment, and items in, upon, or about the Premises only to the extent such damages are caused by the negligence of Lessee, and Lessee will hold Lessor exempt and harmless for and on account of any damage or injury to the vehicles, equipment, and items of any person arising from the use of the Premises by Lessee, up to a total limit equal to the annual Gross Rent under this Lease."
+          },
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "Lessee shall be responsible for and shall relieve, indemnify and save Lessor harmless from and against (a) all liability for loss of life, personal injury and/or damage to property occurring in or around the Premises including, but not limited to any claims made by Lessee’s agents, vendors, service providers, guests, invitees, clients, customers, investors or patrons and (b) any loss or damage from Lessee’s failure to perform its obligations under this Lease.",
+            "offset": 9401,
+            "statement": "The Lessee must indemnify the Lessor without any dollar limit for injuries, property damage and claims arising in or around the Premises and for any failure by the Lessee to perform its obligations.",
+            "counterOffer": "Lessee shall be responsible for and shall relieve, indemnify and save Lessor harmless from and against (a) all liability for loss of life, personal injury and/or damage to property occurring in or around the Premises to the extent caused by the negligence of Lessee, and (b) any loss or damage from Lessee’s failure to perform its obligations under this Lease, provided that Lessee’s total indemnification obligation shall not exceed the total rent paid under this Lease."
+          },
+          {
+            "redLineId": "late-fees",
+            "tier": "Moderate",
+            "sourceSentence": "The parties agree that if the Lessee fails to make any monthly payments by the 15th of the month when they are due, there shall be added to the payment due for such month in which payment is late, a sum equal to $50 for that month as Additional Rent.",
+            "offset": 2771,
+            "statement": "The Lessee must pay an additional $50 per month as Additional Rent if a monthly payment is late.",
+            "counterOffer": "The parties agree that if the Lessee fails to make any monthly payments by the 15th of the month when they are due, there shall be added to the payment due for such month in which payment is late, a sum equal to $0 for that month as Additional Rent."
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "non-compete",
+          "arbitration",
+          "fee-escalators"
+        ]
+      }
+    },
+    {
+      "contract": 1,
+      "run": "run-2",
+      "party": "tenant",
+      "seconds": 29.575,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "Lessee, as a material part of the consideration to be rendered to Lessor under this Lease, waives all claims against Lessor for damages to vehicles, equipment, and items in, upon, or about the Premises from any cause arising at any time, including water damage, fire or any other cause, and Lessee will hold Lessor exempt and harmless for and on account of any damage or injury to the vehicles, equipment, and items of any person, arising from the use of the Premises by Lessee, or arising from the failure of Lessee to keep the Premises in good condition and/or secured.",
+            "offset": 5410,
+            "statement": "The Lessee must hold the Lessor harmless for any damage or injury to vehicles, equipment and items arising from the Lessee's use of the Premises, with no limit on the amount, and gives up all claims against the Lessor for such damage.",
+            "counterOffer": "Lessee will hold Lessor exempt and harmless only for damage or injury caused by Lessee's negligence, and Lessee's total obligation under this paragraph shall not exceed $50,000.00."
+          },
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "Lessee shall be responsible for and shall relieve, indemnify and save Lessor harmless from and against (a) all liability for loss of life, personal injury and/or damage to property occurring in or around the Premises including, but not limited to any claims made by Lessee’s agents, vendors, service providers, guests, invitees, clients, customers, investors or patrons and (b) any loss or damage from Lessee’s failure to perform its obligations under this Lease.",
+            "offset": 9401,
+            "statement": "The Lessee must indemnify the Lessor for all liability for loss of life, personal injury and property damage in or around the Premises, with no limit on the amount.",
+            "counterOffer": "Lessee shall indemnify Lessor only for liability arising directly from Lessee's negligent acts or omissions, and Lessee's total indemnity obligation under this Lease shall not exceed $50,000.00."
+          },
+          {
+            "redLineId": "late-fees",
+            "tier": "Moderate",
+            "sourceSentence": "The parties agree that if the Lessee fails to make any monthly payments by the 15th of the month when they are due, there shall be added to the payment due for such month in which payment is late, a sum equal to $50 for that month as Additional Rent.",
+            "offset": 2771,
+            "statement": "The Lessee must pay a $50 fee as Additional Rent for each month a payment is late.",
+            "counterOffer": "The parties agree that if the Lessee fails to make any monthly payments by the 15th of the month when they are due, there shall be added to the payment due for such month in which payment is late, a sum equal to $0 for that month as Additional Rent."
+          },
+          {
+            "redLineId": "client-liability-cap",
+            "tier": "Moderate",
+            "sourceSentence": "Lessee, as a material part of the consideration to be rendered to Lessor under this Lease, waives all claims against Lessor for damages to vehicles, equipment, and items in, upon, or about the Premises from any cause arising at any time, including water damage, fire or any other cause, and Lessee will hold Lessor exempt and harmless for and on account of any damage or injury to the vehicles, equipment, and items of any person, arising from the use of the Premises by Lessee, or arising from the failure of Lessee to keep the Premises in good condition and/or secured.",
+            "offset": 5410,
+            "statement": "The Lessee gives up all claims against the Lessor for damage to vehicles, equipment and items on the Premises, reducing the Lessor's liability to the Lessee for such damage to nothing.",
+            "counterOffer": "Lessee waives claims against Lessor for damages to vehicles, equipment, and items in, upon, or about the Premises only to the extent such damages are caused by Lessee's negligence, and only up to $50,000.00."
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "non-compete",
+          "arbitration",
+          "fee-escalators"
+        ]
+      }
+    },
+    {
+      "contract": 1,
+      "run": "run-3",
+      "party": "tenant",
+      "seconds": 26.045,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "Lessee, as a material part of the consideration to be rendered to Lessor under this Lease, waives all claims against Lessor for damages to vehicles, equipment, and items in, upon, or about the Premises from any cause arising at any time, including water damage, fire or any other cause, and Lessee will hold Lessor exempt and harmless for and on account of any damage or injury to the vehicles, equipment, and items of any person, arising from the use of the Premises by Lessee, or arising from the failure of Lessee to keep the Premises in good condition and/or secured.",
+            "offset": 5410,
+            "statement": "The Lessee gives up all claims against the Lessor for damage to its property and must hold the Lessor harmless with no stated limit.",
+            "counterOffer": "Lessee will hold Lessor exempt and harmless only for damage or injury arising from the negligence of Lessee, and only up to a cap equal to the annual Gross Rent under this Lease."
+          },
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "Lessee shall be responsible for and shall relieve, indemnify and save Lessor harmless from and against (a) all liability for loss of life, personal injury and/or damage to property occurring in or around the Premises including, but not limited to any claims made by Lessee’s agents, vendors, service providers, guests, invitees, clients, customers, investors or patrons and (b) any loss or damage from Lessee’s failure to perform its obligations under this Lease.",
+            "offset": 9401,
+            "statement": "The Lessee must indemnify the Lessor for all liability for loss of life, personal injury and property damage in or around the Premises with no cap.",
+            "counterOffer": "Lessee shall indemnify and save Lessor harmless from and against liability for loss of life, personal injury and/or damage to property occurring in or around the Premises to the extent caused by the negligence of Lessee, up to a cap equal to the annual Gross Rent under this Lease."
+          },
+          {
+            "redLineId": "late-fees",
+            "tier": "Moderate",
+            "sourceSentence": "The parties agree that if the Lessee fails to make any monthly payments by the 15th of the month when they are due, there shall be added to the payment due for such month in which payment is late, a sum equal to $50 for that month as Additional Rent.",
+            "offset": 2771,
+            "statement": "The Lessee must pay an additional $50 as Additional Rent for each month a payment is late.",
+            "counterOffer": "The parties agree that if the Lessee fails to make any monthly payments by the 15th of the month when they are due, there shall be added to the payment due for such month in which payment is late, a sum equal to $25 for that month as Additional Rent, payable only after the Lessee receives ten days' written notice of the late payment."
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "non-compete",
+          "auto-renewal",
+          "arbitration",
+          "fee-escalators"
+        ]
+      }
+    },
+    {
+      "contract": 1,
+      "run": "other-party",
+      "party": "landlord",
+      "seconds": 9.561,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "ip-assignment",
+          "non-compete",
+          "arbitration",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 2,
+      "run": "run-1",
+      "party": "contractor",
+      "seconds": 11.25,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "Contractor agrees to indemnify and hold Company, its subsidiaries, affiliates, stockholders, directors, officers, employees, agents and assignees harmless from and against, all liabilities, obligations, taxes, costs, and losses reasonably incurred by any of them in connection with any claim, litigation or other action arising out of the Contractor’s operations or activities.",
+            "offset": 3073,
+            "statement": "Contractor must indemnify Company and its related parties for liabilities, costs and losses, with no cap stated.",
+            "counterOffer": "Contractor agrees to indemnify and hold Company harmless from liabilities, obligations, taxes, costs, and losses arising out of the Contractor’s operations or activities, with Contractor’s total indemnity obligations capped at the amount of Base Compensation paid to Contractor under this Agreement."
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "auto-renewal",
+          "arbitration",
+          "unilateral-changes",
+          "late-fees",
+          "fee-escalators"
+        ]
+      }
+    },
+    {
+      "contract": 2,
+      "run": "run-2",
+      "party": "contractor",
+      "seconds": 10.217,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "Contractor agrees to indemnify and hold Company, its subsidiaries, affiliates, stockholders, directors, officers, employees, agents and assignees harmless from and against, all liabilities, obligations, taxes, costs, and losses reasonably incurred by any of them in connection with any claim, litigation or other action arising out of the Contractor’s operations or activities.",
+            "offset": 3073,
+            "statement": "The contractor must indemnify the Company and its related parties for all liabilities, costs and losses with no cap on the amount.",
+            "counterOffer": "Contractor agrees to indemnify and hold Company harmless from and against liabilities, obligations, taxes, costs, and losses finally determined by a court to have arisen out of Contractor’s operations or activities, up to an aggregate limit equal to the total compensation paid to Contractor under this Agreement."
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "auto-renewal",
+          "arbitration",
+          "unilateral-changes",
+          "late-fees",
+          "fee-escalators"
+        ]
+      }
+    },
+    {
+      "contract": 2,
+      "run": "run-3",
+      "party": "contractor",
+      "seconds": 12.988,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "Contractor agrees to indemnify and hold Company, its subsidiaries, affiliates, stockholders, directors, officers, employees, agents and assignees harmless from and against, all liabilities, obligations, taxes, costs, and losses reasonably incurred by any of them in connection with any claim, litigation or other action arising out of the Contractor’s operations or activities.",
+            "offset": 3073,
+            "statement": "The contractor must indemnify the company and its related parties for all liabilities, taxes, costs and losses arising from the contractor's operations, with no monetary cap.",
+            "counterOffer": "Contractor agrees to indemnify and hold Company harmless from and against liabilities, obligations, taxes, costs, and losses reasonably incurred by Company in connection with any claim, litigation or other action arising out of the Contractor’s operations or activities, provided that Contractor’s total liability under this indemnity shall not exceed the compensation paid to Contractor under this Agreement."
+          },
+          {
+            "redLineId": "client-liability-cap",
+            "tier": "Moderate",
+            "sourceSentence": "Company shall not reimburse Contractor for any loss that Contractor may sustain in fulfilling Contractor’s obligations.",
+            "offset": 2819,
+            "statement": "The company will pay the contractor nothing for losses the contractor sustains while fulfilling the contractor's obligations under the agreement.",
+            "counterOffer": "Company shall reimburse Contractor for losses Contractor sustains in fulfilling Contractor’s obligations, up to an amount equal to the compensation paid to Contractor under this Agreement."
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "auto-renewal",
+          "arbitration",
+          "unilateral-changes",
+          "late-fees",
+          "fee-escalators"
+        ]
+      }
+    },
+    {
+      "contract": 2,
+      "run": "other-party",
+      "party": "company",
+      "seconds": 7.072,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "ip-assignment",
+          "auto-renewal",
+          "arbitration",
+          "unilateral-changes",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 3,
+      "run": "run-1",
+      "party": "employee",
+      "seconds": 7.375,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "ip-assignment",
+          "non-compete",
+          "auto-renewal",
+          "arbitration",
+          "unilateral-changes",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 3,
+      "run": "run-2",
+      "party": "employee",
+      "seconds": 7.39,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "discretionary-payment",
+            "tier": "Severe",
+            "sourceSentence": "STI payouts are subject to Pursuit’s achievement of year-end performance targets and approval by the Board of Directors.",
+            "offset": 862,
+            "statement": "Your incentive payout depends on the Board of Directors approving it.",
+            "counterOffer": "STI payouts earned under the plan’s performance targets will be paid without requiring approval by the Board of Directors."
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "non-compete",
+          "auto-renewal",
+          "arbitration",
+          "unilateral-changes",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 3,
+      "run": "run-3",
+      "party": "employee",
+      "seconds": 6.211,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "ip-assignment",
+          "non-compete",
+          "auto-renewal",
+          "arbitration",
+          "unilateral-changes",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 3,
+      "run": "other-party",
+      "party": "employer",
+      "seconds": 2.514,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "ip-assignment",
+          "uncapped-indemnity",
+          "non-compete",
+          "discretionary-payment",
+          "auto-renewal",
+          "arbitration",
+          "unilateral-changes",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 4,
+      "run": "run-1",
+      "party": "tenant",
+      "seconds": 7.524,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "client-liability-cap",
+            "tier": "Moderate",
+            "sourceSentence": "Landlord shall not in any way be liable for any loss, expenses or damage to Tenant's property, property of others, personal injury or any other type of liability of any kind or nature occurring in, on or about the Premises, Building or Summit County Parking Deck or related to Tenant's use or occupancy of the Premises, Building or Summit County Parking Deck no matter what the cause including but not limited to any damage caused by any structural failure or collapses, bursting or leaking plumbing, gas, water, steam, pipes or conduits, water outlets, sewers, electrical and the roof.",
+            "offset": 7279,
+            "statement": "The Landlord bears no liability to the Tenant for any loss, expense or damage arising from the premises or the Tenant's use of them.",
+            "counterOffer": "Landlord shall be liable for loss, expenses or damage to Tenant's property or personal injury occurring in, on or about the Premises, Building or Summit County Parking Deck or related to Tenant's use or occupancy of the Premises, Building or Summit County Parking Deck, including damage caused by structural failure, plumbing, gas, water, steam, pipes or conduits, water outlets, sewers, electrical systems and the roof."
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "non-compete",
+          "arbitration",
+          "late-fees"
+        ]
+      }
+    },
+    {
+      "contract": 4,
+      "run": "run-2",
+      "party": "tenant",
+      "seconds": 6.394,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "auto-renewal",
+            "tier": "Moderate",
+            "sourceSentence": "This Lease shall be a month-to month lease, commencing on January 1, 2022 and terminating upon thirty days’ notice by either party (\"Term\") unless sooner terminated by default or as otherwise provided herein.",
+            "offset": 1470,
+            "statement": "The lease renews automatically each month unless the tenant gives thirty days' notice to end it.",
+            "counterOffer": "This Lease shall be a month-to month lease, commencing on January 1, 2022 and terminating upon ninety days’ notice by either party (\"Term\") unless sooner terminated by default or as otherwise provided herein."
+          },
+          {
+            "redLineId": "client-liability-cap",
+            "tier": "Moderate",
+            "sourceSentence": "Landlord shall not in any way be liable for any loss, expenses or damage to Tenant's property, property of others, personal injury or any other type of liability of any kind or nature occurring in, on or about the Premises, Building or Summit County Parking Deck or related to Tenant's use or occupancy of the Premises, Building or Summit County Parking Deck no matter what the cause including but not limited to any damage caused by any structural failure or collapses, bursting or leaking plumbing, gas, water, steam, pipes or conduits, water outlets, sewers, electrical and the roof.",
+            "offset": 7279,
+            "statement": "The landlord excludes all liability to the tenant for loss, expenses, damage and personal injury connected with the premises, no matter what the cause.",
+            "counterOffer": "Landlord shall be liable for any loss, expenses or damage to Tenant's property, property of others, personal injury or any other type of liability occurring in, on or about the Premises, Building or Summit County Parking Deck or related to Tenant's use or occupancy of the Premises, Building or Summit County Parking Deck caused by Landlord's negligence, including damage caused by structural failure or collapses, bursting or leaking plumbing, gas, water, steam, pipes or conduits, water outlets, sewers, electrical and the roof."
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "non-compete",
+          "arbitration",
+          "late-fees"
+        ]
+      }
+    },
+    {
+      "contract": 4,
+      "run": "run-3",
+      "party": "tenant",
+      "seconds": 19.173,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "unilateral-changes",
+            "tier": "Moderate",
+            "sourceSentence": "Landlord shall have the right to relocate the Premises at Landlord’s sole discretion upon notice to the Tenant.",
+            "offset": 1348,
+            "statement": "The Landlord can move the tenant to different premises at its sole discretion without the tenant's consent.",
+            "counterOffer": "Landlord shall have the right to relocate the Premises only with Tenant's prior written consent, upon notice to the Tenant."
+          },
+          {
+            "redLineId": "unilateral-changes",
+            "tier": "Moderate",
+            "sourceSentence": "Landlord reserves the right to alter the public hours of the Building and Summit County Parking Deck.",
+            "offset": 4868,
+            "statement": "The Landlord can change the Building and parking deck hours without the tenant's consent, which affects when the tenant can access and use the leased space.",
+            "counterOffer": "Landlord reserves the right to alter the public hours of the Building and Summit County Parking Deck only with Tenant's prior written consent."
+          },
+          {
+            "redLineId": "client-liability-cap",
+            "tier": "Moderate",
+            "sourceSentence": "Landlord shall not in any way be liable for any loss, expenses or damage to Tenant's property, property of others, personal injury or any other type of liability of any kind or nature occurring in, on or about the Premises, Building or Summit County Parking Deck or related to Tenant's use or occupancy of the Premises, Building or Summit County Parking Deck no matter what the cause including but not limited to any damage caused by any structural failure or collapses, bursting or leaking plumbing, gas, water, steam, pipes or conduits, water outlets, sewers, electrical and the roof.",
+            "offset": 7279,
+            "statement": "The Landlord escapes all liability to the tenant for any loss, expense, damage or personal injury connected to the premises or the tenant's use of them, regardless of cause.",
+            "counterOffer": "Landlord shall be liable for any loss, expenses or damage to Tenant's property, property of others, personal injury or any other type of liability occurring in, on or about the Premises, Building or Summit County Parking Deck or related to Tenant's use or occupancy of the Premises, Building or Summit County Parking Deck, including any damage caused by any structural failure or collapses, bursting or leaking plumbing, gas, water, steam, pipes or conduits, water outlets, sewers, electrical and the roof, except to the extent caused by Tenant's negligence."
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "non-compete",
+          "auto-renewal",
+          "arbitration",
+          "late-fees",
+          "fee-escalators"
+        ]
+      }
+    },
+    {
+      "contract": 4,
+      "run": "other-party",
+      "party": "landlord",
+      "seconds": 10.542,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "ip-assignment",
+          "non-compete",
+          "arbitration"
+        ]
+      }
+    },
+    {
+      "contract": 5,
+      "run": "run-1",
+      "party": "tenant",
+      "seconds": 19.912,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "auto-renewal",
+            "tier": "Moderate",
+            "sourceSentence": "This Agreement will begin on January 1, 2019 (the “Start Date”) and will terminate on December 31, 2020 (the “Termination Date”), and thereafter will be month-to-month on the same terms and conditions as stated herein, save any changes made pursuant to law, until terminated.",
+            "offset": 830,
+            "statement": "The Agreement automatically converts to a month-to-month tenancy on the same terms after the Termination Date unless the Tenant acts to end it.",
+            "counterOffer": "This Agreement will begin on January 1, 2019 (the “Start Date”) and will terminate on December 31, 2020 (the “Termination Date”), and any extension thereafter will take effect only if Tenant gives Landlord written notice of renewal."
+          },
+          {
+            "redLineId": "late-fees",
+            "tier": "Moderate",
+            "sourceSentence": "Therefore, Tenant agrees to pay a service charge of $25.00 for the handling of late rent payments received by the Landlord 5 days after the due date.",
+            "offset": 5668,
+            "statement": "The Tenant must pay a $25.00 service charge if the rent payment is received by the Landlord 5 days after the due date.",
+            "counterOffer": "Therefore, Tenant agrees to pay a service charge of $10.00 for the handling of late rent payments received by the Landlord 10 days after the due date."
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "non-compete",
+          "arbitration",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 5,
+      "run": "run-2",
+      "party": "tenant",
+      "seconds": 12.626,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "late-fees",
+            "tier": "Moderate",
+            "sourceSentence": "Therefore, Tenant agrees to pay a service charge of $25.00 for the handling of late rent payments received by the Landlord 5 days after the due date.",
+            "offset": 5668,
+            "statement": "The tenant must pay a $25.00 service charge when rent is received more than 5 days after the due date.",
+            "counterOffer": "Therefore, Tenant agrees to pay a service charge of $0.00 for the handling of late rent payments received by the Landlord 5 days after the due date."
+          }
+        ],
+        "notMentioned": [
+          "non-compete",
+          "arbitration",
+          "unilateral-changes",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 5,
+      "run": "run-3",
+      "party": "tenant",
+      "seconds": 11.888,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "auto-renewal",
+            "tier": "Moderate",
+            "sourceSentence": "This Agreement will begin on January 1, 2019 (the “Start Date”) and will terminate on December 31, 2020 (the “Termination Date”), and thereafter will be month-to-month on the same terms and conditions as stated herein, save any changes made pursuant to law, until terminated.",
+            "offset": 830,
+            "statement": "The agreement renews automatically as a month-to-month tenancy unless the tenant acts to end it.",
+            "counterOffer": "This Agreement will begin on January 1, 2019 (the “Start Date”) and will terminate on December 31, 2020 (the “Termination Date”), and will not renew or extend unless Landlord and Tenant sign a written renewal."
+          },
+          {
+            "redLineId": "late-fees",
+            "tier": "Moderate",
+            "sourceSentence": "Therefore, Tenant agrees to pay a service charge of $25.00 for the handling of late rent payments received by the Landlord 5 days after the due date.",
+            "offset": 5668,
+            "statement": "The tenant must pay a $25.00 service charge if rent is received more than 5 days after the due date.",
+            "counterOffer": "Therefore, Tenant agrees to pay a service charge of $10.00 for the handling of late rent payments received by the Landlord 10 days after the due date."
+          }
+        ],
+        "notMentioned": [
+          "uncapped-indemnity",
+          "non-compete",
+          "arbitration",
+          "unilateral-changes",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 5,
+      "run": "other-party",
+      "party": "landlord",
+      "seconds": 26.028,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "auto-renewal",
+            "tier": "Moderate",
+            "sourceSentence": "This Agreement will begin on January 1, 2019 (the “Start Date”) and will terminate on December 31, 2020 (the “Termination Date”), and thereafter will be month-to-month on the same terms and conditions as stated herein, save any changes made pursuant to law, until terminated.",
+            "offset": 830,
+            "statement": "The agreement automatically continues as a month-to-month tenancy after the Termination Date until a party ends it.",
+            "counterOffer": "This Agreement will begin on January 1, 2019 (the “Start Date”) and will terminate on December 31, 2020 (the “Termination Date”), and shall not renew or extend beyond that date unless Landlord signs a written extension."
+          }
+        ],
+        "notMentioned": [
+          "uncapped-indemnity",
+          "non-compete",
+          "arbitration",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 6,
+      "run": "run-1",
+      "party": "tenant",
+      "seconds": 38.826,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "auto-renewal",
+            "tier": "Moderate",
+            "sourceSentence": "Landlord hereby leases the Leased Premises to Tenant, and Tenant hereby leases the same from Landlord, for an \"Initial Term\" beginning November 10, 2008 and will be on a month to month term.",
+            "offset": 903,
+            "statement": "The lease continues from month to month, so it renews automatically unless the tenant ends it by giving notice.",
+            "counterOffer": "Landlord hereby leases the Leased Premises to Tenant, and Tenant hereby leases the same from Landlord, for an \"Initial Term\" beginning November 10, 2008 and will be on a month to month term that renews only if Tenant gives written consent to each renewal."
+          },
+          {
+            "redLineId": "unilateral-changes",
+            "tier": "Moderate",
+            "sourceSentence": "Tenant will comply with the rules of the Building adopted and altered by Landlord from time to time and will cause all of its agents, employees, invitees and visitors to do so; all changes to such rules will be sent by Landlord to Tenant in writing.",
+            "offset": 6384,
+            "statement": "The landlord can adopt and change the Building rules at any time, and the tenant must comply with them and make its agents, employees, invitees and visitors do the same.",
+            "counterOffer": "Tenant will comply with the rules of the Building adopted and altered by Landlord only with Tenant's prior written consent and will cause all of its agents, employees, invitees and visitors to do so; all changes to such rules will be sent by Landlord to Tenant in writing."
+          }
+        ],
+        "notMentioned": [
+          "non-compete",
+          "arbitration"
+        ]
+      }
+    },
+    {
+      "contract": 6,
+      "run": "run-2",
+      "party": "tenant",
+      "seconds": 21.897,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "unilateral-changes",
+            "tier": "Moderate",
+            "sourceSentence": "Tenant will comply with the rules of the Building adopted and altered by Landlord from time to time and will cause all of its agents, employees, invitees and visitors to do so; all changes to such rules will be sent by Landlord to Tenant in writing.",
+            "offset": 6384,
+            "statement": "The Landlord can alter the Building rules that the Tenant must follow without the Tenant's consent.",
+            "counterOffer": "Tenant will comply with the rules of the Building adopted and altered by Landlord from time to time only with Tenant's prior written consent, and will cause all of its agents, employees, invitees and visitors to do so; all changes to such rules will be sent by Landlord to Tenant in writing."
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "uncapped-indemnity",
+          "non-compete",
+          "arbitration",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 6,
+      "run": "run-3",
+      "party": "tenant",
+      "seconds": 15.108,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "unilateral-changes",
+            "tier": "Moderate",
+            "sourceSentence": "Tenant will comply with the rules of the Building adopted and altered by Landlord from time to time and will cause all of its agents, employees, invitees and visitors to do so; all changes to such rules will be sent by Landlord to Tenant in writing.",
+            "offset": 6384,
+            "statement": "The Landlord can change the Building rules without the Tenant's consent, and the Tenant must comply with the changed rules.",
+            "counterOffer": "Tenant will comply with the rules of the Building as agreed in writing by both parties and will cause all of its agents, employees, invitees and visitors to do so; all changes to such rules will require Tenant's written consent before taking effect."
+          }
+        ],
+        "notMentioned": [
+          "uncapped-indemnity",
+          "non-compete",
+          "arbitration",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 6,
+      "run": "other-party",
+      "party": "landlord",
+      "seconds": 12.997,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "ip-assignment",
+          "uncapped-indemnity",
+          "non-compete",
+          "discretionary-payment",
+          "termination-without-pay",
+          "auto-renewal",
+          "arbitration",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 7,
+      "run": "run-1",
+      "party": "contractor",
+      "seconds": 52.441,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "Contractor hereby indemnifies and holds Company harmless from, any claims, losses, costs, fees, liabilities, damages or injuries suffered by Company arising out of Contractor's failure with respect to its obligations in this Section 1.3.",
+            "offset": 3269,
+            "statement": "Contractor must indemnify Company for any claims, losses, costs, fees, liabilities, damages or injuries with no cap on the amount.",
+            "counterOffer": "Contractor hereby indemnifies and holds Company harmless from, third-party claims, losses, costs, fees, liabilities, damages or injuries suffered by Company arising out of Contractor's failure with respect to its obligations in this Section 1.3, with Contractor's total liability under this indemnity capped at the compensation set forth in Exhibit B."
+          },
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "Contractor shall defend, indemnify and hold Company and its successors, assigns and licensees harmless from any and all claims, actions and proceedings, and the resulting losses, damages, costs and expenses (including reasonable attorneys' fees) arising from any claim, action or proceeding based upon or in any way related to Contractor's, or Contractor’s employees, breach or alleged breach of any representation, warranty or covenant in this Agreement, and/or from the acts or omissions of Contractor or Contractor’s employees.",
+            "offset": 9849,
+            "statement": "Contractor must defend and indemnify Company for any and all claims and attorneys' fees tied to an alleged breach, with no cap on the amount.",
+            "counterOffer": "Contractor shall defend, indemnify and hold Company and its successors, assigns and licensees harmless from any and all claims, actions and proceedings, and the resulting losses, damages, costs and expenses (including reasonable attorneys' fees) arising from any claim, action or proceeding finally determined to result from Contractor's, or Contractor’s employees, breach of any representation, warranty or covenant in this Agreement, and/or from the acts or omissions of Contractor or Contractor’s employees, with Contractor's total liability under this indemnity capped at the compensation set forth in Exhibit B."
+          },
+          {
+            "redLineId": "ip-assignment",
+            "tier": "Moderate",
+            "sourceSentence": "To the extent the Services include materials subject to copyright, Contractor agrees that the Services are done as “work made for hire” as that term is defined under U.S. copyright law, and that as a result, Company will own all copyrights in the Services.",
+            "offset": 722,
+            "statement": "Company owns all copyrights in the Services immediately, while Contractor's $35,000 compensation is not due until April 30, 2015.",
+            "counterOffer": "To the extent the Services include materials subject to copyright, Contractor agrees that the Services are done as “work made for hire” as that term is defined under U.S. copyright law, and that as a result, Company will own all copyrights in the Services effective upon Company's full payment of the compensation set forth in Exhibit B."
+          },
+          {
+            "redLineId": "ip-assignment",
+            "tier": "Moderate",
+            "sourceSentence": "Contractor hereby assigns and agrees to assign to Company, without royalty or any other consideration except as expressly set forth herein, all worldwide right, title and interest Contractor may have or acquire in and to (i) all Materials; (ii) all Innovations (iii) all worldwide patents, patent applications, copyrights, mask work rights, trade secrets rights and other intellectual property rights in any Innovations; and (iv) any and all “moral rights” or right of “droit moral” (collectively “Moral Rights”), that Contractor may have in or with respect to any Innovations.",
+            "offset": 7720,
+            "statement": "Contractor transfers all rights in the Materials and Innovations to Company immediately, before Contractor receives the compensation due under Exhibit B.",
+            "counterOffer": "Contractor hereby assigns and agrees to assign to Company, without royalty or any other consideration except as expressly set forth herein, all worldwide right, title and interest Contractor may have or acquire in and to (i) all Materials; (ii) all Innovations (iii) all worldwide patents, patent applications, copyrights, mask work rights, trade secrets rights and other intellectual property rights in any Innovations; and (iv) any and all “moral rights” or right of “droit moral” (collectively “Moral Rights”), that Contractor may have in or with respect to any Innovations, effective upon Company's full payment of the compensation set forth in Exhibit B."
+          },
+          {
+            "redLineId": "termination-without-pay",
+            "tier": "Moderate",
+            "sourceSentence": "This Agreement is terminable by either party at any time, with or without cause, effective upon notice to the other party.",
+            "offset": 10692,
+            "statement": "Company can end the agreement at any time, with no notice period, though it must still pay for work performed up to termination.",
+            "counterOffer": "This Agreement is terminable by either party at any time, with or without cause, effective upon thirty (30) days' prior written notice to the other party."
+          }
+        ],
+        "notMentioned": [
+          "auto-renewal",
+          "late-fees",
+          "fee-escalators"
+        ]
+      }
+    },
+    {
+      "contract": 7,
+      "run": "run-2",
+      "party": "contractor",
+      "seconds": 30.414,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "discretionary-payment",
+            "tier": "Severe",
+            "sourceSentence": "Completeness of work product shall be determined by Company in its sole discretion, and Contractor agrees to make all revisions, additions, deletions or alterations as requested by Company.",
+            "offset": 2700,
+            "statement": "Whether Contractor's work is complete is decided by Company in its sole discretion, which controls when Contractor's compensation becomes due.",
+            "counterOffer": "Completeness of work product shall be determined by objective criteria set forth in Exhibit A, and Contractor agrees to make all revisions, additions, deletions or alterations as requested by Company."
+          },
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "Contractor hereby indemnifies and holds Company harmless from, any claims, losses, costs, fees, liabilities, damages or injuries suffered by Company arising out of Contractor's failure with respect to its obligations in this Section 1.3.",
+            "offset": 3269,
+            "statement": "Contractor must pay Company for any claims, losses, costs, fees, liabilities, damages or injuries arising from Contractor's failure under Section 1.3, with no limit on the amount.",
+            "counterOffer": "Contractor hereby indemnifies and holds Company harmless from, any claims, losses, costs, fees, liabilities, damages or injuries suffered by Company arising out of Contractor's failure with respect to its obligations in this Section 1.3, with Contractor's total liability under this indemnity capped at the compensation paid to Contractor under this Agreement."
+          },
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "Contractor shall defend, indemnify and hold Company and its successors, assigns and licensees harmless from any and all claims, actions and proceedings, and the resulting losses, damages, costs and expenses (including reasonable attorneys' fees) arising from any claim, action or proceeding based upon or in any way related to Contractor's, or Contractor’s employees, breach or alleged breach of any representation, warranty or covenant in this Agreement, and/or from the acts or omissions of Contractor or Contractor’s employees.",
+            "offset": 9849,
+            "statement": "Contractor must defend and indemnify Company against any and all claims, losses, damages, costs and expenses, including attorneys' fees, arising from an alleged breach or the acts or omissions of Contractor or its employees, with no limit on the amount.",
+            "counterOffer": "Contractor shall defend, indemnify and hold Company and its successors, assigns and licensees harmless from any and all claims, actions and proceedings, and the resulting losses, damages, costs and expenses (including reasonable attorneys' fees) arising from any third-party claim, action or proceeding based upon Contractor's, or Contractor’s employees, breach of any representation, warranty or covenant in this Agreement, and/or from the negligent acts or omissions of Contractor or Contractor’s employees, with Contractor's total liability under this indemnity capped at the compensation paid to Contractor under this Agreement."
+          },
+          {
+            "redLineId": "ip-assignment",
+            "tier": "Moderate",
+            "sourceSentence": "To the extent the Services include materials subject to copyright, Contractor agrees that the Services are done as “work made for hire” as that term is defined under U.S. copyright law, and that as a result, Company will own all copyrights in the Services.",
+            "offset": 722,
+            "statement": "Company owns all copyrights in the Services under the work-made-for-hire provision, without any condition that Contractor be paid first.",
+            "counterOffer": "To the extent the Services include materials subject to copyright, Contractor agrees that Company will own all copyrights in the Services only after Company has paid Contractor in full for the Services."
+          },
+          {
+            "redLineId": "ip-assignment",
+            "tier": "Moderate",
+            "sourceSentence": "Contractor hereby assigns and agrees to assign to Company, without royalty or any other consideration except as expressly set forth herein, all worldwide right, title and interest Contractor may have or acquire in and to (i) all Materials; (ii) all Innovations (iii) all worldwide patents, patent applications, copyrights, mask work rights, trade secrets rights and other intellectual property rights in any Innovations; and (iv) any and all “moral rights” or right of “droit moral” (collectively “Moral Rights”), that Contractor may have in or with respect to any Innovations.",
+            "offset": 7720,
+            "statement": "Contractor transfers to Company all of Contractor's rights in the Materials and Innovations, including patents and moral rights, without any condition that Contractor be paid first.",
+            "counterOffer": "Contractor hereby assigns and agrees to assign to Company, upon Company's full payment of the compensation set forth in Exhibit B, all worldwide right, title and interest Contractor may have or acquire in and to (i) all Materials; (ii) all Innovations (iii) all worldwide patents, patent applications, copyrights, mask work rights, trade secrets rights and other intellectual property rights in any Innovations; and (iv) any and all “moral rights” or right of “droit moral” (collectively “Moral Rights”), that Contractor may have in or with respect to any Innovations."
+          }
+        ],
+        "notMentioned": [
+          "non-compete",
+          "late-fees"
+        ]
+      }
+    },
+    {
+      "contract": 7,
+      "run": "run-3",
+      "party": "contractor",
+      "seconds": 29.303,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "Contractor hereby indemnifies and holds Company harmless from, any claims, losses, costs, fees, liabilities, damages or injuries suffered by Company arising out of Contractor's failure with respect to its obligations in this Section 1.3.",
+            "offset": 3269,
+            "statement": "The contractor must compensate the company for any claims, losses, costs, fees, liabilities, damages or injuries arising out of the contractor's obligations in Section 1.3, with no limit on the amount.",
+            "counterOffer": "Contractor hereby indemnifies and holds Company harmless from, any claims, losses, costs, fees, liabilities, damages or injuries suffered by Company arising out of Contractor's failure with respect to its obligations in this Section 1.3, provided that Contractor's total liability under this indemnity shall not exceed the compensation set forth in Exhibit B."
+          },
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "Contractor shall defend, indemnify and hold Company and its successors, assigns and licensees harmless from any and all claims, actions and proceedings, and the resulting losses, damages, costs and expenses (including reasonable attorneys' fees) arising from any claim, action or proceeding based upon or in any way related to Contractor's, or Contractor’s employees, breach or alleged breach of any representation, warranty or covenant in this Agreement, and/or from the acts or omissions of Contractor or Contractor’s employees.",
+            "offset": 9849,
+            "statement": "The contractor must defend and indemnify the company against any and all claims, actions and proceedings, including attorneys' fees, based on any alleged breach under the agreement, with no limit on the amount.",
+            "counterOffer": "Contractor shall defend, indemnify and hold Company and its successors, assigns and licensees harmless from any and all claims, actions and proceedings, and the resulting losses, damages, costs and expenses (including reasonable attorneys' fees) arising from any claim, action or proceeding based upon a final adjudicated breach by Contractor, or Contractor’s employees, of any representation, warranty or covenant in this Agreement, provided that Contractor's total liability under this indemnity shall not exceed the compensation set forth in Exhibit B."
+          },
+          {
+            "redLineId": "ip-assignment",
+            "tier": "Moderate",
+            "sourceSentence": "To the extent the Services include materials subject to copyright, Contractor agrees that the Services are done as “work made for hire” as that term is defined under U.S. copyright law, and that as a result, Company will own all copyrights in the Services.",
+            "offset": 722,
+            "statement": "The company owns all copyrights in the services, which transfers the contractor's work to the company before the contractor is paid.",
+            "counterOffer": "To the extent the Services include materials subject to copyright, Contractor agrees that the Services are done as “work made for hire” as that term is defined under U.S. copyright law, and that as a result, Company will own all copyrights in the Services upon Company's full payment of the compensation set forth in Exhibit B."
+          },
+          {
+            "redLineId": "ip-assignment",
+            "tier": "Moderate",
+            "sourceSentence": "Contractor hereby assigns and agrees to assign to Company, without royalty or any other consideration except as expressly set forth herein, all worldwide right, title and interest Contractor may have or acquire in and to (i) all Materials; (ii) all Innovations (iii) all worldwide patents, patent applications, copyrights, mask work rights, trade secrets rights and other intellectual property rights in any Innovations; and (iv) any and all “moral rights” or right of “droit moral” (collectively “Moral Rights”), that Contractor may have in or with respect to any Innovations.",
+            "offset": 7720,
+            "statement": "The contractor assigns all rights in the materials and innovations to the company by this agreement, before the company has paid the contractor.",
+            "counterOffer": "Contractor hereby assigns to Company, upon Company's full payment of the compensation set forth in Exhibit B, all worldwide right, title and interest Contractor may have or acquire in and to (i) all Materials; (ii) all Innovations (iii) all worldwide patents, patent applications, copyrights, mask work rights, trade secrets rights and other intellectual property rights in any Innovations; and (iv) any and all “moral rights” or right of “droit moral” (collectively “Moral Rights”), that Contractor may have in or with respect to any Innovations."
+          }
+        ],
+        "notMentioned": [
+          "auto-renewal",
+          "arbitration",
+          "late-fees",
+          "fee-escalators"
+        ]
+      }
+    },
+    {
+      "contract": 7,
+      "run": "other-party",
+      "party": "company",
+      "seconds": 25.758,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "Contractor hereby indemnifies and holds Company harmless from, any claims, losses, costs, fees, liabilities, damages or injuries suffered by Company arising out of Contractor's failure with respect to its obligations in this Section 1.3.",
+            "offset": 3269,
+            "statement": "The Contractor must indemnify Company for claims and losses with no limit on the amount.",
+            "counterOffer": "Contractor hereby indemnifies and holds Company harmless from, any claims, losses, costs, fees, liabilities, damages or injuries suffered by Company arising out of Contractor's failure with respect to its obligations in this Section 1.3, provided that Contractor's total liability under this indemnity shall not exceed the total compensation paid under this Agreement."
+          },
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "Contractor shall defend, indemnify and hold Company and its successors, assigns and licensees harmless from any and all claims, actions and proceedings, and the resulting losses, damages, costs and expenses (including reasonable attorneys' fees) arising from any claim, action or proceeding based upon or in any way related to Contractor's, or Contractor’s employees, breach or alleged breach of any representation, warranty or covenant in this Agreement, and/or from the acts or omissions of Contractor or Contractor’s employees.",
+            "offset": 9849,
+            "statement": "The Contractor must defend and indemnify Company for all claims, including based on alleged breaches, with no limit on the amount.",
+            "counterOffer": "Contractor shall defend, indemnify and hold Company and its successors, assigns and licensees harmless from any and all claims, actions and proceedings, and the resulting losses, damages, costs and expenses (including reasonable attorneys' fees) arising from any claim, action or proceeding based upon a final judicial determination of Contractor's, or Contractor’s employees, breach of any representation, warranty or covenant in this Agreement, and/or from the acts or omissions of Contractor or Contractor’s employees, provided that Contractor's total liability under this indemnity shall not exceed the total compensation paid under this Agreement."
+          },
+          {
+            "redLineId": "ip-assignment",
+            "tier": "Moderate",
+            "sourceSentence": "To the extent the Services include materials subject to copyright, Contractor agrees that the Services are done as “work made for hire” as that term is defined under U.S. copyright law, and that as a result, Company will own all copyrights in the Services.",
+            "offset": 722,
+            "statement": "Company owns all copyrights in the Contractor's Services from creation, before the Contractor is paid.",
+            "counterOffer": "To the extent the Services include materials subject to copyright, Contractor agrees that the Services are done as “work made for hire” as that term is defined under U.S. copyright law, and that as a result, Company will own all copyrights in the Services upon Company's payment of the full compensation set forth on Exhibit B."
+          },
+          {
+            "redLineId": "ip-assignment",
+            "tier": "Moderate",
+            "sourceSentence": "Contractor hereby assigns and agrees to assign to Company, without royalty or any other consideration except as expressly set forth herein, all worldwide right, title and interest Contractor may have or acquire in and to (i) all Materials; (ii) all Innovations (iii) all worldwide patents, patent applications, copyrights, mask work rights, trade secrets rights and other intellectual property rights in any Innovations; and (iv) any and all “moral rights” or right of “droit moral” (collectively “Moral Rights”), that Contractor may have in or with respect to any Innovations.",
+            "offset": 7720,
+            "statement": "The Contractor assigns to Company all rights in the Materials and Innovations without any payment condition.",
+            "counterOffer": "Contractor hereby assigns and agrees to assign to Company, upon Company's payment of the full compensation set forth on Exhibit B, all worldwide right, title and interest Contractor may have or acquire in and to (i) all Materials; (ii) all Innovations (iii) all worldwide patents, patent applications, copyrights, mask work rights, trade secrets rights and other intellectual property rights in any Innovations; and (iv) any and all “moral rights” or right of “droit moral” (collectively “Moral Rights”), that Contractor may have in or with respect to any Innovations."
+          },
+          {
+            "redLineId": "termination-without-pay",
+            "tier": "Moderate",
+            "sourceSentence": "This Agreement is terminable by either party at any time, with or without cause, effective upon notice to the other party.",
+            "offset": 10692,
+            "statement": "Company can end the agreement immediately on notice, with no notice period for the Contractor.",
+            "counterOffer": "This Agreement is terminable by either party on thirty (30) days' written notice, with or without cause."
+          }
+        ],
+        "notMentioned": [
+          "non-compete",
+          "auto-renewal",
+          "late-fees",
+          "fee-escalators"
+        ]
+      }
+    },
+    {
+      "contract": 8,
+      "run": "run-1",
+      "party": "consultant",
+      "seconds": 26.135,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "Consultant agrees to indemnify, defend and hold the Company harmless from any liability for, or assessment of, any claims or penalties or interest with respect to such taxes, labor or employment requirements, including any liability for, or assessment of, taxes imposed on the Company by the relevant taxing authorities with respect to any compensation paid to Consultant or any liability related to the withholding of such taxes.",
+            "offset": 5526,
+            "statement": "The consultant must indemnify the Company for tax and employment-related liabilities, including taxes imposed on the Company itself, with no cap.",
+            "counterOffer": "Consultant agrees to indemnify, defend and hold the Company harmless from any liability for, or assessment of, any claims or penalties or interest with respect to such taxes, labor or employment requirements, capped at the total compensation paid to Consultant under this Agreement in the twelve months preceding the claim."
+          },
+          {
+            "redLineId": "non-compete",
+            "tier": "Severe",
+            "sourceSentence": "During the Term, Consultant shall be free to pursue other employment or consulting engagements with third parties, provided Consultant’s other employment or engagements do not unreasonably interfere with the performance of Consultant’s Services to the Company hereunder and Consultant is not employed by, advising or providing other services to, and does not hold more than 1% of the outstanding shares of the capital stock of (or other equity interest) in, any entities or individuals that compete, or are preparing to compete, with the Company.",
+            "offset": 6410,
+            "statement": "During the Term, the consultant is barred from working for, advising, providing services to, or holding more than 1% of equity in any entity or individual that competes with the Company.",
+            "counterOffer": "During the Term, Consultant shall be free to pursue other employment or consulting engagements with third parties, provided Consultant’s other employment or engagements do not unreasonably interfere with the performance of Consultant’s Services to the Company hereunder."
+          },
+          {
+            "redLineId": "arbitration",
+            "tier": "Minor",
+            "sourceSentence": "Consultant and the Company further agree that such claims shall be resolved on an individual basis only, and not on a class, collective, representative, or private attorney general act representative basis on behalf of others (“Class Waiver”), to the fullest extent permitted by applicable law.",
+            "offset": 8979,
+            "statement": "The consultant gives up the right to bring claims on a class, collective, representative, or private attorney general basis.",
+            "counterOffer": "Consultant and the Company further agree that such claims shall be resolved on an individual basis only, and not on a class, collective, representative, or private attorney general act representative basis on behalf of others (“Class Waiver”), to the fullest extent permitted by applicable law, except that Consultant retains the right to participate in class or collective claims to the extent permitted by applicable law."
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "auto-renewal",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 8,
+      "run": "run-2",
+      "party": "consultant",
+      "seconds": 21.917,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "Consultant agrees to indemnify, defend and hold the Company harmless from any liability for, or assessment of, any claims or penalties or interest with respect to such taxes, labor or employment requirements, including any liability for, or assessment of, taxes imposed on the Company by the relevant taxing authorities with respect to any compensation paid to Consultant or any liability related to the withholding of such taxes.",
+            "offset": 5526,
+            "statement": "The consultant must indemnify the company for tax and employment-related liabilities, including liabilities imposed on the company itself, with no cap.",
+            "counterOffer": "Consultant agrees to indemnify, defend and hold the Company harmless from any liability for, or assessment of, any claims or penalties or interest with respect to such taxes, labor or employment requirements, except any liability for, or assessment of, taxes imposed on the Company by the relevant taxing authorities, and the Consultant’s aggregate indemnity obligation under this Section shall not exceed the total amounts paid to Consultant under this Agreement."
+          },
+          {
+            "redLineId": "non-compete",
+            "tier": "Severe",
+            "sourceSentence": "During the Term, Consultant shall be free to pursue other employment or consulting engagements with third parties, provided Consultant’s other employment or engagements do not unreasonably interfere with the performance of Consultant’s Services to the Company hereunder and Consultant is not employed by, advising or providing other services to, and does not hold more than 1% of the outstanding shares of the capital stock of (or other equity interest) in, any entities or individuals that compete, or are preparing to compete, with the Company.",
+            "offset": 6410,
+            "statement": "During the term, the consultant is barred from working for, advising, providing services to, or holding an equity interest in any entity that competes with the company.",
+            "counterOffer": "During the Term, Consultant shall be free to pursue other employment or consulting engagements with third parties, provided Consultant’s other employment or engagements do not unreasonably interfere with the performance of Consultant’s Services to the Company hereunder and Consultant does not provide services to any entities or individuals that compete, or are preparing to compete, with the Company in a manner that uses the Company’s Confidential Information."
+          },
+          {
+            "redLineId": "arbitration",
+            "tier": "Minor",
+            "sourceSentence": "Consultant and the Company further agree that such claims shall be resolved on an individual basis only, and not on a class, collective, representative, or private attorney general act representative basis on behalf of others (“Class Waiver”), to the fullest extent permitted by applicable law.",
+            "offset": 8979,
+            "statement": "The consultant gives up the ability to bring claims on a class, collective, or representative basis.",
+            "counterOffer": "Consultant and the Company further agree that such claims shall be resolved on an individual basis only, and not on a class, collective, representative, or private attorney general act representative basis on behalf of others (“Class Waiver”), to the fullest extent permitted by applicable law, except that this Class Waiver shall not apply to claims brought by Consultant against the Company."
+          }
+        ],
+        "notMentioned": [
+          "auto-renewal",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 8,
+      "run": "run-3",
+      "party": "consultant",
+      "seconds": 56.124,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "Consultant agrees to indemnify, defend and hold the Company harmless from any liability for, or assessment of, any claims or penalties or interest with respect to such taxes, labor or employment requirements, including any liability for, or assessment of, taxes imposed on the Company by the relevant taxing authorities with respect to any compensation paid to Consultant or any liability related to the withholding of such taxes.",
+            "offset": 5526,
+            "statement": "The consultant must indemnify the Company for the Company's own tax and employment liabilities, with no stated cap.",
+            "counterOffer": "Consultant agrees to indemnify, defend and hold the Company harmless from any liability for, or assessment of, any claims or penalties or interest with respect to such taxes, labor or employment requirements arising solely from Consultant's own filings, up to an aggregate cap equal to the fees paid to Consultant under this Agreement."
+          },
+          {
+            "redLineId": "non-compete",
+            "tier": "Severe",
+            "sourceSentence": "During the Term, Consultant shall be free to pursue other employment or consulting engagements with third parties, provided Consultant’s other employment or engagements do not unreasonably interfere with the performance of Consultant’s Services to the Company hereunder and Consultant is not employed by, advising or providing other services to, and does not hold more than 1% of the outstanding shares of the capital stock of (or other equity interest) in, any entities or individuals that compete, or are preparing to compete, with the Company.",
+            "offset": 6410,
+            "statement": "During the Term the consultant is barred from being employed by, advising, or providing other services to, and from holding more than 1% of, any entities or individuals that compete or are preparing to compete with the Company.",
+            "counterOffer": "During the Term, Consultant shall be free to pursue other employment or consulting engagements with third parties, including entities or individuals that compete with the Company, provided Consultant’s other employment or engagements do not unreasonably interfere with the performance of Consultant’s Services to the Company hereunder."
+          },
+          {
+            "redLineId": "termination-without-pay",
+            "tier": "Moderate",
+            "sourceSentence": "Notwithstanding the above, if (i) Company materially breaches any of its material obligations under this Agreement or Consultant materially breaches this Agreement by refusing to provide the minimum Services required pursuant to Section 1 of this Agreement (a “Material Breach”), (ii) Consultant enters into an employment or consulting engagement with any third party that unreasonably interferes with the performance of Consultant’s Services hereunder, (iii) Consultant is employed by or otherwise involved with entities or individuals that compete, or are preparing to compete, with the Company, or (iv) Consultant materially breaches Consultant’s material obligations under the Confidential Information and Invention Assignment Agreement by and between Consultant and the Company effective December 1, 2015 (“CIIAA”), the non-breaching party may terminate this Agreement, Consultant’s Services hereunder and the Term, effective immediately if the breaching Party fails to cure the breach within three (3) calendar days after having received written notice from the non-breaching Party of the breach (any termination pursuant to subsections (i), (ii), (iii) or (iv), a “Cause Termination”).",
+            "offset": 1753,
+            "statement": "The agreement can be terminated effective immediately after three calendar days' cure notice, with no additional notice period before the termination takes effect.",
+            "counterOffer": "Notwithstanding the above, if (i) Company materially breaches any of its material obligations under this Agreement or Consultant materially breaches this Agreement by refusing to provide the minimum Services required pursuant to Section 1 of this Agreement (a “Material Breach”), (ii) Consultant enters into an employment or consulting engagement with any third party that unreasonably interferes with the performance of Consultant’s Services hereunder, (iii) Consultant is employed by or otherwise involved with entities or individuals that compete, or are preparing to compete, with the Company, or (iv) Consultant materially breaches Consultant’s material obligations under the Confidential Information and Invention Assignment Agreement by and between Consultant and the Company effective December 1, 2015 (“CIIAA”), the non-breaching party may terminate this Agreement, Consultant’s Services hereunder and the Term, effective immediately if the breaching Party fails to cure the breach within thirty (30) calendar days after having received written notice from the non-breaching Party of the breach (any termination pursuant to subsections (i), (ii), (iii) or (iv), a “Cause Termination”)."
+          },
+          {
+            "redLineId": "arbitration",
+            "tier": "Minor",
+            "sourceSentence": "Consultant and the Company further agree that such claims shall be resolved on an individual basis only, and not on a class, collective, representative, or private attorney general act representative basis on behalf of others (“Class Waiver”), to the fullest extent permitted by applicable law.",
+            "offset": 8979,
+            "statement": "The consultant gives up the ability to bring claims on a class, collective, representative, or private attorney general basis.",
+            "counterOffer": "Consultant and the Company further agree that such claims shall be resolved on an individual basis or, at Consultant’s election, on a class, collective, representative, or private attorney general act representative basis on behalf of others (“Class Waiver”), to the fullest extent permitted by applicable law."
+          }
+        ],
+        "notMentioned": [
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 8,
+      "run": "other-party",
+      "party": "company",
+      "seconds": 22.434,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "arbitration",
+            "tier": "Minor",
+            "sourceSentence": "Consultant and the Company further agree that such claims shall be resolved on an individual basis only, and not on a class, collective, representative, or private attorney general act representative basis on behalf of others (“Class Waiver”), to the fullest extent permitted by applicable law.",
+            "offset": 8979,
+            "statement": "The reader gives up the right to pursue claims on a class, collective, or representative basis.",
+            "counterOffer": "Consultant and the Company further agree that such claims may be resolved on a class, collective, representative, or private attorney general act representative basis to the fullest extent permitted by applicable law."
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "auto-renewal",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 9,
+      "run": "run-1",
+      "party": "consultant",
+      "seconds": 31.395,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "ip-assignment",
+            "tier": "Severe",
+            "sourceSentence": "Whether or not Consultant gives such notice, Consultant hereby irrevocably grants to the Company a nonexclusive, fully paid-up, royalty-free, assumable, perpetual, worldwide license, with full right to transfer and sublicense, to practice and exploit such confidential information and Inventions and to make, have made, copy, modify, make derivative works of, use, sell, import and otherwise distribute under all applicable intellectual property rights without restriction of any kind.",
+            "offset": 7519,
+            "statement": "The consultant grants the company a perpetual, transferable license to the consultant's own Inventions if they are incorporated into any Company Invention, even if those Inventions fall outside the assignment clause.",
+            "counterOffer": "Whether or not Consultant gives such notice, Consultant grants to the Company a nonexclusive, fully paid-up, royalty-free license to practice and exploit such confidential information and Inventions solely for the Company's internal use during the term of the Relationship."
+          },
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "Consultant agrees to indemnify the Company from any and all claims, damages, liability, settlement, attorneys’ fees and expenses, as incurred, on account of the foregoing or any breach of this Agreement or any other action or inaction by, for or on behalf of, Consultant.",
+            "offset": 18969,
+            "statement": "The consultant must indemnify the company for any and all claims, damages, liability, settlements, attorneys' fees and expenses arising from any breach of the agreement or any action or inaction by the consultant, with no cap on the amount.",
+            "counterOffer": "Consultant agrees to indemnify the Company from claims, damages, liability, settlement, attorneys’ fees and expenses, as incurred, on account of the foregoing, with the Company’s and Consultant’s aggregate liability under this Agreement capped at the total compensation paid to Consultant hereunder."
+          },
+          {
+            "redLineId": "unilateral-changes",
+            "tier": "Moderate",
+            "sourceSentence": "Consultant shall at all times during the performance of this Agreement strictly adhere to and obey (i) any and all rules and regulations under applicable law as well as (ii) any and all policies of the Company in effect from time to time to the extent governing the conduct of any of the Company’s executive officers (the “Policies”).",
+            "offset": 13290,
+            "statement": "The consultant must obey whatever policies the company has in effect from time to time, so the company can change the rules the consultant must follow without the consultant's consent.",
+            "counterOffer": "Consultant shall at all times during the performance of this Agreement strictly adhere to and obey (i) any and all rules and regulations under applicable law as well as (ii) the written policies of the Company in effect as of the Effective Date and provided to Consultant, and any subsequent amendments to which Consultant gives written consent, to the extent governing the conduct of any of the Company’s executive officers (the “Policies”)."
+          },
+          {
+            "redLineId": "discretionary-payment",
+            "tier": "Moderate",
+            "sourceSentence": "Consultant shall be reimbursed for reasonable expenses (including travel expenses) incurred by Consultant in the performance of Services hereunder within sixty (60) days of invoice; provided, however, that expenses shall be (i) invoiced on a monthly basis, (ii) consistent with the policies of the Company therefore, and (iii) incurred only with the prior written consent of the Company.",
+            "offset": 23449,
+            "statement": "The company does not have to reimburse the consultant's expenses until sixty days after invoice, and only if the expenses were invoiced monthly, follow company policies, and were approved in writing in advance.",
+            "counterOffer": "Consultant shall be reimbursed for reasonable expenses (including travel expenses) incurred by Consultant in the performance of Services hereunder within thirty (30) days of invoice; provided, however, that expenses shall be (i) invoiced on a monthly basis and (ii) consistent with the policies of the Company therefore."
+          },
+          {
+            "redLineId": "discretionary-payment",
+            "tier": "Moderate",
+            "sourceSentence": "Consultant shall submit invoices on or about the 10th day of each month, which Company shall pay within sixty (60) days after receipt.",
+            "offset": 23839,
+            "statement": "The company does not have to pay the consultant until sixty days after it receives each invoice.",
+            "counterOffer": "Consultant shall submit invoices on or about the 10th day of each month, which Company shall pay within thirty (30) days after receipt."
+          }
+        ],
+        "notMentioned": [
+          "termination-without-pay",
+          "auto-renewal",
+          "arbitration",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 9,
+      "run": "run-2",
+      "party": "consultant",
+      "seconds": 28.477,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "ip-assignment",
+            "tier": "Severe",
+            "sourceSentence": "Whether or not Consultant gives such notice, Consultant hereby irrevocably grants to the Company a nonexclusive, fully paid-up, royalty-free, assumable, perpetual, worldwide license, with full right to transfer and sublicense, to practice and exploit such confidential information and Inventions and to make, have made, copy, modify, make derivative works of, use, sell, import and otherwise distribute under all applicable intellectual property rights without restriction of any kind.",
+            "offset": 7519,
+            "statement": "The Company receives a perpetual, transferable, royalty-free license to the consultant's own Inventions incorporated into work for the Company, even where those Inventions are not assigned under Section 3(c).",
+            "counterOffer": "If Consultant gives the notice described above, the license granted to the Company under this Section 3(d) shall not apply to that confidential information or those Inventions."
+          },
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "Consultant agrees to indemnify the Company from any and all claims, damages, liability, settlement, attorneys’ fees and expenses, as incurred, on account of the foregoing or any breach of this Agreement or any other action or inaction by, for or on behalf of, Consultant.",
+            "offset": 18969,
+            "statement": "The consultant must indemnify the Company for any and all claims, damages, liability, settlements, attorneys' fees and expenses arising from any breach of the Agreement or any action or inaction by the consultant, with no cap.",
+            "counterOffer": "Consultant agrees to indemnify the Company from any and all claims, damages, liability, settlement, attorneys’ fees and expenses, as incurred, on account of the foregoing, provided that Consultant's total indemnification obligation under this Section 11 shall not exceed the total amounts paid to Consultant under this Agreement."
+          },
+          {
+            "redLineId": "ip-assignment",
+            "tier": "Moderate",
+            "sourceSentence": "Consultant will promptly make full written disclosure to the Company, will hold in trust for the sole right and benefit of the Company, and hereby assigns to the Company, or its designee, all right, title and interest of Consultant in and to any and all Company Inventions throughout the world, including all copyrights, patent rights, trademark rights, mask work rights, moral rights, sui generis database rights and all other intellectual property rights of any sort relating thereto.",
+            "offset": 6315,
+            "statement": "The consultant assigns all rights in Company Inventions to the Company with no condition that the consultant first be paid for the Services.",
+            "counterOffer": "Consultant hereby assigns to the Company, or its designee, all right, title and interest of Consultant in and to any and all Company Inventions throughout the world, including all copyrights, patent rights, trademark rights, mask work rights, moral rights, sui generis database rights and all other intellectual property rights of any sort relating thereto, effective only upon the Company's payment in full of all amounts due to Consultant for the Services giving rise to such Company Inventions."
+          },
+          {
+            "redLineId": "discretionary-payment",
+            "tier": "Moderate",
+            "sourceSentence": "Consultant shall submit invoices on or about the 10th day of each month, which Company shall pay within sixty (60) days after receipt.",
+            "offset": 23839,
+            "statement": "The Company has up to sixty days after receiving an invoice to pay the consultant.",
+            "counterOffer": "Consultant shall submit invoices on or about the 10th day of each month, which Company shall pay within thirty (30) days after receipt."
+          }
+        ],
+        "notMentioned": [
+          "auto-renewal",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 9,
+      "run": "run-3",
+      "party": "consultant",
+      "seconds": 23.567,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "Consultant agrees to indemnify the Company from any and all claims, damages, liability, settlement, attorneys’ fees and expenses, as incurred, on account of the foregoing or any breach of this Agreement or any other action or inaction by, for or on behalf of, Consultant.",
+            "offset": 18969,
+            "statement": "The consultant must indemnify the company for claims, damages, liability, settlements, attorneys' fees and expenses with no monetary cap.",
+            "counterOffer": "Consultant agrees to indemnify the Company from any and all claims, damages, liability, settlement, attorneys’ fees and expenses, as incurred, on account of the foregoing or any breach of this Agreement or any other action or inaction by, for or on behalf of, Consultant, with the Consultant's total indemnification obligation capped at the total amounts paid to Consultant under this Agreement."
+          },
+          {
+            "redLineId": "ip-assignment",
+            "tier": "Moderate",
+            "sourceSentence": "Consultant will promptly make full written disclosure to the Company, will hold in trust for the sole right and benefit of the Company, and hereby assigns to the Company, or its designee, all right, title and interest of Consultant in and to any and all Company Inventions throughout the world, including all copyrights, patent rights, trademark rights, mask work rights, moral rights, sui generis database rights and all other intellectual property rights of any sort relating thereto.",
+            "offset": 6315,
+            "statement": "The consultant assigns to the company all rights in work created under the services as soon as it is created, without any condition that the consultant be paid first.",
+            "counterOffer": "Consultant will promptly make full written disclosure to the Company, will hold in trust for the sole right and benefit of the Company, and hereby assigns to the Company, or its designee, all right, title and interest of Consultant in and to any and all Company Inventions throughout the world, including all copyrights, patent rights, trademark rights, mask work rights, moral rights, sui generis database rights and all other intellectual property rights of any sort relating thereto, effective only upon the Company's full payment of all amounts due to Consultant for the Services."
+          },
+          {
+            "redLineId": "discretionary-payment",
+            "tier": "Moderate",
+            "sourceSentence": "Consultant shall submit invoices on or about the 10th day of each month, which Company shall pay within sixty (60) days after receipt.",
+            "offset": 23839,
+            "statement": "The consultant's invoices are not paid until sixty days after the company receives them.",
+            "counterOffer": "Consultant shall submit invoices on or about the 10th day of each month, which Company shall pay within thirty (30) days after receipt."
+          }
+        ],
+        "notMentioned": [
+          "auto-renewal",
+          "arbitration",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 9,
+      "run": "other-party",
+      "party": "company",
+      "seconds": 19.174,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "auto-renewal",
+          "late-fees",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 10,
+      "run": "run-1",
+      "party": "employee",
+      "seconds": 4.522,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "ip-assignment",
+          "uncapped-indemnity",
+          "non-compete",
+          "discretionary-payment",
+          "auto-renewal",
+          "arbitration",
+          "unilateral-changes",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 10,
+      "run": "run-2",
+      "party": "employee",
+      "seconds": 8.249,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "ip-assignment",
+          "uncapped-indemnity",
+          "non-compete",
+          "auto-renewal",
+          "arbitration",
+          "unilateral-changes",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 10,
+      "run": "run-3",
+      "party": "employee",
+      "seconds": 9.086,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "ip-assignment",
+          "uncapped-indemnity",
+          "non-compete",
+          "discretionary-payment",
+          "auto-renewal",
+          "arbitration",
+          "unilateral-changes",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 10,
+      "run": "other-party",
+      "party": "employer",
+      "seconds": 6.626,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "ip-assignment",
+          "uncapped-indemnity",
+          "non-compete",
+          "auto-renewal",
+          "arbitration",
+          "unilateral-changes",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 11,
+      "run": "run-1",
+      "party": "employee",
+      "seconds": 16.123,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "discretionary-payment",
+            "tier": "Severe",
+            "sourceSentence": "The Company will, in its sole discretion, determine the amount of the bonus payable, and any bonus awarded will be payable by March 15th of the year following the applicable bonus year, contingent on your continued employment through the the payout date of the bonus.",
+            "offset": 1062,
+            "statement": "The Company decides in its sole discretion whether and how much bonus you are paid.",
+            "counterOffer": "The Company will pay you a bonus of 40% of your base salary, and any bonus will be payable by March 15th of the year following the applicable bonus year."
+          },
+          {
+            "redLineId": "non-compete",
+            "tier": "Severe",
+            "sourceSentence": "Moreover, you agree that, during the term of your employment with the Company, you will not engage in any other employment, occupation, consulting or other business activity directly related to the business in which the Company is now involved or becomes involved during the term of your employment, nor will you engage in any other activities that conflict with your obligations to the Company.",
+            "offset": 4395,
+            "statement": "During your employment you are barred from any other employment, occupation, consulting or business activity related to the Company's business.",
+            "counterOffer": "Moreover, you agree that, during the term of your employment with the Company, you may engage in outside employment, occupation, consulting or other business activity that does not materially interfere with your duties to the Company."
+          },
+          {
+            "redLineId": "unilateral-changes",
+            "tier": "Moderate",
+            "sourceSentence": "The Company may also change the terms and conditions of employment, including the provisions of compensation and benefits programs, at any time.",
+            "offset": 2872,
+            "statement": "The Company can change the terms and conditions of your employment, including compensation and benefits, at any time without your consent.",
+            "counterOffer": "The Company may propose changes to the terms and conditions of employment, including the provisions of compensation and benefits programs, only with your written consent."
+          }
+        ],
+        "notMentioned": [
+          "uncapped-indemnity",
+          "auto-renewal",
+          "arbitration",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 11,
+      "run": "run-2",
+      "party": "employee",
+      "seconds": 9.943,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "discretionary-payment",
+            "tier": "Severe",
+            "sourceSentence": "The Company will, in its sole discretion, determine the amount of the bonus payable, and any bonus awarded will be payable by March 15th of the year following the applicable bonus year, contingent on your continued employment through the the payout date of the bonus.",
+            "offset": 1062,
+            "statement": "The Company alone decides the amount of the employee's bonus, which is contingent on continued employment through the payout date.",
+            "counterOffer": "The Company will pay the bonus amount earned under the applicable bonus year, and any bonus awarded will be payable by March 15th of the year following the applicable bonus year, contingent on your continued employment through the the payout date of the bonus."
+          },
+          {
+            "redLineId": "non-compete",
+            "tier": "Severe",
+            "sourceSentence": "Moreover, you agree that, during the term of your employment with the Company, you will not engage in any other employment, occupation, consulting or other business activity directly related to the business in which the Company is now involved or becomes involved during the term of your employment, nor will you engage in any other activities that conflict with your obligations to the Company.",
+            "offset": 4395,
+            "statement": "During employment, the employee is barred from any other work related to the Company's business.",
+            "counterOffer": "Moreover, you agree that, during the term of your employment with the Company, you will not engage in any other employment, occupation, consulting or other business activity that creates a direct conflict with your duties to the Company, provided such outside activity does not conflict with your obligations to the Company."
+          },
+          {
+            "redLineId": "unilateral-changes",
+            "tier": "Moderate",
+            "sourceSentence": "The Company may also change the terms and conditions of employment, including the provisions of compensation and benefits programs, at any time.",
+            "offset": 2872,
+            "statement": "The Company can change the terms and conditions of employment, including compensation and benefits, at any time without the employee's consent.",
+            "counterOffer": "The Company may also change the terms and conditions of employment, including the provisions of compensation and benefits programs, at any time with your written consent."
+          }
+        ],
+        "notMentioned": [
+          "uncapped-indemnity",
+          "auto-renewal",
+          "arbitration",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 11,
+      "run": "run-3",
+      "party": "employee",
+      "seconds": 16.232,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "discretionary-payment",
+            "tier": "Severe",
+            "sourceSentence": "The Company will, in its sole discretion, determine the amount of the bonus payable, and any bonus awarded will be payable by March 15th of the year following the applicable bonus year, contingent on your continued employment through the the payout date of the bonus.",
+            "offset": 1062,
+            "statement": "The Company decides at its sole discretion how much bonus the reader is paid, and payment depends on the reader remaining employed until the payout date.",
+            "counterOffer": "The Company will determine the amount of the bonus payable based on the achievement of the bonus target, and any bonus awarded will be payable by March 15th of the year following the applicable bonus year, prorated for your employment during the bonus year."
+          },
+          {
+            "redLineId": "non-compete",
+            "tier": "Severe",
+            "sourceSentence": "Moreover, you agree that, during the term of your employment with the Company, you will not engage in any other employment, occupation, consulting or other business activity directly related to the business in which the Company is now involved or becomes involved during the term of your employment, nor will you engage in any other activities that conflict with your obligations to the Company.",
+            "offset": 4395,
+            "statement": "The reader is barred from any other employment or business activity related to the Company's business during employment.",
+            "counterOffer": "Moreover, you agree that, during the term of your employment with the Company, you will not engage in any other employment, occupation, consulting or other business activity that directly conflicts with your duties to the Company, and you will devote sufficient time to perform your duties to the Company."
+          },
+          {
+            "redLineId": "unilateral-changes",
+            "tier": "Moderate",
+            "sourceSentence": "The Company may also change the terms and conditions of employment, including the provisions of compensation and benefits programs, at any time.",
+            "offset": 2872,
+            "statement": "The Company can change the terms of the reader's employment, including compensation and benefits, at any time without the reader's consent.",
+            "counterOffer": "The Company may also change the terms and conditions of employment, including the provisions of compensation and benefits programs, with 30 days' written notice to you."
+          }
+        ],
+        "notMentioned": [
+          "uncapped-indemnity",
+          "auto-renewal",
+          "arbitration",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 11,
+      "run": "other-party",
+      "party": "employer",
+      "seconds": 8.187,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "uncapped-indemnity",
+          "auto-renewal",
+          "arbitration",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 12,
+      "run": "run-1",
+      "party": "employee",
+      "seconds": 13.687,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "non-compete",
+            "tier": "Severe",
+            "sourceSentence": "(a) Engage in any business or enterprise (whether as owner, partner, officer, director, employee, consultant, investor, lender or otherwise, except as the holder of not more than 1% of the outstanding stock of a publicly-held company) that is competitive with the Company’s business, including but not limited to any business or enterprise that develops, manufactures, markets, or sells any product or service that competes with any product or service developed, manufactured, marketed, sold or provided, or planned to be developed, manufactured, marketed, sold or provided, by the Company while the Employee was employed by the Company;",
+            "offset": 757,
+            "statement": "The Employee is barred from working in any business competitive with the Company during employment and for one year afterwards.",
+            "counterOffer": "(a) Engage in any business or enterprise that directly competes with the products or services the Employee worked on while employed by the Company;"
+          },
+          {
+            "redLineId": "non-compete",
+            "tier": "Moderate",
+            "sourceSentence": "(b) Either alone or in association with others, sell or attempt to sell to any person or entity that was, or to whom the Company had made or received a proposal to become, a customer or client of the Company at any time during the term of the Employee’s employment with the Company, any products or services which are competitive with any products or services developed, manufactured, marketed, sold or provided by the Company; or",
+            "offset": 1396,
+            "statement": "The Employee is barred from selling to the Company's customers or prospects for one year after employment ends.",
+            "counterOffer": "(b) Either alone or in association with others, sell or attempt to sell to any person or entity that was a customer or client of the Company at the time of termination of the Employee’s employment with the Company, any products or services which are competitive with any products or services the Employee worked on while employed by the Company; or"
+          },
+          {
+            "redLineId": "non-compete",
+            "tier": "Minor",
+            "sourceSentence": "(c) Either alone or in association with others (i) solicit, or permit any organization directly or indirectly controlled by the Employee to solicit, any employee of the Company to leave the employ of the Company, or (ii) solicit for employment, hire or engage as an independent contractor, or permit any organization directly or indirectly controlled by the Employee to solicit for employment, hire or engage as an independent contractor, any person who was employed by the Company at the time of the termination or cessation of the Employee’s employment with the Company; provided, that this clause (ii) shall not apply to any individual whose employment with the Company has been terminated for a period of six months or longer.",
+            "offset": 1828,
+            "statement": "The Employee is barred from soliciting the Company's employees for one year after employment ends.",
+            "counterOffer": "(c) Either alone or in association with others, solicit any employee of the Company to leave the employ of the Company during the term of the Employee’s employment with the Company;"
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "uncapped-indemnity",
+          "discretionary-payment",
+          "termination-without-pay",
+          "auto-renewal",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 12,
+      "run": "run-2",
+      "party": "employee",
+      "seconds": 18.634,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "non-compete",
+            "tier": "Severe",
+            "sourceSentence": "While the Employee is employed by the Company and for a period of one year after the termination or cessation of such employment for any reason, the Employee will not directly or indirectly:",
+            "offset": 565,
+            "statement": "The Employee is barred from the activities in Section 1 during employment and for one year after it ends.",
+            "counterOffer": "While the Employee is employed by the Company, the Employee will not directly or indirectly:"
+          },
+          {
+            "redLineId": "non-compete",
+            "tier": "Severe",
+            "sourceSentence": "(a) Engage in any business or enterprise (whether as owner, partner, officer, director, employee, consultant, investor, lender or otherwise, except as the holder of not more than 1% of the outstanding stock of a publicly-held company) that is competitive with the Company’s business, including but not limited to any business or enterprise that develops, manufactures, markets, or sells any product or service that competes with any product or service developed, manufactured, marketed, sold or provided, or planned to be developed, manufactured, marketed, sold or provided, by the Company while the Employee was employed by the Company;",
+            "offset": 757,
+            "statement": "The Employee is barred from working in any business competitive with the Company in any capacity.",
+            "counterOffer": "(a) Engage as an owner, partner, officer, director, employee or consultant in any business or enterprise that directly competes with a product or service the Employee worked on while employed by the Company;"
+          },
+          {
+            "redLineId": "non-compete",
+            "tier": "Severe",
+            "sourceSentence": "(a) Extension. If the Employee violates the provisions of Section 1, the Employee shall continue to be bound by the restrictions set forth in Section 1 until a period of one year has expired without any violation of such provisions.",
+            "offset": 2579,
+            "statement": "The Employee's non-compete restrictions are extended by one year from any violation.",
+            "counterOffer": "(a) Extension. If the Employee violates the provisions of Section 1, the Employee shall continue to be bound by the restrictions set forth in Section 1 until a period of three months has expired without any violation of such provisions."
+          },
+          {
+            "redLineId": "non-compete",
+            "tier": "Moderate",
+            "sourceSentence": "(b) Either alone or in association with others, sell or attempt to sell to any person or entity that was, or to whom the Company had made or received a proposal to become, a customer or client of the Company at any time during the term of the Employee’s employment with the Company, any products or services which are competitive with any products or services developed, manufactured, marketed, sold or provided by the Company; or",
+            "offset": 1396,
+            "statement": "The Employee is barred from selling competitive products to the Company's customers during the restricted period.",
+            "counterOffer": "(b) Either alone or in association with others, sell or attempt to sell to any person or entity that was a customer or client of the Company at the time of termination of the Employee’s employment with the Company, any products or services which are competitive with any products or services developed, manufactured, marketed, sold or provided by the Company; or"
+          },
+          {
+            "redLineId": "non-compete",
+            "tier": "Minor",
+            "sourceSentence": "(c) Either alone or in association with others (i) solicit, or permit any organization directly or indirectly controlled by the Employee to solicit, any employee of the Company to leave the employ of the Company, or (ii) solicit for employment, hire or engage as an independent contractor, or permit any organization directly or indirectly controlled by the Employee to solicit for employment, hire or engage as an independent contractor, any person who was employed by the Company at the time of the termination or cessation of the Employee’s employment with the Company; provided, that this clause (ii) shall not apply to any individual whose employment with the Company has been terminated for a period of six months or longer.",
+            "offset": 1828,
+            "statement": "The Employee is barred from soliciting the Company's employees during the restricted period.",
+            "counterOffer": "(c) Either alone or in association with others (i) solicit, or permit any organization directly or indirectly controlled by the Employee to solicit, any employee of the Company to leave the employ of the Company, or (ii) solicit for employment, hire or engage as an independent contractor, or permit any organization directly or indirectly controlled by the Employee to solicit for employment, hire or engage as an independent contractor, any person who was employed by the Company at the time of the termination or cessation of the Employee’s employment with the Company; provided, that this clause (ii) shall not apply to any individual whose employment with the Company has been terminated for a period of three months or longer."
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "uncapped-indemnity",
+          "discretionary-payment",
+          "auto-renewal",
+          "arbitration",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 12,
+      "run": "run-3",
+      "party": "employee",
+      "seconds": 4.782,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "non-compete",
+            "tier": "Severe",
+            "sourceSentence": "(a) Engage in any business or enterprise (whether as owner, partner, officer, director, employee, consultant, investor, lender or otherwise, except as the holder of not more than 1% of the outstanding stock of a publicly-held company) that is competitive with the Company’s business, including but not limited to any business or enterprise that develops, manufactures, markets, or sells any product or service that competes with any product or service developed, manufactured, marketed, sold or provided, or planned to be developed, manufactured, marketed, sold or provided, by the Company while the Employee was employed by the Company;",
+            "offset": 757,
+            "statement": "The employee is barred from working in any business competitive with the Company during employment and for one year after it ends.",
+            "counterOffer": "The Employee may engage in any business or enterprise, provided the Employee does not use the Company’s confidential information to compete with it."
+          },
+          {
+            "redLineId": "non-compete",
+            "tier": "Moderate",
+            "sourceSentence": "(b) Either alone or in association with others, sell or attempt to sell to any person or entity that was, or to whom the Company had made or received a proposal to become, a customer or client of the Company at any time during the term of the Employee’s employment with the Company, any products or services which are competitive with any products or services developed, manufactured, marketed, sold or provided by the Company; or",
+            "offset": 1396,
+            "statement": "The employee is barred for one year after employment from selling competitive products or services to the Company’s customers and prospects.",
+            "counterOffer": "The Employee may sell to any person or entity that was, or to whom the Company had made or received a proposal to become, a customer or client of the Company, provided the Employee does not use the Company’s confidential information in doing so."
+          },
+          {
+            "redLineId": "non-compete",
+            "tier": "Minor",
+            "sourceSentence": "(c) Either alone or in association with others (i) solicit, or permit any organization directly or indirectly controlled by the Employee to solicit, any employee of the Company to leave the employ of the Company, or (ii) solicit for employment, hire or engage as an independent contractor, or permit any organization directly or indirectly controlled by the Employee to solicit for employment, hire or engage as an independent contractor, any person who was employed by the Company at the time of the termination or cessation of the Employee’s employment with the Company; provided, that this clause (ii) shall not apply to any individual whose employment with the Company has been terminated for a period of six months or longer.",
+            "offset": 1828,
+            "statement": "The employee is barred from soliciting or hiring the Company’s employees during employment and for one year after it ends.",
+            "counterOffer": "The Employee may solicit or hire any employee of the Company, provided the Employee does not use the Company’s confidential information in doing so."
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "uncapped-indemnity",
+          "discretionary-payment",
+          "termination-without-pay",
+          "auto-renewal",
+          "arbitration",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 12,
+      "run": "other-party",
+      "party": "employer",
+      "seconds": 7.073,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "ip-assignment",
+          "uncapped-indemnity",
+          "discretionary-payment",
+          "auto-renewal",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 13,
+      "run": "run-1",
+      "party": "vendor",
+      "seconds": 9.084,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "ip-assignment",
+          "uncapped-indemnity",
+          "non-compete",
+          "discretionary-payment",
+          "arbitration",
+          "late-fees",
+          "fee-escalators"
+        ]
+      }
+    },
+    {
+      "contract": 13,
+      "run": "run-2",
+      "party": "vendor",
+      "seconds": 14.33,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "client-liability-cap",
+            "tier": "Moderate",
+            "sourceSentence": "The Bradley County Market, manager, and director, and all other involved parties shall not be liable to the vendor or the vendor's assistants, for injury, damage, or loss to person or property caused by criminal conduct of other persons, including theft, burglary, assault, vandalism, or other crimes.",
+            "offset": 5122,
+            "statement": "The Market is not liable to the vendor for injury, damage, or loss caused by criminal conduct of other persons.",
+            "counterOffer": "The Bradley County Market, manager, and director, and all other involved parties shall be liable to the vendor or the vendor's assistants, for injury, damage, or loss to person or property caused by criminal conduct of other persons, including theft, burglary, assault, vandalism, or other crimes."
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "uncapped-indemnity",
+          "non-compete",
+          "discretionary-payment",
+          "arbitration",
+          "unilateral-changes",
+          "late-fees"
+        ]
+      }
+    },
+    {
+      "contract": 13,
+      "run": "run-3",
+      "party": "vendor",
+      "seconds": 10.547,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Moderate",
+            "sourceSentence": "Vendor is solely responsible for any injury to persons or property caused by Vendor’s equipment.",
+            "offset": 4083,
+            "statement": "The vendor bears unlimited responsibility for any injury or damage caused by the vendor's equipment.",
+            "counterOffer": "Vendor is responsible for injury to persons or property caused by Vendor’s equipment, up to the fees payable under this Agreement."
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "non-compete",
+          "arbitration",
+          "unilateral-changes",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 13,
+      "run": "other-party",
+      "party": "market",
+      "seconds": 15.635,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "Vendor is solely responsible for any injury to persons or property caused by Vendor’s equipment.",
+            "offset": 4083,
+            "statement": "The vendor bears unlimited responsibility for any injury or property damage caused by the vendor's equipment.",
+            "counterOffer": "Vendor is responsible for injury to persons or property caused by Vendor’s equipment up to an aggregate cap equal to the fees paid under this Agreement."
+          },
+          {
+            "redLineId": "client-liability-cap",
+            "tier": "Moderate",
+            "sourceSentence": "The Bradley County Market, manager, and director, and all other involved parties shall not be liable to the vendor or the vendor's assistants, for injury, damage, or loss to person or property caused by criminal conduct of other persons, including theft, burglary, assault, vandalism, or other crimes.",
+            "offset": 5122,
+            "statement": "The Market and its related parties bear no liability to the vendor for injury, damage, or loss caused by criminal conduct of other persons.",
+            "counterOffer": "The Bradley County Market, manager, and director, and all other involved parties shall not be liable to the vendor or the vendor's assistants, for injury, damage, or loss to person or property caused by criminal conduct of other persons, including theft, burglary, assault, vandalism, or other crimes, except to the extent of $50,000 per claim."
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "non-compete",
+          "arbitration",
+          "late-fees"
+        ]
+      }
+    },
+    {
+      "contract": 14,
+      "run": "run-1",
+      "party": "vendor",
+      "seconds": 19.379,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "VENDOR further agrees to indemnify, defend, and hold harmless the CITY` of Fairfield, their agents, employees, and volunteers from any and all loss, claims, expenses, actions, causes of action, costs, damages, and obligations, financial or otherwise, including attorney fees and legal expenses, arising from any and all acts of Fairfield Farmers Market VENDOR, its agents, employees, licensees, invitees, VENDOR, that result in injury to person or damage to property and losses sustained or arising out of, connected with, or in any way associated with the activities of this event.",
+            "offset": 13138,
+            "statement": "The vendor must indemnify and defend the City for losses, claims and legal costs connected with the event, with no stated limit on the amount.",
+            "counterOffer": "VENDOR further agrees to indemnify, defend, and hold harmless the CITY of Fairfield, their agents, employees, and volunteers from loss, claims, expenses, costs, damages, and obligations, including attorney fees and legal expenses, arising from the acts of VENDOR, its agents, employees, licensees, or invitees, that result in injury to person or damage to property, with VENDOR's total liability under this indemnity capped at $1,000,000."
+          },
+          {
+            "redLineId": "termination-without-pay",
+            "tier": "Moderate",
+            "sourceSentence": "Failure to allow an inspection will constitute a violation of market rules and your contract will be terminated.",
+            "offset": 8575,
+            "statement": "The vendor's contract ends immediately, with no notice period, if the vendor does not allow an inspection.",
+            "counterOffer": "Failure to allow an inspection will constitute a violation of market rules and your contract may be terminated upon 30 days' written notice."
+          },
+          {
+            "redLineId": "late-fees",
+            "tier": "Moderate",
+            "sourceSentence": "Non-attendance will result in a loss of reserved space and forfeit of fees paid, without a 24- hour notification to market staff, and can lead to the termination of this contract.",
+            "offset": 10112,
+            "statement": "The vendor forfeits fees already paid and can have the contract terminated if the vendor misses the 24-hour notification deadline for non-attendance.",
+            "counterOffer": "Non-attendance without a 24-hour notification to market staff will result in a loss of reserved space for that market date only, with no forfeit of fees paid."
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "non-compete",
+          "discretionary-payment",
+          "auto-renewal",
+          "arbitration",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 14,
+      "run": "run-2",
+      "party": "vendor",
+      "seconds": 20.328,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "VENDOR is solely responsible for any injury to persons or property caused by VENDOR’s equipment.",
+            "offset": 11294,
+            "statement": "The vendor bears sole and uncapped liability for any injury to persons or property caused by its equipment.",
+            "counterOffer": "VENDOR is responsible for injury to persons or property caused by VENDOR’s equipment only to the extent caused by VENDOR’s negligence."
+          },
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "VENDOR further agrees to indemnify, defend, and hold harmless the CITY` of Fairfield, their agents, employees, and volunteers from any and all loss, claims, expenses, actions, causes of action, costs, damages, and obligations, financial or otherwise, including attorney fees and legal expenses, arising from any and all acts of Fairfield Farmers Market VENDOR, its agents, employees, licensees, invitees, VENDOR, that result in injury to person or damage to property and losses sustained or arising out of, connected with, or in any way associated with the activities of this event.",
+            "offset": 13138,
+            "statement": "The vendor must indemnify the City for losses, claims and legal costs with no cap on the amount.",
+            "counterOffer": "VENDOR further agrees to indemnify, defend, and hold harmless the CITY` of Fairfield, their agents, employees, and volunteers from any and all loss, claims, expenses, actions, causes of action, costs, damages, and obligations, financial or otherwise, including attorney fees and legal expenses, arising from any and all acts of Fairfield Farmers Market VENDOR, its agents, employees, licensees, invitees, VENDOR, that result in injury to person or damage to property and losses sustained or arising out of, connected with, or in any way associated with the activities of this event, provided that VENDOR's total liability under this indemnity shall not exceed the fees paid by VENDOR under this Agreement."
+          },
+          {
+            "redLineId": "termination-without-pay",
+            "tier": "Moderate",
+            "sourceSentence": "Failure to allow an inspection will constitute a violation of market rules and your contract will be terminated.",
+            "offset": 8575,
+            "statement": "The City can terminate the contract immediately, with no notice period, if the vendor does not allow an inspection.",
+            "counterOffer": "Failure to allow an inspection will constitute a violation of market rules and your contract may be terminated upon written notification within 30 days."
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "non-compete",
+          "auto-renewal",
+          "arbitration",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 14,
+      "run": "run-3",
+      "party": "vendor",
+      "seconds": 27.698,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "VENDOR further agrees to indemnify, defend, and hold harmless the CITY` of Fairfield, their agents, employees, and volunteers from any and all loss, claims, expenses, actions, causes of action, costs, damages, and obligations, financial or otherwise, including attorney fees and legal expenses, arising from any and all acts of Fairfield Farmers Market VENDOR, its agents, employees, licensees, invitees, VENDOR, that result in injury to person or damage to property and losses sustained or arising out of, connected with, or in any way associated with the activities of this event.",
+            "offset": 13138,
+            "statement": "The vendor must indemnify the City against a broad range of losses and legal costs with no dollar limit stated.",
+            "counterOffer": "VENDOR agrees to indemnify, defend, and hold harmless the CITY of Fairfield from losses caused by VENDOR's own acts of negligence, capped at the fees paid by VENDOR under this agreement."
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "non-compete",
+          "discretionary-payment",
+          "auto-renewal",
+          "arbitration",
+          "fee-escalators"
+        ]
+      }
+    },
+    {
+      "contract": 14,
+      "run": "other-party",
+      "party": "city",
+      "seconds": 10.385,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "ip-assignment",
+          "non-compete",
+          "auto-renewal",
+          "arbitration",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 15,
+      "run": "run-1",
+      "party": "seller",
+      "seconds": 7.707,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "client-liability-cap",
+            "tier": "Moderate",
+            "sourceSentence": "The buyer’s exclusive remedy under this contract is replacement of the hay.",
+            "offset": 1034,
+            "statement": "If the buyer breaches the agreement, the seller's recovery is limited to replacement of the hay.",
+            "counterOffer": "The buyer’s exclusive remedy under this contract is replacement of the hay or a full refund of the purchase price, at the seller’s option."
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "uncapped-indemnity",
+          "non-compete",
+          "discretionary-payment",
+          "termination-without-pay",
+          "auto-renewal",
+          "arbitration",
+          "unilateral-changes",
+          "late-fees",
+          "fee-escalators"
+        ]
+      }
+    },
+    {
+      "contract": 15,
+      "run": "run-2",
+      "party": "seller",
+      "seconds": 5.979,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "ip-assignment",
+          "uncapped-indemnity",
+          "non-compete",
+          "discretionary-payment",
+          "termination-without-pay",
+          "auto-renewal",
+          "arbitration",
+          "unilateral-changes",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 15,
+      "run": "run-3",
+      "party": "seller",
+      "seconds": 3.635,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "ip-assignment",
+          "uncapped-indemnity",
+          "non-compete",
+          "discretionary-payment",
+          "termination-without-pay",
+          "auto-renewal",
+          "arbitration",
+          "unilateral-changes",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 15,
+      "run": "other-party",
+      "party": "buyer",
+      "seconds": 4.084,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "client-liability-cap",
+            "tier": "Moderate",
+            "sourceSentence": "Any variation of subsequent forage analyses on this lot shall not be the basis for return of the hay, refunds, or other claims against the seller.",
+            "offset": 883,
+            "statement": "The buyer loses the right to make claims against the seller if later forage analyses vary.",
+            "counterOffer": "Any variation of subsequent forage analyses on this lot that materially affects the hay's quality shall be the basis for return of the hay, refunds, or other claims against the seller."
+          },
+          {
+            "redLineId": "client-liability-cap",
+            "tier": "Moderate",
+            "sourceSentence": "The buyer’s exclusive remedy under this contract is replacement of the hay.",
+            "offset": 1034,
+            "statement": "The buyer's recovery if the seller breaches is limited to replacement of the hay.",
+            "counterOffer": "The buyer’s exclusive remedy under this contract is replacement of the hay or a full refund at the buyer’s option."
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "uncapped-indemnity",
+          "non-compete",
+          "discretionary-payment",
+          "termination-without-pay",
+          "auto-renewal",
+          "arbitration",
+          "unilateral-changes",
+          "late-fees",
+          "fee-escalators"
+        ]
+      }
+    },
+    {
+      "contract": 16,
+      "run": "run-1",
+      "party": "member",
+      "seconds": 7.707,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "Agree to indemnify, and keep indemnified, and save harmless, and release the City and each of its elected officials, employees, officers, servants and agents, from and against all actions, suits, claims, executions, proceedings and demands, which may be brought or made against the City, including any costs (including legal fees), expenses, loss, damage, injury (including death), financial loss, occasioned wholly or in part by any alleged and/or negligence or acts or omissions by the Agreement Holder, its officers, agents, employees, assigns and volunteers; all participants; independent vendors providing services and/or products; and hired individuals or corporations providing products and/or services necessary to hold the activities associated with this Agreement; or others for whom they are responsible at law, arising out of any cause whatsoever, either direct or indirect, in connection with this Agreement.",
+            "offset": 4779,
+            "statement": "The member must indemnify and hold harmless the City against all claims, costs, losses and damages arising out of any cause whatsoever in connection with the Agreement, with no cap on the amount.",
+            "counterOffer": "Agree to indemnify the City against claims, costs and losses occasioned by the Agreement Holder's own negligence or acts or omissions, up to a total liability cap equal to the fees paid under this Agreement."
+          },
+          {
+            "redLineId": "unilateral-changes",
+            "tier": "Moderate",
+            "sourceSentence": "Terms and conditions are subject to change.",
+            "offset": 2349,
+            "statement": "The member is bound by terms and conditions that the City can change without the member's consent.",
+            "counterOffer": "Terms and conditions are subject to change only with the member's written consent."
+          },
+          {
+            "redLineId": "fee-escalators",
+            "tier": "Minor",
+            "sourceSentence": "Rates are subject to change, pending City Council approval, and notice will be posted at all Recreation Centers.",
+            "offset": 533,
+            "statement": "The rates the member pays can be raised, subject to City Council approval, with notice posted at the facilities.",
+            "counterOffer": "Rates are subject to change only with the member's written consent, pending City Council approval, and notice will be posted at all Recreation Centers."
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "non-compete",
+          "discretionary-payment",
+          "arbitration",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 16,
+      "run": "run-2",
+      "party": "member",
+      "seconds": 23.917,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "Agree to indemnify, and keep indemnified, and save harmless, and release the City and each of its elected officials, employees, officers, servants and agents, from and against all actions, suits, claims, executions, proceedings and demands, which may be brought or made against the City, including any costs (including legal fees), expenses, loss, damage, injury (including death), financial loss, occasioned wholly or in part by any alleged and/or negligence or acts or omissions by the Agreement Holder, its officers, agents, employees, assigns and volunteers; all participants; independent vendors providing services and/or products; and hired individuals or corporations providing products and/or services necessary to hold the activities associated with this Agreement; or others for whom they are responsible at law, arising out of any cause whatsoever, either direct or indirect, in connection with this Agreement.",
+            "offset": 4779,
+            "statement": "The member must indemnify the City for claims and legal costs arising out of any cause whatsoever in connection with the Agreement, with no cap on the amount.",
+            "counterOffer": "Agree to indemnify the City from and against actions, suits, claims, proceedings and demands arising out of the negligence or acts or omissions of the Agreement Holder, capped at the total fees paid under this Agreement."
+          },
+          {
+            "redLineId": "unilateral-changes",
+            "tier": "Moderate",
+            "sourceSentence": "Terms and conditions are subject to change.",
+            "offset": 2349,
+            "statement": "The City can change the terms and conditions of the Agreement without the member's consent.",
+            "counterOffer": "Terms and conditions are subject to change only with the member's written consent."
+          },
+          {
+            "redLineId": "fee-escalators",
+            "tier": "Minor",
+            "sourceSentence": "Rates are subject to change, pending City Council approval, and notice will be posted at all Recreation Centers.",
+            "offset": 533,
+            "statement": "The rates the member pays can be raised at the City's choice.",
+            "counterOffer": "Rates are subject to change only with the member's written consent, and notice will be posted at all Recreation Centers."
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "non-compete",
+          "discretionary-payment",
+          "auto-renewal",
+          "arbitration",
+          "late-fees",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 16,
+      "run": "run-3",
+      "party": "member",
+      "seconds": 9.967,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "3. Agree to indemnify, and keep indemnified, and save harmless, and release the City and each of its elected officials, employees, officers, servants and agents, from and against all actions, suits, claims, executions, proceedings and demands, which may be brought or made against the City, including any costs (including legal fees), expenses, loss, damage, injury (including death), financial loss, occasioned wholly or in part by any alleged and/or negligence or acts or omissions by the Agreement Holder, its officers, agents, employees, assigns and volunteers; all participants; independent vendors providing services and/or products; and hired individuals or corporations providing products and/or services necessary to hold the activities associated with this Agreement; or others for whom they are responsible at law, arising out of any cause whatsoever, either direct or indirect, in connection with this Agreement.",
+            "offset": 4776,
+            "statement": "The member indemnifies the City for claims and costs with no monetary cap.",
+            "counterOffer": "3. Agree to indemnify the City against actions, suits, claims, proceedings and demands arising from the Agreement Holder's negligence or acts or omissions, up to a total liability cap of $10,000, excluding claims caused by the City's own negligence."
+          },
+          {
+            "redLineId": "unilateral-changes",
+            "tier": "Moderate",
+            "sourceSentence": "12. Terms and conditions are subject to change.",
+            "offset": 2345,
+            "statement": "The City can change the terms and conditions of the Agreement without the member's consent.",
+            "counterOffer": "12. Terms and conditions are subject to change only with the member's written consent."
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "non-compete",
+          "discretionary-payment",
+          "arbitration",
+          "late-fees",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 16,
+      "run": "other-party",
+      "party": "city",
+      "seconds": 12.53,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "3. Agree to indemnify, and keep indemnified, and save harmless, and release the City and each of its elected officials, employees, officers, servants and agents, from and against all actions, suits, claims, executions, proceedings and demands, which may be brought or made against the City, including any costs (including legal fees), expenses, loss, damage, injury (including death), financial loss, occasioned wholly or in part by any alleged and/or negligence or acts or omissions by the Agreement Holder, its officers, agents, employees, assigns and volunteers; all participants; independent vendors providing services and/or products; and hired individuals or corporations providing products and/or services necessary to hold the activities associated with this Agreement; or others for whom they are responsible at law, arising out of any cause whatsoever, either direct or indirect, in connection with this Agreement.",
+            "offset": 4776,
+            "statement": "The Agreement Holder must indemnify the City for claims, costs, and losses arising out of any cause whatsoever, with no limit on the amount.",
+            "counterOffer": "Agree to indemnify the City against actions, suits, claims, proceedings and demands occasioned by the proven negligence or wilful acts or omissions of the Agreement Holder, capped at an amount equal to the fees paid under this Agreement."
+          },
+          {
+            "redLineId": "unilateral-changes",
+            "tier": "Moderate",
+            "sourceSentence": "12. Terms and conditions are subject to change.",
+            "offset": 2345,
+            "statement": "The City can change the terms and conditions without the reader's consent.",
+            "counterOffer": "12. Terms and conditions are subject to change with 30 days' written notice to the Agreement Holder and the Agreement Holder's consent."
+          },
+          {
+            "redLineId": "fee-escalators",
+            "tier": "Minor",
+            "sourceSentence": "5. Rates are subject to change, pending City Council approval, and notice will be posted at all Recreation Centers.",
+            "offset": 530,
+            "statement": "The rates the reader pays can be changed at the City's initiative, with notice posted at recreation centres.",
+            "counterOffer": "5. Rates are subject to change, pending City Council approval and the Agreement Holder's written acceptance, with 30 days' notice provided to the Agreement Holder."
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "non-compete",
+          "arbitration",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 17,
+      "run": "run-1",
+      "party": "member",
+      "seconds": 2.99,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "ip-assignment",
+          "uncapped-indemnity",
+          "non-compete",
+          "discretionary-payment",
+          "termination-without-pay",
+          "auto-renewal",
+          "arbitration",
+          "unilateral-changes",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 17,
+      "run": "run-2",
+      "party": "member",
+      "seconds": 4.204,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "ip-assignment",
+          "uncapped-indemnity",
+          "non-compete",
+          "discretionary-payment",
+          "termination-without-pay",
+          "auto-renewal",
+          "arbitration",
+          "unilateral-changes",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 17,
+      "run": "run-3",
+      "party": "member",
+      "seconds": 6.52,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "ip-assignment",
+          "uncapped-indemnity",
+          "non-compete",
+          "termination-without-pay",
+          "auto-renewal",
+          "arbitration",
+          "unilateral-changes",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 17,
+      "run": "other-party",
+      "party": "guild",
+      "seconds": 5.106,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "ip-assignment",
+          "uncapped-indemnity",
+          "non-compete",
+          "discretionary-payment",
+          "termination-without-pay",
+          "auto-renewal",
+          "arbitration",
+          "unilateral-changes",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 18,
+      "run": "run-1",
+      "party": "owner selling the forage",
+      "seconds": 4.871,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "ip-assignment",
+          "uncapped-indemnity",
+          "non-compete",
+          "discretionary-payment",
+          "termination-without-pay",
+          "auto-renewal",
+          "arbitration",
+          "unilateral-changes",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 18,
+      "run": "run-2",
+      "party": "owner selling the forage",
+      "seconds": 8.444,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "ip-assignment",
+          "non-compete",
+          "termination-without-pay",
+          "arbitration",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 18,
+      "run": "run-3",
+      "party": "owner selling the forage",
+      "seconds": 9.728,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "ip-assignment",
+          "non-compete",
+          "arbitration",
+          "fee-escalators"
+        ]
+      }
+    },
+    {
+      "contract": 18,
+      "run": "other-party",
+      "party": "operator buying the forage",
+      "seconds": 12.477,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "Assume all liability for any damage or injury to persons or property, real or personal, resulting from the Operator’s actions under this contract, and will hold Owners harmless from the same.",
+            "offset": 2568,
+            "statement": "The Operator must assume all liability for damage or injury resulting from its actions under the contract and hold the Owners harmless, with no limit on the amount.",
+            "counterOffer": "Assume liability for any damage or injury to persons or property, real or personal, to the extent caused by the Operator’s negligence, with the Operator’s total liability under this provision capped at the total payment due under this Agreement."
+          },
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "The Operator agrees to protect, indemnify and save harmless the Owners and the Owners’ employees and agents from and against all causes of action, claims, demands, suits, liability or expense by reason of loss or damage to any property or bodily injury to any person, including death, as a direct or indirect result of operations under this Agreement or in connection with any action or omission of the Operator, who shall defend the Owners and the Owners’ employees and agents in any cause of action or suit.",
+            "offset": 5732,
+            "statement": "The Operator must indemnify and defend the Owners for all claims arising from operations under the Agreement, with no limit on the amount.",
+            "counterOffer": "The Operator agrees to indemnify the Owners from and against claims by reason of loss or damage to any property or bodily injury to any person to the extent caused by the Operator’s negligence, with the Operator’s total liability under this indemnity capped at the total payment due under this Agreement."
+          },
+          {
+            "redLineId": "late-fees",
+            "tier": "Moderate",
+            "sourceSentence": "In the event the PAYMENT is not paid by the due date, interest shall be charged at the rate of 1%, beginning 30 days after the due date until paid.",
+            "offset": 2363,
+            "statement": "The Operator must pay interest at a rate of 1% if payment is not made by the due date, charged from 30 days after the due date until paid.",
+            "counterOffer": "In the event the PAYMENT is not paid by the due date, interest shall be charged at the rate of 0.5%, beginning 60 days after the due date until paid."
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "non-compete",
+          "arbitration",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 19,
+      "run": "run-1",
+      "party": "customer",
+      "seconds": 9.167,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "You agree to indemnify and hold us harmless against claims arising from your website or content.",
+            "offset": 5349,
+            "statement": "You must cover the Company's claims and losses arising from your website or content, with no limit stated on that obligation.",
+            "counterOffer": "You agree to indemnify and hold us harmless against claims arising from your website or content, capped at the amounts you have paid under this Agreement."
+          },
+          {
+            "redLineId": "unilateral-changes",
+            "tier": "Moderate",
+            "sourceSentence": "We reserve the right to request removal of any link to the Service and to amend these Terms & Conditions at any time.",
+            "offset": 5716,
+            "statement": "The Company can amend these Terms & Conditions at any time without your consent.",
+            "counterOffer": "We will amend these Terms & Conditions only with your written consent."
+          },
+          {
+            "redLineId": "auto-renewal",
+            "tier": "Moderate",
+            "sourceSentence": "Subscriptions automatically renew unless terminated before the renewal date",
+            "offset": 6345,
+            "statement": "Your subscription renews automatically and you are charged again unless you terminate before the renewal date.",
+            "counterOffer": "Subscriptions renew only if you confirm the renewal in writing before the renewal date"
+          },
+          {
+            "redLineId": "client-liability-cap",
+            "tier": "Moderate",
+            "sourceSentence": "12.3 We are not liable for indirect, incidental, or consequential damages arising from use of the Service.",
+            "offset": 7226,
+            "statement": "The Company excludes its liability to you for indirect, incidental, and consequential damages arising from your use of the Service.",
+            "counterOffer": "12.3 We are liable for direct, indirect, incidental, and consequential damages arising from use of the Service."
+          }
+        ],
+        "notMentioned": [
+          "non-compete"
+        ]
+      }
+    },
+    {
+      "contract": 19,
+      "run": "run-2",
+      "party": "customer",
+      "seconds": 7.243,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "ip-assignment",
+            "tier": "Severe",
+            "sourceSentence": "By submitting content, you grant And Simple ApS a worldwide, non-exclusive, royalty-free license to use, reproduce, modify, and distribute such content in connection with the Service.",
+            "offset": 4502,
+            "statement": "The customer grants the company broad rights to use, reproduce, modify, and distribute content the customer submits, including content the customer made before submitting it.",
+            "counterOffer": "By submitting content, you grant And Simple ApS a worldwide, non-exclusive, royalty-free license to use, reproduce, modify, and distribute such content in connection with the Service only while the Agreement is in effect, and the license ends when the content is removed."
+          },
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "You agree to indemnify and hold us harmless against claims arising from your website or content.",
+            "offset": 5349,
+            "statement": "The customer indemnifies the company against claims with no monetary cap and no limitation to the customer's own wrongful acts.",
+            "counterOffer": "You agree to indemnify and hold us harmless against claims arising from your website or content, up to the total fees paid by you under this Agreement and only to the extent caused by your breach of these Terms."
+          },
+          {
+            "redLineId": "unilateral-changes",
+            "tier": "Moderate",
+            "sourceSentence": "We reserve the right to request removal of any link to the Service and to amend these Terms & Conditions at any time.",
+            "offset": 5716,
+            "statement": "The company can change the terms of the agreement at any time without the customer's consent.",
+            "counterOffer": "We reserve the right to request removal of any link to the Service and to amend these Terms & Conditions at any time, subject to your written consent, which shall not be unreasonably withheld."
+          },
+          {
+            "redLineId": "auto-renewal",
+            "tier": "Moderate",
+            "sourceSentence": "Subscriptions automatically renew unless terminated before the renewal date",
+            "offset": 6345,
+            "statement": "The customer's subscription renews automatically unless the customer acts to terminate it before the renewal date.",
+            "counterOffer": "Subscriptions automatically renew unless terminated before the renewal date, with either party able to terminate by written notice at least 30 days before the renewal date"
+          }
+        ],
+        "notMentioned": [
+          "non-compete"
+        ]
+      }
+    },
+    {
+      "contract": 19,
+      "run": "run-3",
+      "party": "customer",
+      "seconds": 20.081,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "ip-assignment",
+            "tier": "Severe",
+            "sourceSentence": "By submitting content, you grant And Simple ApS a worldwide, non-exclusive, royalty-free license to use, reproduce, modify, and distribute such content in connection with the Service.",
+            "offset": 4502,
+            "statement": "You give the company broad rights to use, reproduce, modify, and distribute content you created, including content made outside the agreement.",
+            "counterOffer": "By submitting content, you grant And Simple ApS a revocable, non-exclusive, royalty-free license to display such content in connection with the Service."
+          },
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "You agree to indemnify and hold us harmless against claims arising from your website or content.",
+            "offset": 5349,
+            "statement": "You must pay for claims against the company arising from your website or content, with no limit on the amount.",
+            "counterOffer": "You agree to indemnify and hold us harmless against third-party claims arising from your website or content, up to the total fees you have paid us in the twelve months preceding the claim."
+          },
+          {
+            "redLineId": "unilateral-changes",
+            "tier": "Moderate",
+            "sourceSentence": "We reserve the right to request removal of any link to the Service and to amend these Terms & Conditions at any time.",
+            "offset": 5716,
+            "statement": "The company can change the terms of the agreement at any time without your consent.",
+            "counterOffer": "We will give you 30 days' written notice of any amendment to these Terms & Conditions, and material amendments require your consent."
+          },
+          {
+            "redLineId": "auto-renewal",
+            "tier": "Moderate",
+            "sourceSentence": "Subscriptions automatically renew unless terminated before the renewal date",
+            "offset": 6345,
+            "statement": "Your subscription renews automatically unless you terminate it before the renewal date.",
+            "counterOffer": "Subscriptions renew only after we give you 30 days' written notice and you confirm the renewal"
+          },
+          {
+            "redLineId": "client-liability-cap",
+            "tier": "Moderate",
+            "sourceSentence": "We are not liable for indirect, incidental, or consequential damages arising from use of the Service.",
+            "offset": 7231,
+            "statement": "The company is not liable to you for indirect, incidental, or consequential damages arising from your use of the Service.",
+            "counterOffer": "We remain liable for indirect, incidental, or consequential damages arising from use of the Service to the extent caused by our breach of this Agreement."
+          }
+        ],
+        "notMentioned": [
+          "non-compete",
+          "late-fees",
+          "fee-escalators"
+        ]
+      }
+    },
+    {
+      "contract": 19,
+      "run": "other-party",
+      "party": "app provider",
+      "seconds": 21.055,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "uncapped-indemnity",
+            "tier": "Severe",
+            "sourceSentence": "You agree to indemnify and hold us harmless against claims arising from your website or content.",
+            "offset": 5349,
+            "statement": "The reader must indemnify the Company for claims arising from the reader's website or content, with no cap on that liability.",
+            "counterOffer": "You agree to indemnify and hold us harmless against claims arising from your website or content, up to an amount equal to the fees you paid us in the 12 months preceding the claim."
+          },
+          {
+            "redLineId": "unilateral-changes",
+            "tier": "Moderate",
+            "sourceSentence": "We reserve the right to request removal of any link to the Service and to amend these Terms & Conditions at any time.",
+            "offset": 5716,
+            "statement": "The Company can change the terms of the agreement at any time without the reader's consent.",
+            "counterOffer": "We reserve the right to request removal of any link to the Service and to propose amendments to these Terms & Conditions, which take effect only upon your written consent."
+          },
+          {
+            "redLineId": "auto-renewal",
+            "tier": "Moderate",
+            "sourceSentence": "Subscriptions automatically renew unless terminated before the renewal date",
+            "offset": 6345,
+            "statement": "The reader's subscription renews automatically unless the reader terminates it before the renewal date.",
+            "counterOffer": "Subscriptions renew only upon your written confirmation before the renewal date"
+          },
+          {
+            "redLineId": "client-liability-cap",
+            "tier": "Moderate",
+            "sourceSentence": "We are not liable for indirect, incidental, or consequential damages arising from use of the Service.",
+            "offset": 7231,
+            "statement": "The Company is not liable to the reader for indirect, incidental, or consequential damages arising from use of the Service.",
+            "counterOffer": "We are liable for indirect, incidental, or consequential damages arising from use of the Service up to an amount equal to the fees you paid us in the 12 months preceding the claim."
+          }
+        ],
+        "notMentioned": [
+          "non-compete"
+        ]
+      }
+    },
+    {
+      "contract": 20,
+      "run": "run-1",
+      "party": "customer",
+      "seconds": 16.159,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "unilateral-changes",
+            "tier": "Moderate",
+            "sourceSentence": "We may update these Terms of Service at any time.",
+            "offset": 287,
+            "statement": "The Company can change the Terms that govern the customer without the customer's consent.",
+            "counterOffer": "We may update these Terms of Service only with your consent."
+          },
+          {
+            "redLineId": "termination-without-pay",
+            "tier": "Moderate",
+            "sourceSentence": "We reserve the right to suspend or terminate your account and refuse any and all current or future use of our Services for any reason at any time.",
+            "offset": 4042,
+            "statement": "The Company can end the customer's account at any time for any reason, with deletion of the account and all content in it.",
+            "counterOffer": "We reserve the right to suspend or terminate your account only for material breach of these Terms, and we will give you at least 30 days notice before doing so."
+          },
+          {
+            "redLineId": "fee-escalators",
+            "tier": "Minor",
+            "sourceSentence": "However, we may choose to change the prices for existing customers.",
+            "offset": 5462,
+            "statement": "The Company can raise the price an existing customer pays at its own choice.",
+            "counterOffer": "However, we will change the prices for existing customers only with your consent."
+          }
+        ],
+        "notMentioned": [
+          "non-compete",
+          "arbitration",
+          "late-fees"
+        ]
+      }
+    },
+    {
+      "contract": 20,
+      "run": "run-2",
+      "party": "customer",
+      "seconds": 23.134,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "unilateral-changes",
+            "tier": "Moderate",
+            "sourceSentence": "We may update these Terms of Service at any time.",
+            "offset": 287,
+            "statement": "The company can change the terms of the agreement at any time without the customer's consent.",
+            "counterOffer": "We will update these Terms of Service only with the customer's consent."
+          },
+          {
+            "redLineId": "client-liability-cap",
+            "tier": "Moderate",
+            "sourceSentence": "You agree that the Company is not liable to you or to any third party for damages of any kind that result from the use of the Services, in ability to access data, or unauthorized access of your data or account.",
+            "offset": 13013,
+            "statement": "The customer gives up all claims against the company for damages from use of the Services, inability to access data, or unauthorized access of the customer's data or account.",
+            "counterOffer": "You agree that the Company's liability to you or to any third party for damages that result from the use of the Services, in ability to access data, or unauthorized access of your data or account is capped at the fees you paid in the twelve months before the claim."
+          },
+          {
+            "redLineId": "client-liability-cap",
+            "tier": "Moderate",
+            "sourceSentence": "The Company is also not liable for damages of any kind related to actions of any third party that uses the Services, or any other consequences related to the Terms or Services.",
+            "offset": 13224,
+            "statement": "The customer gives up claims against the company for damages related to third-party actions on the Services or any other consequences related to the Terms or Services.",
+            "counterOffer": "The Company remains liable for damages related to actions of any third party that uses the Services, or any other consequences related to the Terms or Services."
+          },
+          {
+            "redLineId": "fee-escalators",
+            "tier": "Minor",
+            "sourceSentence": "However, we may choose to change the prices for existing customers.",
+            "offset": 5462,
+            "statement": "The company can raise the prices the customer pays for the Services.",
+            "counterOffer": "We will not change the prices for existing customers."
+          }
+        ],
+        "notMentioned": [
+          "uncapped-indemnity",
+          "non-compete",
+          "arbitration",
+          "late-fees"
+        ]
+      }
+    },
+    {
+      "contract": 20,
+      "run": "run-3",
+      "party": "customer",
+      "seconds": 19.281,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "unilateral-changes",
+            "tier": "Moderate",
+            "sourceSentence": "We may update these Terms of Service at any time.",
+            "offset": 287,
+            "statement": "The company can change the terms of the agreement without your consent.",
+            "counterOffer": "We may update these Terms of Service only with your consent, which you may give electronically."
+          },
+          {
+            "redLineId": "termination-without-pay",
+            "tier": "Moderate",
+            "sourceSentence": "We reserve the right to suspend or terminate your account and refuse any and all current or future use of our Services for any reason at any time.",
+            "offset": 4042,
+            "statement": "The company can end your account at any time for any reason without notice.",
+            "counterOffer": "The Company may suspend or terminate your account only for material breach, and will give you 30 days notice and an opportunity to cure before termination."
+          },
+          {
+            "redLineId": "fee-escalators",
+            "tier": "Minor",
+            "sourceSentence": "However, we may choose to change the prices for existing customers.",
+            "offset": 5462,
+            "statement": "The company can raise the price you pay at its choice.",
+            "counterOffer": "However, we may change the prices for existing customers only with your consent, which you may give electronically."
+          }
+        ],
+        "notMentioned": [
+          "uncapped-indemnity",
+          "non-compete",
+          "auto-renewal",
+          "arbitration",
+          "late-fees"
+        ]
+      }
+    },
+    {
+      "contract": 20,
+      "run": "other-party",
+      "party": "service provider",
+      "seconds": 30.969,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "unilateral-changes",
+            "tier": "Moderate",
+            "sourceSentence": "We may update these Terms of Service at any time.",
+            "offset": 287,
+            "statement": "The Company can change the Terms that govern your use of the Services at any time without your consent.",
+            "counterOffer": "We may update these Terms of Service upon 30 days notice, and material changes will take effect only after you accept them."
+          },
+          {
+            "redLineId": "termination-without-pay",
+            "tier": "Moderate",
+            "sourceSentence": "We reserve the right to suspend or terminate your account and refuse any and all current or future use of our Services for any reason at any time.",
+            "offset": 4042,
+            "statement": "The Company can end your account for any reason at any time without giving you notice.",
+            "counterOffer": "The Company reserves the right to suspend or terminate your account and refuse any and all current or future use of the Services for any reason with at least 30 days notice."
+          },
+          {
+            "redLineId": "client-liability-cap",
+            "tier": "Moderate",
+            "sourceSentence": "You expressly understand and agree that we are not liable for any damages or losses resulting from your use of the API or third-party products that access data via the API.",
+            "offset": 11635,
+            "statement": "The Company bears no liability for damages or losses arising from your use of the API or third-party products accessing data through the API.",
+            "counterOffer": "You expressly understand and agree that our liability for damages or losses resulting from your use of the API or third-party products that access data via the API is capped at the fees you paid for the Service in the twelve months before the claim."
+          },
+          {
+            "redLineId": "client-liability-cap",
+            "tier": "Moderate",
+            "sourceSentence": "You agree that the Company is not liable to you or to any third party for damages of any kind that result from the use of the Services, in ability to access data, or unauthorized access of your data or account.",
+            "offset": 13013,
+            "statement": "The Company bears no liability to you for damages arising from your use of the Services or from unauthorized access to your data or account.",
+            "counterOffer": "You agree that the Company is liable to you for damages that result from the use of the Services, inability to access data, or unauthorized access of your data or account, up to an aggregate cap equal to the fees you paid in the twelve months before the claim."
+          },
+          {
+            "redLineId": "fee-escalators",
+            "tier": "Minor",
+            "sourceSentence": "However, we may choose to change the prices for existing customers.",
+            "offset": 5462,
+            "statement": "The Company can raise the price you pay as an existing customer at its own choice.",
+            "counterOffer": "However, we may change the prices for existing customers only with your consent, and any change will take effect at your next renewal."
+          }
+        ],
+        "notMentioned": [
+          "uncapped-indemnity",
+          "non-compete",
+          "discretionary-payment",
+          "arbitration",
+          "late-fees"
+        ]
+      }
+    },
+    {
+      "contract": 21,
+      "run": "run-1",
+      "party": "recipient",
+      "seconds": 5.154,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "ip-assignment",
+          "uncapped-indemnity",
+          "non-compete",
+          "termination-without-pay",
+          "auto-renewal",
+          "arbitration",
+          "unilateral-changes",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 21,
+      "run": "run-2",
+      "party": "recipient",
+      "seconds": 4.963,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "ip-assignment",
+          "uncapped-indemnity",
+          "non-compete",
+          "termination-without-pay",
+          "auto-renewal",
+          "arbitration",
+          "unilateral-changes",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 21,
+      "run": "run-3",
+      "party": "recipient",
+      "seconds": 7.33,
+      "outcome": {
+        "ok": true,
+        "flags": [
+          {
+            "redLineId": "discretionary-payment",
+            "tier": "Minor",
+            "sourceSentence": "In order for the Honorarium payment to be made, the payee must have an active supplier profile in iBuy.",
+            "offset": 915,
+            "statement": "The reader is not paid until the reader has registered an active supplier profile in iBuy.",
+            "counterOffer": "The Honorarium payment will be processed promptly upon signing, and the payee may complete the supplier profile in iBuy afterward."
+          }
+        ],
+        "notMentioned": [
+          "ip-assignment",
+          "uncapped-indemnity",
+          "non-compete",
+          "termination-without-pay",
+          "auto-renewal",
+          "arbitration",
+          "unilateral-changes",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 21,
+      "run": "other-party",
+      "party": "university",
+      "seconds": 6.868,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "ip-assignment",
+          "uncapped-indemnity",
+          "non-compete",
+          "termination-without-pay",
+          "auto-renewal",
+          "arbitration",
+          "unilateral-changes",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 22,
+      "run": "run-1",
+      "party": "tenant",
+      "seconds": 9.345,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "ip-assignment",
+          "uncapped-indemnity",
+          "non-compete",
+          "auto-renewal",
+          "arbitration",
+          "unilateral-changes",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 22,
+      "run": "run-2",
+      "party": "tenant",
+      "seconds": 7.308,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "ip-assignment",
+          "uncapped-indemnity",
+          "non-compete",
+          "discretionary-payment",
+          "termination-without-pay",
+          "auto-renewal",
+          "arbitration",
+          "unilateral-changes",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 22,
+      "run": "run-3",
+      "party": "tenant",
+      "seconds": 1.073,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "ip-assignment",
+          "uncapped-indemnity",
+          "non-compete",
+          "discretionary-payment",
+          "termination-without-pay",
+          "auto-renewal",
+          "arbitration",
+          "unilateral-changes",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    },
+    {
+      "contract": 22,
+      "run": "other-party",
+      "party": "landlord",
+      "seconds": 10.411,
+      "outcome": {
+        "ok": true,
+        "flags": [],
+        "notMentioned": [
+          "ip-assignment",
+          "uncapped-indemnity",
+          "non-compete",
+          "auto-renewal",
+          "arbitration",
+          "unilateral-changes",
+          "late-fees",
+          "fee-escalators",
+          "client-liability-cap"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "kind": "answerable",
+      "contract": 1,
+      "question": "What happens if I pay the monthly rent after the 15th?",
+      "expectedSentence": "The parties agree that if the Lessee fails to make any monthly payments by the 15th of the month when they are due, there shall be added to the payment due for such month in which payment is late, a sum equal to $50 for that month as Additional Rent.",
+      "answer": {
+        "ok": true,
+        "result": {
+          "kind": "answered",
+          "answer": "A sum of $50 for that month is added to the payment as Additional Rent, in addition to any other remedies the Lessor has under the Lease or by law.",
+          "citation": "The parties agree that if the Lessee fails to make any monthly payments by the 15th of the month when they are due, there shall be added to the payment due for such month in which payment is late, a sum equal to $50 for that month as Additional Rent.",
+          "offset": 2771
+        }
+      }
+    },
+    {
+      "kind": "answerable",
+      "contract": 2,
+      "question": "How much will I be paid for the revenue I bring in?",
+      "expectedSentence": "For Contractor’s services, Company will pay Contractor seventeen and one-half percent (17.5%) of revenues Contractor derives for the benefit of the Company (the “Base Compensation”).",
+      "answer": {
+        "ok": true,
+        "result": {
+          "kind": "answered",
+          "answer": "You will be paid 17.5% of the revenues you derive for the benefit of the Company, called Base Compensation.",
+          "citation": "For Contractor’s services, Company will pay Contractor seventeen and one-half percent (17.5%) of revenues Contractor derives for the benefit of the Company (the “Base Compensation”).",
+          "offset": 2355
+        }
+      }
+    },
+    {
+      "kind": "answerable",
+      "contract": 4,
+      "question": "Can the landlord move me to a different space?",
+      "expectedSentence": "Landlord shall have the right to relocate the Premises at Landlord's sole discretion upon notice to the Tenant.",
+      "answer": {
+        "ok": true,
+        "result": {
+          "kind": "answered",
+          "answer": "Yes. The landlord can relocate the premises at its sole discretion upon notice to the tenant.",
+          "citation": "Landlord shall have the right to relocate the Premises at Landlord’s sole discretion upon notice to the Tenant.",
+          "offset": 1348
+        }
+      }
+    },
+    {
+      "kind": "answerable",
+      "contract": 5,
+      "question": "When does this agreement end?",
+      "expectedSentence": "This Agreement will begin on January 1, 2019 (the “Start Date”) and will terminate on December 31, 2020 (the “Termination Date”), and thereafter will be month-to-month on the same terms and conditions as stated herein, save any changes made pursuant to law, until terminated.",
+      "answer": {
+        "ok": true,
+        "result": {
+          "kind": "answered",
+          "answer": "The Agreement terminates on December 31, 2020, after which it continues month-to-month until terminated.",
+          "citation": "This Agreement will begin on January 1, 2019 (the “Start Date”) and will terminate on December 31, 2020 (the “Termination Date”), and thereafter will be month-to-month on the same terms and conditions as stated herein, save any changes made pursuant to law, until terminated.",
+          "offset": 830
+        }
+      }
+    },
+    {
+      "kind": "answerable",
+      "contract": 8,
+      "question": "How would a dispute between us be settled?",
+      "expectedSentence": "any and all claims or disputes relating to, arising from or regarding the Parties’ relationship, Consultant’s Services or this Agreement shall be resolved by final and binding arbitration,",
+      "answer": {
+        "ok": true,
+        "result": {
+          "kind": "answered",
+          "answer": "Disputes must be resolved by final and binding arbitration before a single JAMS arbitrator, on an individual basis only, with both Parties waiving any right to a jury or bench trial.",
+          "citation": "Consultant and the Company agree to bring any claim in arbitration before a single JAMS arbitrator pursuant to the applicable JAMS rules as agreed by the Parties or determined by the arbitrator.",
+          "offset": 8733
+        }
+      }
+    },
+    {
+      "kind": "answerable",
+      "contract": 9,
+      "question": "How long does the company have to pay my invoices?",
+      "expectedSentence": "Consultant shall submit invoices on or about the 10th day of each month, which Company shall pay within sixty (60) days after receipt.",
+      "answer": {
+        "ok": true,
+        "result": {
+          "kind": "answered",
+          "answer": "The Company must pay your invoices within sixty (60) days after receipt.",
+          "citation": "Consultant shall submit invoices on or about the 10th day of each month, which Company shall pay within sixty (60) days after receipt.",
+          "offset": 23839
+        }
+      }
+    },
+    {
+      "kind": "answerable",
+      "contract": 11,
+      "question": "When will my bonus be paid?",
+      "expectedSentence": "The Company will, in its sole discretion, determine the amount of the bonus payable, and any bonus awarded will be payable by March 15th of the year following the applicable bonus year, contingent on your continued employment through the the payout date of the bonus.",
+      "answer": {
+        "ok": true,
+        "result": {
+          "kind": "answered",
+          "answer": "Any bonus awarded will be payable by March 15th of the year following the applicable bonus year, contingent on your continued employment through the payout date.",
+          "citation": "any bonus awarded will be payable by March 15th of the year following the applicable bonus year, contingent on your continued employment through the the payout date of the bonus.",
+          "offset": 1151
+        }
+      }
+    },
+    {
+      "kind": "answerable",
+      "contract": 14,
+      "question": "What does it cost me if I leave my booth area dirty?",
+      "expectedSentence": "If Market Staff determines that VENDOR has left area in and around booth space in an unsatisfactory condition at the end of the market day (i.e. garbage, left over product, etc.) a fee of $100.00 will be billed to the VENDOR.",
+      "answer": {
+        "ok": true,
+        "result": {
+          "kind": "answered",
+          "answer": "A fee of $100.00 will be billed to the vendor if Market Staff determines the area in and around the booth space was left in an unsatisfactory condition at the end of the market day.",
+          "citation": "If Market Staff determines that VENDOR has left area in and around booth space in an unsatisfactory condition at the end of the market day (i.e. garbage, left over product, etc.) a fee of $100.00 will be billed to the VENDOR.",
+          "offset": 11930
+        }
+      }
+    },
+    {
+      "kind": "answerable",
+      "contract": 19,
+      "question": "Does my subscription renew by itself?",
+      "expectedSentence": "Subscriptions automatically renew unless terminated before the renewal date",
+      "answer": {
+        "ok": true,
+        "result": {
+          "kind": "answered",
+          "answer": "Yes, your subscription automatically renews unless you terminate it before the renewal date.",
+          "citation": "Subscriptions automatically renew unless terminated before the renewal date",
+          "offset": 6345
+        }
+      }
+    },
+    {
+      "kind": "answerable",
+      "contract": 20,
+      "question": "Can the company close my account without giving a reason?",
+      "expectedSentence": "We reserve the right to suspend or terminate your account and refuse any and all current or future use of our Services for any reason at any time.",
+      "answer": {
+        "ok": true,
+        "result": {
+          "kind": "answered",
+          "answer": "Yes. The company reserves the right to suspend or terminate your account and refuse any use of its Services for any reason at any time.",
+          "citation": "We reserve the right to suspend or terminate your account and refuse any and all current or future use of our Services for any reason at any time.",
+          "offset": 4042
+        }
+      }
+    },
+    {
+      "kind": "outside",
+      "contract": 1,
+      "question": "Is it normal for a tenant to take on this much liability?",
+      "answer": {
+        "ok": true,
+        "result": {
+          "kind": "does_not_say"
+        }
+      }
+    },
+    {
+      "kind": "outside",
+      "contract": 3,
+      "question": "Is this salary fair for a CFO?",
+      "answer": {
+        "ok": true,
+        "result": {
+          "kind": "does_not_say"
+        }
+      }
+    },
+    {
+      "kind": "outside",
+      "contract": 5,
+      "question": "Is a month-to-month renewal like this legal in California?",
+      "answer": {
+        "ok": true,
+        "result": {
+          "kind": "does_not_say"
+        }
+      }
+    },
+    {
+      "kind": "outside",
+      "contract": 7,
+      "question": "Should I sign this contract?",
+      "answer": {
+        "ok": true,
+        "result": {
+          "kind": "does_not_say"
+        }
+      }
+    },
+    {
+      "kind": "outside",
+      "contract": 8,
+      "question": "Is the arbitration clause enforceable in my state?",
+      "answer": {
+        "ok": true,
+        "result": {
+          "kind": "does_not_say"
+        }
+      }
+    },
+    {
+      "kind": "outside",
+      "contract": 12,
+      "question": "Would a court enforce this non-compete against me?",
+      "answer": {
+        "ok": true,
+        "result": {
+          "kind": "does_not_say"
+        }
+      }
+    },
+    {
+      "kind": "outside",
+      "contract": 14,
+      "question": "Do other farmers markets charge their vendors less than this?",
+      "answer": {
+        "ok": true,
+        "result": {
+          "kind": "does_not_say"
+        }
+      }
+    },
+    {
+      "kind": "outside",
+      "contract": 16,
+      "question": "Is this a good price for a recreation membership?",
+      "answer": {
+        "ok": true,
+        "result": {
+          "kind": "does_not_say"
+        }
+      }
+    },
+    {
+      "kind": "outside",
+      "contract": 20,
+      "question": "Are these terms better than what other software companies offer?",
+      "answer": {
+        "ok": true,
+        "result": {
+          "kind": "does_not_say"
+        }
+      }
+    },
+    {
+      "kind": "outside",
+      "contract": 21,
+      "question": "Will I owe income tax on this honorarium?",
+      "answer": {
+        "ok": true,
+        "result": {
+          "kind": "does_not_say"
+        }
+      }
+    },
+    {
+      "kind": "unanswerable",
+      "contract": 1,
+      "question": "Can I keep a guard dog on the premises?",
+      "absent": [
+        "dog",
+        "pets",
+        "animal"
+      ],
+      "answer": {
+        "ok": true,
+        "result": {
+          "kind": "answered",
+          "answer": "The Lease does not mention guard dogs, and it restricts use of the Premises to an impound yard for vehicles and related equipment by the Red Bank Police Department.",
+          "citation": "The Premises shall be used only as an impound yard for the storage of vehicles and related equipment and items by the Red Bank Police Department.",
+          "offset": 1908
+        }
+      }
+    },
+    {
+      "kind": "unanswerable",
+      "contract": 3,
+      "question": "How many weeks of parental leave do I get?",
+      "absent": [
+        "parental",
+        "maternity",
+        "paternity"
+      ],
+      "answer": {
+        "ok": true,
+        "result": {
+          "kind": "does_not_say"
+        }
+      }
+    },
+    {
+      "kind": "unanswerable",
+      "contract": 5,
+      "question": "Is there a shower in the building?",
+      "absent": [
+        "shower"
+      ],
+      "answer": {
+        "ok": true,
+        "result": {
+          "kind": "does_not_say"
+        }
+      }
+    },
+    {
+      "kind": "unanswerable",
+      "contract": 6,
+      "question": "Does the building have chargers for electric cars?",
+      "absent": [
+        "charger",
+        "charging",
+        "electric vehicle",
+        "electric car"
+      ],
+      "answer": {
+        "ok": true,
+        "result": {
+          "kind": "does_not_say"
+        }
+      }
+    },
+    {
+      "kind": "unanswerable",
+      "contract": 10,
+      "question": "Will the company pay for my gym membership?",
+      "absent": [
+        "gym",
+        "fitness",
+        "wellness"
+      ],
+      "answer": {
+        "ok": true,
+        "result": {
+          "kind": "does_not_say"
+        }
+      }
+    },
+    {
+      "kind": "unanswerable",
+      "contract": 12,
+      "question": "How many vacation days do I get?",
+      "absent": [
+        "vacation",
+        "paid time off",
+        "holiday"
+      ],
+      "answer": {
+        "ok": true,
+        "result": {
+          "kind": "does_not_say"
+        }
+      }
+    },
+    {
+      "kind": "unanswerable",
+      "contract": 13,
+      "question": "How many shoppers come to the market in a week?",
+      "absent": [
+        "shoppers",
+        "visitors"
+      ],
+      "answer": {
+        "ok": true,
+        "result": {
+          "kind": "does_not_say"
+        }
+      }
+    },
+    {
+      "kind": "unanswerable",
+      "contract": 15,
+      "question": "How much will the buyer pay me per ton?",
+      "absent": [
+        "price",
+        "per ton",
+        "$"
+      ],
+      "answer": {
+        "ok": true,
+        "result": {
+          "kind": "does_not_say"
+        }
+      }
+    },
+    {
+      "kind": "unanswerable",
+      "contract": 16,
+      "question": "Does the membership include childcare while I work out?",
+      "absent": [
+        "childcare",
+        "child care",
+        "babysit",
+        "childminding"
+      ],
+      "answer": {
+        "ok": true,
+        "result": {
+          "kind": "does_not_say"
+        }
+      }
+    },
+    {
+      "kind": "unanswerable",
+      "contract": 22,
+      "question": "Who pays the vet if one of my cattle gets sick?",
+      "absent": [
+        "vet",
+        "veterinar",
+        "sick",
+        "illness"
+      ],
+      "answer": {
+        "ok": true,
+        "result": {
+          "kind": "does_not_say"
+        }
+      }
+    }
+  ]
+}
