@@ -3,7 +3,7 @@
 Date: 2026-11-13, updated 2026-11-19 (landing page added to Section 3), 2026-12-04 (terms of
 service accepted, scope statement added to Section 3) and 2026-12-16 (re-established for any
 member of the public, `CONTEXT.md` D16 to D21). Owner: Jessica Hill.
-Status: first version, finished as a portfolio piece on 2026-12-19 (`CONTEXT.md` D22). Decisions settled in `CONTEXT.md`.
+Status: first version, finished as a portfolio piece on 2026-12-19 (`CONTEXT.md` D22), then tested on real contracts (D23). Decisions settled in `CONTEXT.md`.
 Vocabulary in `GLOSSARY.md`. Technical constraints in `CLAUDE.md`. Research in `research/`.
 
 Redline reads a contract the reader has not signed yet and shows them the clauses that match
@@ -158,13 +158,14 @@ The analysis is good when a reader can check every claim against their own docum
 it holds. Each test below is specific enough to run. Numbers are the owner's starting
 thresholds, set on 2026-11-13, to be revised against the first test set.
 
-**Status for this version (2026-12-19, `CONTEXT.md` D22).** Redline is finished as a portfolio
-piece. The twenty-contract test set will not be collected, so T2 to T10 are not run in this
-version and stay here as the plan for a public release. T1 is enforced and tested in code. The
-evidence that stands is the gold-set eval below, with the owner's hand labels on every shown flag in
-two full runs (precision, T2's first half) and on all 41 counter-offers in one run (T7), plus
-`FINDINGS.md` and the owner's unscored check of a
-few real contracts on production on 2026-12-18.
+**Status for this version (2026-12-24, `CONTEXT.md` D23).** The owner marked 22 real contracts, and
+T1 to T6 were run on them. T2's Severe recall, T4's clean contracts, T5 and T6's declined questions
+did not meet their targets. T8, T9 and T10 are not run and stay here as the plan for a public
+release. `eval/REPORT.md` lists every test with its target and result. T1 is enforced and tested in
+code. The earlier evidence is the gold-set eval below, with the owner's hand labels on every shown
+flag in two full runs (precision, T2's first half) and on all 41 counter-offers in one run (T7),
+plus `FINDINGS.md` and the owner's unscored check of a few real contracts on production on
+2026-12-18.
 
 **Test set.** Twenty real contracts across the accepted types (`CONTEXT.md` D21): at least four
 each of client contracts, leases, employment offers, and memberships or terms of service. Each is

@@ -143,18 +143,48 @@ export function compareRuns(
   return comparison;
 }
 
-export type Verdict = "met" | "not met" | "waiting on the owner" | "not run";
+/** The owner's judgements of one run, saved in real-contracts/judgements.json. */
+export type Judgements = {
+  run: string;
+  judgedOn: string;
+  flags: { contract: number; redLine: string; sentence: string; agrees: boolean; severity: Tier | null }[];
+  bothSides: { contract: number; redLine: string; sentence: string; costsBothSides: boolean }[];
+  answers: { contract: number; question: string; right: boolean }[];
+};
+export type OwnerCounts = { flagsAgreed: number; sameSeverity: number; costBothSides: number; answersRight: number };
+
+/** Counts the owner's judgements against the scored run. Throws on a judged flag the run never showed. */
+export function ownerCounts(judged: Judgements, scoredRun: ReadonlyMap<number, RealOutcome>): OwnerCounts {
+  const agreed = judged.flags.filter((j) => j.agrees);
+  const tierOf = (j: Judgements["flags"][number]) => {
+    const outcome = scoredRun.get(j.contract);
+    const flag = outcome?.ok ? outcome.flags.find((f) => f.redLineId === j.redLine && f.sourceSentence === j.sentence) : undefined;
+    if (!flag) throw new Error(`Contract ${j.contract}: the scored run has no such ${j.redLine} flag.`);
+    return flag.tier;
+  };
+  return {
+    flagsAgreed: agreed.length,
+    sameSeverity: agreed.filter((j) => tierOf(j) === j.severity).length,
+    costBothSides: judged.bothSides.filter((j) => j.costsBothSides).length,
+    answersRight: judged.answers.filter((j) => j.right).length,
+  };
+}
+
+export type Verdict = "met" | "not met" | "measured" | "waiting on the owner" | "not run";
 export type Criterion = { test: string; target: string; result: string; verdict: Verdict };
 
 const share = ({ count: n, of }: Count) => (of === 0 ? "none to score" : `${n} of ${of} (${((100 * n) / of).toFixed(1)}%)`);
 const atLeast = (c: Count, percent: number) => c.of > 0 && c.count * 100 >= percent * c.of;
 
-function partyRow(runs: RunComparison | null, notRun: (test: string, target: string) => Criterion): Criterion {
+function partyRow(runs: RunComparison | null, owner: OwnerCounts | null, notRun: (test: string, target: string) => Criterion): Criterion {
   const [test, target] = ["T5. Party inversion", "No flag on the wrong side; the owner reviews any that appears for both parties"];
   if (!runs || runs.compared === 0) return notRun(test, target);
   const both = runs.bothSides;
   const result = `${both.length} sentence(s) flagged for both parties, ${both.filter((b) => b.sameTier).length} with the same severity, in ${runs.compared} contracts checked from both sides`;
-  return { test, target, result, verdict: both.length === 0 ? "met" : "waiting on the owner" };
+  if (both.length === 0) return { test, target, result, verdict: "met" };
+  if (!owner) return { test, target, result, verdict: "waiting on the owner" };
+  const wrong = both.length - owner.costBothSides;
+  return { test, target, result: `${result}; ${wrong} cost only one side`, verdict: wrong === 0 ? "met" : "not met" };
 }
 
 function questionRows(
@@ -182,16 +212,14 @@ function questionRows(
  */
 export function criteria(
   score: RealScore | null,
-  ownerPassed: number | null = null,
+  owner: OwnerCounts | null = null,
   questions: QuestionScore | null = null,
-  /** Of the answerable questions, how many answers the owner judged correct. */
-  answersPassed: number | null = null,
   runs: RunComparison | null = null,
 ): Criterion[] {
   const notRun = (test: string, target: string): Criterion => ({ test, target, result: "Not run", verdict: "not run" });
   const later = [
-    partyRow(runs, notRun),
-    ...questionRows(questions, answersPassed, notRun),
+    partyRow(runs, owner, notRun),
+    ...questionRows(questions, owner?.answersRight ?? null, notRun),
     notRun("T7. Counter-offers claim nothing extra", "0 sentences that add a fact"),
     notRun("T8. Beats the baseline on verifiability", "Set in the T8 protocol before any arm is run"),
     notRun("T9. A reader can follow it", "Every sentence found; at least 4 of 5 readers agree with every statement"),
@@ -215,7 +243,11 @@ export function criteria(
     test, target, result: gaps.length ? `${result}; ${gaps.join(", ")}` : result, verdict,
   });
   const met = (yes: boolean): Verdict => (yes ? "met" : "not met");
-  const settled = score.needsOwner.length === 0 ? 0 : ownerPassed;
+  const settled = score.needsOwner.length === 0 ? 0 : (owner?.flagsAgreed ?? null);
+  const tiers = {
+    count: score.tierAgreement.count + (settled ? owner!.sameSeverity : 0),
+    of: score.tierAgreement.of + (settled ?? 0),
+  };
   const precision = { count: score.agreed.count + (settled ?? 0), of: score.agreed.of };
   const best = { count: score.agreed.of, of: score.agreed.of };
   return [
@@ -224,13 +256,12 @@ export function criteria(
       ? row(targets.precision, `Between ${share(score.agreed)} and ${share(best)}; ${score.needsOwner.length} flags need the owner's label`, "waiting on the owner")
       : row(targets.precision, share(precision), met(atLeast(precision, 95))),
     row(targets.recall, `${share(score.severeRecall)}; ${share(score.severeRecallRightRedLine)} under the owner's red line`, met(atLeast(score.severeRecall, 70))),
-    row(targets.t3, `${share(score.tierAgreement)}; ${score.severeMarkedMinor} Severe shown as Minor`, met(atLeast(score.tierAgreement, 80))),
+    row(targets.t3, `${share(tiers)}; ${score.severeMarkedMinor} Severe shown as Minor`, settled === null ? "waiting on the owner" : met(atLeast(tiers, 80))),
     row(targets.t4a, `${score.cleanFlags.length} flag(s) on ${score.cleanContracts} clean contracts`, score.cleanContracts === 0 ? "not run" : met(score.cleanFlags.length === 0)),
     row(
       targets.t4b,
-      (runs ? `${share(runs.receiptLines)} missed: the line changed between the three runs, or the owner marked a sentence under that red line` : `${score.receiptContradictsMark.length} line(s) say nothing was found where the owner marked a sentence`) +
-        "; the rest need the owner's reading",
-      "waiting on the owner",
+      (runs ? `${share(runs.receiptLines)} missed: the line changed between the three runs, or the owner marked a sentence under that red line` : `${score.receiptContradictsMark.length} line(s) say nothing was found where the owner marked a sentence`),
+      "measured",
     ),
     ...later,
   ];

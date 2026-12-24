@@ -1,10 +1,12 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { OTHER_PARTY, loadContracts, type RealContract } from "../../eval/real-contracts/set.ts";
 import { loadQuestions, questionProblem, scoreQuestions, type AskedQuestion } from "../../eval/real-contracts/questions.ts";
 import { htmlToText, locate } from "../../eval/real-contracts/text.ts";
-import { compareRuns, criteria, scoreReal, type RealOutcome } from "../../eval/real-score.ts";
+import { compareRuns, criteria, ownerCounts, scoreReal, type Judgements, type RealOutcome } from "../../eval/real-score.ts";
 import type { ShownFlag } from "../../eval/score.ts";
 
+const none = { flagsAgreed: 0, sameSeverity: 0, costBothSides: 0, answersRight: 0 };
 const TEXT = "You indemnify us for everything.\n\nWe may change these terms at any time.\n\nNothing else.";
 const flag = (redLineId: string, tier: string, sourceSentence: string): ShownFlag => ({
   redLineId, tier, sourceSentence, offset: TEXT.indexOf(sourceSentence),
@@ -43,7 +45,7 @@ describe("scoring real contracts", () => {
     expect(score.needsOwner).toHaveLength(1);
     expect(score.cleanFlags).toHaveLength(1);
     expect(score.receiptContradictsMark).toEqual([{ contract: 1, redLine: "unilateral-changes" }]);
-    const precision = (passed: number | null) => criteria(score, passed).find((r) => r.test === "T2. Precision")!.verdict;
+    const precision = (passed: number | null) => criteria(score, passed === null ? null : { ...none, flagsAgreed: passed }).find((r) => r.test === "T2. Precision")!.verdict;
     expect(precision(null)).toBe("waiting on the owner");
     expect(precision(0)).toBe("not met");
     expect(precision(1)).toBe("met");
@@ -63,15 +65,31 @@ describe("scoring real contracts", () => {
     expect(runs.receiptLines).toEqual({ count: 1, of: 2 });
     expect(runs.compared).toBe(1);
     expect(runs.bothSides).toMatchObject([{ contract: 2, redLine: "uncapped-indemnity", sameTier: true }]);
-    const t5 = (r: typeof runs) => criteria(null, null, null, null, r).find((c) => c.test.startsWith("T5."))!.verdict;
+    const t5 = (r: typeof runs) => criteria(null, null, null, r).find((c) => c.test.startsWith("T5."))!.verdict;
     expect(t5(runs)).toBe("waiting on the owner");
     expect(t5({ ...runs, bothSides: [] })).toBe("met");
+    const judged = (costBothSides: number) => criteria(null, { ...none, costBothSides }, null, runs).find((c) => c.test.startsWith("T5."))!.verdict;
+    expect([judged(0), judged(1)]).toEqual(["not met", "met"]);
   });
 
   it("lists every PRD test even when nothing has run", () => {
     const rows = criteria(null);
     for (let n = 1; n <= 10; n++) expect(rows.some((r) => r.test.startsWith(`T${n}.`))).toBe(true);
     expect(rows.every((r) => r.verdict === "not run")).toBe(true);
+  });
+});
+
+describe("the owner's judgements", () => {
+  const read = (path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
+
+  it("match the scored run they were made on", () => {
+    const judged: Judgements = read("../../eval/real-contracts/judgements.json");
+    const saved = read(`../../eval-runs/${judged.run}.json`);
+    const outcomes = (run: string) =>
+      new Map<number, RealOutcome>(saved.results.filter((r: { run: string }) => r.run === run).map((r: { contract: number; outcome: RealOutcome }) => [r.contract, r.outcome]));
+    const both = compareRuns(loadContracts(), [outcomes("run-1")], outcomes("other-party")).bothSides;
+    expect(judged.bothSides.map((b) => [b.contract, b.sentence])).toEqual(both.map((b) => [b.contract, b.sentence]));
+    expect(ownerCounts(judged, outcomes("run-1"))).toEqual({ flagsAgreed: 7, sameSeverity: 7, costBothSides: 1, answersRight: 10 });
   });
 });
 
@@ -129,7 +147,7 @@ describe("the question box set (T6)", () => {
     ];
     const score = scoreQuestions(asked, new Map([[1, text]]));
     expect(score).toEqual({ failed: 0, declined: { count: 1, of: 2 }, answered: { count: 1, of: 1 }, citesExpected: 1 });
-    const verdicts = (passed: number | null) => criteria(null, null, score, passed).filter((r) => r.test.startsWith("T6.")).map((r) => r.verdict);
+    const verdicts = (passed: number | null) => criteria(null, passed === null ? null : { ...none, answersRight: passed }, score).filter((r) => r.test.startsWith("T6.")).map((r) => r.verdict);
     expect(verdicts(null)).toEqual(["not met", "waiting on the owner"]);
     expect(verdicts(1)).toEqual(["not met", "met"]);
   });

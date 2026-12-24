@@ -138,6 +138,6 @@ const outcomesOf = (run: string) => new Map(saved.filter((s) => s.run === run).m
 const runs = compareRuns(contracts, ["run-1", "run-2", "run-3"].map(outcomesOf), outcomesOf("other-party"));
 for (const run of ["run-1", "run-2", "run-3"]) {
   const score = scoreReal(contracts, texts, outcomesOf(run));
-  console.log(`\n${run}${run === "run-1" ? " (the scored run)" : ""}\n${renderCriteria(criteria(score, null, questionScore, null, runs))}`);
+  console.log(`\n${run}${run === "run-1" ? " (the scored run)" : ""}\n${renderCriteria(criteria(score, null, questionScore, runs))}`);
 }
 console.log(`\nSaved ${readFileSync(file).length} bytes to eval-runs/${file.pathname.split("/").pop()}`);

@@ -113,6 +113,10 @@ three clean) through the real pipeline with all eleven red lines on.
 
 ## PRD section 4 tests: what was run and what wasn't
 
+**Updated 2026-12-24:** the owner has since marked 22 real contracts and T1 to T6 were run on them
+(`CONTEXT.md` D23). `eval/REPORT.md` has the current results. The rest of this section is the record
+as of 2026-12-19.
+
 PRD section 4 defines T1 to T10 against a test set of **twenty real contracts hand-marked by the
 owner**. On 2026-12-19 the owner decided this version is finished as a portfolio piece and the
 twenty-contract set will not be collected (`CONTEXT.md` D22). T2 to T10 stay in the PRD as the

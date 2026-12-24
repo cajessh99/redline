@@ -298,6 +298,12 @@ labels on every shown flag in two full runs and on all 41 counter-offers in one 
 2026-12-18 (not scored). The tests stay written in the PRD as the plan for any public release.
 No accuracy claim is made in product copy, which was already the rule until those tests run.
 
+### D23. The hand-marked test set was collected and run after all (2026-12-24)
+Overrides D22 where it says the twenty contracts will not be collected. The owner marked 22 real
+contracts, and T1 to T6 were run on them once under scoring rules fixed beforehand. The owner chose
+to list T8, T9 and T10 as not run. Results, including the targets missed, are in `eval/REPORT.md`.
+No accuracy claim is made in product copy.
+
 ## Round 1: who this is for (settled: D1, D2, D3)
 
 Segments the research surfaced:

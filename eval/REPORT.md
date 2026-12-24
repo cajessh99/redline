@@ -40,22 +40,20 @@ is 22 contracts I marked by hand (`eval/real-contracts/`).
 | Test | Target | Result so far | Verdict |
 |---|---|---|---|
 | T1. Citation integrity | 100% of shown sentences verbatim | Enforced in code and tested. Gold set: 100% in every saved run. Real set: 42 of 42 | met |
-| T2. Precision | At least 95% of shown flags are ones I agree with | Gold set: 43 of 43, then 41 of 43 (95.3%). Real set: between 35 and 42 of 42 (83.3% to 100%), with 7 flags still to judge | waiting on my judgement |
+| T2. Precision | At least 95% of shown flags are ones I agree with | Gold set: 43 of 43, then 41 of 43 (95.3%). Real set: 42 of 42 (100%) | met |
 | T2. Severe recall | At least 70% of my Severe sentences flagged | Real set: 16 of 29 (55.2%) | not met |
-| T3. Severity agreement | At least 80% of agreed flags carry my severity | Real set: 30 of 35 (85.7%) on flags that match a mark; 1 Severe shown as Minor. Any of the 7 I agree with still get added | waiting on my judgement |
+| T3. Severity agreement | At least 80% of agreed flags carry my severity | Real set: 37 of 42 (88.1%); 1 Severe shown as Minor | met |
 | T4. Clean contracts | 0 flags on contracts with no match | Gold set: 0 on 3 documents. Real set: 1 on 5 contracts | not met |
 | T4. "Found no sentence" lines | Miss rate reported with its count; no pass mark | Real set: 51 of 164 (31.1%) | measured |
-| T5. Party inversion | Severe flags on the correct side only; a flag shown to both parties is a bug unless the clause is mutual | Real set: 18 sentences flagged for both parties, all at the same severity | waiting on my judgement |
+| T5. Party inversion | Severe flags on the correct side only; a flag shown to both parties is a bug unless the clause is mutual | Real set: 18 sentences flagged for both parties at the same severity; 17 cost only one side | not met |
 | T6. Question box: nothing from outside | All 20 outside and unanswerable questions declined | Real set: 19 of 20 (95.0%) | not met |
-| T6. Question box: right answers | At least 9 of the 10 answerable questions right | Real set: 10 of 10 answered, still to judge | waiting on my judgement |
+| T6. Question box: right answers | At least 9 of the 10 answerable questions right | Real set: 10 of 10 (100%) | met |
 | T7. Counter-offers claim nothing extra | 0 that add a fact | Gold set: 1 of 41 adds one, by the strict rule. Real set: written but not read | not met |
 | T8. Beats the baseline | Set in the T8 protocol before any arm is run | No protocol, no run | not run |
 | T9. A reader can follow it | Every sentence found; at least 4 of 5 readers agree | No readers yet | not run |
 | T10. Scans refused by default | 3 scans refused; misread words measured on the same 3 | One made-up scan refused, then read on request. No real scans | not run |
 
 T8, T9 and T10 are not part of this version. I decided on 2026-12-23 to list them as not run.
-
-TODO: my judgement of 7 flags, 18 sentences flagged for both parties and 10 answers.
 
 ## The run on real contracts
 
@@ -77,9 +75,21 @@ also marked as indemnity, two on discretionary payment (contracts 2 and 7), and 
 without pay (contracts 11 and 12). The one in contract 11 is an at-will sentence, a kind that
 red line 5 stopped flagging when it was reworded on 2026-12-17. My mark stays as I made it.
 
+**My judgement of the rest.** On 2026-12-24 I judged what the marks could not settle
+(`eval/real-contracts/judgements.json`). Redline showed 7 flags I had not marked. I agreed with all
+7 and gave each a severity without seeing Redline's, and all 7 matched. That makes precision 42 of
+42 and severity agreement 37 of 42. It also means my marks missed 7 sentences, so the marks are not
+a complete answer key. I judged runs 2 and 3 only through the marks.
+
+**Both parties warned about the same sentence.** Of the 18, I judged 17 to cost only one side. The
+18th is a clause either party can use to end the contract at any time (contract 7). So when Redline
+was told the reader is the other party, it still raised clauses that protect that reader. This is
+the clearest failure in the run, and precision does not show it: precision counts only the checks
+made as my party.
+
 **The clean contracts.** In run 1 Redline flagged "The buyer's exclusive remedy under this contract
-is replacement of the hay" for the seller in contract 15. The clause limits the buyer, not the
-seller. In run 3 it flagged a sentence in contract 21.
+is replacement of the hay" for the seller in contract 15. The words limit the buyer, yet I
+agreed with this flag when I judged it, and I had marked the contract clean. TODO: settle which. In run 3 it flagged a sentence in contract 21.
 
 **"Found no sentence" lines.** Of the 51 misses, 8 are red lines I marked a sentence under. The
 other 43 are lines that changed between the three runs on the same text.
@@ -585,5 +595,7 @@ scan has been tested. Counter-offers have one gold-set run's worth, above.
 4. **Counter-offers that add a fact.** One of 41 (#12 in `eval/labels/counter-offers/`) invents an
    account settings page. The number to watch is T7 failures, 1 of 41 by the strict rule.
 
-5. **Severe sentences missed in real contracts.** Run 1 found 16 of 29. The number to watch is
+5. **Flags on the wrong side.** 17 sentences on the real set were raised for the party they protect.
+   The number to watch is T5's count, 17 now.
+6. **Severe sentences missed in real contracts.** Run 1 found 16 of 29. The number to watch is
    Severe recall on the real set, without precision falling below 95%.
