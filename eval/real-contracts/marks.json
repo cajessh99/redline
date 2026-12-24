@@ -1,0 +1,669 @@
+{
+  "markedOn": "2026-12-23",
+  "contracts": [
+    {
+      "number": 1,
+      "type": "Lease",
+      "name": "Red Bank impound yard lease",
+      "party": "tenant",
+      "form": "PDF, terms filled in, 2020",
+      "approxWords": 1900,
+      "url": "https://www.redbanknj.org/DocumentCenter/View/9734/2020-01-Exh-A",
+      "chosenToBeClean": false,
+      "marks": [
+        {
+          "redLine": "uncapped-indemnity",
+          "severity": "Severe",
+          "sentence": "Lessee shall be responsible for and shall relieve, indemnify and save Lessor harmless from and against (a) all liability for loss of life, personal injury and/or damage to property occurring in or around the Premises including, but not limited to any claims made by Lessee’s agents, vendors, service providers, guests, invitees, clients, customers, investors or patrons and (b) any loss or damage from Lessee’s failure to perform its obligations under this Lease."
+        },
+        {
+          "redLine": "uncapped-indemnity",
+          "severity": "Severe",
+          "sentence": "Lessee, as a material part of the consideration to be rendered to Lessor under this Lease, waives all claims against Lessor for damages to vehicles, equipment, and items in, upon, or about the Premises from any cause arising at any time, including water damage, fire or any other cause, and Lessee will hold Lessor exempt and harmless for and on account of any damage or injury to the vehicles, equipment, and items of any person, arising from the use of the Premises by Lessee, or arising from the failure of Lessee to keep the Premises in good condition and/or secured."
+        },
+        {
+          "redLine": "late-fees",
+          "severity": "Moderate",
+          "sentence": "The parties agree that if the Lessee fails to make any monthly payments by the 15th of the month when they are due, there shall be added to the payment due for such month in which payment is late, a sum equal to $50 for that month as Additional Rent."
+        },
+        {
+          "redLine": "client-liability-cap",
+          "severity": "Moderate",
+          "sentence": "Lessee acknowledges that the Premises and all other aspects thereof, are delivered by Lessor in “as is” condition without any warranty or representation as to condition or fitness for any particular purpose. Lessee agrees to accept the Premises in “as is” condition."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "type": "Client contract",
+      "name": "Business development contractor, Securitas Edgar Filings",
+      "party": "contractor",
+      "form": "Web page, signed 2012",
+      "approxWords": 800,
+      "url": "https://www.sec.gov/Archives/edgar/data/1456857/000135028412000012/exhibit105independentcontrac.htm",
+      "chosenToBeClean": false,
+      "marks": [
+        {
+          "redLine": "uncapped-indemnity",
+          "severity": "Severe",
+          "sentence": "Contractor agrees to indemnify and hold Company, its subsidiaries, affiliates, stockholders, directors, officers, employees, agents and assignees harmless from and against, all liabilities, obligations, taxes, costs, and losses reasonably incurred by any of them in connection with any claim, litigation or other action arising out of the Contractor’s operations or activities."
+        },
+        {
+          "redLine": "non-compete",
+          "severity": "Moderate",
+          "sentence": "Contractor retains the right to engage in any other business not detrimental to Company’s interests."
+        },
+        {
+          "redLine": "discretionary-payment",
+          "severity": "Severe",
+          "sentence": "For Contractor’s services, Company will pay Contractor seventeen and one-half percent (17.5%) of revenues Contractor derives for the benefit of the Company (the “Base Compensation”)."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "type": "Employment",
+      "name": "Offer letter, Pursuit (CFO)",
+      "party": "employee",
+      "form": "Web page, signed 2024",
+      "approxWords": 700,
+      "url": "https://www.sec.gov/Archives/edgar/data/884219/000119312526071582/prsu-ex10_13.htm",
+      "chosenToBeClean": false,
+      "marks": [
+        {
+          "redLine": "discretionary-payment",
+          "severity": "Severe",
+          "sentence": "Your annual Short-Term Incentive (STI) Plan equal to 75% of your annual salary, up to a maximum achievement factor of 175%. STI payouts are subject to Pursuit’s achievement of year-end performance targets and approval by the Board of Directors."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "type": "Lease",
+      "name": "County office space, Summit County to City of Akron",
+      "party": "tenant",
+      "form": "PDF, terms filled in, 2022",
+      "approxWords": 2000,
+      "url": "https://council.summitoh.net/files-legislation/29633/file/2022-008-ex-a.pdf",
+      "chosenToBeClean": false,
+      "marks": [
+        {
+          "redLine": "uncapped-indemnity",
+          "severity": "Severe",
+          "sentence": "Landlord shall not in any way be liable for any loss, expenses or damage to Tenant's property, property of others, personal injury or any other type of liability of any kind or nature occurring in, on or about the Premises, Building or Summit County Parking Deck or related to Tenant's use or occupancy of the Premises, Building or Summit County Parking Deck no matter what the cause including but not limited to any damage caused by any structural failure or collapses, bursting or leaking plumbing, gas, water, steam, pipes or conduits, water outlets, sewers, electrical and the roof."
+        },
+        {
+          "redLine": "unilateral-changes",
+          "severity": "Moderate",
+          "sentence": "Landlord shall have the right to relocate the Premises at Landlord's sole discretion upon notice to the Tenant."
+        },
+        {
+          "redLine": "late-fees",
+          "severity": "Moderate",
+          "sentence": "Any of Tenant's property not removed within ten (10) days after the termination of this Lease shall be deemed abandoned by Tenant and at Landlord's election may be treated and/or disposed of by Landlord as its own property without further right of claim thereto by Tenant. Tenant shall pay the Landlord for any costs incurred by Landlord for such removal or disposal."
+        },
+        {
+          "redLine": "uncapped-indemnity",
+          "severity": "Minor",
+          "sentence": "The Landlord and Tenant agree to release each other and not hold the other party liable for any claims or causes of action (including but not limited to negligence) of any kind or nature arising from this Lease. No party shall indemnify the other party."
+        },
+        {
+          "redLine": "termination-without-pay",
+          "severity": "Minor",
+          "sentence": "It shall be an event of default if either party should fail to comply with the terms of this Lease or fail to perform any obligation under this Lease. In the event of default, the non-defaulting party may elect to terminate this Lease immediately upon written notice."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "type": "Lease",
+      "name": "Office in Mission Viejo, Fathom Realty",
+      "party": "tenant",
+      "form": "Web page, signed 2018",
+      "approxWords": 2600,
+      "url": "https://www.sec.gov/Archives/edgar/data/1753162/000110465920005188/tv536360_ex10-10.htm",
+      "chosenToBeClean": false,
+      "marks": [
+        {
+          "redLine": "auto-renewal",
+          "severity": "Moderate",
+          "sentence": "This Agreement will begin on January 1, 2019 (the “Start Date”) and will terminate on December 31, 2020 (the “Termination Date”), and thereafter will be month-to-month on the same terms and conditions as stated herein, save any changes made pursuant to law, until terminated."
+        },
+        {
+          "redLine": "late-fees",
+          "severity": "Moderate",
+          "sentence": "Tenant agrees to pay a service charge of $25.00 for the handling of late rent payments received by the Landlord 5 days after the due date."
+        },
+        {
+          "redLine": "late-fees",
+          "severity": "Severe",
+          "sentence": "The parties agree that five (5) late payments in any 12 month period will constitute habitual late payment of rent and may be considered a just cause for eviction."
+        },
+        {
+          "redLine": "late-fees",
+          "severity": "Moderate",
+          "sentence": "If all keys are not returned to Landlord following termination of the Agreement, Tenant will be charged a monetary fee to replace the keys."
+        },
+        {
+          "redLine": "discretionary-payment",
+          "severity": "Minor",
+          "sentence": "Landlord may apply any payment made by Tenant to any obligation owed by Tenant to Landlord regardless of any dates or directions that accompany a payment. Landlord has full discretion to accept or reject payments from or written by third parties."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "type": "Lease",
+      "name": "Commercial space, Mifflin Management to Lakeland",
+      "party": "tenant",
+      "form": "Web page, signed 2008",
+      "approxWords": 3300,
+      "url": "https://www.sec.gov/Archives/edgar/data/798081/000091431709000925/ex10-15.htm",
+      "chosenToBeClean": false,
+      "marks": [
+        {
+          "redLine": "uncapped-indemnity",
+          "severity": "Severe",
+          "sentence": "Tenant shall make, at Tenant's expense, all necessary repairs to the Leased Premises."
+        },
+        {
+          "redLine": "uncapped-indemnity",
+          "severity": "Severe",
+          "sentence": "Tenant shall be responsible for the costs of repair not covered by insurance."
+        },
+        {
+          "redLine": "unilateral-changes",
+          "severity": "Moderate",
+          "sentence": "Tenant will comply with the rules of the Building adopted and altered by Landlord from time to time"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "type": "Client contract",
+      "name": "Website development and marketing, JobLocationMap",
+      "party": "contractor",
+      "form": "Web page, terms filled in, 2014",
+      "approxWords": 3000,
+      "url": "https://www.sec.gov/Archives/edgar/data/1555995/000155889115000069/exhibit10-1.htm",
+      "chosenToBeClean": false,
+      "marks": [
+        {
+          "redLine": "ip-assignment",
+          "severity": "Severe",
+          "sentence": "Contractor hereby assigns and agrees to assign to Company, without royalty or any other consideration except as expressly set forth herein, all worldwide right, title and interest Contractor may have or acquire in and to (i) all Materials; (ii) all Innovations"
+        },
+        {
+          "redLine": "uncapped-indemnity",
+          "severity": "Severe",
+          "sentence": "Contractor shall defend, indemnify and hold Company and its successors, assigns and licensees harmless from any and all claims, actions and proceedings, and the resulting losses, damages, costs and expenses (including reasonable attorneys' fees)"
+        },
+        {
+          "redLine": "discretionary-payment",
+          "severity": "Severe",
+          "sentence": "The content, style, form and format of any work product of the Services shall be completely satisfactory to Company"
+        },
+        {
+          "redLine": "uncapped-indemnity",
+          "severity": "Severe",
+          "sentence": "Contractor hereby indemnifies and holds Company harmless from, any claims, losses, costs, fees, liabilities, damages or injuries suffered by Company arising out of Contractor's failure with respect to its obligations in this Section 1.3."
+        },
+        {
+          "redLine": "termination-without-pay",
+          "severity": "Moderate",
+          "sentence": "This Agreement is terminable by either party at any time, with or without cause, effective upon notice to the other party."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "type": "Client contract",
+      "name": "Consulting agreement, Beyond Meat",
+      "party": "consultant",
+      "form": "Web page, signed 2021",
+      "approxWords": 3300,
+      "url": "https://www.sec.gov/Archives/edgar/data/1655210/000119312521062104/d129548dex102.htm",
+      "chosenToBeClean": false,
+      "marks": [
+        {
+          "redLine": "uncapped-indemnity",
+          "severity": "Moderate",
+          "sentence": "Consultant agrees to indemnify, defend and hold the Company harmless from any liability for, or assessment of, any claims or penalties or interest with respect to such taxes, labor or employment requirements, including any liability for, or assessment of, taxes imposed on the Company by the relevant taxing authorities with respect to any compensation paid to Consultant or any liability related to the withholding of such taxes."
+        },
+        {
+          "redLine": "non-compete",
+          "severity": "Severe",
+          "sentence": "(ii) Consultant enters into an employment or consulting engagement with any third party that unreasonably interferes with the performance of Consultant’s Services hereunder, (iii) Consultant is employed by or otherwise involved with entities or individuals that compete, or are preparing to compete, with the Company,"
+        },
+        {
+          "redLine": "non-compete",
+          "severity": "Severe",
+          "sentence": "(ii) Consultant enters into an employment or consulting engagement with any third party that unreasonably interferes with the performance of Consultant’s Services hereunder, (iii) Consultant is employed by or otherwise involved with entities or individuals that compete, or are preparing to compete, with the Company"
+        },
+        {
+          "redLine": "non-compete",
+          "severity": "Severe",
+          "sentence": "Consultant is not employed by, advising or providing other services to, and does not hold more than 1% of the outstanding shares of the capital stock of (or other equity interest) in, any entities or individuals that compete, or are preparing to compete, with the Company."
+        },
+        {
+          "redLine": "arbitration",
+          "severity": "Moderate",
+          "sentence": "any and all claims or disputes relating to, arising from or regarding the Parties’ relationship, Consultant’s Services or this Agreement shall be resolved by final and binding arbitration,"
+        },
+        {
+          "redLine": "arbitration",
+          "severity": "Minor",
+          "sentence": "Consultant and the Company further agree that such claims shall be resolved on an individual basis only, and not on a class, collective, representative, or private attorney general act representative basis on behalf of others (“Class Waiver”), to the fullest extent permitted by applicable law. Any claim that all or part of the Class Waiver is invalid, unenforceable, unconscionable, or void may be determined only by a court of competent jurisdiction. In no case may class, collective or representative claims proceed in arbitration."
+        },
+        {
+          "redLine": "arbitration",
+          "severity": "Moderate",
+          "sentence": "Consultant and the Company waive any rights to a jury trial or a bench trial in connection with the resolution of any claim under this arbitration agreement"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "type": "Client contract",
+      "name": "Consulting agreement, Invitae",
+      "party": "consultant",
+      "form": "Web page, signed 2023",
+      "approxWords": 3500,
+      "url": "https://www.sec.gov/Archives/edgar/data/1501134/000150113423000058/exhibit101toformxconsultin.htm",
+      "chosenToBeClean": false,
+      "marks": [
+        {
+          "redLine": "ip-assignment",
+          "severity": "Moderate",
+          "sentence": "Consultant agrees that all Company Inventions are “works made for hire” to the greatest extent permitted by applicable law."
+        },
+        {
+          "redLine": "ip-assignment",
+          "severity": "Moderate",
+          "sentence": "Consultant will promptly make full written disclosure to the Company, will hold in trust for the sole right and benefit of the Company, and hereby assigns to the Company, or its designee, all right, title and interest of Consultant in and to any and all Company Inventions throughout the world, including all copyrights, patent rights, trademark rights, mask work rights, moral rights, sui generis database rights and all other intellectual property rights of any sort relating thereto."
+        },
+        {
+          "redLine": "ip-assignment",
+          "severity": "Moderate",
+          "sentence": "Consultant hereby waives and irrevocably quitclaims to the Company or its designee any and all claims, of any nature whatsoever, that Consultant now has or may hereafter have for infringement of any and all Company Inventions and intellectual property rights related thereto."
+        },
+        {
+          "redLine": "uncapped-indemnity",
+          "severity": "Severe",
+          "sentence": "Consultant will ensure that any employees, contractors and other service providers of Consultant involved in the Services are bound to the foregoing, and to all of Consultant's obligations under any provision of this Agreement, for the Company’s benefit, and Consultant will be responsible for any noncompliance by them."
+        },
+        {
+          "redLine": "ip-assignment",
+          "severity": "Severe",
+          "sentence": "Consultant hereby irrevocably grants to the Company a nonexclusive, fully paid-up, royalty-free, assumable, perpetual, worldwide license, with full right to transfer and sublicense, to practice and exploit such confidential information and Inventions and to make, have made, copy, modify, make derivative works of, use, sell, import and otherwise distribute under all applicable intellectual property rights without restriction of any kind."
+        },
+        {
+          "redLine": "discretionary-payment",
+          "severity": "Moderate",
+          "sentence": "Consultant shall submit invoices on or about the 10th day of each month, which Company shall pay within sixty (60) days after receipt."
+        },
+        {
+          "redLine": "uncapped-indemnity",
+          "severity": "Severe",
+          "sentence": "Consultant agrees to indemnify the Company from any and all claims, damages, liability, settlement, attorneys’ fees and expenses, as incurred, on account of the foregoing or any breach of this Agreement or any other action or inaction by, for or on behalf of, Consultant. Severe"
+        },
+        {
+          "redLine": "ip-assignment",
+          "severity": "Moderate",
+          "sentence": "Consultant hereby irrevocably designates and appoints the Company and its duly authorized officers and agents as Consultant’s agent and attorney-in-fact, to act for and in Consultant’s behalf to execute and file any such applications and to do all other lawfully permitted acts to further the application for, and prosecution, issuance, maintenance or transfer of, letters of patents, copyrights, trademarks, mask works and other registrations related to such Company Inventions."
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "type": "Employment",
+      "name": "Offer letter, HF Foods (CFO)",
+      "party": "employee",
+      "form": "Web page, signed 2024",
+      "approxWords": 870,
+      "url": "https://www.sec.gov/Archives/edgar/data/1680873/000168087324000022/a20240419offerlettercfo_ci.htm",
+      "chosenToBeClean": false,
+      "marks": [
+        {
+          "redLine": "discretionary-payment",
+          "severity": "Minor",
+          "sentence": "You will be eligible for equity grants in the form of Restricted Stock Units (RSUs) and Performance Stock Units (PSUs), subject to annual Compensation Committee approval."
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "type": "Employment",
+      "name": "Offer letter, ArriVent Biopharma (CFO)",
+      "party": "employee",
+      "form": "Web page, signed 2024",
+      "approxWords": 1000,
+      "url": "https://www.sec.gov/Archives/edgar/data/1868279/000110465924001804/tm2321853d13_ex10-11.htm",
+      "chosenToBeClean": false,
+      "marks": [
+        {
+          "redLine": "discretionary-payment",
+          "severity": "Severe",
+          "sentence": "The Company will, in its sole discretion, determine the amount of the bonus payable, and any bonus awarded will be payable by March 15th of the year following the applicable bonus year, contingent on your continued employment through the the payout date of the bonus."
+        },
+        {
+          "redLine": "discretionary-payment",
+          "severity": "Moderate",
+          "sentence": "subject to the approval of the Board and your entering into a Stock Option Award Agreement,"
+        },
+        {
+          "redLine": "unilateral-changes",
+          "severity": "Moderate",
+          "sentence": "Please note that as the Company reviews its compensation plans and policies from time to time for competitiveness and other factors, it may make changes to the Equity Plan in the future."
+        },
+        {
+          "redLine": "unilateral-changes",
+          "severity": "Severe",
+          "sentence": "The Company may also change the terms and conditions of employment, including the provisions of compensation and benefits programs, at any time."
+        },
+        {
+          "redLine": "non-compete",
+          "severity": "Severe",
+          "sentence": "during the term of your employment with the Company, you will not engage in any other employment, occupation, consulting or other business activity directly related to the business in which the Company is now involved or becomes involved during the term of your employment, nor will you engage in any other activities that conflict with your obligations to the Company."
+        },
+        {
+          "redLine": "termination-without-pay",
+          "severity": "Severe",
+          "sentence": "Employment is at-will, which means that either you or the Company may terminate your employment at any time."
+        },
+        {
+          "redLine": "unilateral-changes",
+          "severity": "Severe",
+          "sentence": "The Company may also change the terms and conditions of employment, including the provisions of compensation and benefits programs, at any time."
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "type": "Employment",
+      "name": "Employee agreement, VistaPrint",
+      "party": "employee",
+      "form": "Web page, signed 2004",
+      "approxWords": 1150,
+      "url": "https://www.sec.gov/Archives/edgar/data/1262976/000119312505156862/dex1019.htm",
+      "chosenToBeClean": false,
+      "marks": [
+        {
+          "redLine": "non-compete",
+          "severity": "Severe",
+          "sentence": "Non-Competition and Non-Solicitation. While the Employee is employed by the Company and for a period of one year after the termination or cessation of such employment for any reason, the Employee will not directly or indirectly: (a) Engage in any business or enterprise (whether as owner, partner, officer, director, employee, consultant, investor, lender or otherwise, except as the holder of not more than 1% of the outstanding stock of a publicly-held company) that is competitive with the Company’s business, including but not limited to any business or enterprise that develops, manufactures, markets, or sells any product or service that competes with any product or service developed, manufactured, marketed, sold or provided, or planned to be developed, manufactured, marketed, sold or provided, by the Company while the Employee was employed by the Company; (b) Either alone or in association with others, sell or attempt to sell to any person or entity that was, or to whom the Company had made or received a proposal to become, a customer or client of the Company at any time during the term of the Employee’s employment with the Company, any products or services which are competitive with any products or services developed, manufactured, marketed, sold or provided by the Company; or (c) Either alone or in association with others (i) solicit, or permit any organization directly or indirectly controlled by the Employee to solicit, any employee of the Company to leave the employ of the Company, or (ii) solicit for employment, hire or engage as an independent contractor, or permit any organization directly or indirectly controlled by the Employee to solicit for employment, hire or engage as an independent contractor, any person who was employed by the Company at the time of the termination or cessation of the Employee’s employment with the Company; provided, that this clause (ii) shall not apply to any individual whose employment with the Company has been terminated for a period of six months or longer."
+        },
+        {
+          "redLine": "uncapped-indemnity",
+          "severity": "Severe",
+          "sentence": "Employee hereby waives the adequacy of a remedy at law as a defense to such relief."
+        },
+        {
+          "redLine": "termination-without-pay",
+          "severity": "Severe",
+          "sentence": "The Employee acknowledges that this Agreement does not constitute a contract of employment"
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "type": "Vendor or supplier",
+      "name": "Producer vendor agreement, Bradley County Farmers Market",
+      "party": "vendor",
+      "form": "PDF, 2026 season form vendors sign",
+      "approxWords": 1300,
+      "url": "https://bradley.tennessee.edu/wp-content/uploads/sites/151/2026/04/2026-Bradley-County-Farmers-Market-Agreement-2pdf-1.pdf",
+      "chosenToBeClean": false,
+      "marks": [
+        {
+          "redLine": "unilateral-changes",
+          "severity": "Moderate",
+          "sentence": "The Market Director and manager have the discretion and authority to interpret this Agreement and decide if a Vendor is in breach."
+        },
+        {
+          "redLine": "client-liability-cap",
+          "severity": "Moderate",
+          "sentence": "The Bradley County Market, manager, and director, and all other involved parties shall not be liable to the vendor or the vendor's assistants, for injury, damage, or loss to person or property caused by criminal conduct of other persons, including theft, burglary, assault, vandalism, or other crimes."
+        },
+        {
+          "redLine": "termination-without-pay",
+          "severity": "Moderate",
+          "sentence": "The Market Manager shall have the authority to immediately suspend a Vendor’s right to sell at the market if a breach of this Agreement presents a health or safety risk or is, in the opinion of the Market Director, a serious breach of this agreement."
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "type": "Vendor or supplier",
+      "name": "Farmers market vendor contract, City of Fairfield",
+      "party": "vendor",
+      "form": "PDF, 2026 season form vendors sign",
+      "approxWords": 2800,
+      "url": "https://www.fairfield-city.org/DocumentCenter/View/10994/2025-Farmers-Market-Contract",
+      "chosenToBeClean": false,
+      "marks": [
+        {
+          "redLine": "uncapped-indemnity",
+          "severity": "Severe",
+          "sentence": "VENDOR further agrees to indemnify, defend, and hold harmless the CITY` of Fairfield, their agents, employees, and volunteers from any and all loss, claims, expenses, actions, causes of action, costs, damages, and obligations, financial or otherwise, including attorney fees and legal expenses, arising from any and all acts of Fairfield Farmers Market VENDOR, its agents, employees, licensees, invitees, VENDOR, that result in injury to person or damage to property and losses sustained or arising out of, connected with, or in any way associated with the activities of this event."
+        },
+        {
+          "redLine": "uncapped-indemnity",
+          "severity": "Severe",
+          "sentence": "Legal expenses, arising from any and all acts of the VENDOR its agents, employees, licensees, invitees, VENDOR that result in injury to person or damage to property and losses sustained or arising out of connected with, or in any way associated with the activities of this event."
+        },
+        {
+          "redLine": "late-fees",
+          "severity": "Moderate",
+          "sentence": "If Market Staff determines that VENDOR has left area in and around booth space in an unsatisfactory condition at the end of the market day (i.e. garbage, left over product, etc.) a fee of $100.00 will be billed to the VENDOR."
+        },
+        {
+          "redLine": "uncapped-indemnity",
+          "severity": "Severe",
+          "sentence": "VENDOR is solely responsible for any injury to persons or property caused by VENDOR’s equipment."
+        },
+        {
+          "redLine": "termination-without-pay",
+          "severity": "Moderate",
+          "sentence": "Non-attendance will result in a loss of reserved space and forfeit of fees paid, without a 24- hour notification to market staff, and can lead to the termination of this contract."
+        },
+        {
+          "redLine": "late-fees",
+          "severity": "Moderate",
+          "sentence": "Non-attendance will result in a loss of reserved space and forfeit of fees paid, without a 24- hour notification to market staff,"
+        },
+        {
+          "redLine": "termination-without-pay",
+          "severity": "Moderate",
+          "sentence": "Failure to allow an inspection will constitute a violation of market rules and your contract will be terminated."
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "type": "Vendor or supplier",
+      "name": "Hay sale agreement, K-State Extension",
+      "party": "seller",
+      "form": "PDF, blank standard form",
+      "approxWords": 200,
+      "url": "https://www.douglas.k-state.edu/program-areas/agriculture/programs-resources/Hay_Sale_Agreement.pdf",
+      "chosenToBeClean": true,
+      "marks": []
+    },
+    {
+      "number": 16,
+      "type": "Membership",
+      "name": "Recreation membership, City of Brampton",
+      "party": "member",
+      "form": "PDF, in force from January 2026",
+      "approxWords": 950,
+      "url": "https://www.brampton.ca/EN/residents/Recreation/Customer-Care/Documents/Community-Services-Recreation-Membership-Agreement-01302026.pdf",
+      "chosenToBeClean": false,
+      "marks": [
+        {
+          "redLine": "unilateral-changes",
+          "severity": "Severe",
+          "sentence": "Terms and conditions are subject to change."
+        },
+        {
+          "redLine": "unilateral-changes",
+          "severity": "Minor",
+          "sentence": "Rates are subject to change, pending City Council approval, and notice will be posted at all Recreation Centers"
+        },
+        {
+          "redLine": "unilateral-changes",
+          "severity": "Moderate",
+          "sentence": "The City of Brampton reserves the right to cancel or alter any program information without notice, due to registration numbers, change of policy, or availability of instructors/facilities."
+        },
+        {
+          "redLine": "uncapped-indemnity",
+          "severity": "Severe",
+          "sentence": "Agree to indemnify, and keep indemnified, and save harmless, and release the City and each of its elected officials, employees, officers, servants and agents, from and against all actions, suits, claims, executions, proceedings and demands, which may be brought or made against the City, including any costs (including legal fees), expenses, loss, damage, injury (including death), financial loss, occasioned wholly or in part by any alleged and/or negligence or acts or omissions by the Agreement Holder, its officers, agents, employees, assigns and volunteers; all participants; independent vendors providing services and/or products; and hired individuals or corporations providing products and/or services necessary to hold the activities associated with this Agreement; or others for whom they are responsible at law, arising out of any cause whatsoever, either direct or indirect, in connection with this Agreement."
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "type": "Membership",
+      "name": "River City Quilters’ Guild membership 2026",
+      "party": "member",
+      "form": "PDF, 2026 form members fill in",
+      "approxWords": 600,
+      "url": "http://www.rivercityquilters.org/uploads/8/3/2/0/83207610/membership-form-2026.pdf",
+      "chosenToBeClean": true,
+      "marks": []
+    },
+    {
+      "number": 18,
+      "type": "Vendor or supplier",
+      "name": "Standing forage purchase agreement, UW-Madison Extension",
+      "party": "owner selling the forage",
+      "form": "PDF, blank standard form",
+      "approxWords": 1200,
+      "url": "https://clark.extension.wisc.edu/files/2015/04/Standing-Forage-Purchase-Agreement.pdf",
+      "chosenToBeClean": true,
+      "marks": []
+    },
+    {
+      "number": 19,
+      "type": "Terms of service",
+      "name": "Simple app terms, And Simple ApS",
+      "party": "customer",
+      "form": "Web page, updated December 2025",
+      "approxWords": 1000,
+      "url": "https://andsimple.co/terms-conditions",
+      "chosenToBeClean": false,
+      "marks": [
+        {
+          "redLine": "ip-assignment",
+          "severity": "Severe",
+          "sentence": "By submitting content, you grant And Simple ApS a worldwide, non-exclusive, royalty-free license to use, reproduce, modify, and distribute such content in connection with the Service."
+        },
+        {
+          "redLine": "uncapped-indemnity",
+          "severity": "Severe",
+          "sentence": "You agree to indemnify and hold us harmless against claims arising from your website or content."
+        },
+        {
+          "redLine": "unilateral-changes",
+          "severity": "Moderate",
+          "sentence": "We reserve the right to request removal of any link to the Service and to amend these Terms & Conditions at any time."
+        },
+        {
+          "redLine": "unilateral-changes",
+          "severity": "Moderate",
+          "sentence": "Continued use of the Service constitutes acceptance of updated terms."
+        },
+        {
+          "redLine": "unilateral-changes",
+          "severity": "Moderate",
+          "sentence": "You agree to pay all applicable subscription fees in accordance with the pricing and billing terms in effect at the time payment is due."
+        },
+        {
+          "redLine": "auto-renewal",
+          "severity": "Moderate",
+          "sentence": "Subscriptions automatically renew unless terminated before the renewal date"
+        },
+        {
+          "redLine": "uncapped-indemnity",
+          "severity": "Severe",
+          "sentence": "We are not liable for indirect, incidental, or consequential damages arising from use of the Service."
+        },
+        {
+          "redLine": "uncapped-indemnity",
+          "severity": "Moderate",
+          "sentence": "To the maximum extent permitted by law, we disclaim all warranties, express or implied."
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "type": "Terms of service",
+      "name": "37signals terms (Basecamp, HEY)",
+      "party": "customer",
+      "form": "Web page, updated November 2026",
+      "approxWords": 2500,
+      "url": "https://37signals.com/policies/terms",
+      "chosenToBeClean": false,
+      "marks": [
+        {
+          "redLine": "termination-without-pay",
+          "severity": "Moderate",
+          "sentence": "Violation of these terms may, at our discretion, result in us terminating your account."
+        },
+        {
+          "redLine": "unilateral-changes",
+          "severity": "Moderate",
+          "sentence": "We may update these Terms of Service at any time."
+        },
+        {
+          "redLine": "termination-without-pay",
+          "severity": "Severe",
+          "sentence": "We reserve the right to suspend or terminate your account and refuse any and all current or future use of our Services for any reason at any time."
+        },
+        {
+          "redLine": "unilateral-changes",
+          "severity": "Severe",
+          "sentence": "We reserve the right at any time to modify or discontinue, temporarily or permanently, any part of our Services with or without notice."
+        },
+        {
+          "redLine": "uncapped-indemnity",
+          "severity": "Moderate",
+          "sentence": "You expressly understand and agree that we are not liable for any damages or losses resulting from your use of the API or third-party products that access data via the API."
+        },
+        {
+          "redLine": "uncapped-indemnity",
+          "severity": "Severe",
+          "sentence": "You agree that the Company is not liable to you or to any third party for damages of any kind that result from the use of the Services, in ability to access data, or unauthorized access of your data or account."
+        },
+        {
+          "redLine": "uncapped-indemnity",
+          "severity": "Severe",
+          "sentence": "The Company is also not liable for damages of any kind related to actions of any third party that uses the Services, or any other consequences related to the Terms or Services."
+        }
+      ]
+    },
+    {
+      "number": 21,
+      "type": "Client contract",
+      "name": "Honorarium agreement, New York University",
+      "party": "recipient",
+      "form": "PDF, blank standard form, updated February 2025",
+      "approxWords": 470,
+      "url": "https://www.nyu.edu/content/dam/nyu/financialOperationsTreas/documents/forms/HonorariumAgreement.pdf",
+      "chosenToBeClean": true,
+      "marks": []
+    },
+    {
+      "number": 22,
+      "type": "Lease",
+      "name": "Simple pasture lease, K-State Extension",
+      "party": "tenant",
+      "form": "PDF, blank standard form, revised January 2019",
+      "approxWords": 330,
+      "url": "https://www.coffey.k-state.edu/farm-management/19_SimplePastureLease.pdf",
+      "chosenToBeClean": true,
+      "marks": []
+    }
+  ]
+}
