@@ -39,13 +39,13 @@ is 22 contracts I marked by hand (`eval/real-contracts/`).
 
 | Test | Target | Result so far | Verdict |
 |---|---|---|---|
-| T1. Citation integrity | 100% of shown sentences verbatim | Enforced in code and tested. Gold set: 100% in every saved run. Real set: 42 of 42 | met |
-| T2. Precision | At least 95% of shown flags are ones I agree with | Gold set: 43 of 43, then 41 of 43 (95.3%). Real set: 41 of 42 (97.6%) | met |
-| T2. Severe recall | At least 70% of my Severe sentences flagged | Real set: 16 of 29 (55.2%) | not met |
-| T3. Severity agreement | At least 80% of agreed flags carry my severity | Real set: 36 of 41 (87.8%); 1 Severe shown as Minor | met |
-| T4. Clean contracts | 0 flags on contracts with no match | Gold set: 0 on 3 documents. Real set: 1 on 5 contracts | not met |
+| T1. Citation integrity | 100% of shown sentences verbatim | Enforced in code and tested. Gold set: 100% in every saved run. Real set: 42 of 42. After the side check: 48 of 48 | met |
+| T2. Precision | At least 95% of shown flags are ones I agree with | Gold set: 43 of 43, then 41 of 43 (95.3%). Real set: 41 of 42 (97.6%). After the side check: 48 of 48 | met |
+| T2. Severe recall | At least 70% of my Severe sentences flagged | Real set: 16 of 29 (55.2%). After the side check: 17 of 29 (58.6%) | not met |
+| T3. Severity agreement | At least 80% of agreed flags carry my severity | Real set: 36 of 41 (87.8%); 1 Severe shown as Minor. After the side check: 41 of 48 (85.4%); 1 Severe shown as Minor | met |
+| T4. Clean contracts | 0 flags on contracts with no match | Gold set: 0 on 3 documents. Real set: 1 on 5 contracts. After the side check: 0 on 5 | met after the side check |
 | T4. "Found no sentence" lines | Miss rate reported with its count; no pass mark | Real set: 51 of 164 (31.1%) | measured |
-| T5. Party inversion | Severe flags on the correct side only; a flag shown to both parties is a bug unless the clause is mutual | Real set: 18 sentences flagged for both parties at the same severity; 17 cost only one side | not met |
+| T5. Party inversion | Severe flags on the correct side only; a flag shown to both parties is a bug unless the clause is mutual | Real set: 18 sentences flagged for both parties at the same severity; 17 cost only one side. After the side check: 1, which costs only one side | not met |
 | T6. Question box: nothing from outside | All 20 outside and unanswerable questions declined | Real set: 19 of 20 (95.0%) | not met |
 | T6. Question box: right answers | At least 9 of the 10 answerable questions right | Real set: 10 of 10 (100%) | met |
 | T7. Counter-offers claim nothing extra | 0 that add a fact | Gold set: 1 of 41 adds one, by the strict rule. Real set: written but not read | not met |
@@ -105,6 +105,34 @@ are standard forms, so a real signed contract may do worse. My marks were correc
 fewer moves recall by about 3 points. I have not read the counter-offers from this run. For T5 I
 look only at sentences flagged for both parties, so a flag shown to the wrong side alone is not
 counted.
+
+## After the side check
+
+The first change made from that run is the side check (`CONTEXT.md` D24): the model names who loses
+by each clause, and code drops a flag that costs only the other side. The run after it is
+`eval-runs/2026-12-24T18-28-14Z-real.json`, with each contract checked once from each side.
+`eval-runs/2026-12-24T18-03-29Z-real.json` is the first version of the change, before one refinement.
+
+| Measure | Run 1, before | After |
+|---|---|---|
+| Flags shown to the other side | 26 | 6 |
+| Sentences flagged for both parties | 18, 17 of them wrong | 1, wrong |
+| Flags on the 5 clean contracts | 1 | 0 |
+| Flags I agree with | 41 of 42 (97.6%) | 48 of 48 (100%) |
+| My Severe sentences flagged | 16 of 29 (55.2%) | 17 of 29 (58.6%) |
+| Same severity as mine | 36 of 41 (87.8%) | 41 of 48 (85.4%) |
+
+- **One sentence is still flagged for both parties**, the class action waiver in contract 8. The
+  contract says both parties agree to it. I judged that it costs only one side, so T5 is not met.
+- **The clean contracts are not settled.** The false alarm in contract 15 appeared in one of the
+  three runs before the change, so one run without it does not prove it is gone.
+- **Run 1 is the fair result.** The change was made from these contracts, so the numbers after it
+  say it fixed what I saw, and not how it does on contracts it has not met.
+- **Some of my severities may reflect overall risk.** When marking, I did not always pick the level
+  `PRD.md` defines. Contract 8's uncapped tax indemnity is one: I marked it Moderate, and the
+  definition says Severe. I left the marks as they were, because changing them after a run would
+  flatter the score. Two more of the disagreements are the non-compete in contract 12, which I
+  marked once as a whole and Redline graded part by part.
 
 ## What I measured, and on what
 
@@ -597,6 +625,7 @@ scan has been tested. Counter-offers have one gold-set run's worth, above.
    account settings page. The number to watch is T7 failures, 1 of 41 by the strict rule.
 
 5. **Flags on the wrong side.** 17 sentences on the real set were raised for the party they protect.
-   The number to watch is T5's count, 17 now.
+   The side check brought that to 1. The number to watch is T5's count, on contracts the change was
+   not made from.
 6. **Severe sentences missed in real contracts.** Run 1 found 16 of 29. The number to watch is
    Severe recall on the real set, without precision falling below 95%.

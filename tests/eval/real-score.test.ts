@@ -82,14 +82,17 @@ describe("scoring real contracts", () => {
 describe("the owner's judgements", () => {
   const read = (path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 
-  it("match the scored run they were made on", () => {
-    const judged: Judgements = read("../../eval/real-contracts/judgements.json");
+  it.each([
+    ["judgements.json", { flagsAgreed: 6, sameSeverity: 6, costBothSides: 1, answersRight: 10 }],
+    ["judgements-side-check.json", { flagsAgreed: 11, sameSeverity: 10, costBothSides: 0, answersRight: 0 }],
+  ])("in %s match the run they were made on", (file, counts) => {
+    const judged: Judgements = read(`../../eval/real-contracts/${file}`);
     const saved = read(`../../eval-runs/${judged.run}.json`);
     const outcomes = (run: string) =>
       new Map<number, RealOutcome>(saved.results.filter((r: { run: string }) => r.run === run).map((r: { contract: number; outcome: RealOutcome }) => [r.contract, r.outcome]));
     const both = compareRuns(loadContracts(), [outcomes("run-1")], outcomes("other-party")).bothSides;
     expect(judged.bothSides.map((b) => [b.contract, b.sentence])).toEqual(both.map((b) => [b.contract, b.sentence]));
-    expect(ownerCounts(judged, outcomes("run-1"))).toEqual({ flagsAgreed: 6, sameSeverity: 6, costBothSides: 1, answersRight: 10 });
+    expect(ownerCounts(judged, outcomes("run-1"))).toEqual(counts);
   });
 });
 
