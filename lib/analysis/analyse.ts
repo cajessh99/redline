@@ -6,6 +6,10 @@
 // statement uses a banned word (BUILD-REPORT.md B10), is sent back once for regeneration with the
 // failure named, and dropped if it fails again.
 //
+// The model also names the two sides and who loses by each match. A match that costs only the other
+// side is dropped in code (CONTEXT.md D24), so a reader is not warned about a clause that protects
+// them. It is not sent back: the quote may be right, and it is still not the reader's problem.
+//
 // Every enabled red line with no surviving flag gets one receipt line (D9, T4): the sentence that
 // addresses the red line's subject, verified the same way as a flag's source, or "not mentioned".
 // An addressing sentence that fails verification goes into the same single regeneration call; if
@@ -68,7 +72,8 @@ export type AnalysisError = { kind: AnalysisErrorKind; message: string };
  * - regenerated: failed first time and were sent back once (one correction asked for each).
  * - verifiedAfterRegeneration: of those, how many came back corrected and passed.
  * - dropped: of those, how many came back failing again, or did not come back.
- *   candidates = verifiedFirstPass + verifiedAfterRegeneration + dropped
+ * - wrongSide: dropped before any other check because they cost only the other side.
+ *   candidates = verifiedFirstPass + verifiedAfterRegeneration + dropped + wrongSide
  *   regenerated = verifiedAfterRegeneration + dropped
  * - extrasIgnored: extra matches returned for one correction; never checked, never shown.
  * - duplicates: verified candidates that repeat a flag already kept (same red line and offset).
@@ -87,6 +92,7 @@ export type AnalysisDiagnostics = {
   regenerated: number;
   verifiedAfterRegeneration: number;
   dropped: number;
+  wrongSide: number;
   extrasIgnored: number;
   duplicates: number;
   flags: number;
@@ -112,7 +118,16 @@ export type AnalysisResult =
 // ---------------------------------------------------------------------------------------------
 // Model output types (internal)
 
+const HURTS = ["reader", "other", "both"] as const;
+type Hurts = (typeof HURTS)[number];
+
+/** What the document calls each side, as the model read it. */
+type Sides = { reader: string; other: string };
+
 type Candidate = {
+  /** Who the quoted sentence costs something, named as in Sides. */
+  losingParty: string;
+  hurts: Hurts;
   tier: Tier;
   statement: string;
   sourceSentence: string;
@@ -124,6 +139,8 @@ type CandidateEntry = {
   matches: Candidate[];
   addressingSentence: string | null;
 };
+
+type FirstPass = { sides: Sides; entries: CandidateEntry[] };
 
 type FailureProblem =
   | { kind: "not_verbatim" }
@@ -158,11 +175,14 @@ class OutputShapeError extends Error {}
 const matchSchema: JsonSchema = {
   type: "object",
   additionalProperties: false,
-  required: ["tier", "statement", "sourceSentence", "counterOffer"],
+  required: ["sourceSentence", "losingParty", "hurts", "tier", "statement", "counterOffer"],
+  // In this order, so the model quotes the sentence and names who loses before it says anything else.
   properties: {
+    sourceSentence: { type: "string" },
+    losingParty: { type: "string" },
+    hurts: { type: "string", enum: [...HURTS] },
     tier: { type: "string", enum: [...TIERS] },
     statement: { type: "string" },
-    sourceSentence: { type: "string" },
     counterOffer: { type: "string" },
   },
 };
@@ -171,8 +191,14 @@ function analysisSchema(redLineIds: string[]): JsonSchema {
   return {
     type: "object",
     additionalProperties: false,
-    required: ["redLines"],
+    required: ["parties", "redLines"],
     properties: {
+      parties: {
+        type: "object",
+        additionalProperties: false,
+        required: ["reader", "other"],
+        properties: { reader: { type: "string" }, other: { type: "string" } },
+      },
       redLines: {
         type: "array",
         items: {
@@ -240,8 +266,11 @@ function systemPrompt(party: string): string {
   return [
     "You read a contract for one party to it, called the reader's party, and find clauses that match the reader's red lines.",
     "The red lines you are given are the whole rulebook. Match nothing that is not described by one of them, and flag only clauses that work against the reader's party.",
+    `First, in parties, say what the document calls each side: reader is its name for ${reader}, and other is its name for the other side. Some documents say "we" and "you" instead of names: "we" is the side that wrote the terms, and "you" is its customer. The word reader in the red lines always means ${reader}, even when the document speaks to someone else as "you".`,
     "Return only matches you are certain of. Omit anything doubtful. There is no confidence field: doubt is expressed by leaving a match out.",
     "For each match:",
+    "- losingParty is who that sentence costs something: the side that pays, gives something up, is limited or carries the risk. Name it as you did in parties. A sentence that limits what one side can recover costs that side, and protects the other.",
+    "- hurts is reader when losingParty is the reader's party, other when it is the other side, and both only when the sentence puts the same cost on each side. Leave out a sentence that costs only the other side.",
     "- tier is one of the tiers the red line describes: Severe, Moderate or Minor.",
     "- sourceSentence is one sentence copied verbatim from the document, character for character, with the same punctuation, quotation marks, capitalisation and spacing. Do not paraphrase, shorten, join or tidy it.",
     "- Quote the sentence that imposes the term on the reader's party, never a sentence that offers the reader's party a way out of it (an opt-out, a cancellation route or a notice window). If the term and its way out are in separate sentences, quote the term. When a term runs over several sentences, each sentence that imposes part of it is a separate match, including a sentence that carries the term on from the sentence before (such as one saying the agreement or a charge continues into the next period). A sentence that only supports or administers a term, such as who picks counsel or who may settle a claim, is not a match.",
@@ -359,7 +388,13 @@ function parseCandidate(value: unknown, path: string): Candidate {
   if (typeof tier !== "string" || !(TIERS as readonly string[]).includes(tier)) {
     throw new OutputShapeError(`${path}.tier is ${JSON.stringify(tier)}, not Severe, Moderate or Minor`);
   }
+  const hurts = value.hurts;
+  if (typeof hurts !== "string" || !(HURTS as readonly string[]).includes(hurts)) {
+    throw new OutputShapeError(`${path}.hurts is ${JSON.stringify(hurts)}, not reader, other or both`);
+  }
   return {
+    losingParty: requiredText(value, "losingParty", path),
+    hurts: hurts as Hurts,
     tier: tier as Tier,
     statement: requiredText(value, "statement", path),
     sourceSentence: requiredText(value, "sourceSentence", path),
@@ -372,12 +407,16 @@ function parseMatches(entry: Record<string, unknown>, path: string): Candidate[]
   return entry.matches.map((match, j) => parseCandidate(match, `${path}.matches[${j}]`));
 }
 
-function parseOutput(value: unknown): CandidateEntry[] {
+function parseOutput(value: unknown): FirstPass {
   if (!isRecord(value)) throw new OutputShapeError("output is not an object");
   const redLines = value.redLines;
   if (!Array.isArray(redLines)) throw new OutputShapeError("redLines is missing or not an array");
 
-  return redLines.map((entry, i): CandidateEntry => {
+  const parties = value.parties;
+  if (!isRecord(parties)) throw new OutputShapeError("parties is missing or not an object");
+  const sides = { reader: requiredText(parties, "reader", "parties"), other: requiredText(parties, "other", "parties") };
+
+  const entries = redLines.map((entry, i): CandidateEntry => {
     const path = `redLines[${i}]`;
     if (!isRecord(entry)) throw new OutputShapeError(`${path} is not an object`);
     return {
@@ -386,6 +425,7 @@ function parseOutput(value: unknown): CandidateEntry[] {
       addressingSentence: stringOrNull(entry, "addressingSentence", path),
     };
   });
+  return { sides, entries };
 }
 
 function parseRegeneration(value: unknown, askedCorrections: boolean, askedAddressing: boolean): Regeneration {
@@ -457,6 +497,19 @@ async function callModel<T>(
   }
 }
 
+const sideName = (name: string) =>
+  name.toLowerCase().replace(/^\s*the\s+/, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+
+/**
+ * Whether a match costs only the other side. The model says so outright, or names the other side
+ * as the one that loses while still calling it the reader's problem.
+ */
+function costsOnlyOtherSide(candidate: Candidate, sides: Sides): boolean {
+  if (candidate.hurts !== "reader") return candidate.hurts === "other";
+  const other = sideName(sides.other);
+  return other !== "" && other !== sideName(sides.reader) && sideName(candidate.losingParty) === other;
+}
+
 function checkCandidate(text: string, redLine: RedLine, candidate: Candidate): CheckOutcome {
   const verified = verifySourceSentence(text, candidate.sourceSentence);
   if (!verified.ok) {
@@ -502,6 +555,7 @@ function emptyDiagnostics(): AnalysisDiagnostics {
     regenerated: 0,
     verifiedAfterRegeneration: 0,
     dropped: 0,
+    wrongSide: 0,
     extrasIgnored: 0,
     duplicates: 0,
     flags: 0,
@@ -550,7 +604,10 @@ export async function analyse(input: AnalysisInput, deps: AnalysisDeps): Promise
   const failures: CandidateFailure[] = [];
   const failuresPerRedLine = new Map<string, number>();
   const firstAddressing = new Map<string, string>();
-  for (const entry of first.value) {
+  const { sides, entries } = first.value;
+  /** The first wrong-side quote per red line: it still shows the document deals with the subject. */
+  const wrongSideQuotes = new Map<string, string>();
+  for (const entry of entries) {
     const redLine = enabled.get(entry.redLineId);
     if (!redLine) continue;
     if (entry.addressingSentence !== null && !firstAddressing.has(redLine.id)) {
@@ -558,6 +615,13 @@ export async function analyse(input: AnalysisInput, deps: AnalysisDeps): Promise
     }
     for (const candidate of entry.matches) {
       diagnostics.candidates++;
+      if (costsOnlyOtherSide(candidate, sides)) {
+        diagnostics.wrongSide++;
+        if (!wrongSideQuotes.has(redLine.id) && verifySourceSentence(input.text, candidate.sourceSentence).ok) {
+          wrongSideQuotes.set(redLine.id, candidate.sourceSentence);
+        }
+        continue;
+      }
       const outcome = checkCandidate(input.text, redLine, candidate);
       if (outcome.ok) {
         kept.push(outcome.flag);
@@ -576,7 +640,7 @@ export async function analyse(input: AnalysisInput, deps: AnalysisDeps): Promise
   const addressingFailures: AddressingFailure[] = [];
   for (const redLine of redLines) {
     if (flaggedFirstPass.has(redLine.id)) continue;
-    const sentence = firstAddressing.get(redLine.id);
+    const sentence = firstAddressing.get(redLine.id) ?? wrongSideQuotes.get(redLine.id);
     if (sentence === undefined) continue;
     diagnostics.addressing++;
     const verified = verifySourceSentence(input.text, sentence);
@@ -617,7 +681,7 @@ export async function analyse(input: AnalysisInput, deps: AnalysisDeps): Promise
     for (const failure of failures) {
       const correction = second.value.corrections.get(failure.failureId) ?? null;
       const redLine = enabled.get(failure.redLineId) as RedLine;
-      const outcome = correction ? checkCandidate(input.text, redLine, correction) : null;
+      const outcome = correction && !costsOnlyOtherSide(correction, sides) ? checkCandidate(input.text, redLine, correction) : null;
       if (outcome?.ok) {
         kept.push(outcome.flag);
         diagnostics.verifiedAfterRegeneration++;

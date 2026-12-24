@@ -11,6 +11,7 @@ import {
   fakeModel,
   loadContract,
   regenerationPayload,
+  side,
   sidecarPayload,
   type SidecarFlag,
 } from "../support/fake-model.ts";
@@ -340,6 +341,7 @@ describe("analyse: diagnostics add up", () => {
     ];
     const regeneration = regenerationPayload([candidateFromSidecar(ipSevere)]);
     regeneration.corrections[0].matches.push({
+      ...side({}),
       tier: ipMinor.tier,
       statement: ipMinor.statement,
       sourceSentence: ipMinor.sentence,

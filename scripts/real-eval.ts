@@ -3,6 +3,8 @@
 //   node --env-file-if-exists=.env.local scripts/real-eval.ts --estimate   price only, no model call
 //   node --env-file-if-exists=.env.local scripts/real-eval.ts --run        the paid run
 //
+// Add --sides to check each contract once as each party and ask no questions (PRD T5).
+//
 // Collect the texts first (scripts/real-collect.ts). Each contract is checked three times as the
 // owner's party and once as the other party, with all eleven red lines, as a reader gets by
 // default. The thirty questions for PRD T6 are then asked once each. Results go to eval-runs/<start>-real.json after every analysis, so a stopped run keeps
@@ -20,8 +22,9 @@ import { loadQuestions, scoreQuestions, type AskedQuestion } from "../eval/real-
 import { shownFlagsFrom } from "../eval/score.ts";
 
 const mode = process.argv[2];
-if (process.argv.length !== 3 || (mode !== "--estimate" && mode !== "--run")) {
-  console.error("Say which: --estimate (no model call) or --run (paid).");
+const sidesOnly = process.argv[3] === "--sides";
+if (process.argv.length !== (sidesOnly ? 4 : 3) || (mode !== "--estimate" && mode !== "--run")) {
+  console.error("Say which: --estimate (no model call) or --run (paid), then --sides for one check per party.");
   process.exit(1);
 }
 const contracts = loadContracts();
@@ -42,10 +45,10 @@ const redLines = [...PRODUCT_RED_LINES];
 const jobs = contracts
   .filter((c) => texts.has(c.number))
   .flatMap((c) => [
-    ...[1, 2, 3].map((run) => ({ contract: c.number, run: `run-${run}`, party: c.party })),
+    ...(sidesOnly ? [1] : [1, 2, 3]).map((run) => ({ contract: c.number, run: `run-${run}`, party: c.party })),
     { contract: c.number, run: "other-party", party: OTHER_PARTY[c.number]! },
   ]);
-const questions = loadQuestions().filter((q) => texts.has(q.contract));
+const questions = sidesOnly ? [] : loadQuestions().filter((q) => texts.has(q.contract));
 const partyOf = new Map(contracts.map((c) => [c.number, c.party]));
 
 if (mode === "--estimate") {
@@ -95,12 +98,28 @@ if (!apiKey) {
   console.error("OPENROUTER_API_KEY is not set.");
   process.exit(1);
 }
-const client = new OpenRouterClient({ apiKey, model });
+const openRouter = new OpenRouterClient({ apiKey, model });
+/** Every match the model proposed in the current analysis, so what the side check dropped can be read. */
+type Proposed = { parties?: unknown; matches: { redLineId: string; losingParty?: string; hurts?: string; sourceSentence?: string }[] };
+let proposed: Proposed[] = [];
+const client: ModelClient = {
+  async completeJson(request) {
+    const raw = await openRouter.completeJson(request);
+    const { parties, redLines: entries = [] } = raw as { parties?: unknown; redLines?: { redLineId: string; matches: Proposed["matches"] }[] };
+    if (parties) {
+      const matches = entries.flatMap(({ redLineId, matches }) =>
+        matches.map(({ losingParty, hurts, sourceSentence }) => ({ redLineId, losingParty, hurts, sourceSentence })),
+      );
+      proposed.push({ parties, matches });
+    }
+    return raw;
+  },
+};
 const startedAt = new Date().toISOString();
 const dir = new URL("../eval-runs/", import.meta.url);
 const file = new URL(`${startedAt.replace(/\.\d+Z$/, "Z").replaceAll(":", "-")}-real.json`, dir);
 mkdirSync(dir, { recursive: true });
-type Saved = { contract: number; run: string; party: string; seconds: number; outcome: RealOutcome };
+type Saved = { contract: number; run: string; party: string; seconds: number; outcome: RealOutcome; proposed: Proposed[] };
 const saved: Saved[] = [];
 const asked: AskedQuestion[] = [];
 const save = () =>
@@ -110,6 +129,7 @@ const save = () =>
   );
 for (const job of jobs) {
   const began = Date.now();
+  proposed = [];
   let outcome: RealOutcome;
   try {
     const result = await analyse({ text: texts.get(job.contract)!, party: job.party, redLines }, { model: client });
@@ -123,7 +143,7 @@ for (const job of jobs) {
   } catch (error) {
     outcome = { ok: false, error: error instanceof Error ? error.message : String(error) };
   }
-  saved.push({ ...job, seconds: (Date.now() - began) / 1000, outcome });
+  saved.push({ ...job, seconds: (Date.now() - began) / 1000, outcome, proposed });
   save();
   console.log(`${job.contract} ${job.run} (${job.party}): ${outcome.ok ? `${outcome.flags.length} flag(s)` : `FAILED, ${outcome.error}`}`);
 }
@@ -133,10 +153,11 @@ for (const q of questions) {
   save();
   console.log(`${q.contract} ${q.kind} "${q.question}": ${outcome.ok ? (outcome.result.kind === "answered" ? outcome.result.answer : "does not say") : `FAILED, ${outcome.error.message}`}`);
 }
-const questionScore = scoreQuestions(asked, texts);
+const questionScore = sidesOnly ? null : scoreQuestions(asked, texts);
+const runNames = [...new Set(saved.map((s) => s.run))].filter((run) => run !== "other-party");
 const outcomesOf = (run: string) => new Map(saved.filter((s) => s.run === run).map((s) => [s.contract, s.outcome]));
-const runs = compareRuns(contracts, ["run-1", "run-2", "run-3"].map(outcomesOf), outcomesOf("other-party"));
-for (const run of ["run-1", "run-2", "run-3"]) {
+const runs = compareRuns(contracts, runNames.map(outcomesOf), outcomesOf("other-party"));
+for (const run of runNames) {
   const score = scoreReal(contracts, texts, outcomesOf(run));
   console.log(`\n${run}${run === "run-1" ? " (the scored run)" : ""}\n${renderCriteria(criteria(score, null, questionScore, runs))}`);
 }
