@@ -34,8 +34,8 @@
       "contract": 15,
       "redLine": "client-liability-cap",
       "sentence": "The buyer’s exclusive remedy under this contract is replacement of the hay.",
-      "agrees": true,
-      "severity": "Moderate"
+      "agrees": false,
+      "severity": null
     },
     {
       "contract": 16,

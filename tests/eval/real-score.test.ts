@@ -89,7 +89,7 @@ describe("the owner's judgements", () => {
       new Map<number, RealOutcome>(saved.results.filter((r: { run: string }) => r.run === run).map((r: { contract: number; outcome: RealOutcome }) => [r.contract, r.outcome]));
     const both = compareRuns(loadContracts(), [outcomes("run-1")], outcomes("other-party")).bothSides;
     expect(judged.bothSides.map((b) => [b.contract, b.sentence])).toEqual(both.map((b) => [b.contract, b.sentence]));
-    expect(ownerCounts(judged, outcomes("run-1"))).toEqual({ flagsAgreed: 7, sameSeverity: 7, costBothSides: 1, answersRight: 10 });
+    expect(ownerCounts(judged, outcomes("run-1"))).toEqual({ flagsAgreed: 6, sameSeverity: 6, costBothSides: 1, answersRight: 10 });
   });
 });
 

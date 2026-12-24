@@ -63,6 +63,8 @@ The targets are the ones in `PRD.md` section 4.
   answerable from a sentence the owner marked, ten need outside knowledge, and ten ask about
   something the contract does not mention. The owner judges the ten real answers.
 - `judgements.json` holds the owner's judgements of run 1, made on 2026-12-24.
+  One was changed that day: the flag on contract 15 went from a match to not a match, because the
+  owner had confirmed that contract as clean.
 - Added after the run, before the owner judged anything: when the owner agrees with a flag they had
   not marked, they also choose its severity without seeing Redline's, and it joins severity
   agreement. `PRD.md` T3 counts every flag the owner agrees with, and the first rules left these out.

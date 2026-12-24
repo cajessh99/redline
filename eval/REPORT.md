@@ -40,9 +40,9 @@ is 22 contracts I marked by hand (`eval/real-contracts/`).
 | Test | Target | Result so far | Verdict |
 |---|---|---|---|
 | T1. Citation integrity | 100% of shown sentences verbatim | Enforced in code and tested. Gold set: 100% in every saved run. Real set: 42 of 42 | met |
-| T2. Precision | At least 95% of shown flags are ones I agree with | Gold set: 43 of 43, then 41 of 43 (95.3%). Real set: 42 of 42 (100%) | met |
+| T2. Precision | At least 95% of shown flags are ones I agree with | Gold set: 43 of 43, then 41 of 43 (95.3%). Real set: 41 of 42 (97.6%) | met |
 | T2. Severe recall | At least 70% of my Severe sentences flagged | Real set: 16 of 29 (55.2%) | not met |
-| T3. Severity agreement | At least 80% of agreed flags carry my severity | Real set: 37 of 42 (88.1%); 1 Severe shown as Minor | met |
+| T3. Severity agreement | At least 80% of agreed flags carry my severity | Real set: 36 of 41 (87.8%); 1 Severe shown as Minor | met |
 | T4. Clean contracts | 0 flags on contracts with no match | Gold set: 0 on 3 documents. Real set: 1 on 5 contracts | not met |
 | T4. "Found no sentence" lines | Miss rate reported with its count; no pass mark | Real set: 51 of 164 (31.1%) | measured |
 | T5. Party inversion | Severe flags on the correct side only; a flag shown to both parties is a bug unless the clause is mutual | Real set: 18 sentences flagged for both parties at the same severity; 17 cost only one side | not met |
@@ -76,10 +76,10 @@ without pay (contracts 11 and 12). The one in contract 11 is an at-will sentence
 red line 5 stopped flagging when it was reworded on 2026-12-17. My mark stays as I made it.
 
 **My judgement of the rest.** On 2026-12-24 I judged what the marks could not settle
-(`eval/real-contracts/judgements.json`). Redline showed 7 flags I had not marked. I agreed with all
-7 and gave each a severity without seeing Redline's, and all 7 matched. That makes precision 42 of
-42 and severity agreement 37 of 42. It also means my marks missed 7 sentences, so the marks are not
-a complete answer key. I judged runs 2 and 3 only through the marks.
+(`eval/real-contracts/judgements.json`). Redline showed 7 flags I had not marked. I agreed with 6
+and gave each a severity without seeing Redline's, and all 6 matched. That makes precision 41 of 42
+and severity agreement 36 of 41. It also means my marks missed 6 sentences, so the marks are not a
+complete answer key. The seventh is the hay clause below. I judged runs 2 and 3 only through the marks.
 
 **Both parties warned about the same sentence.** Of the 18, I judged 17 to cost only one side. The
 18th is a clause either party can use to end the contract at any time (contract 7). So when Redline
@@ -88,8 +88,9 @@ the clearest failure in the run, and precision does not show it: precision count
 made as my party.
 
 **The clean contracts.** In run 1 Redline flagged "The buyer's exclusive remedy under this contract
-is replacement of the hay" for the seller in contract 15. The words limit the buyer, yet I
-agreed with this flag when I judged it, and I had marked the contract clean. TODO: settle which. In run 3 it flagged a sentence in contract 21.
+is replacement of the hay" for the seller in contract 15. The clause limits what the buyer can
+recover, so it protects the seller, and the flag is a false alarm. I first judged it a real match,
+then changed that the same day when Claude pointed out that I had marked the contract clean. In run 3 it flagged a sentence in contract 21.
 
 **"Found no sentence" lines.** Of the 51 misses, 8 are red lines I marked a sentence under. The
 other 43 are lines that changed between the three runs on the same text.
