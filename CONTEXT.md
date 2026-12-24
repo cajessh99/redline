@@ -310,6 +310,8 @@ already said to flag only clauses against the reader, and nothing checked it. Th
 the two sides and who loses by each match, and code drops a match that costs only the other side.
 A clause that costs both sides is kept. The reader still picks their party, and Redline never
 infers it (D10): the model only says what the document calls that party.
+In 2 of 44 checks the model took the other side for the reader's party. Code now looks for that in
+the names it gives, and asks the whole question once more when the sides look swapped.
 Given up: a real flag is lost if the model names the wrong loser. Not chosen: a second model call
 to check each flag (slower and dearer), or rewording the prompt alone (still unchecked).
 

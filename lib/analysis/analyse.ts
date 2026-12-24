@@ -8,7 +8,8 @@
 //
 // The model also names the two sides and who loses by each match. A match that costs only the other
 // side is dropped in code (CONTEXT.md D24), so a reader is not warned about a clause that protects
-// them. It is not sent back: the quote may be right, and it is still not the reader's problem.
+// them. If the names suggest the model swapped the two sides, the whole question is asked once more.
+// A dropped match is not sent back: the quote may be right, and it is still not the reader's problem.
 //
 // Every enabled red line with no surviving flag gets one receipt line (D9, T4): the sentence that
 // addresses the red line's subject, verified the same way as a flag's source, or "not mentioned".
@@ -23,6 +24,7 @@
 import { findBannedWord, type BannedWord } from "../copy/banned-words.ts";
 import { TIERS, type RedLine, type Tier } from "../red-lines/defaults.ts";
 import { MalformedModelOutputError, type JsonSchema, type ModelClient } from "./model.ts";
+import { costsOnlyOtherSide, sidesLookSwapped, type Hurts, type Sides } from "./sides.ts";
 import { verifySourceSentence } from "./verify.ts";
 
 export type AnalysisInput = {
@@ -72,6 +74,8 @@ export type AnalysisError = { kind: AnalysisErrorKind; message: string };
  * - regenerated: failed first time and were sent back once (one correction asked for each).
  * - verifiedAfterRegeneration: of those, how many came back corrected and passed.
  * - dropped: of those, how many came back failing again, or did not come back.
+ * - sidesAskedAgain: 1 when the first answer seemed to swap the two sides and was asked for again.
+ *   Everything else counts the second answer only.
  * - wrongSide: dropped before any other check because they cost only the other side.
  *   candidates = verifiedFirstPass + verifiedAfterRegeneration + dropped + wrongSide
  *   regenerated = verifiedAfterRegeneration + dropped
@@ -87,6 +91,7 @@ export type AnalysisError = { kind: AnalysisErrorKind; message: string };
  * Receipt: receiptAddressed + receiptNotMentioned = enabled red lines with no flag.
  */
 export type AnalysisDiagnostics = {
+  sidesAskedAgain: number;
   candidates: number;
   verifiedFirstPass: number;
   regenerated: number;
@@ -118,11 +123,11 @@ export type AnalysisResult =
 // ---------------------------------------------------------------------------------------------
 // Model output types (internal)
 
-const HURTS = ["reader", "other", "both"] as const;
-type Hurts = (typeof HURTS)[number];
-
-/** What the document calls each side, as the model read it. */
-type Sides = { reader: string; other: string };
+/**
+ * The model's word for each side, and ours. It is never asked about "the reader" here, because in a
+ * letter to an employee the reader could be taken for the employee when the employer is checking.
+ */
+const HURTS: Record<string, Hurts> = { checkingFor: "reader", otherSide: "other", both: "both" };
 
 type Candidate = {
   /** Who the quoted sentence costs something, named as in Sides. */
@@ -180,7 +185,7 @@ const matchSchema: JsonSchema = {
   properties: {
     sourceSentence: { type: "string" },
     losingParty: { type: "string" },
-    hurts: { type: "string", enum: [...HURTS] },
+    hurts: { type: "string", enum: Object.keys(HURTS) },
     tier: { type: "string", enum: [...TIERS] },
     statement: { type: "string" },
     counterOffer: { type: "string" },
@@ -196,8 +201,8 @@ function analysisSchema(redLineIds: string[]): JsonSchema {
       parties: {
         type: "object",
         additionalProperties: false,
-        required: ["reader", "other"],
-        properties: { reader: { type: "string" }, other: { type: "string" } },
+        required: ["checkingFor", "otherSide"],
+        properties: { checkingFor: { type: "string" }, otherSide: { type: "string" } },
       },
       redLines: {
         type: "array",
@@ -266,11 +271,13 @@ function systemPrompt(party: string): string {
   return [
     "You read a contract for one party to it, called the reader's party, and find clauses that match the reader's red lines.",
     "The red lines you are given are the whole rulebook. Match nothing that is not described by one of them, and flag only clauses that work against the reader's party.",
-    `First, in parties, say what the document calls each side: reader is its name for ${reader}, and other is its name for the other side. Some documents say "we" and "you" instead of names: "we" is the side that wrote the terms, and "you" is its customer. The word reader in the red lines always means ${reader}, even when the document speaks to someone else as "you".`,
+    `First, in parties, say what the document calls each side. checkingFor is its name for ${reader}: whoever is ${reader} in this contract, even when the document is written to the other side. otherSide is its name for the side that is not ${reader}. Some documents say "we" and "you" instead of names: "we" is the side that wrote the terms, and "you" is whoever they are written to.`,
+    `"The reader" in the red lines and in these instructions always means ${reader}, never whoever the document calls "you".`,
     "Return only matches you are certain of. Omit anything doubtful. There is no confidence field: doubt is expressed by leaving a match out.",
     "For each match:",
-    "- losingParty is who that sentence costs something: the side that pays, gives something up, is limited or carries the risk. Name it as you did in parties. A sentence that limits what one side can recover costs that side, and protects the other.",
-    "- hurts is reader when losingParty is the reader's party, other when it is the other side, and both only when the sentence puts the same cost on each side. Leave out a sentence that costs only the other side.",
+    "- losingParty is who that sentence costs something: the side that pays, gives something up, is limited or carries the risk. Name it as you did in parties.",
+    "- When a sentence says one side is not liable, limits what it has to pay, or releases it, that side is protected. losingParty is the side that could otherwise have claimed against it.",
+    "- hurts is checkingFor when that is who loses, otherSide when only the other side loses, and both only when the sentence puts the same cost on each side. Leave out a sentence that costs only the other side.",
     "- tier is one of the tiers the red line describes: Severe, Moderate or Minor.",
     "- sourceSentence is one sentence copied verbatim from the document, character for character, with the same punctuation, quotation marks, capitalisation and spacing. Do not paraphrase, shorten, join or tidy it.",
     "- Quote the sentence that imposes the term on the reader's party, never a sentence that offers the reader's party a way out of it (an opt-out, a cancellation route or a notice window). If the term and its way out are in separate sentences, quote the term. When a term runs over several sentences, each sentence that imposes part of it is a separate match, including a sentence that carries the term on from the sentence before (such as one saying the agreement or a charge continues into the next period). A sentence that only supports or administers a term, such as who picks counsel or who may settle a claim, is not a match.",
@@ -306,6 +313,14 @@ function userPrompt(input: AnalysisInput, redLines: RedLine[]): string {
     "<<<DOCUMENT",
     input.text,
     "DOCUMENT>>>",
+  ].join("\n");
+}
+
+function swappedSidesPrompt(input: AnalysisInput, redLines: RedLine[], sides: Sides): string {
+  return [
+    userPrompt(input, redLines),
+    "",
+    `Your previous answer gave checkingFor as ${JSON.stringify(sides.reader)} and otherSide as ${JSON.stringify(sides.other)}. That looks swapped. You are checking for ${JSON.stringify(input.party)}. Work out again which side that is, then answer in full for that side.`,
   ].join("\n");
 }
 
@@ -389,12 +404,12 @@ function parseCandidate(value: unknown, path: string): Candidate {
     throw new OutputShapeError(`${path}.tier is ${JSON.stringify(tier)}, not Severe, Moderate or Minor`);
   }
   const hurts = value.hurts;
-  if (typeof hurts !== "string" || !(HURTS as readonly string[]).includes(hurts)) {
-    throw new OutputShapeError(`${path}.hurts is ${JSON.stringify(hurts)}, not reader, other or both`);
+  if (typeof hurts !== "string" || !Object.hasOwn(HURTS, hurts)) {
+    throw new OutputShapeError(`${path}.hurts is ${JSON.stringify(hurts)}, not ${Object.keys(HURTS).join(", ")}`);
   }
   return {
     losingParty: requiredText(value, "losingParty", path),
-    hurts: hurts as Hurts,
+    hurts: HURTS[hurts]!,
     tier: tier as Tier,
     statement: requiredText(value, "statement", path),
     sourceSentence: requiredText(value, "sourceSentence", path),
@@ -414,7 +429,7 @@ function parseOutput(value: unknown): FirstPass {
 
   const parties = value.parties;
   if (!isRecord(parties)) throw new OutputShapeError("parties is missing or not an object");
-  const sides = { reader: requiredText(parties, "reader", "parties"), other: requiredText(parties, "other", "parties") };
+  const sides = { reader: requiredText(parties, "checkingFor", "parties"), other: requiredText(parties, "otherSide", "parties") };
 
   const entries = redLines.map((entry, i): CandidateEntry => {
     const path = `redLines[${i}]`;
@@ -497,19 +512,6 @@ async function callModel<T>(
   }
 }
 
-const sideName = (name: string) =>
-  name.toLowerCase().replace(/^\s*the\s+/, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-
-/**
- * Whether a match costs only the other side. The model says so outright, or names the other side
- * as the one that loses while still calling it the reader's problem.
- */
-function costsOnlyOtherSide(candidate: Candidate, sides: Sides): boolean {
-  if (candidate.hurts !== "reader") return candidate.hurts === "other";
-  const other = sideName(sides.other);
-  return other !== "" && other !== sideName(sides.reader) && sideName(candidate.losingParty) === other;
-}
-
 function checkCandidate(text: string, redLine: RedLine, candidate: Candidate): CheckOutcome {
   const verified = verifySourceSentence(text, candidate.sourceSentence);
   if (!verified.ok) {
@@ -550,6 +552,7 @@ function orderFlags(flags: Flag[], redLineOrder: string[]): { flags: Flag[]; dup
 
 function emptyDiagnostics(): AnalysisDiagnostics {
   return {
+    sidesAskedAgain: 0,
     candidates: 0,
     verifiedFirstPass: 0,
     regenerated: 0,
@@ -586,17 +589,24 @@ export async function analyse(input: AnalysisInput, deps: AnalysisDeps): Promise
     return { ok: true, flags: [], receipt: [], checkedRedLineIds, diagnostics };
   }
 
-  const first = await callModel(
-    deps.model,
-    {
-      system: systemPrompt(input.party),
-      user: userPrompt(input, redLines),
-      schemaName: "redline_analysis",
-      jsonSchema: analysisSchema(checkedRedLineIds),
-      metadata: { party: input.party },
-    },
-    parseOutput,
-  );
+  const ask = (user: string) =>
+    callModel(
+      deps.model,
+      {
+        system: systemPrompt(input.party),
+        user,
+        schemaName: "redline_analysis",
+        jsonSchema: analysisSchema(checkedRedLineIds),
+        metadata: { party: input.party },
+      },
+      parseOutput,
+    );
+  let first = await ask(userPrompt(input, redLines));
+  if (first.ok && sidesLookSwapped(input.party, first.value.sides)) {
+    // Every match in that answer was judged for the wrong side, so ask once more and use the new one.
+    diagnostics.sidesAskedAgain = 1;
+    first = await ask(swappedSidesPrompt(input, redLines, first.value.sides));
+  }
   if (!first.ok) return first;
 
   // Candidates, first pass.

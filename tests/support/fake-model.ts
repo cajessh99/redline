@@ -79,7 +79,7 @@ export type MatchPayload = {
 
 /** The names the fake gives the two sides. */
 export const FAKE_SIDES = { reader: "Reader Co", other: "Other Co" };
-export const side = ({ losingParty = FAKE_SIDES.reader, hurts = "reader" }: Partial<MatchPayload>) => ({ losingParty, hurts });
+export const side = ({ losingParty = FAKE_SIDES.reader, hurts = "checkingFor" }: Partial<MatchPayload>) => ({ losingParty, hurts });
 
 export type CandidatePayload = MatchPayload & { redLineId: string };
 
@@ -121,7 +121,7 @@ export function analysisPayload(
 ) {
   const ids = [...new Set([...redLineIds, ...candidates.map((candidate) => candidate.redLineId)])];
   return {
-    parties: { ...FAKE_SIDES },
+    parties: { checkingFor: FAKE_SIDES.reader, otherSide: FAKE_SIDES.other },
     redLines: ids.map((redLineId) => ({
       redLineId,
       matches: matchesFor(redLineId, candidates),
