@@ -14,7 +14,7 @@ import type { ModelClient, ModelRequest } from "../lib/analysis/model.ts";
 import { OpenRouterClient } from "../lib/analysis/openrouter-client.ts";
 import { PRODUCT_RED_LINES } from "../lib/red-lines/defaults.ts";
 import { normaliseText } from "../lib/intake/normalise.ts";
-import { criteria, renderCriteria, scoreReal, type RealOutcome } from "../eval/real-score.ts";
+import { compareRuns, criteria, renderCriteria, scoreReal, type RealOutcome } from "../eval/real-score.ts";
 import { loadContracts, loadText, OTHER_PARTY } from "../eval/real-contracts/set.ts";
 import { loadQuestions, scoreQuestions, type AskedQuestion } from "../eval/real-contracts/questions.ts";
 import { shownFlagsFrom } from "../eval/score.ts";
@@ -134,8 +134,10 @@ for (const q of questions) {
   console.log(`${q.contract} ${q.kind} "${q.question}": ${outcome.ok ? (outcome.result.kind === "answered" ? outcome.result.answer : "does not say") : `FAILED, ${outcome.error.message}`}`);
 }
 const questionScore = scoreQuestions(asked, texts);
+const outcomesOf = (run: string) => new Map(saved.filter((s) => s.run === run).map((s) => [s.contract, s.outcome]));
+const runs = compareRuns(contracts, ["run-1", "run-2", "run-3"].map(outcomesOf), outcomesOf("other-party"));
 for (const run of ["run-1", "run-2", "run-3"]) {
-  const outcomes = new Map(saved.filter((s) => s.run === run).map((s) => [s.contract, s.outcome]));
-  console.log(`\n${run}${run === "run-1" ? " (the scored run)" : ""}\n${renderCriteria(criteria(scoreReal(contracts, texts, outcomes), null, questionScore))}`);
+  const score = scoreReal(contracts, texts, outcomesOf(run));
+  console.log(`\n${run}${run === "run-1" ? " (the scored run)" : ""}\n${renderCriteria(criteria(score, null, questionScore, null, runs))}`);
 }
 console.log(`\nSaved ${readFileSync(file).length} bytes to eval-runs/${file.pathname.split("/").pop()}`);

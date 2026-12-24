@@ -176,8 +176,7 @@
       "question": "How many shoppers come to the market in a week?",
       "absent": [
         "shoppers",
-        "visitors",
-        "attendance"
+        "visitors"
       ]
     },
     {

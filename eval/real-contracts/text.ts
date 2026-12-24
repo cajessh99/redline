@@ -19,6 +19,17 @@ function decodeEntities(text: string): string {
   });
 }
 
+/**
+ * Removes "Page 2" lines that a filing carries over from its printed pages. They cut sentences in
+ * two, and a line that says only "Page 2" is never contract wording. Expects normalised text.
+ */
+export function dropPageNumbers(text: string): string {
+  return text
+    .split("\n\n")
+    .filter((paragraph) => !/^page \d+( of \d+)?$/i.test(paragraph))
+    .join("\n\n");
+}
+
 /** A web page's visible text, one paragraph per block, as a reader would copy it. Normalised. */
 export function htmlToText(html: string): string {
   const visible = html
@@ -29,7 +40,7 @@ export function htmlToText(html: string): string {
     .replace(/<\/?(p|div|h[1-6]|li|ul|ol|tr|table|section|article|header|main|blockquote|hr|dl|dt|dd|pre)\b[^>]*>/gi, "\n\n")
     .replace(/<\/?t[dh]\b[^>]*>/gi, " ")
     .replace(/<[^>]+>/g, "");
-  return normaliseText(decodeEntities(visible));
+  return dropPageNumbers(normaliseText(decodeEntities(visible)));
 }
 
 /** Drops every character except letters and digits, and maps each kept one back to its place. */

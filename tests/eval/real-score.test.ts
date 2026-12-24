@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { OTHER_PARTY, loadContracts, type RealContract } from "../../eval/real-contracts/set.ts";
 import { loadQuestions, questionProblem, scoreQuestions, type AskedQuestion } from "../../eval/real-contracts/questions.ts";
 import { htmlToText, locate } from "../../eval/real-contracts/text.ts";
-import { criteria, scoreReal, type RealOutcome } from "../../eval/real-score.ts";
+import { compareRuns, criteria, scoreReal, type RealOutcome } from "../../eval/real-score.ts";
 import type { ShownFlag } from "../../eval/score.ts";
 
 const TEXT = "You indemnify us for everything.\n\nWe may change these terms at any time.\n\nNothing else.";
@@ -55,6 +55,19 @@ describe("scoring real contracts", () => {
     expect(criteria(score)[2]!.result).toContain("1 contract(s) left out");
   });
 
+  it("compares the three runs and the two parties", () => {
+    const outcome = (flags: ShownFlag[], notMentioned: string[]) => new Map<number, RealOutcome>([[2, { ok: true, flags, notMentioned }]]);
+    const steady = outcome([indemnity], ["arbitration", "late-fees"]);
+    const changed = outcome([indemnity], ["arbitration"]);
+    const runs = compareRuns(contracts, [steady, steady, changed], outcome([indemnity, change], []));
+    expect(runs.receiptLines).toEqual({ count: 1, of: 2 });
+    expect(runs.compared).toBe(1);
+    expect(runs.bothSides).toMatchObject([{ contract: 2, redLine: "uncapped-indemnity", sameTier: true }]);
+    const t5 = (r: typeof runs) => criteria(null, null, null, null, r).find((c) => c.test.startsWith("T5."))!.verdict;
+    expect(t5(runs)).toBe("waiting on the owner");
+    expect(t5({ ...runs, bothSides: [] })).toBe("met");
+  });
+
   it("lists every PRD test even when nothing has run", () => {
     const rows = criteria(null);
     for (let n = 1; n <= 10; n++) expect(rows.some((r) => r.test.startsWith(`T${n}.`))).toBe(true);
@@ -66,6 +79,12 @@ describe("collected texts", () => {
   it("reads a page's visible text by paragraph", () => {
     const html = "<head><title>x</title></head><p>The &#147;Fee&#148; is<br>due\n now.</p><script>no()</script><div>Tenant&rsquo;s <b>rent</b></div>";
     expect(htmlToText(html)).toBe("The “Fee” is due now.\n\nTenant’s rent");
+  });
+
+  it("drops printed page numbers that cut a sentence in two", () => {
+    const text = htmlToText("<p>or its designee any</p><p>Page 2</p><p>and all claims. See Page 3 below.</p>");
+    expect(text).toBe("or its designee any\n\nand all claims. See Page 3 below.");
+    expect(locate(text, "designee any and all claims").how).toBe("loose");
   });
 
   it("places a sentence whose spacing and quotes differ, and says when it is missing", () => {

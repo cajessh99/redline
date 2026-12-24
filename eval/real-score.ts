@@ -10,6 +10,9 @@
 //   The share that also names the owner's red line is reported beside it.
 // - T3: of the flags that overlap a mark with the same red line, the share with the same severity.
 // - T4: flags on the contracts with no marks. Any flag is a false alarm.
+// - T4 receipt: a "found no sentence" line is a miss when it changes between the three runs, or when
+//   the owner marked a sentence under that red line.
+// - T5: a sentence flagged under the same red line for both parties waits for the owner's review.
 // - A contract whose model call failed is left out of every count, and the report says so.
 import { normaliseText } from "../lib/intake/normalise.ts";
 import type { Tier } from "../lib/red-lines/defaults.ts";
@@ -101,11 +104,58 @@ export function scoreReal(
   return score;
 }
 
+/** What only shows when runs are compared: receipt lines across the three runs, and both parties. */
+export type RunComparison = {
+  /** Contract and red line pairs where any of the three runs said it found no sentence. */
+  receiptLines: Count;
+  /** Sentences flagged under the same red line for both the owner's party and the other party. */
+  bothSides: { contract: number; redLine: string; sameTier: boolean; sentence: string }[];
+  /** Contracts checked from both sides. */
+  compared: number;
+};
+
+export function compareRuns(
+  contracts: readonly RealContract[],
+  runs: readonly ReadonlyMap<number, RealOutcome>[],
+  otherParty: ReadonlyMap<number, RealOutcome>,
+): RunComparison {
+  const comparison: RunComparison = { receiptLines: { count: 0, of: 0 }, bothSides: [], compared: 0 };
+  for (const contract of contracts) {
+    const outcomes = runs.map((run) => run.get(contract.number)).filter((o) => o?.ok === true);
+    if (runs.length > 0 && outcomes.length === runs.length) {
+      const marked = new Set<string>(contract.marks.map((m) => m.redLine));
+      for (const redLine of new Set(outcomes.flatMap((o) => o.notMentioned))) {
+        comparison.receiptLines.of++;
+        if (marked.has(redLine) || !outcomes.every((o) => o.notMentioned.includes(redLine))) comparison.receiptLines.count++;
+      }
+    }
+    const mine = runs[0]?.get(contract.number);
+    const theirs = otherParty.get(contract.number);
+    if (!mine?.ok || !theirs?.ok) continue;
+    comparison.compared++;
+    for (const a of mine.flags) {
+      const b = theirs.flags.find(
+        (f) => f.redLineId === a.redLineId && f.offset < a.offset + a.sourceSentence.length && a.offset < f.offset + f.sourceSentence.length,
+      );
+      if (b) comparison.bothSides.push({ contract: contract.number, redLine: a.redLineId, sameTier: a.tier === b.tier, sentence: a.sourceSentence });
+    }
+  }
+  return comparison;
+}
+
 export type Verdict = "met" | "not met" | "waiting on the owner" | "not run";
 export type Criterion = { test: string; target: string; result: string; verdict: Verdict };
 
 const share = ({ count: n, of }: Count) => (of === 0 ? "none to score" : `${n} of ${of} (${((100 * n) / of).toFixed(1)}%)`);
 const atLeast = (c: Count, percent: number) => c.of > 0 && c.count * 100 >= percent * c.of;
+
+function partyRow(runs: RunComparison | null, notRun: (test: string, target: string) => Criterion): Criterion {
+  const [test, target] = ["T5. Party inversion", "No flag on the wrong side; the owner reviews any that appears for both parties"];
+  if (!runs || runs.compared === 0) return notRun(test, target);
+  const both = runs.bothSides;
+  const result = `${both.length} sentence(s) flagged for both parties, ${both.filter((b) => b.sameTier).length} with the same severity, in ${runs.compared} contracts checked from both sides`;
+  return { test, target, result, verdict: both.length === 0 ? "met" : "waiting on the owner" };
+}
 
 function questionRows(
   q: QuestionScore | null,
@@ -136,10 +186,11 @@ export function criteria(
   questions: QuestionScore | null = null,
   /** Of the answerable questions, how many answers the owner judged correct. */
   answersPassed: number | null = null,
+  runs: RunComparison | null = null,
 ): Criterion[] {
   const notRun = (test: string, target: string): Criterion => ({ test, target, result: "Not run", verdict: "not run" });
   const later = [
-    notRun("T5. Party inversion", "Severe flags appear on the correct side only"),
+    partyRow(runs, notRun),
     ...questionRows(questions, answersPassed, notRun),
     notRun("T7. Counter-offers claim nothing extra", "0 sentences that add a fact"),
     notRun("T8. Beats the baseline on verifiability", "Set in the T8 protocol before any arm is run"),
@@ -175,7 +226,12 @@ export function criteria(
     row(targets.recall, `${share(score.severeRecall)}; ${share(score.severeRecallRightRedLine)} under the owner's red line`, met(atLeast(score.severeRecall, 70))),
     row(targets.t3, `${share(score.tierAgreement)}; ${score.severeMarkedMinor} Severe shown as Minor`, met(atLeast(score.tierAgreement, 80))),
     row(targets.t4a, `${score.cleanFlags.length} flag(s) on ${score.cleanContracts} clean contracts`, score.cleanContracts === 0 ? "not run" : met(score.cleanFlags.length === 0)),
-    row(targets.t4b, `${score.receiptContradictsMark.length} line(s) say nothing was found where the owner marked a sentence; the rest need the owner's reading`, "waiting on the owner"),
+    row(
+      targets.t4b,
+      (runs ? `${share(runs.receiptLines)} missed: the line changed between the three runs, or the owner marked a sentence under that red line` : `${score.receiptContradictsMark.length} line(s) say nothing was found where the owner marked a sentence`) +
+        "; the rest need the owner's reading",
+      "waiting on the owner",
+    ),
     ...later,
   ];
 }

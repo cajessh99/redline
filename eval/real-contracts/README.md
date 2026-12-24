@@ -56,6 +56,9 @@ The targets are the ones in `PRD.md` section 4.
 - A flag matches a mark when its quote overlaps the marked sentence.
 - A flag that matches a mark under the same red line is one the owner agrees with. The owner passes
   or fails every other flag by hand. Until then, precision is given as a range.
+- A "found no sentence" line counts as a miss when it changes between the three runs, or when the
+  owner marked a sentence under that red line.
+- A sentence flagged under the same red line for both parties waits for the owner's review.
 - The thirty question box questions (`questions.json`, `PRD.md` T6) are asked once each. Ten are
   answerable from a sentence the owner marked, ten need outside knowledge, and ten ask about
   something the contract does not mention. The owner judges the ten real answers.
@@ -70,5 +73,9 @@ node --env-file-if-exists=.env.local scripts/real-eval.ts --run
 The first collects the texts into `texts/`, which is gitignored, and checks the marks against them.
 The second prices the run without calling the model. The third is the paid run.
 
-The sentences have not been checked against the contract text in code. Some may differ in spacing
-or quote marks.
+## The marks against the contract texts
+
+On 2026-12-23 all 22 texts were collected and the 79 marks checked against them in code. 73 match
+exactly and two differ only in spacing, case or punctuation. Two in contract 9 are cut by a printed
+page number, which the loader now removes. The other two, in contracts 3 and 5, differ by a few
+letters or words at the start of the sentence.

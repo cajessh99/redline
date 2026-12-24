@@ -1,5 +1,6 @@
 // Loads the owner's marks (marks.json) and the collected texts, which are never committed.
 import { existsSync, readFileSync } from "node:fs";
+import { dropPageNumbers } from "./text.ts";
 import type { ProductRedLineId, Tier } from "../../lib/red-lines/defaults.ts";
 
 export type Mark = { redLine: ProductRedLineId; severity: Tier; sentence: string };
@@ -34,5 +35,5 @@ export const textFile = (number: number) => new URL(`${String(number).padStart(2
 
 export function loadText(number: number): string | null {
   const file = textFile(number);
-  return existsSync(file) ? readFileSync(file, "utf8") : null;
+  return existsSync(file) ? dropPageNumbers(readFileSync(file, "utf8")) : null;
 }
