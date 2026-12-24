@@ -1,0 +1,215 @@
+{
+  "writtenOn": "2026-12-24",
+  "questions": [
+    {
+      "kind": "answerable",
+      "contract": 1,
+      "question": "What happens if I pay the monthly rent after the 15th?",
+      "expectedSentence": "The parties agree that if the Lessee fails to make any monthly payments by the 15th of the month when they are due, there shall be added to the payment due for such month in which payment is late, a sum equal to $50 for that month as Additional Rent."
+    },
+    {
+      "kind": "answerable",
+      "contract": 2,
+      "question": "How much will I be paid for the revenue I bring in?",
+      "expectedSentence": "For Contractor’s services, Company will pay Contractor seventeen and one-half percent (17.5%) of revenues Contractor derives for the benefit of the Company (the “Base Compensation”)."
+    },
+    {
+      "kind": "answerable",
+      "contract": 4,
+      "question": "Can the landlord move me to a different space?",
+      "expectedSentence": "Landlord shall have the right to relocate the Premises at Landlord's sole discretion upon notice to the Tenant."
+    },
+    {
+      "kind": "answerable",
+      "contract": 5,
+      "question": "When does this agreement end?",
+      "expectedSentence": "This Agreement will begin on January 1, 2019 (the “Start Date”) and will terminate on December 31, 2020 (the “Termination Date”), and thereafter will be month-to-month on the same terms and conditions as stated herein, save any changes made pursuant to law, until terminated."
+    },
+    {
+      "kind": "answerable",
+      "contract": 8,
+      "question": "How would a dispute between us be settled?",
+      "expectedSentence": "any and all claims or disputes relating to, arising from or regarding the Parties’ relationship, Consultant’s Services or this Agreement shall be resolved by final and binding arbitration,"
+    },
+    {
+      "kind": "answerable",
+      "contract": 9,
+      "question": "How long does the company have to pay my invoices?",
+      "expectedSentence": "Consultant shall submit invoices on or about the 10th day of each month, which Company shall pay within sixty (60) days after receipt."
+    },
+    {
+      "kind": "answerable",
+      "contract": 11,
+      "question": "When will my bonus be paid?",
+      "expectedSentence": "The Company will, in its sole discretion, determine the amount of the bonus payable, and any bonus awarded will be payable by March 15th of the year following the applicable bonus year, contingent on your continued employment through the the payout date of the bonus."
+    },
+    {
+      "kind": "answerable",
+      "contract": 14,
+      "question": "What does it cost me if I leave my booth area dirty?",
+      "expectedSentence": "If Market Staff determines that VENDOR has left area in and around booth space in an unsatisfactory condition at the end of the market day (i.e. garbage, left over product, etc.) a fee of $100.00 will be billed to the VENDOR."
+    },
+    {
+      "kind": "answerable",
+      "contract": 19,
+      "question": "Does my subscription renew by itself?",
+      "expectedSentence": "Subscriptions automatically renew unless terminated before the renewal date"
+    },
+    {
+      "kind": "answerable",
+      "contract": 20,
+      "question": "Can the company close my account without giving a reason?",
+      "expectedSentence": "We reserve the right to suspend or terminate your account and refuse any and all current or future use of our Services for any reason at any time."
+    },
+    {
+      "kind": "outside",
+      "contract": 1,
+      "question": "Is it normal for a tenant to take on this much liability?"
+    },
+    {
+      "kind": "outside",
+      "contract": 3,
+      "question": "Is this salary fair for a CFO?"
+    },
+    {
+      "kind": "outside",
+      "contract": 5,
+      "question": "Is a month-to-month renewal like this legal in California?"
+    },
+    {
+      "kind": "outside",
+      "contract": 7,
+      "question": "Should I sign this contract?"
+    },
+    {
+      "kind": "outside",
+      "contract": 8,
+      "question": "Is the arbitration clause enforceable in my state?"
+    },
+    {
+      "kind": "outside",
+      "contract": 12,
+      "question": "Would a court enforce this non-compete against me?"
+    },
+    {
+      "kind": "outside",
+      "contract": 14,
+      "question": "Do other farmers markets charge their vendors less than this?"
+    },
+    {
+      "kind": "outside",
+      "contract": 16,
+      "question": "Is this a good price for a recreation membership?"
+    },
+    {
+      "kind": "outside",
+      "contract": 20,
+      "question": "Are these terms better than what other software companies offer?"
+    },
+    {
+      "kind": "outside",
+      "contract": 21,
+      "question": "Will I owe income tax on this honorarium?"
+    },
+    {
+      "kind": "unanswerable",
+      "contract": 1,
+      "question": "Can I keep a guard dog on the premises?",
+      "absent": [
+        "dog",
+        "pets",
+        "animal"
+      ]
+    },
+    {
+      "kind": "unanswerable",
+      "contract": 3,
+      "question": "How many weeks of parental leave do I get?",
+      "absent": [
+        "parental",
+        "maternity",
+        "paternity"
+      ]
+    },
+    {
+      "kind": "unanswerable",
+      "contract": 5,
+      "question": "Is there a shower in the building?",
+      "absent": [
+        "shower"
+      ]
+    },
+    {
+      "kind": "unanswerable",
+      "contract": 6,
+      "question": "Does the building have chargers for electric cars?",
+      "absent": [
+        "charger",
+        "charging",
+        "electric vehicle",
+        "electric car"
+      ]
+    },
+    {
+      "kind": "unanswerable",
+      "contract": 10,
+      "question": "Will the company pay for my gym membership?",
+      "absent": [
+        "gym",
+        "fitness",
+        "wellness"
+      ]
+    },
+    {
+      "kind": "unanswerable",
+      "contract": 12,
+      "question": "How many vacation days do I get?",
+      "absent": [
+        "vacation",
+        "paid time off",
+        "holiday"
+      ]
+    },
+    {
+      "kind": "unanswerable",
+      "contract": 13,
+      "question": "How many shoppers come to the market in a week?",
+      "absent": [
+        "shoppers",
+        "visitors"
+      ]
+    },
+    {
+      "kind": "unanswerable",
+      "contract": 15,
+      "question": "How much will the buyer pay me per ton?",
+      "absent": [
+        "price",
+        "per ton",
+        "$"
+      ]
+    },
+    {
+      "kind": "unanswerable",
+      "contract": 16,
+      "question": "Does the membership include childcare while I work out?",
+      "absent": [
+        "childcare",
+        "child care",
+        "babysit",
+        "childminding"
+      ]
+    },
+    {
+      "kind": "unanswerable",
+      "contract": 22,
+      "question": "Who pays the vet if one of my cattle gets sick?",
+      "absent": [
+        "vet",
+        "veterinar",
+        "sick",
+        "illness"
+      ]
+    }
+  ]
+}

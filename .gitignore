@@ -65,3 +65,6 @@ Thumbs.db
 # Python virtual environment
 .venv/
 .env*
+
+# Real contract texts collected for the eval: other people's documents, never committed
+eval/real-contracts/texts/

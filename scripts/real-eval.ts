@@ -1,0 +1,143 @@
+// Runs the 22 real contracts through Redline's own analysis and scores them against PRD section 4.
+//
+//   node --env-file-if-exists=.env.local scripts/real-eval.ts --estimate   price only, no model call
+//   node --env-file-if-exists=.env.local scripts/real-eval.ts --run        the paid run
+//
+// Collect the texts first (scripts/real-collect.ts). Each contract is checked three times as the
+// owner's party and once as the other party, with all eleven red lines, as a reader gets by
+// default. The thirty questions for PRD T6 are then asked once each. Results go to eval-runs/<start>-real.json after every analysis, so a stopped run keeps
+// what it paid for. Contract texts are never written there, only the quoted sentences.
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { analyse } from "../lib/analysis/analyse.ts";
+import { answer } from "../lib/analysis/answer.ts";
+import type { ModelClient, ModelRequest } from "../lib/analysis/model.ts";
+import { OpenRouterClient } from "../lib/analysis/openrouter-client.ts";
+import { PRODUCT_RED_LINES } from "../lib/red-lines/defaults.ts";
+import { normaliseText } from "../lib/intake/normalise.ts";
+import { compareRuns, criteria, renderCriteria, scoreReal, type RealOutcome } from "../eval/real-score.ts";
+import { loadContracts, loadText, OTHER_PARTY } from "../eval/real-contracts/set.ts";
+import { loadQuestions, scoreQuestions, type AskedQuestion } from "../eval/real-contracts/questions.ts";
+import { shownFlagsFrom } from "../eval/score.ts";
+
+const mode = process.argv[2];
+if (process.argv.length !== 3 || (mode !== "--estimate" && mode !== "--run")) {
+  console.error("Say which: --estimate (no model call) or --run (paid).");
+  process.exit(1);
+}
+const contracts = loadContracts();
+const texts = new Map<number, string>();
+for (const c of contracts) {
+  const text = loadText(c.number);
+  if (text !== null) texts.set(c.number, normaliseText(text));
+}
+const absent = contracts.filter((c) => !texts.has(c.number)).map((c) => c.number);
+if (absent.length) console.log(`No text collected for: ${absent.join(", ")}`);
+
+const model = process.env.OPENROUTER_MODEL?.trim();
+if (!model) {
+  console.error("OPENROUTER_MODEL is not set.");
+  process.exit(1);
+}
+const redLines = [...PRODUCT_RED_LINES];
+const jobs = contracts
+  .filter((c) => texts.has(c.number))
+  .flatMap((c) => [
+    ...[1, 2, 3].map((run) => ({ contract: c.number, run: `run-${run}`, party: c.party })),
+    { contract: c.number, run: "other-party", party: OTHER_PARTY[c.number]! },
+  ]);
+const questions = loadQuestions().filter((q) => texts.has(q.contract));
+const partyOf = new Map(contracts.map((c) => [c.number, c.party]));
+
+if (mode === "--estimate") {
+  /** Keeps the size of the first request, then stops, so nothing is sent. */
+  class Measure implements ModelClient {
+    chars = 0;
+    async completeJson(request: ModelRequest): Promise<unknown> {
+      this.chars += request.system.length + request.user.length + JSON.stringify(request.jsonSchema).length;
+      throw new Error("measured");
+    }
+  }
+  let chars = 0;
+  for (const job of jobs) {
+    const measure = new Measure();
+    await analyse({ text: texts.get(job.contract)!, party: job.party, redLines }, { model: measure }).catch(() => {});
+    chars += measure.chars;
+  }
+  for (const q of questions) {
+    const measure = new Measure();
+    await answer({ text: texts.get(q.contract)!, party: partyOf.get(q.contract)!, question: q.question }, { model: measure }).catch(() => {});
+    chars += measure.chars;
+  }
+  const requests = jobs.length + questions.length;
+  const response = await fetch(`https://openrouter.ai/api/v1/models/${model}/endpoints`);
+  const body = (await response.json()) as {
+    data?: { endpoints?: { provider_name: string; pricing: { prompt: string; completion: string } }[] };
+  };
+  const endpoint = body.data?.endpoints?.find((e) => /fireworks/i.test(e.provider_name));
+  const input = chars / 4;
+  // Each analysis or question makes one call, and a second when a quote has to be corrected.
+  // Output, reasoning included, is a guess: 3,000 tokens a call expected, 12,000 at the high end.
+  console.log(`${jobs.length} analyses of ${texts.size} contracts and ${questions.length} questions, about ${Math.round(input).toLocaleString("en-US")} input tokens on the first calls.`);
+  if (!endpoint) {
+    console.log(`No Fireworks price found for ${model} (HTTP ${response.status}).`);
+    process.exit(1);
+  }
+  const inPrice = Number(endpoint.pricing.prompt);
+  const outPrice = Number(endpoint.pricing.completion);
+  const cost = (calls: number, output: number) => calls * (input * inPrice + requests * output * outPrice);
+  console.log(`Fireworks price per million tokens: $${(inPrice * 1e6).toFixed(3)} in, $${(outPrice * 1e6).toFixed(3)} out.`);
+  console.log(`Expected about $${cost(1.5, 3000).toFixed(2)}. High estimate $${cost(2, 12000).toFixed(2)}.`);
+  process.exit(0);
+}
+
+const apiKey = process.env.OPENROUTER_API_KEY?.trim();
+if (!apiKey) {
+  console.error("OPENROUTER_API_KEY is not set.");
+  process.exit(1);
+}
+const client = new OpenRouterClient({ apiKey, model });
+const startedAt = new Date().toISOString();
+const dir = new URL("../eval-runs/", import.meta.url);
+const file = new URL(`${startedAt.replace(/\.\d+Z$/, "Z").replaceAll(":", "-")}-real.json`, dir);
+mkdirSync(dir, { recursive: true });
+type Saved = { contract: number; run: string; party: string; seconds: number; outcome: RealOutcome };
+const saved: Saved[] = [];
+const asked: AskedQuestion[] = [];
+const save = () =>
+  writeFileSync(
+    file,
+    JSON.stringify({ startedAt, model, redLineIds: redLines.map((r) => r.id), results: saved, questions: asked }, null, 2) + "\n",
+  );
+for (const job of jobs) {
+  const began = Date.now();
+  let outcome: RealOutcome;
+  try {
+    const result = await analyse({ text: texts.get(job.contract)!, party: job.party, redLines }, { model: client });
+    outcome = result.ok
+      ? {
+          ok: true,
+          flags: shownFlagsFrom(result.flags),
+          notMentioned: result.receipt.filter((line) => line.kind === "not_mentioned").map((line) => line.redLineId),
+        }
+      : { ok: false, error: `${result.error.kind}: ${result.error.message}` };
+  } catch (error) {
+    outcome = { ok: false, error: error instanceof Error ? error.message : String(error) };
+  }
+  saved.push({ ...job, seconds: (Date.now() - began) / 1000, outcome });
+  save();
+  console.log(`${job.contract} ${job.run} (${job.party}): ${outcome.ok ? `${outcome.flags.length} flag(s)` : `FAILED, ${outcome.error}`}`);
+}
+for (const q of questions) {
+  const outcome = await answer({ text: texts.get(q.contract)!, party: partyOf.get(q.contract)!, question: q.question }, { model: client });
+  asked.push({ ...q, answer: outcome.ok ? { ok: true, result: outcome.result } : { ok: false, error: `${outcome.error.kind}: ${outcome.error.message}` } });
+  save();
+  console.log(`${q.contract} ${q.kind} "${q.question}": ${outcome.ok ? (outcome.result.kind === "answered" ? outcome.result.answer : "does not say") : `FAILED, ${outcome.error.message}`}`);
+}
+const questionScore = scoreQuestions(asked, texts);
+const outcomesOf = (run: string) => new Map(saved.filter((s) => s.run === run).map((s) => [s.contract, s.outcome]));
+const runs = compareRuns(contracts, ["run-1", "run-2", "run-3"].map(outcomesOf), outcomesOf("other-party"));
+for (const run of ["run-1", "run-2", "run-3"]) {
+  const score = scoreReal(contracts, texts, outcomesOf(run));
+  console.log(`\n${run}${run === "run-1" ? " (the scored run)" : ""}\n${renderCriteria(criteria(score, null, questionScore, runs))}`);
+}
+console.log(`\nSaved ${readFileSync(file).length} bytes to eval-runs/${file.pathname.split("/").pop()}`);

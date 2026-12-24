@@ -1,6 +1,6 @@
 # Redline eval report
 
-Draft, 2026-12-15, updated 2026-12-17. Every number here comes from files in this repository, and each section names
+Draft, 2026-12-15, updated 2026-12-24. Every number here comes from files in this repository, and each section names
 the file. Where something I would want is missing, I have written TODO and said what is missing.
 
 ## What Redline does
@@ -30,6 +30,81 @@ Six more were offered but switched off: auto-renewal, arbitration or class-actio
 unilateral changes to terms, late fees and penalties on me, fee escalators, and a cap on the
 client's liability to me set below what I am owed. Since 2026-12-16 all eleven are on by default,
 reworded for any reader (see "Rewording the red lines and turning all eleven on" below).
+
+## The criteria, and where each one stands
+
+`PRD.md` section 4 sets ten tests for this product. This table lists every one with its target, so
+a test I have not run shows as not run. The gold set is nine documents a model wrote. The real set
+is 22 contracts I marked by hand (`eval/real-contracts/`).
+
+| Test | Target | Result so far | Verdict |
+|---|---|---|---|
+| T1. Citation integrity | 100% of shown sentences verbatim | Enforced in code and tested. Gold set: 100% in every saved run. Real set: 42 of 42 | met |
+| T2. Precision | At least 95% of shown flags are ones I agree with | Gold set: 43 of 43, then 41 of 43 (95.3%). Real set: 41 of 42 (97.6%) | met |
+| T2. Severe recall | At least 70% of my Severe sentences flagged | Real set: 16 of 29 (55.2%) | not met |
+| T3. Severity agreement | At least 80% of agreed flags carry my severity | Real set: 36 of 41 (87.8%); 1 Severe shown as Minor | met |
+| T4. Clean contracts | 0 flags on contracts with no match | Gold set: 0 on 3 documents. Real set: 1 on 5 contracts | not met |
+| T4. "Found no sentence" lines | Miss rate reported with its count; no pass mark | Real set: 51 of 164 (31.1%) | measured |
+| T5. Party inversion | Severe flags on the correct side only; a flag shown to both parties is a bug unless the clause is mutual | Real set: 18 sentences flagged for both parties at the same severity; 17 cost only one side | not met |
+| T6. Question box: nothing from outside | All 20 outside and unanswerable questions declined | Real set: 19 of 20 (95.0%) | not met |
+| T6. Question box: right answers | At least 9 of the 10 answerable questions right | Real set: 10 of 10 (100%) | met |
+| T7. Counter-offers claim nothing extra | 0 that add a fact | Gold set: 1 of 41 adds one, by the strict rule. Real set: written but not read | not met |
+| T8. Beats the baseline | Set in the T8 protocol before any arm is run | No protocol, no run | not run |
+| T9. A reader can follow it | Every sentence found; at least 4 of 5 readers agree | No readers yet | not run |
+| T10. Scans refused by default | 3 scans refused; misread words measured on the same 3 | One made-up scan refused, then read on request. No real scans | not run |
+
+T8, T9 and T10 are not part of this version. I decided on 2026-12-23 to list them as not run.
+
+## The run on real contracts
+
+`eval-runs/2026-12-24T03-26-52Z-real.json`: 22 contracts, each checked three times as my party and
+once as the other party, plus 30 questions, on `z-ai/glm-5.3-flash`. No call failed. Run 1 is the
+scored run, which was decided before any run. The rules are in `eval/real-contracts/README.md`.
+
+| Measure | Run 1 (scored) | Run 2 | Run 3 |
+|---|---|---|---|
+| Quotes exact | 42 of 42 | 45 of 45 | 41 of 41 |
+| Flags matching my mark under the same red line | 35 of 42 | 38 of 45 | 34 of 41 |
+| My Severe sentences flagged | 16 of 29 (55.2%) | 18 of 29 (62.1%) | 17 of 29 (58.6%) |
+| Same severity as mine | 30 of 35 (85.7%) | 34 of 38 (89.5%) | 29 of 34 (85.3%) |
+| Flags on the 5 clean contracts | 1 | 0 | 1 |
+
+**Severe sentences missed.** Run 1 missed 13 of 29, and no run reached 70%. Nine were missed in all
+three runs: four I marked as indemnity in contracts 6, 9 and 14, one waiver in contract 12 that I
+also marked as indemnity, two on discretionary payment (contracts 2 and 7), and two on termination
+without pay (contracts 11 and 12). The one in contract 11 is an at-will sentence, a kind that
+red line 5 stopped flagging when it was reworded on 2026-12-17. My mark stays as I made it.
+
+**My judgement of the rest.** On 2026-12-24 I judged what the marks could not settle
+(`eval/real-contracts/judgements.json`). Redline showed 7 flags I had not marked. I agreed with 6
+and gave each a severity without seeing Redline's, and all 6 matched. That makes precision 41 of 42
+and severity agreement 36 of 41. It also means my marks missed 6 sentences, so the marks are not a
+complete answer key. The seventh is the hay clause below. I judged runs 2 and 3 only through the marks.
+
+**Both parties warned about the same sentence.** Of the 18, I judged 17 to cost only one side. The
+18th is a clause either party can use to end the contract at any time (contract 7). So when Redline
+was told the reader is the other party, it still raised clauses that protect that reader. This is
+the clearest failure in the run, and precision does not show it: precision counts only the checks
+made as my party.
+
+**The clean contracts.** In run 1 Redline flagged "The buyer's exclusive remedy under this contract
+is replacement of the hay" for the seller in contract 15. The clause limits what the buyer can
+recover, so it protects the seller, and the flag is a false alarm. I first judged it a real match,
+then changed that the same day when Claude pointed out that I had marked the contract clean. In run 3 it flagged a sentence in contract 21.
+
+**"Found no sentence" lines.** Of the 51 misses, 8 are red lines I marked a sentence under. The
+other 43 are lines that changed between the three runs on the same text.
+
+**The question box.** Asked whether a guard dog is allowed in contract 1, it said the lease doesn't
+mention guard dogs and then quoted the clause on using the premises. It added nothing from outside
+the document, but the test asks for "The document does not say", so it counts as a miss.
+
+**What this run does not show.** The five clean contracts were chosen because they looked clean and
+are standard forms, so a real signed contract may do worse. My marks were corrected before the run
+(`eval/real-contracts/README.md`), and never after it. With 29 Severe sentences, one more or
+fewer moves recall by about 3 points. I have not read the counter-offers from this run. For T5 I
+look only at sentences flagged for both parties, so a flag shown to the wrong side alone is not
+counted.
 
 ## What I measured, and on what
 
@@ -473,8 +548,8 @@ TODO: the judge on `eval/labels/at-will-fix/`.
   nine documents. The clauses are hidden the way the author knew how to hide them, and a sentence
   written to read like an arbitration clause is one a model is likely to recognise. None of these
   figures is a promise to a reader, and none goes into product copy.
-- **It is not the test set my PRD asks for.** `PRD.md` section 4 measures precision and Severe recall
-  over twenty real freelance contracts I mark by hand. I have not collected those yet.
+- **The gold set is not the test set my PRD asks for.** `PRD.md` section 4 measures over real
+  contracts I mark by hand. Those results are in "The run on real contracts" above.
 - **Two runs labelled in full.** I labelled every shown flag in one all-eleven run before the
   rewording and one after (43 of 43 and 41 of 43 passed), plus 10 chosen flags from before the fixes and the
   8 after the fixes that the gold set cannot score. Two runs is few when the model's answers change
@@ -492,11 +567,11 @@ TODO: the judge on `eval/labels/at-will-fix/`.
   with four planted clauses from 4 of 4 to 3 of 4, so I have read a change as real only when it
   held in both runs.
 
-TODO: severity agreement (`PRD.md` T3) is not measured. My labels deliberately left severity out,
-and nothing here compares Redline's tier with mine.
+My gold-set labels deliberately left severity out. Severity agreement (`PRD.md` T3) is measured on
+the real contracts only.
 
-TODO: the PRD's other tests (party inversion, the question box, the chatbot baseline, reader
-comprehension) have no results in this repository. Counter-offers have one run's worth, above.
+The chatbot baseline and reader comprehension tests have no results in this repository, and no real
+scan has been tested. Counter-offers have one gold-set run's worth, above.
 
 ## What I would fix next
 
@@ -521,5 +596,7 @@ comprehension) have no results in this repository. Counter-offers have one run's
 4. **Counter-offers that add a fact.** One of 41 (#12 in `eval/labels/counter-offers/`) invents an
    account settings page. The number to watch is T7 failures, 1 of 41 by the strict rule.
 
-TODO: the twenty real contracts and a severity check, before any of this is quoted outside the
-repository.
+5. **Flags on the wrong side.** 17 sentences on the real set were raised for the party they protect.
+   The number to watch is T5's count, 17 now.
+6. **Severe sentences missed in real contracts.** Run 1 found 16 of 29. The number to watch is
+   Severe recall on the real set, without precision falling below 95%.

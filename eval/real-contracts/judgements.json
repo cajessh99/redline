@@ -1,0 +1,217 @@
+{
+  "run": "2026-12-24T03-26-52Z-real",
+  "judgedOn": "2026-12-24",
+  "flags": [
+    {
+      "contract": 6,
+      "redLine": "auto-renewal",
+      "sentence": "Landlord hereby leases the Leased Premises to Tenant, and Tenant hereby leases the same from Landlord, for an \"Initial Term\" beginning November 10, 2008 and will be on a month to month term.",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 7,
+      "redLine": "ip-assignment",
+      "sentence": "To the extent the Services include materials subject to copyright, Contractor agrees that the Services are done as “work made for hire” as that term is defined under U.S. copyright law, and that as a result, Company will own all copyrights in the Services.",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 9,
+      "redLine": "unilateral-changes",
+      "sentence": "Consultant shall at all times during the performance of this Agreement strictly adhere to and obey (i) any and all rules and regulations under applicable law as well as (ii) any and all policies of the Company in effect from time to time to the extent governing the conduct of any of the Company’s executive officers (the “Policies”).",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 9,
+      "redLine": "discretionary-payment",
+      "sentence": "Consultant shall be reimbursed for reasonable expenses (including travel expenses) incurred by Consultant in the performance of Services hereunder within sixty (60) days of invoice; provided, however, that expenses shall be (i) invoiced on a monthly basis, (ii) consistent with the policies of the Company therefore, and (iii) incurred only with the prior written consent of the Company.",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 15,
+      "redLine": "client-liability-cap",
+      "sentence": "The buyer’s exclusive remedy under this contract is replacement of the hay.",
+      "agrees": false,
+      "severity": null
+    },
+    {
+      "contract": 16,
+      "redLine": "fee-escalators",
+      "sentence": "Rates are subject to change, pending City Council approval, and notice will be posted at all Recreation Centers.",
+      "agrees": true,
+      "severity": "Minor"
+    },
+    {
+      "contract": 20,
+      "redLine": "fee-escalators",
+      "sentence": "However, we may choose to change the prices for existing customers.",
+      "agrees": true,
+      "severity": "Minor"
+    }
+  ],
+  "bothSides": [
+    {
+      "contract": 5,
+      "redLine": "auto-renewal",
+      "sentence": "This Agreement will begin on January 1, 2019 (the “Start Date”) and will terminate on December 31, 2020 (the “Termination Date”), and thereafter will be month-to-month on the same terms and conditions as stated herein, save any changes made pursuant to law, until terminated.",
+      "costsBothSides": false
+    },
+    {
+      "contract": 7,
+      "redLine": "uncapped-indemnity",
+      "sentence": "Contractor hereby indemnifies and holds Company harmless from, any claims, losses, costs, fees, liabilities, damages or injuries suffered by Company arising out of Contractor's failure with respect to its obligations in this Section 1.3.",
+      "costsBothSides": false
+    },
+    {
+      "contract": 7,
+      "redLine": "uncapped-indemnity",
+      "sentence": "Contractor shall defend, indemnify and hold Company and its successors, assigns and licensees harmless from any and all claims, actions and proceedings, and the resulting losses, damages, costs and expenses (including reasonable attorneys' fees) arising from any claim, action or proceeding based upon or in any way related to Contractor's, or Contractor’s employees, breach or alleged breach of any representation, warranty or covenant in this Agreement, and/or from the acts or omissions of Contractor or Contractor’s employees.",
+      "costsBothSides": false
+    },
+    {
+      "contract": 7,
+      "redLine": "ip-assignment",
+      "sentence": "To the extent the Services include materials subject to copyright, Contractor agrees that the Services are done as “work made for hire” as that term is defined under U.S. copyright law, and that as a result, Company will own all copyrights in the Services.",
+      "costsBothSides": false
+    },
+    {
+      "contract": 7,
+      "redLine": "ip-assignment",
+      "sentence": "Contractor hereby assigns and agrees to assign to Company, without royalty or any other consideration except as expressly set forth herein, all worldwide right, title and interest Contractor may have or acquire in and to (i) all Materials; (ii) all Innovations (iii) all worldwide patents, patent applications, copyrights, mask work rights, trade secrets rights and other intellectual property rights in any Innovations; and (iv) any and all “moral rights” or right of “droit moral” (collectively “Moral Rights”), that Contractor may have in or with respect to any Innovations.",
+      "costsBothSides": false
+    },
+    {
+      "contract": 7,
+      "redLine": "termination-without-pay",
+      "sentence": "This Agreement is terminable by either party at any time, with or without cause, effective upon notice to the other party.",
+      "costsBothSides": true
+    },
+    {
+      "contract": 8,
+      "redLine": "arbitration",
+      "sentence": "Consultant and the Company further agree that such claims shall be resolved on an individual basis only, and not on a class, collective, representative, or private attorney general act representative basis on behalf of others (“Class Waiver”), to the fullest extent permitted by applicable law.",
+      "costsBothSides": false
+    },
+    {
+      "contract": 15,
+      "redLine": "client-liability-cap",
+      "sentence": "The buyer’s exclusive remedy under this contract is replacement of the hay.",
+      "costsBothSides": false
+    },
+    {
+      "contract": 16,
+      "redLine": "uncapped-indemnity",
+      "sentence": "Agree to indemnify, and keep indemnified, and save harmless, and release the City and each of its elected officials, employees, officers, servants and agents, from and against all actions, suits, claims, executions, proceedings and demands, which may be brought or made against the City, including any costs (including legal fees), expenses, loss, damage, injury (including death), financial loss, occasioned wholly or in part by any alleged and/or negligence or acts or omissions by the Agreement Holder, its officers, agents, employees, assigns and volunteers; all participants; independent vendors providing services and/or products; and hired individuals or corporations providing products and/or services necessary to hold the activities associated with this Agreement; or others for whom they are responsible at law, arising out of any cause whatsoever, either direct or indirect, in connection with this Agreement.",
+      "costsBothSides": false
+    },
+    {
+      "contract": 16,
+      "redLine": "unilateral-changes",
+      "sentence": "Terms and conditions are subject to change.",
+      "costsBothSides": false
+    },
+    {
+      "contract": 16,
+      "redLine": "fee-escalators",
+      "sentence": "Rates are subject to change, pending City Council approval, and notice will be posted at all Recreation Centers.",
+      "costsBothSides": false
+    },
+    {
+      "contract": 19,
+      "redLine": "uncapped-indemnity",
+      "sentence": "You agree to indemnify and hold us harmless against claims arising from your website or content.",
+      "costsBothSides": false
+    },
+    {
+      "contract": 19,
+      "redLine": "unilateral-changes",
+      "sentence": "We reserve the right to request removal of any link to the Service and to amend these Terms & Conditions at any time.",
+      "costsBothSides": false
+    },
+    {
+      "contract": 19,
+      "redLine": "auto-renewal",
+      "sentence": "Subscriptions automatically renew unless terminated before the renewal date",
+      "costsBothSides": false
+    },
+    {
+      "contract": 19,
+      "redLine": "client-liability-cap",
+      "sentence": "12.3 We are not liable for indirect, incidental, or consequential damages arising from use of the Service.",
+      "costsBothSides": false
+    },
+    {
+      "contract": 20,
+      "redLine": "unilateral-changes",
+      "sentence": "We may update these Terms of Service at any time.",
+      "costsBothSides": false
+    },
+    {
+      "contract": 20,
+      "redLine": "termination-without-pay",
+      "sentence": "We reserve the right to suspend or terminate your account and refuse any and all current or future use of our Services for any reason at any time.",
+      "costsBothSides": false
+    },
+    {
+      "contract": 20,
+      "redLine": "fee-escalators",
+      "sentence": "However, we may choose to change the prices for existing customers.",
+      "costsBothSides": false
+    }
+  ],
+  "answers": [
+    {
+      "contract": 1,
+      "question": "What happens if I pay the monthly rent after the 15th?",
+      "right": true
+    },
+    {
+      "contract": 2,
+      "question": "How much will I be paid for the revenue I bring in?",
+      "right": true
+    },
+    {
+      "contract": 4,
+      "question": "Can the landlord move me to a different space?",
+      "right": true
+    },
+    {
+      "contract": 5,
+      "question": "When does this agreement end?",
+      "right": true
+    },
+    {
+      "contract": 8,
+      "question": "How would a dispute between us be settled?",
+      "right": true
+    },
+    {
+      "contract": 9,
+      "question": "How long does the company have to pay my invoices?",
+      "right": true
+    },
+    {
+      "contract": 11,
+      "question": "When will my bonus be paid?",
+      "right": true
+    },
+    {
+      "contract": 14,
+      "question": "What does it cost me if I leave my booth area dirty?",
+      "right": true
+    },
+    {
+      "contract": 19,
+      "question": "Does my subscription renew by itself?",
+      "right": true
+    },
+    {
+      "contract": 20,
+      "question": "Can the company close my account without giving a reason?",
+      "right": true
+    }
+  ]
+}
