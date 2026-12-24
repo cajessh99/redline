@@ -46,5 +46,26 @@ owner approved these corrections, which Claude had suggested:
 
 The marks as first recorded are in the first commit of `marks.json`.
 
+## How a run is scored
+
+The rules are in `../real-score.ts` and were fixed on 2026-12-24, before any run on these contracts.
+The targets are the ones in `PRD.md` section 4.
+
+- Each contract is checked three times as the owner's party and once as the other party. Run 1 is
+  the scored run. Runs 2 and 3 are reported beside it.
+- A flag matches a mark when its quote overlaps the marked sentence.
+- A flag that matches a mark under the same red line is one the owner agrees with. The owner passes
+  or fails every other flag by hand. Until then, precision is given as a range.
+- A contract whose model call failed is left out of every count, and the result says so.
+
+```
+node scripts/real-collect.ts
+node --env-file-if-exists=.env.local scripts/real-eval.ts --estimate
+node --env-file-if-exists=.env.local scripts/real-eval.ts --run
+```
+
+The first collects the texts into `texts/`, which is gitignored, and checks the marks against them.
+The second prices the run without calling the model. The third is the paid run.
+
 The sentences have not been checked against the contract text in code. Some may differ in spacing
 or quote marks.

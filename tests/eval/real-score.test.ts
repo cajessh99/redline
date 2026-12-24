@@ -1,0 +1,82 @@
+import { describe, expect, it } from "vitest";
+import { OTHER_PARTY, loadContracts, type RealContract } from "../../eval/real-contracts/set.ts";
+import { htmlToText, locate } from "../../eval/real-contracts/text.ts";
+import { criteria, scoreReal, type RealOutcome } from "../../eval/real-score.ts";
+import type { ShownFlag } from "../../eval/score.ts";
+
+const TEXT = "You indemnify us for everything.\n\nWe may change these terms at any time.\n\nNothing else.";
+const flag = (redLineId: string, tier: string, sourceSentence: string): ShownFlag => ({
+  redLineId, tier, sourceSentence, offset: TEXT.indexOf(sourceSentence),
+});
+const contract = (number: number, marks: RealContract["marks"]): RealContract => ({
+  number, type: "Lease", name: "Test", party: "tenant", form: "", approxWords: 10, url: "https://example.com",
+  chosenToBeClean: marks.length === 0, marks,
+});
+const contracts = [
+  contract(1, [
+    { redLine: "uncapped-indemnity", severity: "Severe", sentence: "You  indemnify us for everything" },
+    { redLine: "unilateral-changes", severity: "Moderate", sentence: "We may change these terms at any time." },
+  ]),
+  contract(2, []),
+];
+const texts = new Map([[1, TEXT], [2, TEXT]]);
+const run = (one: RealOutcome, two: RealOutcome) => scoreReal(contracts, texts, new Map([[1, one], [2, two]]));
+const indemnity = flag("uncapped-indemnity", "Severe", "You indemnify us for everything.");
+const change = flag("unilateral-changes", "Minor", "We may change these terms at any time.");
+
+describe("scoring real contracts", () => {
+  it("counts agreed flags, recall and severity", () => {
+    const score = run({ ok: true, flags: [indemnity, change], notMentioned: [] }, { ok: true, flags: [], notMentioned: [] });
+    expect(score.agreed).toEqual({ count: 2, of: 2 });
+    expect(score.severeRecall).toEqual({ count: 1, of: 1 });
+    expect(score.tierAgreement).toEqual({ count: 1, of: 2 });
+    expect(score.verbatim).toEqual({ count: 2, of: 2 });
+    const verdicts = Object.fromEntries(criteria(score).map((r) => [r.test, r.verdict]));
+    expect(verdicts["T2. Precision"]).toBe("met");
+    expect(verdicts["T3. Severity agreement"]).toBe("not met");
+    expect(verdicts["T4. Clean contracts"]).toBe("met");
+  });
+
+  it("never settles precision while a flag waits for the owner", () => {
+    const score = run({ ok: true, flags: [indemnity], notMentioned: ["unilateral-changes"] }, { ok: true, flags: [change], notMentioned: [] });
+    expect(score.needsOwner).toHaveLength(1);
+    expect(score.cleanFlags).toHaveLength(1);
+    expect(score.receiptContradictsMark).toEqual([{ contract: 1, redLine: "unilateral-changes" }]);
+    const precision = (passed: number | null) => criteria(score, passed).find((r) => r.test === "T2. Precision")!.verdict;
+    expect(precision(null)).toBe("waiting on the owner");
+    expect(precision(0)).toBe("not met");
+    expect(precision(1)).toBe("met");
+  });
+
+  it("leaves a failed contract out and says so", () => {
+    const score = run({ ok: false, error: "x" }, { ok: true, flags: [], notMentioned: [] });
+    expect(score.severeRecall.of).toBe(0);
+    expect(criteria(score)[2]!.result).toContain("1 contract(s) left out");
+  });
+
+  it("lists every PRD test even when nothing has run", () => {
+    const rows = criteria(null);
+    for (let n = 1; n <= 10; n++) expect(rows.some((r) => r.test.startsWith(`T${n}.`))).toBe(true);
+    expect(rows.every((r) => r.verdict === "not run")).toBe(true);
+  });
+});
+
+describe("collected texts", () => {
+  it("reads a page's visible text by paragraph", () => {
+    const html = "<head><title>x</title></head><p>The &#147;Fee&#148; is<br>due\n now.</p><script>no()</script><div>Tenant&rsquo;s <b>rent</b></div>";
+    expect(htmlToText(html)).toBe("The “Fee” is due now.\n\nTenant’s rent");
+  });
+
+  it("places a sentence whose spacing and quotes differ, and says when it is missing", () => {
+    const text = "One. The “Fee” is  due\n\nnow. Two.";
+    const found = locate(text, 'the "Fee" is due now');
+    expect(found.how).toBe("loose");
+    if (found.how !== "missing") expect(text.slice(found.start, found.end)).toBe("The “Fee” is  due\n\nnow");
+    expect(locate(text, "One.").how).toBe("exact");
+    expect(locate(text, "Three").how).toBe("missing");
+  });
+
+  it("names the other party for every contract", () => {
+    for (const c of loadContracts()) expect(OTHER_PARTY[c.number]).toBeTruthy();
+  });
+});

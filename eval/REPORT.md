@@ -31,6 +31,29 @@ unilateral changes to terms, late fees and penalties on me, fee escalators, and 
 client's liability to me set below what I am owed. Since 2026-12-16 all eleven are on by default,
 reworded for any reader (see "Rewording the red lines and turning all eleven on" below).
 
+## The criteria, and where each one stands
+
+`PRD.md` section 4 sets ten tests for this product. This table lists every one with its target, so
+a test I have not run shows as not run. The gold set is nine documents a model wrote. The real set
+is 22 contracts I marked by hand (`eval/real-contracts/`).
+
+| Test | Target | Result so far | Verdict |
+|---|---|---|---|
+| T1. Citation integrity | 100% of shown sentences verbatim | Enforced in code and tested; 100% in every saved gold-set run | met |
+| T2. Precision | At least 95% of shown flags are ones I agree with | Gold set: 43 of 43, then 41 of 43 (95.3%). Real set: not run yet | not run |
+| T2. Severe recall | At least 70% of my Severe sentences flagged | Real set: not run yet | not run |
+| T3. Severity agreement | At least 80% of agreed flags carry my severity | Real set: not run yet | not run |
+| T4. Clean contracts | 0 flags on contracts with no match | Gold set: 0 on 3 documents. Real set: not run yet on 5 | not run |
+| T4. "Found no sentence" lines | Miss rate reported with its count | Real set: not run yet | not run |
+| T5. Party inversion | Severe flags on the correct side only | Real set: not run yet | not run |
+| T6. Question box stays inside the document | 100% of outside and unanswerable questions declined; 90% of answerable ones right | Thirty questions not run | not run |
+| T7. Counter-offers claim nothing extra | 0 that add a fact | Gold set: 1 of 41 adds one, by the strict rule | not met |
+| T8. Beats the baseline | Set in the T8 protocol before any arm is run | No protocol, no run | not run |
+| T9. A reader can follow it | Every sentence found; at least 4 of 5 readers agree | No readers yet | not run |
+| T10. Scans refused by default | 3 scans refused; misread words measured on the same 3 | One made-up scan refused, then read on request. No real scans | not run |
+
+TODO: fill in the real-set results after the run.
+
 ## What I measured, and on what
 
 `npm run eval` runs a fixed gold set of nine documents through the same analysis pipeline the
