@@ -2,8 +2,8 @@
 
 `marks.json` is the answer key for `PRD.md` section 4: 22 real, public contracts, each read and
 marked by hand by the owner on 2026-12-23 against the eleven red lines in `PRD.md` section 5. It is separate
-from `../gold-set/`, which a model wrote. No Redline output is in this folder, and Redline has not
-been run on these contracts yet.
+from `../gold-set/`, which a model wrote. No Redline output is in this folder. The run on
+these contracts is `eval-runs/2026-12-24T03-26-52Z-real.json`, and its results are in `../REPORT.md`.
 
 Each contract has a link, the party the reader is, and the sentences the owner marked, with the red
 line and severity they chose. A contract with an empty `marks` list is one the owner read and
@@ -62,6 +62,9 @@ The targets are the ones in `PRD.md` section 4.
 - The thirty question box questions (`questions.json`, `PRD.md` T6) are asked once each. Ten are
   answerable from a sentence the owner marked, ten need outside knowledge, and ten ask about
   something the contract does not mention. The owner judges the ten real answers.
+- Added after the run, before the owner judged anything: when the owner agrees with a flag they had
+  not marked, they also choose its severity without seeing Redline's, and it joins severity
+  agreement. `PRD.md` T3 counts every flag the owner agrees with, and the first rules left these out.
 - A contract whose model call failed is left out of every count, and the result says so.
 
 ```
