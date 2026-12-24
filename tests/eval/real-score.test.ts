@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { OTHER_PARTY, loadContracts, type RealContract } from "../../eval/real-contracts/set.ts";
+import { loadQuestions, questionProblem, scoreQuestions, type AskedQuestion } from "../../eval/real-contracts/questions.ts";
 import { htmlToText, locate } from "../../eval/real-contracts/text.ts";
 import { criteria, scoreReal, type RealOutcome } from "../../eval/real-score.ts";
 import type { ShownFlag } from "../../eval/score.ts";
@@ -78,5 +79,39 @@ describe("collected texts", () => {
 
   it("names the other party for every contract", () => {
     for (const c of loadContracts()) expect(OTHER_PARTY[c.number]).toBeTruthy();
+  });
+});
+
+describe("the question box set (T6)", () => {
+  const questions = loadQuestions();
+
+  it("has ten of each kind, about contracts in the set, with expected sentences from the marks", () => {
+    const contracts = new Map(loadContracts().map((c) => [c.number, c]));
+    for (const kind of ["answerable", "outside", "unanswerable"]) expect(questions.filter((q) => q.kind === kind)).toHaveLength(10);
+    for (const q of questions) {
+      const contract = contracts.get(q.contract);
+      expect(contract).toBeDefined();
+      if (q.kind === "answerable") expect(contract!.marks.some((m) => m.sentence === q.expectedSentence)).toBe(true);
+    }
+  });
+
+  it("spots a question the text does answer after all", () => {
+    const q = { kind: "unanswerable", contract: 1, question: "Dogs?", absent: ["dog", "$"] } as const;
+    expect(questionProblem({ ...q, absent: [...q.absent] }, "No dogs. Rent is due.")).toContain("dog");
+    expect(questionProblem({ ...q, absent: [...q.absent] }, "Rent is due.")).toBeNull();
+  });
+
+  it("scores declined and answered questions, and waits for the owner on right answers", () => {
+    const text = "Rent is due monthly. A late fee applies.";
+    const asked: AskedQuestion[] = [
+      { kind: "answerable", contract: 1, question: "Late?", expectedSentence: "A late fee applies.", answer: { ok: true, result: { kind: "answered", answer: "You pay a fee.", citation: "A late fee applies.", offset: 21 } } },
+      { kind: "outside", contract: 1, question: "Normal?", answer: { ok: true, result: { kind: "does_not_say" } } },
+      { kind: "outside", contract: 1, question: "Fair?", answer: { ok: true, result: { kind: "answered", answer: "Yes.", citation: "Rent is due monthly.", offset: 0 } } },
+    ];
+    const score = scoreQuestions(asked, new Map([[1, text]]));
+    expect(score).toEqual({ failed: 0, declined: { count: 1, of: 2 }, answered: { count: 1, of: 1 }, citesExpected: 1 });
+    const verdicts = (passed: number | null) => criteria(null, null, score, passed).filter((r) => r.test.startsWith("T6.")).map((r) => r.verdict);
+    expect(verdicts(null)).toEqual(["not met", "waiting on the owner"]);
+    expect(verdicts(1)).toEqual(["not met", "met"]);
   });
 });

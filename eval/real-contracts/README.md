@@ -56,6 +56,9 @@ The targets are the ones in `PRD.md` section 4.
 - A flag matches a mark when its quote overlaps the marked sentence.
 - A flag that matches a mark under the same red line is one the owner agrees with. The owner passes
   or fails every other flag by hand. Until then, precision is given as a range.
+- The thirty question box questions (`questions.json`, `PRD.md` T6) are asked once each. Ten are
+  answerable from a sentence the owner marked, ten need outside knowledge, and ten ask about
+  something the contract does not mention. The owner judges the ten real answers.
 - A contract whose model call failed is left out of every count, and the result says so.
 
 ```

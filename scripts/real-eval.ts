@@ -5,16 +5,18 @@
 //
 // Collect the texts first (scripts/real-collect.ts). Each contract is checked three times as the
 // owner's party and once as the other party, with all eleven red lines, as a reader gets by
-// default. Results go to eval-runs/<start>-real.json after every analysis, so a stopped run keeps
+// default. The thirty questions for PRD T6 are then asked once each. Results go to eval-runs/<start>-real.json after every analysis, so a stopped run keeps
 // what it paid for. Contract texts are never written there, only the quoted sentences.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { analyse } from "../lib/analysis/analyse.ts";
+import { answer } from "../lib/analysis/answer.ts";
 import type { ModelClient, ModelRequest } from "../lib/analysis/model.ts";
 import { OpenRouterClient } from "../lib/analysis/openrouter-client.ts";
 import { PRODUCT_RED_LINES } from "../lib/red-lines/defaults.ts";
 import { normaliseText } from "../lib/intake/normalise.ts";
 import { criteria, renderCriteria, scoreReal, type RealOutcome } from "../eval/real-score.ts";
 import { loadContracts, loadText, OTHER_PARTY } from "../eval/real-contracts/set.ts";
+import { loadQuestions, scoreQuestions, type AskedQuestion } from "../eval/real-contracts/questions.ts";
 import { shownFlagsFrom } from "../eval/score.ts";
 
 const mode = process.argv[2];
@@ -43,6 +45,8 @@ const jobs = contracts
     ...[1, 2, 3].map((run) => ({ contract: c.number, run: `run-${run}`, party: c.party })),
     { contract: c.number, run: "other-party", party: OTHER_PARTY[c.number]! },
   ]);
+const questions = loadQuestions().filter((q) => texts.has(q.contract));
+const partyOf = new Map(contracts.map((c) => [c.number, c.party]));
 
 if (mode === "--estimate") {
   /** Keeps the size of the first request, then stops, so nothing is sent. */
@@ -59,22 +63,28 @@ if (mode === "--estimate") {
     await analyse({ text: texts.get(job.contract)!, party: job.party, redLines }, { model: measure }).catch(() => {});
     chars += measure.chars;
   }
+  for (const q of questions) {
+    const measure = new Measure();
+    await answer({ text: texts.get(q.contract)!, party: partyOf.get(q.contract)!, question: q.question }, { model: measure }).catch(() => {});
+    chars += measure.chars;
+  }
+  const requests = jobs.length + questions.length;
   const response = await fetch(`https://openrouter.ai/api/v1/models/${model}/endpoints`);
   const body = (await response.json()) as {
     data?: { endpoints?: { provider_name: string; pricing: { prompt: string; completion: string } }[] };
   };
   const endpoint = body.data?.endpoints?.find((e) => /fireworks/i.test(e.provider_name));
   const input = chars / 4;
-  // Each analysis makes one call, and a second when a quote has to be corrected.
+  // Each analysis or question makes one call, and a second when a quote has to be corrected.
   // Output, reasoning included, is a guess: 3,000 tokens a call expected, 12,000 at the high end.
-  console.log(`${jobs.length} analyses of ${texts.size} contracts, about ${Math.round(input).toLocaleString("en-US")} input tokens on the first calls.`);
+  console.log(`${jobs.length} analyses of ${texts.size} contracts and ${questions.length} questions, about ${Math.round(input).toLocaleString("en-US")} input tokens on the first calls.`);
   if (!endpoint) {
     console.log(`No Fireworks price found for ${model} (HTTP ${response.status}).`);
     process.exit(1);
   }
   const inPrice = Number(endpoint.pricing.prompt);
   const outPrice = Number(endpoint.pricing.completion);
-  const cost = (calls: number, output: number) => calls * (input * inPrice + jobs.length * output * outPrice);
+  const cost = (calls: number, output: number) => calls * (input * inPrice + requests * output * outPrice);
   console.log(`Fireworks price per million tokens: $${(inPrice * 1e6).toFixed(3)} in, $${(outPrice * 1e6).toFixed(3)} out.`);
   console.log(`Expected about $${cost(1.5, 3000).toFixed(2)}. High estimate $${cost(2, 12000).toFixed(2)}.`);
   process.exit(0);
@@ -92,6 +102,12 @@ const file = new URL(`${startedAt.replace(/\.\d+Z$/, "Z").replaceAll(":", "-")}-
 mkdirSync(dir, { recursive: true });
 type Saved = { contract: number; run: string; party: string; seconds: number; outcome: RealOutcome };
 const saved: Saved[] = [];
+const asked: AskedQuestion[] = [];
+const save = () =>
+  writeFileSync(
+    file,
+    JSON.stringify({ startedAt, model, redLineIds: redLines.map((r) => r.id), results: saved, questions: asked }, null, 2) + "\n",
+  );
 for (const job of jobs) {
   const began = Date.now();
   let outcome: RealOutcome;
@@ -108,11 +124,18 @@ for (const job of jobs) {
     outcome = { ok: false, error: error instanceof Error ? error.message : String(error) };
   }
   saved.push({ ...job, seconds: (Date.now() - began) / 1000, outcome });
-  writeFileSync(file, JSON.stringify({ startedAt, model, redLineIds: redLines.map((r) => r.id), results: saved }, null, 2) + "\n");
+  save();
   console.log(`${job.contract} ${job.run} (${job.party}): ${outcome.ok ? `${outcome.flags.length} flag(s)` : `FAILED, ${outcome.error}`}`);
 }
+for (const q of questions) {
+  const outcome = await answer({ text: texts.get(q.contract)!, party: partyOf.get(q.contract)!, question: q.question }, { model: client });
+  asked.push({ ...q, answer: outcome.ok ? { ok: true, result: outcome.result } : { ok: false, error: `${outcome.error.kind}: ${outcome.error.message}` } });
+  save();
+  console.log(`${q.contract} ${q.kind} "${q.question}": ${outcome.ok ? (outcome.result.kind === "answered" ? outcome.result.answer : "does not say") : `FAILED, ${outcome.error.message}`}`);
+}
+const questionScore = scoreQuestions(asked, texts);
 for (const run of ["run-1", "run-2", "run-3"]) {
   const outcomes = new Map(saved.filter((s) => s.run === run).map((s) => [s.contract, s.outcome]));
-  console.log(`\n${run}${run === "run-1" ? " (the scored run)" : ""}\n${renderCriteria(criteria(scoreReal(contracts, texts, outcomes)))}`);
+  console.log(`\n${run}${run === "run-1" ? " (the scored run)" : ""}\n${renderCriteria(criteria(scoreReal(contracts, texts, outcomes), null, questionScore))}`);
 }
 console.log(`\nSaved ${readFileSync(file).length} bytes to eval-runs/${file.pathname.split("/").pop()}`);

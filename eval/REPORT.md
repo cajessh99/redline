@@ -46,11 +46,13 @@ is 22 contracts I marked by hand (`eval/real-contracts/`).
 | T4. Clean contracts | 0 flags on contracts with no match | Gold set: 0 on 3 documents. Real set: not run yet on 5 | not run |
 | T4. "Found no sentence" lines | Miss rate reported with its count | Real set: not run yet | not run |
 | T5. Party inversion | Severe flags on the correct side only | Real set: not run yet | not run |
-| T6. Question box stays inside the document | 100% of outside and unanswerable questions declined; 90% of answerable ones right | Thirty questions not run | not run |
+| T6. Question box stays inside the document | 100% of outside and unanswerable questions declined; 90% of answerable ones right | Thirty questions written (`eval/real-contracts/questions.json`), not asked yet | not run |
 | T7. Counter-offers claim nothing extra | 0 that add a fact | Gold set: 1 of 41 adds one, by the strict rule | not met |
 | T8. Beats the baseline | Set in the T8 protocol before any arm is run | No protocol, no run | not run |
 | T9. A reader can follow it | Every sentence found; at least 4 of 5 readers agree | No readers yet | not run |
 | T10. Scans refused by default | 3 scans refused; misread words measured on the same 3 | One made-up scan refused, then read on request. No real scans | not run |
+
+T8, T9 and T10 are not part of this version. I decided on 2026-12-23 to list them as not run.
 
 TODO: fill in the real-set results after the run.
 

@@ -8,6 +8,7 @@
 // hand: NN.pdf, NN.html or NN.txt. No model is called.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { loadContracts, loadText, TEXTS_DIR, textFile } from "../eval/real-contracts/set.ts";
+import { loadQuestions, questionProblem } from "../eval/real-contracts/questions.ts";
 import { htmlToText, locate } from "../eval/real-contracts/text.ts";
 import { normaliseText } from "../lib/intake/normalise.ts";
 import { readPdf } from "../lib/intake/pdf.ts";
@@ -74,6 +75,12 @@ for (const c of contracts) {
 }
 console.log(`\nMarks: ${exact} exact, ${loose} loose, ${missing.length} not found.`);
 if (missing.length) console.log(`\nNot found:\n${missing.join("\n")}`);
+const misfits = loadQuestions().flatMap((q) => {
+  const text = loadText(q.contract);
+  const problem = text === null ? "no text collected" : questionProblem(q, text);
+  return problem ? [`${q.contract} "${q.question}": ${problem}`] : [];
+});
+console.log(`\nQuestions that do not fit their contract: ${misfits.length}${misfits.length ? `\n${misfits.join("\n")}` : ""}`);
 if (failed.length) {
   console.log(`\nNot collected (${failed.length}):\n${failed.join("\n")}`);
   process.exitCode = 1;

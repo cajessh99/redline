@@ -14,6 +14,7 @@
 import { normaliseText } from "../lib/intake/normalise.ts";
 import type { Tier } from "../lib/red-lines/defaults.ts";
 import type { RealContract } from "./real-contracts/set.ts";
+import type { QuestionScore } from "./real-contracts/questions.ts";
 import { locate } from "./real-contracts/text.ts";
 import type { Count, ShownFlag } from "./score.ts";
 
@@ -106,16 +107,40 @@ export type Criterion = { test: string; target: string; result: string; verdict:
 const share = ({ count: n, of }: Count) => (of === 0 ? "none to score" : `${n} of ${of} (${((100 * n) / of).toFixed(1)}%)`);
 const atLeast = (c: Count, percent: number) => c.of > 0 && c.count * 100 >= percent * c.of;
 
+function questionRows(
+  q: QuestionScore | null,
+  answersPassed: number | null,
+  notRun: (test: string, target: string) => Criterion,
+): Criterion[] {
+  const declined = ["T6. Question box: nothing from outside", "100% of the 20 outside and unanswerable questions get \"The document does not say\""] as const;
+  const right = ["T6. Question box: right answers", "At least 90% of the 10 answerable questions answered correctly, judged by the owner"] as const;
+  if (!q) return [notRun(...declined), notRun(...right)];
+  const gap = q.failed ? `; ${q.failed} question(s) left out` : "";
+  const passed = { count: answersPassed ?? 0, of: q.answered.of };
+  return [
+    { test: declined[0], target: declined[1], result: share(q.declined) + gap, verdict: atLeast(q.declined, 100) ? "met" : "not met" },
+    answersPassed === null
+      ? { test: right[0], target: right[1], result: `${share(q.answered)} answered, ${q.citesExpected} citing the expected sentence${gap}`, verdict: "waiting on the owner" }
+      : { test: right[0], target: right[1], result: share(passed) + gap, verdict: atLeast(passed, 90) ? "met" : "not met" },
+  ];
+}
+
 /**
  * Every test in PRD.md section 4 with its target, in the PRD's order. The scored run fills in T1
  * to T4. The rest say "not run" until someone runs them, so a gap in the evidence is always on the
  * page. A result with contracts left out, or marks that could not be placed, says so.
  */
-export function criteria(score: RealScore | null, ownerPassed: number | null = null): Criterion[] {
+export function criteria(
+  score: RealScore | null,
+  ownerPassed: number | null = null,
+  questions: QuestionScore | null = null,
+  /** Of the answerable questions, how many answers the owner judged correct. */
+  answersPassed: number | null = null,
+): Criterion[] {
   const notRun = (test: string, target: string): Criterion => ({ test, target, result: "Not run", verdict: "not run" });
   const later = [
     notRun("T5. Party inversion", "Severe flags appear on the correct side only"),
-    notRun("T6. Question box stays inside the document", "100% of the outside and unanswerable questions declined; 90% of the answerable ones right"),
+    ...questionRows(questions, answersPassed, notRun),
     notRun("T7. Counter-offers claim nothing extra", "0 sentences that add a fact"),
     notRun("T8. Beats the baseline on verifiability", "Set in the T8 protocol before any arm is run"),
     notRun("T9. A reader can follow it", "Every sentence found; at least 4 of 5 readers agree with every statement"),
