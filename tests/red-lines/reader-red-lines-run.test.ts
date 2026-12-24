@@ -7,7 +7,7 @@ import { runAnalysis, RUN_ERROR_MESSAGES, type AnalysisRecord, type AnalysisStor
 import { DEFAULT_RED_LINE_IDS, PRODUCT_RED_LINES } from "../../lib/red-lines/defaults.ts";
 import { NO_RED_LINES_MESSAGE } from "../../lib/red-lines/messages.ts";
 import { enabledRedLines, fromRow, seedRows, type StoredRedLine } from "../../lib/red-lines/store.ts";
-import { analysisPayload, candidateFromSidecar, fakeModel, loadContract, sidecarPayload } from "../support/fake-model.ts";
+import { analysisPayload, candidateFromSidecar, fakeModelTwice, loadContract, sidecarPayload } from "../support/fake-model.ts";
 
 const { text, sidecar } = loadContract("one-sided-services-agreement");
 
@@ -32,7 +32,7 @@ describe("analysis with the reader's red lines", () => {
   const redLines = enabledRedLines(readerList(on));
 
   it("sends and checks only the enabled red lines, and ignores candidates for a switched-off one", async () => {
-    const model = fakeModel(sidecarPayload(sidecar, on)); // includes the planted ip-assignment flags
+    const model = fakeModelTwice(sidecarPayload(sidecar, on)); // includes the planted ip-assignment flags
     const store = new MemoryStore();
     const outcome = await runAnalysis({ text, party: "Contractor" }, { model, store, redLines });
     if (!outcome.ok) throw new Error(outcome.error.code);
@@ -51,7 +51,7 @@ describe("analysis with the reader's red lines", () => {
 
   it("stores the full enabled set as the snapshot: id, kind, title, description and tiers", async () => {
     const store = new MemoryStore();
-    await runAnalysis({ text, party: "Contractor" }, { model: fakeModel(sidecarPayload(sidecar, on)), store, redLines });
+    await runAnalysis({ text, party: "Contractor" }, { model: fakeModelTwice(sidecarPayload(sidecar, on)), store, redLines });
     const arbitration = PRODUCT_RED_LINES.find((r) => r.id === "arbitration")!;
     expect(store.saved[0].redLinesSnapshot).toHaveLength(5);
     expect(store.saved[0].redLinesSnapshot[4]).toEqual({
@@ -67,7 +67,7 @@ describe("analysis with the reader's red lines", () => {
   });
 
   it("refuses a check with every red line switched off, before any model call, and stores nothing", async () => {
-    const model = fakeModel(sidecarPayload(sidecar));
+    const model = fakeModelTwice(sidecarPayload(sidecar));
     const store = new MemoryStore();
     const outcome = await runAnalysis(
       { text, party: "Contractor" },
@@ -89,7 +89,7 @@ describe("analysis with the reader's red lines", () => {
         reruns.push(record);
       },
     };
-    const model = fakeModel(sidecarPayload(sidecar));
+    const model = fakeModelTwice(sidecarPayload(sidecar));
     const outcome = await rerunWithParty("doc-1", { party: "Client" }, { model, store: docs, redLines: [] });
     expect(outcome.ok).toBe(false);
     if (!outcome.ok) expect(outcome.error.code).toBe("no_red_lines");
@@ -110,7 +110,7 @@ describe("analysis with the reader's red lines", () => {
     const outcome = await rerunWithParty(
       "doc-1",
       { party: "Contractor" },
-      { model: fakeModel(analysisPayload(on, sidecar.flags.map((f) => candidateFromSidecar(f)))), store: docs, redLines },
+      { model: fakeModelTwice(analysisPayload(on, sidecar.flags.map((f) => candidateFromSidecar(f)))), store: docs, redLines },
     );
     expect(outcome.ok).toBe(true);
     expect(reruns[0].redLinesSnapshot).toEqual(redLines);

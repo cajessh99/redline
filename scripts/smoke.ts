@@ -8,7 +8,7 @@
 // uses a fake built from the fixture sidecar, labelled FAKE MODEL. It prints the model name, never
 // the key. Exit code 1 when the analysis returns an error.
 import { readFileSync } from "node:fs";
-import { analyse } from "../lib/analysis/analyse.ts";
+import { analyseTwice } from "../lib/analysis/analyse-twice.ts";
 import { answer, DOES_NOT_SAY } from "../lib/analysis/answer.ts";
 import type { ModelClient } from "../lib/analysis/model.ts";
 import { OpenRouterClient } from "../lib/analysis/openrouter-client.ts";
@@ -62,7 +62,7 @@ console.log(`Red lines: ${redLines.map((r) => r.id).join(", ")}`);
 console.log("");
 
 const started = Date.now();
-const result = await analyse({ text, party: PARTY, redLines }, { model });
+const result = await analyseTwice({ text, party: PARTY, redLines }, { model });
 const seconds = ((Date.now() - started) / 1000).toFixed(1);
 
 if (!result.ok) {

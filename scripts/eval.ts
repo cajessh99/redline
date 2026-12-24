@@ -8,8 +8,8 @@
 // the all-eleven run, saved with an "-all-red-lines" suffix, is the headline figure. The
 // five-red-line run is kept to compare with runs made before then. Nothing else differs.
 //
-// Same pipeline as smoke: normaliseText() on the document, the chosen red lines, analyse() from
-// lib/analysis/analyse.ts, and an OpenRouterClient built from OPENROUTER_API_KEY and
+// Same pipeline as smoke: normaliseText() on the document, the chosen red lines, analyseTwice()
+// from lib/analysis/analyse-twice.ts, and an OpenRouterClient built from OPENROUTER_API_KEY and
 // OPENROUTER_MODEL. No app code, prompt or model setting is changed. The one addition is a wrapper
 // around the model client that keeps a copy of each raw response, so groundedness can be measured
 // over every quote the model returned, including the ones analyse() drops.
@@ -17,7 +17,7 @@
 // Unlike smoke there is no fake model: an eval against a fake measures the fake. Without the two
 // variables it says so and exits 1. It prints the model name, never the key.
 import { mkdirSync, writeFileSync } from "node:fs";
-import { analyse } from "../lib/analysis/analyse.ts";
+import { analyseTwice } from "../lib/analysis/analyse-twice.ts";
 import type { ModelClient, ModelRequest } from "../lib/analysis/model.ts";
 import { OpenRouterClient } from "../lib/analysis/openrouter-client.ts";
 import { firstFiveRedLines, PRODUCT_RED_LINES } from "../lib/red-lines/defaults.ts";
@@ -84,7 +84,7 @@ for (const doc of documents) {
   const began = Date.now();
   let outcome: DocumentOutcome;
   try {
-    const result = await analyse({ text: doc.text, party, redLines }, { model: recorder });
+    const result = await analyseTwice({ text: doc.text, party, redLines }, { model: recorder });
     const took = (Date.now() - began) / 1000;
     outcome = result.ok
       ? {

@@ -6,7 +6,8 @@ import { serverModelClient } from "../../../lib/server/model.ts";
 import { takeModelCall } from "../../../lib/server/rate-limit.ts";
 import { createSupabaseServerClient } from "../../../lib/supabase/server.ts";
 
-// One model call can take up to 120 s and a regeneration adds a second, so allow both.
+// Two checks run side by side. In each, one model call can take up to 120 s and a regeneration adds
+// a second, so allow both.
 export const maxDuration = 300;
 
 /**

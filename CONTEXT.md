@@ -315,6 +315,17 @@ the names it gives, and asks the whole question once more when the sides look sw
 Given up: a real flag is lost if the model names the wrong loser. Not chosen: a second model call
 to check each flag (slower and dearer), or rewording the prompt alone (still unchecked).
 
+### D25. Each contract is checked twice and the results are merged (2026-12-24)
+On the real contracts (D23), five of the twelve Severe sentences the latest run missed had been
+caught in at least one other run. The model finds a slightly different set each time. A check now
+runs the whole analysis twice, side by side, and shows a clause when either one found it. If both
+did, the first one's wording and severity are used. If either fails, the whole check fails.
+Two red lines also say more plainly what they match: responsibility for injuries or for someone
+else breaking the agreement (red line 2), and the other party deciding whether the work is good
+enough (red line 4). Readers who already have a saved list keep their old wording.
+Given up: twice the model cost, and a false alarm from either check is shown. Not chosen: widening
+the rules to repairs, commission and shared at-will endings, which D7 argues against.
+
 ## Round 1: who this is for (settled: D1, D2, D3)
 
 Segments the research surfaced:
