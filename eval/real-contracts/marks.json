@@ -88,8 +88,8 @@
       "chosenToBeClean": false,
       "marks": [
         {
-          "redLine": "uncapped-indemnity",
-          "severity": "Severe",
+          "redLine": "client-liability-cap",
+          "severity": "Moderate",
           "sentence": "Landlord shall not in any way be liable for any loss, expenses or damage to Tenant's property, property of others, personal injury or any other type of liability of any kind or nature occurring in, on or about the Premises, Building or Summit County Parking Deck or related to Tenant's use or occupancy of the Premises, Building or Summit County Parking Deck no matter what the cause including but not limited to any damage caused by any structural failure or collapses, bursting or leaking plumbing, gas, water, steam, pipes or conduits, water outlets, sewers, electrical and the roof."
         },
         {
@@ -103,8 +103,8 @@
           "sentence": "Any of Tenant's property not removed within ten (10) days after the termination of this Lease shall be deemed abandoned by Tenant and at Landlord's election may be treated and/or disposed of by Landlord as its own property without further right of claim thereto by Tenant. Tenant shall pay the Landlord for any costs incurred by Landlord for such removal or disposal."
         },
         {
-          "redLine": "uncapped-indemnity",
-          "severity": "Minor",
+          "redLine": "client-liability-cap",
+          "severity": "Moderate",
           "sentence": "The Landlord and Tenant agree to release each other and not hold the other party liable for any claims or causes of action (including but not limited to negligence) of any kind or nature arising from this Lease. No party shall indemnify the other party."
         },
         {
@@ -136,7 +136,7 @@
         },
         {
           "redLine": "late-fees",
-          "severity": "Severe",
+          "severity": "Moderate",
           "sentence": "The parties agree that five (5) late payments in any 12 month period will constitute habitual late payment of rent and may be considered a just cause for eviction."
         },
         {
@@ -233,11 +233,6 @@
         {
           "redLine": "non-compete",
           "severity": "Severe",
-          "sentence": "(ii) Consultant enters into an employment or consulting engagement with any third party that unreasonably interferes with the performance of Consultant’s Services hereunder, (iii) Consultant is employed by or otherwise involved with entities or individuals that compete, or are preparing to compete, with the Company,"
-        },
-        {
-          "redLine": "non-compete",
-          "severity": "Severe",
           "sentence": "(ii) Consultant enters into an employment or consulting engagement with any third party that unreasonably interferes with the performance of Consultant’s Services hereunder, (iii) Consultant is employed by or otherwise involved with entities or individuals that compete, or are preparing to compete, with the Company"
         },
         {
@@ -305,7 +300,7 @@
         {
           "redLine": "uncapped-indemnity",
           "severity": "Severe",
-          "sentence": "Consultant agrees to indemnify the Company from any and all claims, damages, liability, settlement, attorneys’ fees and expenses, as incurred, on account of the foregoing or any breach of this Agreement or any other action or inaction by, for or on behalf of, Consultant. Severe"
+          "sentence": "Consultant agrees to indemnify the Company from any and all claims, damages, liability, settlement, attorneys’ fees and expenses, as incurred, on account of the foregoing or any breach of this Agreement or any other action or inaction by, for or on behalf of, Consultant."
         },
         {
           "redLine": "ip-assignment",
@@ -358,7 +353,7 @@
         },
         {
           "redLine": "unilateral-changes",
-          "severity": "Severe",
+          "severity": "Moderate",
           "sentence": "The Company may also change the terms and conditions of employment, including the provisions of compensation and benefits programs, at any time."
         },
         {
@@ -370,11 +365,6 @@
           "redLine": "termination-without-pay",
           "severity": "Severe",
           "sentence": "Employment is at-will, which means that either you or the Company may terminate your employment at any time."
-        },
-        {
-          "redLine": "unilateral-changes",
-          "severity": "Severe",
-          "sentence": "The Company may also change the terms and conditions of employment, including the provisions of compensation and benefits programs, at any time."
         }
       ]
     },
@@ -502,12 +492,12 @@
       "marks": [
         {
           "redLine": "unilateral-changes",
-          "severity": "Severe",
+          "severity": "Moderate",
           "sentence": "Terms and conditions are subject to change."
         },
         {
           "redLine": "unilateral-changes",
-          "severity": "Minor",
+          "severity": "Moderate",
           "sentence": "Rates are subject to change, pending City Council approval, and notice will be posted at all Recreation Centers"
         },
         {
@@ -585,12 +575,12 @@
           "sentence": "Subscriptions automatically renew unless terminated before the renewal date"
         },
         {
-          "redLine": "uncapped-indemnity",
-          "severity": "Severe",
+          "redLine": "client-liability-cap",
+          "severity": "Moderate",
           "sentence": "We are not liable for indirect, incidental, or consequential damages arising from use of the Service."
         },
         {
-          "redLine": "uncapped-indemnity",
+          "redLine": "client-liability-cap",
           "severity": "Moderate",
           "sentence": "To the maximum extent permitted by law, we disclaim all warranties, express or implied."
         }
@@ -623,22 +613,22 @@
         },
         {
           "redLine": "unilateral-changes",
-          "severity": "Severe",
+          "severity": "Moderate",
           "sentence": "We reserve the right at any time to modify or discontinue, temporarily or permanently, any part of our Services with or without notice."
         },
         {
-          "redLine": "uncapped-indemnity",
+          "redLine": "client-liability-cap",
           "severity": "Moderate",
           "sentence": "You expressly understand and agree that we are not liable for any damages or losses resulting from your use of the API or third-party products that access data via the API."
         },
         {
-          "redLine": "uncapped-indemnity",
-          "severity": "Severe",
+          "redLine": "client-liability-cap",
+          "severity": "Moderate",
           "sentence": "You agree that the Company is not liable to you or to any third party for damages of any kind that result from the use of the Services, in ability to access data, or unauthorized access of your data or account."
         },
         {
-          "redLine": "uncapped-indemnity",
-          "severity": "Severe",
+          "redLine": "client-liability-cap",
+          "severity": "Moderate",
           "sentence": "The Company is also not liable for damages of any kind related to actions of any third party that uses the Services, or any other consequences related to the Terms or Services."
         }
       ]

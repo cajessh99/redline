@@ -19,7 +19,7 @@ repository is public and the documents belong to other people.
 | Vendor or supplier | 4 |
 | Memberships and terms of service | 4 |
 | Contracts with no match | 5 |
-| Marked sentences | 81 |
+| Marked sentences | 79 |
 
 ## How the five clean contracts were chosen
 
@@ -31,18 +31,20 @@ are standard forms, not signed deals, and most are short. Any result on them sho
 15, 17 and 18 replaced three contracts the owner asked to swap. Contracts 15 and 18 are clean only
 for the seller: both hold clauses that work against the buyer, so the party has to be right.
 
-## Known issues in the marks
+## Corrections to the marks
 
-The marks are saved exactly as the owner recorded them. These are open for the owner to settle
-before anything is scored:
+The owner recorded 81 marks. On 2026-12-23, before Redline was run on any of these contracts, the
+owner approved these corrections, which Claude had suggested:
 
-- Contract 11 has one sentence marked twice, and contract 8 has one marked twice with a comma's
-  difference.
-- In contract 9, one sentence ends with a stray word, "Severe", so it cannot match the contract.
-- Six marks use a severity `PRD.md` does not define for that red line: five on `unilateral-changes`
-  and one on `late-fees`, which are both Moderate only. Redline cannot agree with these.
-- Seven marks in contracts 4, 19 and 20 are sentences that limit or release the other side's
-  liability, or disclaim warranties. They are filed under `uncapped-indemnity`. Similar sentences in
-  contracts 1 and 13 are filed under `client-liability-cap`.
-- The sentences have not been checked against the contract text in code. Some may differ in spacing
-  or quote marks.
+- Removed one repeated sentence in contract 8 and one in contract 11, which leaves 79.
+- Removed a stray word, "Severe", from the end of a sentence in contract 9.
+- Set five marks to Moderate, the only severity `PRD.md` defines for their red lines: four on
+  `unilateral-changes` and one on `late-fees`. (A sixth was the repeated sentence in contract 11.)
+- Moved seven marks in contracts 4, 19 and 20 from `uncapped-indemnity` to `client-liability-cap`,
+  and set them to Moderate. They limit or release the other side's liability, or disclaim
+  warranties.
+
+The marks as first recorded are in the first commit of `marks.json`.
+
+The sentences have not been checked against the contract text in code. Some may differ in spacing
+or quote marks.

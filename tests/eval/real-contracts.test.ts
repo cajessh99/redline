@@ -2,7 +2,7 @@
 // PRD.md section 4 asks for. No model and no network.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { PRODUCT_RED_LINES, TIERS } from "../../lib/red-lines/defaults.ts";
+import { PRODUCT_RED_LINES } from "../../lib/red-lines/defaults.ts";
 
 type Contract = {
   number: number;
@@ -25,12 +25,15 @@ describe("the owner's marks on real contracts", () => {
     }
   });
 
-  it("names only product red lines and known tiers, with a sentence for each mark", () => {
-    const ids: string[] = PRODUCT_RED_LINES.map((r) => r.id);
-    for (const mark of contracts.flatMap((c) => c.marks)) {
-      expect(ids).toContain(mark.redLine);
-      expect(TIERS).toContain(mark.severity);
-      expect(mark.sentence.trim()).not.toBe("");
+  it("uses only tiers the PRD defines for each red line, and marks no sentence twice", () => {
+    for (const c of contracts) {
+      for (const mark of c.marks) {
+        const redLine = PRODUCT_RED_LINES.find((r) => r.id === mark.redLine);
+        expect(Object.keys(redLine?.tiers ?? {})).toContain(mark.severity);
+        expect(mark.sentence.trim()).not.toBe("");
+      }
+      const keys = c.marks.map((m) => `${m.redLine}: ${m.sentence}`);
+      expect(new Set(keys).size).toBe(keys.length);
     }
   });
 
