@@ -108,7 +108,7 @@ describe("party inversion (T5)", () => {
   it("passes the model exactly the party the reader chose, trimmed", async () => {
     const model = tunedModel();
     await runAnalysis({ text, party: "  Client  " }, { model, store: null, redLines });
-    expect(model.calls.map((call) => call.metadata)).toEqual([{ party: "Client" }]);
+    expect(model.calls.map((call) => call.metadata)).toEqual([{ party: "Client" }, { party: "Client" }]);
   });
 
   it("never falls back to a party when none was chosen, and calls no model", async () => {
@@ -150,7 +150,7 @@ describe("rerunWithParty", () => {
     expect(latest.count).toBe(2);
     expect(latest.analysis.flags).toEqual([]);
     expect(latest.analysis.receipt).toEqual(outcome.receipt);
-    expect(model.calls.map((call) => call.metadata)).toEqual([{ party: "Client" }]);
+    expect(model.calls.map((call) => call.metadata)).toEqual([{ party: "Client" }, { party: "Client" }]);
   });
 
   it("checks the stored text, never text sent with the request", async () => {

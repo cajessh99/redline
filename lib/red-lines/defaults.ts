@@ -78,7 +78,7 @@ export const PRODUCT_RED_LINES: readonly ProductRedLine[] = [
     enabledByDefault: true,
     title: "Uncapped indemnity or unlimited liability on me",
     description:
-      "A clause makes the reader pay for the other party's losses, claims or legal costs, or leaves the reader's liability with no limit or a higher limit than the other party's.",
+      "A clause makes the reader pay for the other party's losses, claims or legal costs, makes the reader responsible for injuries or for someone else breaking the agreement, or leaves the reader's liability with no limit or a higher limit than the other party's.",
     tiers: {
       Severe:
         "Severe when the reader indemnifies the other party without a cap, or for the other party's own acts.",
@@ -110,7 +110,7 @@ export const PRODUCT_RED_LINES: readonly ProductRedLine[] = [
     enabledByDefault: true,
     title: "Payment that depends on the other party's discretion or on a third party paying first",
     description:
-      "A clause lets the other party decide whether or when the reader is paid, makes the reader's payment wait on someone else paying first, or sets a late due date for the reader's payment.",
+      "A clause lets the other party decide whether or when the reader is paid, or whether the reader's work is good enough to accept, makes the reader's payment wait on someone else paying first, or sets a late due date for the reader's payment.",
     tiers: {
       Severe:
         "Severe when payment to the reader depends on acceptance at the other party's sole discretion, or on the other party being paid by someone else first (\"pay when paid\").",

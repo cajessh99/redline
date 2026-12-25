@@ -533,7 +533,7 @@ function checkCandidate(text: string, redLine: RedLine, candidate: Candidate): C
   };
 }
 
-function orderFlags(flags: Flag[], redLineOrder: string[]): { flags: Flag[]; duplicates: number } {
+export function orderFlags(flags: Flag[], redLineOrder: string[]): { flags: Flag[]; duplicates: number } {
   const seen = new Set<string>();
   const unique = flags.filter((flag) => {
     const key = `${flag.redLineId}\u0000${flag.offset}`;

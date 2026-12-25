@@ -12,7 +12,7 @@ import {
 import { MAX_DOCUMENT_CHARS } from "../../lib/intake/text-file.ts";
 import { MAX_TITLE_CHARS, suggestTitle } from "../../lib/intake/title.ts";
 import { DEFAULT_RED_LINE_IDS, firstFiveRedLines } from "../../lib/red-lines/defaults.ts";
-import { FakeModel, fakeModel, loadContract, sidecarPayload } from "../support/fake-model.ts";
+import { FakeModel, fakeModelTwice, loadContract, sidecarPayload } from "../support/fake-model.ts";
 
 const { text, sidecar } = loadContract("one-sided-services-agreement");
 const redLines = firstFiveRedLines();
@@ -37,7 +37,7 @@ function okOf(outcome: RunOutcome) {
 describe("runAnalysis", () => {
   it("returns verified flags and stores the document and analysis once when signed in", async () => {
     const store = new MemoryStore();
-    const model = fakeModel(sidecarPayload(sidecar));
+    const model = fakeModelTwice(sidecarPayload(sidecar));
     const outcome = okOf(await runAnalysis({ text, party: "Contractor" }, { model, store, redLines }));
 
     expect(outcome.flags).toHaveLength(sidecar.flags.length);
@@ -66,17 +66,17 @@ describe("runAnalysis", () => {
     expect(record.receipt).toEqual(outcome.receipt);
     expect(record.redLinesSnapshot.map((r) => r.id)).toEqual([...DEFAULT_RED_LINE_IDS]);
     expect(record.redLinesSnapshot[0].tiers.Severe).toBeTruthy();
-    expect(model.calls).toHaveLength(1);
+    expect(model.calls).toHaveLength(2);
   });
 
   it("stores the party trimmed, as the reader typed it", async () => {
     const store = new MemoryStore();
-    await runAnalysis({ text, party: "  Contractor " }, { model: fakeModel(sidecarPayload(sidecar)), store, redLines });
+    await runAnalysis({ text, party: "  Contractor " }, { model: fakeModelTwice(sidecarPayload(sidecar)), store, redLines });
     expect(store.saved[0].party).toBe("Contractor");
   });
 
   it("returns flags but stores nothing when signed out", async () => {
-    const model = fakeModel(sidecarPayload(sidecar));
+    const model = fakeModelTwice(sidecarPayload(sidecar));
     const outcome = okOf(await runAnalysis({ text, party: "Contractor" }, { model, store: null, redLines }));
     expect(outcome.flags).toHaveLength(sidecar.flags.length);
     expect(outcome.saved).toEqual({ kind: "not_kept" });
@@ -109,7 +109,7 @@ describe("runAnalysis", () => {
     const store = new MemoryStore();
     store.failNext = true;
     const outcome = okOf(
-      await runAnalysis({ text, party: "Contractor" }, { model: fakeModel(sidecarPayload(sidecar)), store, redLines }),
+      await runAnalysis({ text, party: "Contractor" }, { model: fakeModelTwice(sidecarPayload(sidecar)), store, redLines }),
     );
     expect(outcome.saved).toEqual({ kind: "save_failed" });
     expect(store.saved).toHaveLength(0);
@@ -151,7 +151,7 @@ describe("runAnalysis", () => {
 describe("runAnalysis with a title (story 5)", () => {
   it("stores the reader's title, trimmed, instead of the suggested one", async () => {
     const store = new MemoryStore();
-    const model = fakeModel(sidecarPayload(sidecar));
+    const model = fakeModelTwice(sidecarPayload(sidecar));
     const outcome = okOf(
       await runAnalysis({ text, party: "Contractor", title: "  Quillmont   data work, March  " }, { model, store, redLines }),
     );
@@ -161,7 +161,7 @@ describe("runAnalysis with a title (story 5)", () => {
 
   it("falls back to the suggested title when the request carries none", async () => {
     const store = new MemoryStore();
-    const outcome = okOf(await runAnalysis({ text, party: "Contractor" }, { model: fakeModel(sidecarPayload(sidecar)), store, redLines }));
+    const outcome = okOf(await runAnalysis({ text, party: "Contractor" }, { model: fakeModelTwice(sidecarPayload(sidecar)), store, redLines }));
     expect(outcome.title).toBe("Independent Contractor Services Agreement: Quillmont Analytics LLC and Rowan Tellisford");
     expect(store.saved[0].title).toBe(outcome.title);
   });
@@ -185,7 +185,7 @@ describe("runAnalysis with a title (story 5)", () => {
   it("accepts a title exactly at the limit", async () => {
     const store = new MemoryStore();
     const title = "y".repeat(MAX_TITLE_CHARS);
-    const outcome = okOf(await runAnalysis({ text, party: "Contractor", title }, { model: fakeModel(sidecarPayload(sidecar)), store, redLines }));
+    const outcome = okOf(await runAnalysis({ text, party: "Contractor", title }, { model: fakeModelTwice(sidecarPayload(sidecar)), store, redLines }));
     expect(store.saved[0].title).toBe(title);
     expect(outcome.title).toBe(title);
   });
