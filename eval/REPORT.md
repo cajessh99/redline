@@ -39,13 +39,13 @@ is 22 contracts I marked by hand (`eval/real-contracts/`).
 
 | Test | Target | Result so far | Verdict |
 |---|---|---|---|
-| T1. Citation integrity | 100% of shown sentences verbatim | Enforced in code and tested. Gold set: 100% in every saved run. Real set: 42 of 42. After the side check: 48 of 48 | met |
-| T2. Precision | At least 95% of shown flags are ones I agree with | Gold set: 43 of 43, then 41 of 43 (95.3%). Real set: 41 of 42 (97.6%). After the side check: 48 of 48 | met |
-| T2. Severe recall | At least 70% of my Severe sentences flagged | Real set: 16 of 29 (55.2%). After the side check: 17 of 29 (58.6%) | not met |
-| T3. Severity agreement | At least 80% of agreed flags carry my severity | Real set: 36 of 41 (87.8%); 1 Severe shown as Minor. After the side check: 41 of 48 (85.4%); 1 Severe shown as Minor | met |
-| T4. Clean contracts | 0 flags on contracts with no match | Gold set: 0 on 3 documents. Real set: 1 on 5 contracts. After the side check: 0 on 5 | met after the side check |
+| T1. Citation integrity | 100% of shown sentences verbatim | Enforced in code and tested. Gold set: 100% in every saved run. Real set: 42 of 42. After the side check: 48 of 48. After the double check: 71 of 71 | met |
+| T2. Precision | At least 95% of shown flags are ones I agree with | Gold set: 43 of 43, then 41 of 43 (95.3%). Real set: 41 of 42 (97.6%). After the side check: 48 of 48. After the double check: 71 of 71 | met |
+| T2. Severe recall | At least 70% of my Severe sentences flagged | Real set: 16 of 29 (55.2%). After the side check: 17 of 29 (58.6%). After the double check: 20 of 29 (69.0%) | not met |
+| T3. Severity agreement | At least 80% of agreed flags carry my severity | Real set: 36 of 41 (87.8%); 1 Severe shown as Minor. After the side check: 41 of 48 (85.4%); 1 Severe shown as Minor. After the double check: 60 of 71 (84.5%); 1 Severe shown as Minor | met |
+| T4. Clean contracts | 0 flags on contracts with no match | Gold set: 0 on 3 documents. Real set: 1 on 5 contracts. After the side check: 0 on 5. After the double check: 0 on 5 | met after the side check |
 | T4. "Found no sentence" lines | Miss rate reported with its count; no pass mark | Real set: 51 of 164 (31.1%) | measured |
-| T5. Party inversion | Severe flags on the correct side only; a flag shown to both parties is a bug unless the clause is mutual | Real set: 18 sentences flagged for both parties at the same severity; 17 cost only one side. After the side check: 1, which costs only one side | not met |
+| T5. Party inversion | Severe flags on the correct side only; a flag shown to both parties is a bug unless the clause is mutual | Real set: 18 sentences flagged for both parties at the same severity; 17 cost only one side. After the side check: 1, which costs only one side. After the double check: 3, all one-sided | not met |
 | T6. Question box: nothing from outside | All 20 outside and unanswerable questions declined | Real set: 19 of 20 (95.0%) | not met |
 | T6. Question box: right answers | At least 9 of the 10 answerable questions right | Real set: 10 of 10 (100%) | met |
 | T7. Counter-offers claim nothing extra | 0 that add a fact | Gold set: 1 of 41 adds one, by the strict rule. Real set: written but not read | not met |
@@ -133,6 +133,34 @@ by each clause, and code drops a flag that costs only the other side. The run af
   definition says Severe. I left the marks as they were, because changing them after a run would
   flatter the score. Two more of the disagreements are the non-compete in contract 12, which I
   marked once as a whole and Redline graded part by part.
+
+## After the double check
+
+Redline found a slightly different set of Severe sentences in each run, so a check now runs twice and
+shows what either one found (`CONTEXT.md` D25). Two red lines were also reworded to say more plainly
+what they match. The run after it is `eval-runs/2026-12-24T19-45-48Z-real.json`, with each contract
+checked once from each side.
+
+| Measure | After the side check | After the double check |
+|---|---|---|
+| My Severe sentences flagged | 17 of 29 (58.6%) | 20 of 29 (69.0%) |
+| Flags I agree with | 48 of 48 (100%) | 71 of 71 (100%) |
+| Same severity as mine | 41 of 48 (85.4%) | 60 of 71 (84.5%) |
+| Flags on the 5 clean contracts | 0 | 0 |
+| Flags shown to the other side | 6 | 8 |
+| Sentences flagged for both parties | 1, wrong | 3, all wrong |
+
+- **Severe recall is one sentence short of its target.** The three it gained are in contracts 3, 6
+  and 19, and it lost none. One sentence is about 3 points, so one run can't separate 69% from 70%.
+- **The rewording did not catch the two sentences it was written for,** in contracts 7 and 9.
+- **Four of the nine still missed fit the red lines as written** (contracts 7, 8, 9 and 14). The
+  other five don't seem to: a commission in contract 2, a tenant's repairs in contract 6, an at-will
+  sentence in contract 11, and two sentences in contract 12. My marks stay as I made them.
+- **Two more clauses are flagged for both sides,** in contracts 5 and 9. A mistake in either check is
+  shown, so checking twice also makes this one likelier.
+- **I agreed with all 13 new flags I had not marked.** Redline graded 4 of them more severely than I did.
+- **Each check now costs about twice as much,** because the contract is read twice.
+- **These are the contracts the change was made from.** The same caution applies as after the side check.
 
 ## What I measured, and on what
 
@@ -625,7 +653,8 @@ scan has been tested. Counter-offers have one gold-set run's worth, above.
    account settings page. The number to watch is T7 failures, 1 of 41 by the strict rule.
 
 5. **Flags on the wrong side.** 17 sentences on the real set were raised for the party they protect.
-   The side check brought that to 1. The number to watch is T5's count, on contracts the change was
+   The side check brought that to 1, and the double check to 3. The number to watch is T5's count, on contracts the change was
    not made from.
-6. **Severe sentences missed in real contracts.** Run 1 found 16 of 29. The number to watch is
+6. **Severe sentences missed in real contracts.** Run 1 found 16 of 29, and the double
+   check 20. The number to watch is
    Severe recall on the real set, without precision falling below 95%.
