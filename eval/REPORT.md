@@ -159,6 +159,8 @@ checked once from each side.
 - **Two more clauses are flagged for both sides,** in contracts 5 and 9. A mistake in either check is
   shown, so checking twice also makes this one likelier.
 - **I agreed with all 13 new flags I had not marked.** Redline graded 4 of them more severely than I did.
+  I judged 24 of the 71 flags with Redline's explanation in front of me, which makes agreeing easier.
+  The other 47 match marks I made before any run.
 - **Each check now costs about twice as much,** because the contract is read twice.
 - **These are the contracts the change was made from.** The same caution applies as after the side check.
 
