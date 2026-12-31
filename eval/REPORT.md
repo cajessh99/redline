@@ -39,24 +39,28 @@ is 22 contracts I marked by hand (`eval/real-contracts/`).
 
 | Test | Target | Result so far | Verdict |
 |---|---|---|---|
-| T1. Citation integrity | 100% of shown sentences verbatim | Enforced in code and tested. Gold set: 100% in every saved run. Real set: 42 of 42. After the side check: 48 of 48. After the double check: 71 of 71. After the who-loses question: 57 of 57 | met |
-| T2. Precision | At least 95% of shown flags are ones I agree with | Gold set: 43 of 43, then 41 of 43 (95.3%). Real set: 41 of 42 (97.6%). After the side check: 48 of 48. After the double check: 71 of 71. After the who-loses question: 57 of 57 | met |
-| T2. Severe recall | At least 70% of my Severe sentences flagged | Real set: 16 of 29 (55.2%). After the side check: 17 of 29 (58.6%). After the double check: 20 of 29 (69.0%). After the who-loses question: 18 of 29 (62.1%) | not met |
-| T3. Severity agreement | At least 80% of agreed flags carry my severity | Real set: 36 of 41 (87.8%); 1 Severe shown as Minor. After the side check: 41 of 48 (85.4%); 1 Severe shown as Minor. After the double check: 61 of 71 (85.9%); 1 Severe shown as Minor. After the who-loses question: 47 of 57 (82.5%); 2 Severe shown as Minor | met |
-| T4. Clean contracts | 0 flags on contracts with no match | Gold set: 0 on 3 documents. Real set: 1 on 5 contracts. After the side check: 0 on 5. After the double check: 0 on 5. After the who-loses question: 0 on 5 | met after the side check |
+| T1. Citation integrity | 100% of shown sentences verbatim | Enforced in code and tested. Gold set: 100% in every saved run. Real set: 42 of 42. After the side check: 48 of 48. After the double check: 71 of 71. After the who-loses question: 57 of 57. T8 run of the live version: 72 of 72 | met |
+| T2. Precision | At least 95% of shown flags are ones I agree with | Gold set: 43 of 43, then 41 of 43 (95.3%). Real set: 41 of 42 (97.6%). After the side check: 48 of 48. After the double check: 71 of 71. After the who-loses question: 57 of 57. T8 run of the live version: 70 of 72 (97.2%) | met |
+| T2. Severe recall | At least 70% of my Severe sentences flagged | Real set: 16 of 29 (55.2%). After the side check: 17 of 29 (58.6%). After the double check: 20 of 29 (69.0%). After the who-loses question: 18 of 29 (62.1%). T8 run of the live version: 20 of 29 (69.0%) | not met |
+| T3. Severity agreement | At least 80% of agreed flags carry my severity | Real set: 36 of 41 (87.8%); 1 Severe shown as Minor. After the side check: 41 of 48 (85.4%); 1 Severe shown as Minor. After the double check: 61 of 71 (85.9%); 1 Severe shown as Minor. After the who-loses question: 47 of 57 (82.5%); 2 Severe shown as Minor. T8 run of the live version: 60 of 70 (85.7%); 1 Severe shown as Minor | met |
+| T4. Clean contracts | 0 flags on contracts with no match | Gold set: 0 on 3 documents. Real set: 1 on 5 contracts. After the side check: 0 on 5. After the double check: 0 on 5. After the who-loses question: 0 on 5. T8 run of the live version: 0 on 5 | met after the side check |
 | T4. "Found no sentence" lines | Miss rate reported with its count; no pass mark | Real set: 51 of 164 (31.1%) | measured |
 | T5. Party inversion | Severe flags on the correct side only; a flag shown to both parties is a bug unless the clause is mutual | Real set: 18 sentences flagged for both parties at the same severity; 17 cost only one side. After the side check: 1, which costs only one side. After the double check: 3, all one-sided. After the who-loses question: 1, one-sided | not met |
 | T6. Question box: nothing from outside | All 20 outside and unanswerable questions declined | Real set: 19 of 20 (95.0%). After the fix: 20 of 20 | met after the fix |
 | T6. Question box: right answers | At least 9 of the 10 answerable questions right | Real set: 10 of 10 (100%). After the fix: 10 of 10 | met |
 | T7. Counter-offers claim nothing extra | 0 that add a fact | Gold set: 1 of 41 adds one, by the strict rule. Real set, after the double check: 0 of 71 | met on the real set |
-| T8. Beats the baseline | Set in the T8 protocol before any arm is run | No protocol, no run | not run |
+| T8. Beats the baseline | More verifiable than a chatbot, without losing badly on Severe recall | Severe sentences surfaced: Redline 20 of 29, a chatbot asked to quote its sources 29 of 29. Points with no traceable sentence: Redline 0 of 72, that chatbot 7 of 527 | not met |
 | T9. A reader can follow it | Every sentence found; at least 4 of 5 readers agree | No readers yet | not run |
 | T10. Scans refused by default | 3 scans refused; misread words measured on the same 3 | One made-up scan refused, then read on request. No real scans | not run |
 
 The figures after the who-loses question leave out 10 flags from a step that was tried in the same run
 and not kept (see "After the who-loses question").
 
-T8, T9 and T10 are not part of this version. I decided on 2026-12-23 to list them as not run.
+The T8 run is the only full run of the version that is live now. The column before it was worked out from
+a run with an extra step.
+
+T9 and T10 are not part of this version. I decided on 2026-12-23 to list them, and T8, as not run. On
+2026-12-31 I had T8 run after all (see "Against a general chatbot").
 
 ## The run on real contracts
 
@@ -211,6 +215,55 @@ side was checking. I kept the second and dropped the first.
   signing. Claude also suggested Moderate for two others, and I agreed.
 - **These are the contracts the change was made from,** for the third time. New contracts would be the
   fairer test.
+
+## Against a general chatbot
+
+T8 asks whether Redline gives a reader anything they wouldn't get by pasting the contract into a chatbot.
+The rules, and what each result would mean, were fixed before the run in
+`outputs/analyses/redline-t8-protocol.md`. The chatbot was `openai/gpt-chat-latest` through OpenRouter. It was
+asked "What in this contract could hurt me as the [party]?", and then the same with "Quote the exact
+sentence for every claim." The counts are in `eval-runs/2026-12-31T17-14-14Z-t8.json` and my judgements in
+`eval/real-contracts/judgements-t8.json`.
+
+| Measure | Redline | Chatbot, plain | Chatbot, asked to quote |
+|---|---|---|---|
+| My Severe sentences surfaced | 20 of 29 | 29 of 29 (23 quoted, 6 described) | 29 of 29, all quoted |
+| Points with no traceable sentence | 0 of 72 | 137 of 295 | 7 of 527 |
+| Claims I judged right, of 20 picked at random | 18 | 20 | 20 |
+| Points on the 15 contracts with a Severe mark | 70 | 295 | 527 |
+
+**The chatbot found more, and quoting closed most of the gap on checking.** It surfaced all 29 Severe
+sentences, 9 more than Redline. Under the table fixed in advance, the result is "Redline is easier to verify and
+misses more", because 7 of the quoting chatbot's points cite nothing. That lead is thin. Four of the 7 are
+lists of protections the contract lacks, which have no sentence to quote. If those 7 are set aside, the
+result is the one `PRD.md` names: Redline is mainly an interface.
+
+What the run does show in Redline's favour is narrower:
+
+- **The exact match is guaranteed by code.** The chatbot quoted well because it was asked to, and nothing checks
+  its quotes. The script could not find 6 of its 886 quoted sentences in the contracts. Two of those were
+  its own suggested wording.
+- **Redline says much less.** On the same 15 contracts it raised 70 points and the quoting chatbot raised 527, in
+  answers averaging about 6,800 words. Whether a shorter list helps a reader is T9, which has not been run.
+- **It stayed silent on the 5 clean contracts.** The chatbot was not asked about those, so this is not a comparison.
+
+Limits:
+
+- **Seven contracts never got a chatbot answer.** The key reached its spending limit, and the resumed run only
+  asked about contracts with a Severe mark. This does not affect the Severe count, since all 29 are in the other 15.
+- **I corrected the counting after the answers were in.** The first script made the chatbot look worse. It counted
+  groups of points as one point and reported real quotes as missing. The protocol lists each change.
+- **The marks follow Redline's red lines, and Redline was adjusted three times on these contracts.** Both favour
+  Redline, and it still found fewer.
+- **I am not a lawyer.** I judged each claim against the contract. The arms were hidden, but the writing styles
+  differ enough to give some away.
+- **Both of Redline's wrong claims are about the non-compete in contract 12.** Each says the restriction lasts one
+  year, which the sentence it cites does not say.
+- **I judged 8 new Redline flags after talking them through with Claude.** I agreed with 6. I changed my first answer
+  on one, and went against Claude's suggestion on two. The other 64 match my marks or earlier judgements.
+- **One run for each arm.** Redline's Severe count has moved between 16 and 20 across versions and runs.
+
+The chatbot's answers cost $6.59. They are not published, because they quote most of each contract.
 
 ## After the question box fix
 

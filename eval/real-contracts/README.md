@@ -76,6 +76,11 @@ The targets are the ones in `PRD.md` section 4.
   judged and carry the same answer. The owner judged the other six on 2026-12-31 after talking them
   through with Claude, who suggested not a match for the Exhibit B sentence in contract 9, which the
   owner judged a match and Severe, and Moderate for the last two.
+- `judgements-t8.json` holds the owner's judgements for the comparison with a chatbot (`PRD.md` T8): 60 claims
+  picked at random with the arm hidden, 6 Severe sentences the plain answers did not quote, and the
+  Redline flags that match no mark. Fourteen of those 22 flags were already judged and carry the same answer. The
+  owner judged the other 8 after talking them through with Claude. The chatbot's claims are listed by
+  contract and position, without their text.
 - `judgements-counter-offers.json` holds the owner's reading of all 71 counter-offers in that same run
   (`PRD.md` T7).
 - Added after the run, before the owner judged anything: when the owner agrees with a flag they had

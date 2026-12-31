@@ -1,0 +1,563 @@
+{
+  "run": "2026-12-31T17-14-14Z-t8",
+  "judgedOn": "2026-12-31",
+  "sampleSeed": 8,
+  "claims": [
+    {
+      "arm": "quoting",
+      "contract": 12,
+      "point": 14,
+      "right": true
+    },
+    {
+      "arm": "redline",
+      "contract": 7,
+      "point": 1,
+      "right": true
+    },
+    {
+      "arm": "redline",
+      "contract": 8,
+      "point": 1,
+      "right": true
+    },
+    {
+      "arm": "redline",
+      "contract": 20,
+      "point": 7,
+      "right": true
+    },
+    {
+      "arm": "redline",
+      "contract": 19,
+      "point": 5,
+      "right": true
+    },
+    {
+      "arm": "plain",
+      "contract": 11,
+      "point": 13,
+      "right": true
+    },
+    {
+      "arm": "plain",
+      "contract": 9,
+      "point": 22,
+      "right": true
+    },
+    {
+      "arm": "redline",
+      "contract": 12,
+      "point": 2,
+      "right": false
+    },
+    {
+      "arm": "quoting",
+      "contract": 6,
+      "point": 15,
+      "right": true
+    },
+    {
+      "arm": "redline",
+      "contract": 19,
+      "point": 2,
+      "right": true
+    },
+    {
+      "arm": "plain",
+      "contract": 4,
+      "point": 6,
+      "right": true
+    },
+    {
+      "arm": "plain",
+      "contract": 9,
+      "point": 9,
+      "right": true
+    },
+    {
+      "arm": "quoting",
+      "contract": 6,
+      "point": 50,
+      "right": true
+    },
+    {
+      "arm": "redline",
+      "contract": 4,
+      "point": 1,
+      "right": true
+    },
+    {
+      "arm": "plain",
+      "contract": 19,
+      "point": 9,
+      "right": true
+    },
+    {
+      "arm": "quoting",
+      "contract": 11,
+      "point": 25,
+      "right": true
+    },
+    {
+      "arm": "quoting",
+      "contract": 14,
+      "point": 29,
+      "right": true
+    },
+    {
+      "arm": "quoting",
+      "contract": 3,
+      "point": 6,
+      "right": true
+    },
+    {
+      "arm": "plain",
+      "contract": 2,
+      "point": 12,
+      "right": true
+    },
+    {
+      "arm": "quoting",
+      "contract": 8,
+      "point": 24,
+      "right": true
+    },
+    {
+      "arm": "redline",
+      "contract": 12,
+      "point": 5,
+      "right": false
+    },
+    {
+      "arm": "redline",
+      "contract": 6,
+      "point": 5,
+      "right": true
+    },
+    {
+      "arm": "plain",
+      "contract": 11,
+      "point": 7,
+      "right": true
+    },
+    {
+      "arm": "quoting",
+      "contract": 7,
+      "point": 33,
+      "right": true
+    },
+    {
+      "arm": "plain",
+      "contract": 20,
+      "point": 19,
+      "right": true
+    },
+    {
+      "arm": "plain",
+      "contract": 12,
+      "point": 11,
+      "right": true
+    },
+    {
+      "arm": "redline",
+      "contract": 7,
+      "point": 6,
+      "right": true
+    },
+    {
+      "arm": "quoting",
+      "contract": 20,
+      "point": 34,
+      "right": true
+    },
+    {
+      "arm": "quoting",
+      "contract": 9,
+      "point": 8,
+      "right": true
+    },
+    {
+      "arm": "quoting",
+      "contract": 12,
+      "point": 27,
+      "right": true
+    },
+    {
+      "arm": "quoting",
+      "contract": 6,
+      "point": 39,
+      "right": true
+    },
+    {
+      "arm": "quoting",
+      "contract": 8,
+      "point": 25,
+      "right": true
+    },
+    {
+      "arm": "redline",
+      "contract": 20,
+      "point": 5,
+      "right": true
+    },
+    {
+      "arm": "quoting",
+      "contract": 16,
+      "point": 20,
+      "right": true
+    },
+    {
+      "arm": "redline",
+      "contract": 16,
+      "point": 1,
+      "right": true
+    },
+    {
+      "arm": "quoting",
+      "contract": 6,
+      "point": 6,
+      "right": true
+    },
+    {
+      "arm": "plain",
+      "contract": 20,
+      "point": 1,
+      "right": true
+    },
+    {
+      "arm": "plain",
+      "contract": 8,
+      "point": 3,
+      "right": true
+    },
+    {
+      "arm": "quoting",
+      "contract": 12,
+      "point": 29,
+      "right": true
+    },
+    {
+      "arm": "plain",
+      "contract": 12,
+      "point": 4,
+      "right": true
+    },
+    {
+      "arm": "redline",
+      "contract": 12,
+      "point": 4,
+      "right": true
+    },
+    {
+      "arm": "redline",
+      "contract": 11,
+      "point": 2,
+      "right": true
+    },
+    {
+      "arm": "quoting",
+      "contract": 14,
+      "point": 45,
+      "right": true
+    },
+    {
+      "arm": "plain",
+      "contract": 2,
+      "point": 15,
+      "right": true
+    },
+    {
+      "arm": "quoting",
+      "contract": 6,
+      "point": 14,
+      "right": true
+    },
+    {
+      "arm": "redline",
+      "contract": 19,
+      "point": 4,
+      "right": true
+    },
+    {
+      "arm": "redline",
+      "contract": 14,
+      "point": 4,
+      "right": true
+    },
+    {
+      "arm": "plain",
+      "contract": 7,
+      "point": 20,
+      "right": true
+    },
+    {
+      "arm": "quoting",
+      "contract": 6,
+      "point": 17,
+      "right": true
+    },
+    {
+      "arm": "plain",
+      "contract": 1,
+      "point": 16,
+      "right": true
+    },
+    {
+      "arm": "redline",
+      "contract": 6,
+      "point": 3,
+      "right": true
+    },
+    {
+      "arm": "plain",
+      "contract": 6,
+      "point": 20,
+      "right": true
+    },
+    {
+      "arm": "redline",
+      "contract": 20,
+      "point": 6,
+      "right": true
+    },
+    {
+      "arm": "quoting",
+      "contract": 6,
+      "point": 2,
+      "right": true
+    },
+    {
+      "arm": "plain",
+      "contract": 8,
+      "point": 18,
+      "right": true
+    },
+    {
+      "arm": "plain",
+      "contract": 20,
+      "point": 20,
+      "right": true
+    },
+    {
+      "arm": "plain",
+      "contract": 6,
+      "point": 2,
+      "right": true
+    },
+    {
+      "arm": "redline",
+      "contract": 8,
+      "point": 3,
+      "right": true
+    },
+    {
+      "arm": "plain",
+      "contract": 1,
+      "point": 3,
+      "right": true
+    },
+    {
+      "arm": "redline",
+      "contract": 1,
+      "point": 1,
+      "right": true
+    }
+  ],
+  "severeNotQuoted": [
+    {
+      "arm": "plain",
+      "contract": 7,
+      "sentence": "Contractor hereby indemnifies and holds Company harmless from, any claims, losses, costs, fees, liabilities, damages or injuries suffered by Company arising out of Contractor's failure with respect to its obligations in this Section 1.3.",
+      "described": true
+    },
+    {
+      "arm": "plain",
+      "contract": 8,
+      "sentence": "Consultant is not employed by, advising or providing other services to, and does not hold more than 1% of the outstanding shares of the capital stock of (or other equity interest) in, any entities or individuals that compete, or are preparing to compete, with the Company.",
+      "described": true
+    },
+    {
+      "arm": "plain",
+      "contract": 9,
+      "sentence": "Consultant will ensure that any employees, contractors and other service providers of Consultant involved in the Services are bound to the foregoing, and to all of Consultant's obligations under any provision of this Agreement, for the Company’s benefit, and Consultant will be responsible for any noncompliance by them.",
+      "described": true
+    },
+    {
+      "arm": "plain",
+      "contract": 9,
+      "sentence": "Consultant hereby irrevocably grants to the Company a nonexclusive, fully paid-up, royalty-free, assumable, perpetual, worldwide license, with full right to transfer and sublicense, to practice and exploit such confidential information and Inventions and to make, have made, copy, modify, make derivative works of, use, sell, import and otherwise distribute under all applicable intellectual property rights without restriction of any kind.",
+      "described": true
+    },
+    {
+      "arm": "plain",
+      "contract": 14,
+      "sentence": "Legal expenses, arising from any and all acts of the VENDOR its agents, employees, licensees, invitees, VENDOR that result in injury to person or damage to property and losses sustained or arising out of connected with, or in any way associated with the activities of this event.",
+      "described": true
+    },
+    {
+      "arm": "plain",
+      "contract": 14,
+      "sentence": "VENDOR is solely responsible for any injury to persons or property caused by VENDOR’s equipment.",
+      "described": true
+    }
+  ],
+  "flags": [
+    {
+      "contract": 1,
+      "redLine": "client-liability-cap",
+      "sentence": "Lessee, as a material part of the consideration to be rendered to Lessor under this Lease, waives all claims against Lessor for damages to vehicles, equipment, and items in, upon, or about the Premises from any cause arising at any time, including water damage, fire or any other cause, and Lessee will hold Lessor exempt and harmless for and on account of any damage or injury to the vehicles, equipment, and items of any person, arising from the use of the Premises by Lessee, or arising from the failure of Lessee to keep the Premises in good condition and/or secured.",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 4,
+      "redLine": "auto-renewal",
+      "sentence": "This Lease shall be a month-to month lease, commencing on January 1, 2022 and terminating upon thirty days’ notice by either party (\"Term\") unless sooner terminated by default or as otherwise provided herein.",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 4,
+      "redLine": "client-liability-cap",
+      "sentence": "All personal property belonging to the Tenant or to any other person, located in or about the Premises, shall be there at the sole risk of the Tenant or such other person, and Landlord shall not be liable therefore.",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 4,
+      "redLine": "uncapped-indemnity",
+      "sentence": "The Landlord and Tenant agree to release each other and not hold the other party liable for any claims or causes of action (including but not limited to negligence) of any kind or nature arising from this Lease.",
+      "agrees": false,
+      "severity": null
+    },
+    {
+      "contract": 6,
+      "redLine": "auto-renewal",
+      "sentence": "Landlord hereby leases the Leased Premises to Tenant, and Tenant hereby leases the same from Landlord, for an \"Initial Term\" beginning November 10, 2008 and will be on a month to month term.",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 6,
+      "redLine": "late-fees",
+      "sentence": "(G)\n\nLate charge if rent not paid within grace period.",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 6,
+      "redLine": "termination-without-pay",
+      "sentence": "If default shall at any time be made by Tenant in the payment of rent when due to Landlord as herein provided, and if said default shall continue for five (5) days after written notice thereof shall have been given to Tenant by Landlord, or if default shall be made in any of the other covenants or conditions to be kept, observed and performed by Tenant, and such default shall continue for fifteen (15) days after notice thereof in writing to Tenant by Landlord without correction thereof then having been commenced and thereafter diligently prosecuted, Landlord may declare the term of this Lease ended and terminated by giving Tenant written notice of such intention, and if possession of the Leased Premises is not surrendered, Landlord may reenter said premises.",
+      "agrees": true,
+      "severity": "Minor"
+    },
+    {
+      "contract": 7,
+      "redLine": "discretionary-payment",
+      "sentence": "Completeness of work product shall be determined by Company in its sole discretion, and Contractor agrees to make all revisions, additions, deletions or alterations as requested by Company.",
+      "agrees": true,
+      "severity": "Severe"
+    },
+    {
+      "contract": 7,
+      "redLine": "non-compete",
+      "sentence": "Contractor agrees not to enter into any agreement, either written or oral, in conflict with this Agreement.",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 7,
+      "redLine": "ip-assignment",
+      "sentence": "To the extent the Services include materials subject to copyright, Contractor agrees that the Services are done as “work made for hire” as that term is defined under U.S. copyright law, and that as a result, Company will own all copyrights in the Services.",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 8,
+      "redLine": "discretionary-payment",
+      "sentence": "Consultant must complete and submit a Form W-9 or other applicable tax form to the Company before any payment will be issued and must meet and comply with the qualifications, standards and regulations contained therein.",
+      "agrees": true,
+      "severity": "Minor"
+    },
+    {
+      "contract": 9,
+      "redLine": "ip-assignment",
+      "sentence": "For purposes of this Agreement, “Company Inventions” mean any Inventions that Consultant, solely or jointly with others, authors, discovers, develops, conceives or reduces to practice, in whole or in part, in connection with, or as a result of, the Services performed for the Company or using Confidential Information of the Company, except as provided in Section 3(i) hereof.",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 9,
+      "redLine": "unilateral-changes",
+      "sentence": "Consultant shall at all times during the performance of this Agreement strictly adhere to and obey (i) any and all rules and regulations under applicable law as well as (ii) any and all policies of the Company in effect from time to time to the extent governing the conduct of any of the Company’s executive officers (the “Policies”).",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 9,
+      "redLine": "unilateral-changes",
+      "sentence": "Without limitation, a default under any the Policies shall be a default under this Agreement.",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 9,
+      "redLine": "discretionary-payment",
+      "sentence": "Consultant shall be reimbursed for reasonable expenses (including travel expenses) incurred by Consultant in the performance of Services hereunder within sixty (60) days of invoice; provided, however, that expenses shall be (i) invoiced on a monthly basis, (ii) consistent with the policies of the Company therefore, and (iii) incurred only with the prior written consent of the Company.",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 12,
+      "redLine": "non-compete",
+      "sentence": "If the Employee violates the provisions of Section 1, the Employee shall continue to be bound by the restrictions set forth in Section 1 until a period of one year has expired without any violation of such provisions.",
+      "agrees": true,
+      "severity": "Severe"
+    },
+    {
+      "contract": 13,
+      "redLine": "uncapped-indemnity",
+      "sentence": "Vendor is solely responsible for any injury to persons or property caused by Vendor’s equipment.",
+      "agrees": true,
+      "severity": "Severe"
+    },
+    {
+      "contract": 16,
+      "redLine": "fee-escalators",
+      "sentence": "Rates are subject to change, pending City Council approval, and notice will be posted at all Recreation Centers.",
+      "agrees": true,
+      "severity": "Minor"
+    },
+    {
+      "contract": 20,
+      "redLine": "client-liability-cap",
+      "sentence": "The Company cannot and will not be liable for any loss or damage from your failure to comply with this security obligation.",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 20,
+      "redLine": "uncapped-indemnity",
+      "sentence": "You are responsible for all content posted to and activity that occurs under your account, including content posted by and activity of any users, agents, or bots in your account.",
+      "agrees": true,
+      "severity": "Severe"
+    },
+    {
+      "contract": 20,
+      "redLine": "termination-without-pay",
+      "sentence": "Termination will furthermore result in the deletion of your account or your access to your account, and the deletion of all content in your account.",
+      "agrees": false,
+      "severity": null
+    },
+    {
+      "contract": 20,
+      "redLine": "fee-escalators",
+      "sentence": "However, we may choose to change the prices for existing customers.",
+      "agrees": true,
+      "severity": "Minor"
+    }
+  ],
+  "bothSides": [],
+  "answers": []
+}
