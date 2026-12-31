@@ -248,18 +248,16 @@ real scan gives.
 
 ### How we measure it
 
-Added 2026-12-15. `npm run eval` runs a fixed gold set of nine documents through the same pipeline
-`npm run smoke` uses, with the five default red lines, and reports three numbers. Details, the
-mapping between clause types and the reason for each choice are in `eval/README.md`.
+Added 2026-12-15, updated 2026-12-31. `npm run eval:all` runs a fixed gold set of nine documents
+through the same pipeline `npm run smoke` uses, with all eleven red lines on, as a reader gets them
+by default (Section 5), and reports three numbers. Details, the mapping between clause types and the
+reason for each choice are in `eval/README.md`.
 
 - **Recall.** Planted clauses Redline found, out of planted clauses of the types this product
   flags. A clause counts as found when a flag quotes a sentence that overlaps it. Whether that flag
   named the right red line is reported beside it. Redline flags only what a switched-on red line
-  describes (Section 3, item 3), and out of the box that is the five defaults in Section 5. Of the
-  gold set's seven types, two fall under a default: non-compete and indemnification. The other
-  five (arbitration, unilateral changes, auto-renewal, the other side's cap on its liability to the
-  reader, fee escalators and late fees) match only red lines that ship switched off. They are
-  listed as out of scope and are never counted as misses.
+  describes (Section 3, item 3). With all eleven on, all seven of the gold set's clause types are in
+  scope.
 - **Groundedness.** Quotes the model returned that appear in the document character for
   character, out of every quote the model returned. This counts the quotes the pipeline then
   drops, so it measures the model, not the check. What a reader sees is held to 100% by T1.
@@ -272,11 +270,11 @@ mapping between clause types and the reason for each choice are in `eval/README.
 A document whose model call fails is left out of every count, and the run says how many were left
 out. A failed call is never a miss. Each run is saved under `eval-runs/`.
 
-`npm run eval:all` is a second, separately labelled run with all eleven red lines switched on, so
-all seven gold types are in scope. Since the gate in `CONTEXT.md` D18 held on 2026-12-16, all
-eleven is what a reader gets by default, so this run is the headline figure and the
-five-red-line run (`npm run eval`) is kept for comparison with earlier runs. The gate is two `eval:all` runs on the rewritten red lines with 0
-flags on the clean documents and recall of at least 39 of 40.
+`npm run eval` is the same run with only the first five red lines on. Those five were the defaults
+until the gate in `CONTEXT.md` D18 held on 2026-12-16, and the run is kept for comparison with
+earlier ones. It covers two of the seven types, non-compete and indemnification. The other five are
+listed as out of scope and are never counted as misses. The gate was two `eval:all` runs on the
+rewritten red lines with 0 flags on the clean documents and recall of at least 39 of 40.
 
 ## 5. My red lines
 
