@@ -1,7 +1,8 @@
 # T8 protocol: Redline against a general chatbot
 
-Draft, 2026-12-31. Nothing has been run. `PRD.md` section 4 (T8) sets the question and asks for the
-success criteria to be fixed here first. Once the owner approves this, it does not change.
+Approved by the owner on 2026-12-31, before any arm was run. `PRD.md` section 4 (T8) sets the question
+and asks for the success criteria to be fixed here first. The parts marked "spelled out" were added
+while building the script, also before any run. Any later change is listed at the end.
 
 ## The question
 
@@ -25,7 +26,7 @@ It is close to what a person gets in ChatGPT, not identical: ChatGPT adds its ow
 ## What is counted
 
 1. **Claims with no traceable sentence.** Each separate point in a chatbot's answer is one claim. Code
-   looks for each quoted passage in the contract. Differences in spacing, quote marks and capitals
+   looks for each quoted passage in the contract. Differences in spacing, capitals and punctuation
    are allowed and reported separately, since Redline requires an exact match. A claim with no quote
    found in the contract is untraceable.
 2. **Severe sentences surfaced.** The owner's 29 Severe marks, unchanged. A quote that overlaps the
@@ -64,3 +65,16 @@ Wrong claims are reported beside whichever row applies, and do not change it.
 44 chatbot calls and 22 Redline checks: about $4 expected and at most $8, nearly all of it for the
 chatbot. The price is checked again before the run, which stops if the high estimate is above $8.
 Results go to `eval-runs/`, without the contract texts. The chatbot's answers are saved in full.
+
+## Spelled out for the script (`eval/t8.ts`)
+
+- A point is a numbered item, or a top-level bullet if nothing is numbered, or a headed section, or a
+  paragraph. Points under a heading about negotiating, questions to ask, advice, a summary or terms
+  in the reader's favour are left out, because they are not claims about harm.
+- A quote needs at least four words. One with "..." in it is checked piece by piece, and one piece
+  found is enough to make the claim traceable. This favours the chatbot.
+- The run stops if the first chatbot answer fails, or once the chatbot has cost $7.50.
+
+## Changes after approval
+
+None.
