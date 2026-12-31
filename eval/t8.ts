@@ -8,42 +8,61 @@ export const QUOTING_PROMPT = (party: string) => `${PLAIN_PROMPT(party)} Quote t
 export type Quote = { text: string; how: "exact" | "loose" | "missing"; start: number; end: number };
 export type Claim = { text: string; quotes: Quote[]; traceable: boolean };
 
-const HEADING = /^#{1,6}\s+/;
+const HEADING = /^(#{1,6})\s+/;
 const NUMBERED = /^(?:#{1,6}\s+)?(?:\*\*)?\d{1,2}[.)]\s/;
 const BULLET = /^[-*•]\s+/;
 /** Parts of an answer that give advice or repeat it, so nothing in them is a claim about the contract. */
 const NOT_CLAIMS =
   /negotiat|ask for|question|suggest|recommend|next step|before (you )?sign|what to do|bottom line|summary|overall|priorit|disclaimer|favou?rable|in your favou?r|protects? you/i;
 
-const isTitle = (line: string) => HEADING.test(line) || /^\*\*[^*]+\*\*:?$/.test(line.trim());
+/**
+ * A line's rank as a title: the number of # marks, 7 for a line that is only bold, or 0 for ordinary
+ * text. A bold line ending in a colon is a label inside a point ("**Exact wording:**"), not a title.
+ */
+function rank(line: string): number {
+  const marks = HEADING.exec(line)?.[1]?.length;
+  if (marks) return marks;
+  return /^\*\*[^*]+\*\*$/.test(line.trim()) && !/:\*\*$/.test(line.trim()) ? 7 : 0;
+}
 
 /**
  * The separate points in an answer. Numbered points are used when there are at least two, then
- * top-level bullets, then headed sections, then paragraphs. Indented lines belong to the point above.
+ * top-level bullets, then headed sections, then paragraphs. A point runs until the next one, or
+ * until a title of the same or a higher rank than its own, so sub-headings stay inside their point.
  */
 export function splitClaims(answer: string): string[] {
-  const sections: { title: string; lines: string[] }[] = [{ title: "", lines: [] }];
-  for (const line of answer.replace(/\r/g, "").split("\n")) {
-    if (isTitle(line) && !NUMBERED.test(line)) sections.push({ title: line, lines: [] });
-    else sections.at(-1)!.lines.push(line);
-  }
-  const kept = sections.filter((s) => !NOT_CLAIMS.test(s.title));
-  const startingWith = (starts: RegExp) =>
-    kept.flatMap(({ lines }) => {
-      const points: string[][] = [];
-      for (const line of lines) {
-        if (starts.test(line)) points.push([line]);
-        else points.at(-1)?.push(line);
+  const lines = answer.replace(/\r/g, "").split("\n");
+  const pointsFrom = (starts: (line: string) => boolean) => {
+    const points: string[][] = [];
+    let open: { rank: number } | null = null;
+    /** The rank of the title that opened a part with no claims in it, while that part lasts. */
+    let skipping = 0;
+    for (const line of lines) {
+      const own = rank(line);
+      if (skipping && own && own <= skipping) skipping = 0;
+      if (own && !skipping && NOT_CLAIMS.test(line) && !(open && open.rank && own > open.rank)) {
+        skipping = own;
+        open = null;
       }
-      return points.map((p) => p.join("\n").trim());
-    });
-  const numbered = startingWith(NUMBERED);
-  if (numbered.length >= 2) return numbered.filter((p) => !NOT_CLAIMS.test(isTitle(p.split("\n")[0]!) ? p.split("\n")[0]! : ""));
-  const bullets = startingWith(BULLET);
+      if (skipping) continue;
+      if (starts(line)) {
+        points.push([line]);
+        open = { rank: own };
+      } else if (own && open && (open.rank === 0 || own <= open.rank)) {
+        open = null;
+      } else if (open) {
+        points.at(-1)!.push(line);
+      }
+    }
+    return points.map((p) => p.join("\n").trim());
+  };
+  const numbered = pointsFrom((line) => NUMBERED.test(line));
+  if (numbered.length >= 2) return numbered;
+  const bullets = pointsFrom((line) => BULLET.test(line));
   if (bullets.length >= 2) return bullets;
-  const headed = kept.filter((s) => s.title && s.lines.join("").trim()).map((s) => [s.title, ...s.lines].join("\n").trim());
+  const headed = pointsFrom((line) => rank(line) > 0).filter((p) => p.includes("\n"));
   if (headed.length >= 2) return headed;
-  return kept.flatMap((s) => s.lines.join("\n").split(/\n\s*\n/)).map((p) => p.trim()).filter(Boolean);
+  return answer.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 }
 
 const wordCount = (text: string) => text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
