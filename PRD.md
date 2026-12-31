@@ -160,8 +160,9 @@ thresholds, set on 2026-11-13, to be revised against the first test set.
 
 **Status for this version (2026-12-24, `CONTEXT.md` D23).** The owner marked 22 real contracts, and
 T1 to T6 were run on them. In the first run T2's Severe recall, T4's clean contracts, T5 and T6's
-declined questions did not meet their targets. After fixes, T2's Severe recall and T5 still do not. T8, T9 and T10 are not run and stay here as the plan for a public
-release. `eval/REPORT.md` lists every test with its target and result. T1 is enforced and tested in
+declined questions did not meet their targets. After fixes, T2's Severe recall and T5 still do not. T7 met its target on the real contracts
+(0 of 71) and missed it on the gold set (1 of 41). T8, T9 and T10 are not run and stay here as the
+plan for a public release. `eval/REPORT.md` lists every test with its target and result. T1 is enforced and tested in
 code. The earlier evidence is the gold-set eval below, with the owner's hand labels on every shown
 flag in two full runs (precision, T2's first half) and on all 41 counter-offers in one run (T7),
 plus `FINDINGS.md` and the owner's unscored check of a few real contracts on production on

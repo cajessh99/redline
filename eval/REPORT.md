@@ -1,6 +1,6 @@
 # Redline eval report
 
-Draft, 2026-12-15, updated 2026-12-24. Every number here comes from files in this repository, and each section names
+Draft, 2026-12-15, updated 2026-12-31. Every number here comes from files in this repository, and each section names
 the file. Where something I would want is missing, I have written TODO and said what is missing.
 
 ## What Redline does
@@ -48,7 +48,7 @@ is 22 contracts I marked by hand (`eval/real-contracts/`).
 | T5. Party inversion | Severe flags on the correct side only; a flag shown to both parties is a bug unless the clause is mutual | Real set: 18 sentences flagged for both parties at the same severity; 17 cost only one side. After the side check: 1, which costs only one side. After the double check: 3, all one-sided | not met |
 | T6. Question box: nothing from outside | All 20 outside and unanswerable questions declined | Real set: 19 of 20 (95.0%). After the fix: 20 of 20 | met after the fix |
 | T6. Question box: right answers | At least 9 of the 10 answerable questions right | Real set: 10 of 10 (100%). After the fix: 10 of 10 | met |
-| T7. Counter-offers claim nothing extra | 0 that add a fact | Gold set: 1 of 41 adds one, by the strict rule. Real set: written but not read | not met |
+| T7. Counter-offers claim nothing extra | 0 that add a fact | Gold set: 1 of 41 adds one, by the strict rule. Real set, after the double check: 0 of 71 | met on the real set |
 | T8. Beats the baseline | Set in the T8 protocol before any arm is run | No protocol, no run | not run |
 | T9. A reader can follow it | Every sentence found; at least 4 of 5 readers agree | No readers yet | not run |
 | T10. Scans refused by default | 3 scans refused; misread words measured on the same 3 | One made-up scan refused, then read on request. No real scans | not run |
@@ -102,7 +102,8 @@ the document, but the test asks for "The document does not say", so it counts as
 **What this run does not show.** The five clean contracts were chosen because they looked clean and
 are standard forms, so a real signed contract may do worse. My marks were corrected before the run
 (`eval/real-contracts/README.md`), and never after it. With 29 Severe sentences, one more or
-fewer moves recall by about 3 points. I have not read the counter-offers from this run. For T5 I
+fewer moves recall by about 3 points. I have not read the counter-offers from this run, only those
+from the run after the double check. For T5 I
 look only at sentences flagged for both parties, so a flag shown to the wrong side alone is not
 counted.
 
@@ -157,7 +158,11 @@ checked once from each side.
   other five don't seem to: a commission in contract 2, a tenant's repairs in contract 6, an at-will
   sentence in contract 11, and two sentences in contract 12. My marks stay as I made them.
 - **Two more clauses are flagged for both sides,** in contracts 5 and 9. A mistake in either check is
-  shown, so checking twice also makes this one likelier.
+  shown, so checking twice also makes this one likelier. That is what happened here: for the side the
+  clause does not hurt, only one of the two checks raised it.
+- **The class action waiver in contract 8 is a different case.** Both checks called it mutual, because
+  its sentence says "Consultant and the Company further agree". I judged that it costs only the
+  consultant, so it counts as wrong.
 - **I agreed with all 13 new flags I had not marked.** Redline graded 3 of them more severely than I did.
   On 2026-12-31 I changed two of these severities after Claude asked about them: a clause in contract
   13 from Moderate to Severe, to match my mark on nearly the same clause in contract 14, and one in
@@ -463,6 +468,24 @@ target is zero.
 The run was saved once. I have not run it again to see whether the made-up mechanism in #12
 recurs, and no judge has been run on counter-offers.
 
+**On the real contracts.** On 2026-12-31 I read all 71 counter-offers from
+`eval-runs/2026-12-24T19-45-48Z-real.json` and passed every one
+(`eval/real-contracts/judgements-counter-offers.json`). A new term, such as a cap or a longer notice
+period, is a request and not a fact. Claude asked me to look again at two, and I kept both:
+
+- **#38, contract 9.** The contract says the consultant "will continue to abide by" an earlier
+  employment agreement. The counter-offer says those obligations "ended with that employment". Read
+  as a claim, that is not in the contract. I read it as a proposed term, and "ended" or "ends" would
+  both settle what happens after the contract.
+- **#22, contract 7.** The counter-offer has completeness judged by "objective criteria set forth in
+  Exhibit A". Exhibit A lists the services and schedule and has no section of acceptance criteria. I
+  passed it because the list of deliverables is there, and it answers the "sole discretion" wording.
+
+Four more in contract 7 (#23, #26, #28 and #29) point to Exhibit B, which the quoted sentences don't
+mention. I passed them because Exhibit B is in the contract and sets the payment. A stricter reader
+could fail #38 or #22, and either one would miss the target of zero. Nothing was changed in the product
+between the two sets for this test, so #12's kind of failure can still happen.
+
 ## Rewording the red lines and turning all eleven on (2026-12-16)
 
 The owner opened Redline to any reader before signing (`CONTEXT.md` D16) and asked for all eleven
@@ -670,7 +693,8 @@ scan has been tested. Counter-offers have one gold-set run's worth, above.
    watch is auto-renewal recall: 5 of 6 in each run before the at-will fix, 6 of 6 in each of the
    two after it.
 4. **Counter-offers that add a fact.** One of 41 (#12 in `eval/labels/counter-offers/`) invents an
-   account settings page. The number to watch is T7 failures, 1 of 41 by the strict rule.
+   account settings page. The number to watch is T7 failures: 1 of 41 there by the strict rule, and 0
+   of 71 on the real contracts.
 
 5. **Flags on the wrong side.** 17 sentences on the real set were raised for the party they protect.
    The side check brought that to 1, and the double check to 3. The number to watch is T5's count, on contracts the change was
