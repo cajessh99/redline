@@ -70,7 +70,7 @@ The targets are the ones in `PRD.md` section 4.
   same answer.
 - `judgements-double-check.json` holds the owner's judgements of the run made after the double check
   (`CONTEXT.md` D25). Eleven flags and two sentences in it were already judged and carry the same
-  answer.
+  answer. Two severities, in contracts 7 and 13, were changed on 2026-12-31 after Claude asked about them.
 - Added after the run, before the owner judged anything: when the owner agrees with a flag they had
   not marked, they also choose its severity without seeing Redline's, and it joins severity
   agreement. `PRD.md` T3 counts every flag the owner agrees with, and the first rules left these out.

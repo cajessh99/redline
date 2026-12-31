@@ -42,7 +42,7 @@ is 22 contracts I marked by hand (`eval/real-contracts/`).
 | T1. Citation integrity | 100% of shown sentences verbatim | Enforced in code and tested. Gold set: 100% in every saved run. Real set: 42 of 42. After the side check: 48 of 48. After the double check: 71 of 71 | met |
 | T2. Precision | At least 95% of shown flags are ones I agree with | Gold set: 43 of 43, then 41 of 43 (95.3%). Real set: 41 of 42 (97.6%). After the side check: 48 of 48. After the double check: 71 of 71 | met |
 | T2. Severe recall | At least 70% of my Severe sentences flagged | Real set: 16 of 29 (55.2%). After the side check: 17 of 29 (58.6%). After the double check: 20 of 29 (69.0%) | not met |
-| T3. Severity agreement | At least 80% of agreed flags carry my severity | Real set: 36 of 41 (87.8%); 1 Severe shown as Minor. After the side check: 41 of 48 (85.4%); 1 Severe shown as Minor. After the double check: 60 of 71 (84.5%); 1 Severe shown as Minor | met |
+| T3. Severity agreement | At least 80% of agreed flags carry my severity | Real set: 36 of 41 (87.8%); 1 Severe shown as Minor. After the side check: 41 of 48 (85.4%); 1 Severe shown as Minor. After the double check: 61 of 71 (85.9%); 1 Severe shown as Minor | met |
 | T4. Clean contracts | 0 flags on contracts with no match | Gold set: 0 on 3 documents. Real set: 1 on 5 contracts. After the side check: 0 on 5. After the double check: 0 on 5 | met after the side check |
 | T4. "Found no sentence" lines | Miss rate reported with its count; no pass mark | Real set: 51 of 164 (31.1%) | measured |
 | T5. Party inversion | Severe flags on the correct side only; a flag shown to both parties is a bug unless the clause is mutual | Real set: 18 sentences flagged for both parties at the same severity; 17 cost only one side. After the side check: 1, which costs only one side. After the double check: 3, all one-sided | not met |
@@ -145,7 +145,7 @@ checked once from each side.
 |---|---|---|
 | My Severe sentences flagged | 17 of 29 (58.6%) | 20 of 29 (69.0%) |
 | Flags I agree with | 48 of 48 (100%) | 71 of 71 (100%) |
-| Same severity as mine | 41 of 48 (85.4%) | 60 of 71 (84.5%) |
+| Same severity as mine | 41 of 48 (85.4%) | 61 of 71 (85.9%) |
 | Flags on the 5 clean contracts | 0 | 0 |
 | Flags shown to the other side | 6 | 8 |
 | Sentences flagged for both parties | 1, wrong | 3, all wrong |
@@ -158,7 +158,10 @@ checked once from each side.
   sentence in contract 11, and two sentences in contract 12. My marks stay as I made them.
 - **Two more clauses are flagged for both sides,** in contracts 5 and 9. A mistake in either check is
   shown, so checking twice also makes this one likelier.
-- **I agreed with all 13 new flags I had not marked.** Redline graded 4 of them more severely than I did.
+- **I agreed with all 13 new flags I had not marked.** Redline graded 3 of them more severely than I did.
+  On 2026-12-31 I changed two of these severities after Claude asked about them: a clause in contract
+  13 from Moderate to Severe, to match my mark on nearly the same clause in contract 14, and one in
+  contract 7 from Minor to Moderate. Agreement was 60 of 71 before that.
   I judged 24 of the 71 flags with Redline's explanation in front of me, which makes agreeing easier.
   The other 47 match marks I made before any run.
 - **Each check now costs about twice as much,** because the contract is read twice.
