@@ -18,7 +18,7 @@ import {
   type StoredRedLine,
 } from "../../lib/red-lines/store.ts";
 import { validateRedLineDraft, type RedLineWording } from "../../lib/red-lines/validation.ts";
-import { analysisPayload, fakeModel, fakeModelTwice, loadContract, sidecarPayload } from "../support/fake-model.ts";
+import { analysisPayload, fakeModel, fakeFullCheck, loadContract, sidecarPayload } from "../support/fake-model.ts";
 import { createTestDb, type TestDb } from "./harness.ts";
 import { COLUMNS, pgTransport } from "./red-line-transport.ts";
 
@@ -339,7 +339,7 @@ describe("analysis after editing red lines", () => {
     const outcome = await runAnalysis(
       { text, party: "Contractor" },
       {
-        model: fakeModelTwice(sidecarPayload(sidecar, ids)),
+        model: fakeFullCheck(sidecarPayload(sidecar, ids)),
         redLines,
         store: {
           async save(record) {

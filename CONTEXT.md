@@ -326,6 +326,20 @@ enough (red line 4). Readers who already have a saved list keep their old wordin
 Given up: twice the model cost, and a false alarm from either check is shown. Not chosen: widening
 the rules to repairs, commission and shared at-will endings, which D7 argues against.
 
+### D26. After two checks, look for gaps and ask neutrally who loses (2026-12-31)
+Two targets were still missed on the real contracts after D25: 20 of 29 Severe sentences caught
+(target 21), and 3 clauses flagged for the side they do not hurt. The owner approved two more steps.
+First, the analysis runs once more, told what is already flagged and asked for what was missed. Its
+answers pass the same source and side checks as any other. Second, one question asks which side each
+flagged sentence costs. It names the sides in alphabetical order and does not say which one is
+checking, and code drops a flag that costs only the other side. This is the second model call D24
+chose not to make: checking twice (D25) showed that the check which finds a clause can also name the
+wrong loser. When the model gives no answer for a flag, or the checks disagree about which side is
+which, the flag stays. If any step fails, the whole check fails. When both checks find nothing,
+neither step runs.
+Given up: about twice the model cost again, and a longer wait. A real flag is lost if the neutral
+question names the wrong side.
+
 ## Round 1: who this is for (settled: D1, D2, D3)
 
 Segments the research surfaced:

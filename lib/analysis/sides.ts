@@ -40,7 +40,8 @@ export function sidesLookSwapped(party: string, sides: Sides): boolean {
   );
 }
 
-const plain = (name: string) =>
+/** A side's name without its article, case and punctuation, for comparing. */
+export const plain = (name: string) =>
   name.toLowerCase().replace(/^\s*the\s+/, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
 /**

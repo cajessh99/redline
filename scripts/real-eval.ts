@@ -11,7 +11,7 @@
 // default. The thirty questions for PRD T6 are then asked once each. Results go to eval-runs/<start>-real.json after every analysis, so a stopped run keeps
 // what it paid for. Contract texts are never written there, only the quoted sentences.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { analyseTwice } from "../lib/analysis/analyse-twice.ts";
+import { fullCheck } from "../lib/analysis/full-check.ts";
 import { answer } from "../lib/analysis/answer.ts";
 import type { ModelClient, ModelRequest } from "../lib/analysis/model.ts";
 import { OpenRouterClient } from "../lib/analysis/openrouter-client.ts";
@@ -65,16 +65,17 @@ if (mode === "--estimate") {
   let chars = 0;
   for (const job of jobs) {
     const measure = new Measure();
-    await analyseTwice({ text: texts.get(job.contract)!, party: job.party, redLines }, { model: measure }).catch(() => {});
-    chars += measure.chars;
+    await fullCheck({ text: texts.get(job.contract)!, party: job.party, redLines }, { model: measure }).catch(() => {});
+    chars += measure.chars * 2;
   }
   for (const q of questions) {
     const measure = new Measure();
     await answer({ text: texts.get(q.contract)!, party: partyOf.get(q.contract)!, question: q.question }, { model: measure }).catch(() => {});
     chars += measure.chars;
   }
-  // Each analysis is two checks (lib/analysis/analyse-twice.ts); Measure has counted both inputs.
-  const requests = jobs.length * 2 + questions.length;
+  // Each analysis is four calls (lib/analysis/full-check.ts): two checks, a look for gaps, and who
+  // loses. Measure stops at the first two, and the other two send about as much again.
+  const requests = jobs.length * 4 + questions.length;
   const response = await fetch(`https://openrouter.ai/api/v1/models/${model}/endpoints`);
   const body = (await response.json()) as {
     data?: { endpoints?: { provider_name: string; pricing: { prompt: string; completion: string } }[] };
@@ -103,11 +104,12 @@ if (!apiKey) {
 }
 const openRouter = new OpenRouterClient({ apiKey, model });
 /** Every match the model proposed in the current analysis, so what the side check dropped can be read. */
-type Proposed = { parties?: unknown; matches: { redLineId: string; losingParty?: string; hurts?: string; sourceSentence?: string }[] };
+type Proposed = { parties?: unknown; whoLoses?: unknown; matches: { redLineId: string; losingParty?: string; hurts?: string; sourceSentence?: string }[] };
 let proposed: Proposed[] = [];
 const client: ModelClient = {
   async completeJson(request) {
     const raw = await openRouter.completeJson(request);
+    if (request.schemaName === "redline_who_loses") proposed.push({ whoLoses: { question: request.user.split("\n\nDocument text")[0], ...(raw as object) }, matches: [] });
     const { parties, redLines: entries = [] } = raw as { parties?: unknown; redLines?: { redLineId: string; matches: Proposed["matches"] }[] };
     if (parties) {
       const matches = entries.flatMap(({ redLineId, matches }) =>
@@ -135,7 +137,7 @@ for (const job of jobs) {
   proposed = [];
   let outcome: RealOutcome;
   try {
-    const result = await analyseTwice({ text: texts.get(job.contract)!, party: job.party, redLines }, { model: client });
+    const result = await fullCheck({ text: texts.get(job.contract)!, party: job.party, redLines }, { model: client });
     outcome = result.ok
       ? {
           ok: true,

@@ -206,9 +206,12 @@ export function fakeModel(...payloads: unknown[]): FakeModel {
   return new FakeModel(payloads.map((json) => ({ json })));
 }
 
-/** A fake for a run that checks twice (analyseTwice), giving both checks the same first answer. */
-export function fakeModelTwice(payload: unknown): FakeModel {
-  return fakeModel(payload, payload);
+/**
+ * A fake for a full check (fullCheck): both checks give the same first answer, the look for gaps
+ * finds nothing, and no side is named as the loser, so every flag stays.
+ */
+export function fakeFullCheck(payload: unknown): FakeModel {
+  return fakeModel(payload, payload, analysisPayload([], []), { answers: [] });
 }
 
 /**
@@ -226,6 +229,8 @@ export class PartyTunedModel implements ModelClient {
 
   async completeJson(request: ModelRequest): Promise<unknown> {
     this.calls.push(request);
+    // Asked without naming the party on purpose, so there is nothing to tune: no answer, no change.
+    if (request.schemaName === "redline_who_loses") return { answers: [] };
     const party = request.metadata?.party;
     if (party === undefined || !Object.hasOwn(this.byParty, party)) {
       throw new Error(`PartyTunedModel: no answer for party ${JSON.stringify(party)}`);
