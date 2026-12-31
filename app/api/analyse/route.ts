@@ -6,7 +6,7 @@ import { serverModelClient } from "../../../lib/server/model.ts";
 import { takeModelCall } from "../../../lib/server/rate-limit.ts";
 import { createSupabaseServerClient } from "../../../lib/supabase/server.ts";
 
-// Two checks run side by side, then a look for gaps, then a question about who loses
+// Two checks run side by side, then a question about who loses
 // (lib/analysis/full-check.ts). Each model call usually takes seconds and is given up after 120 s.
 // This is the longest the whole check may take, whatever its calls add up to.
 export const maxDuration = 300;

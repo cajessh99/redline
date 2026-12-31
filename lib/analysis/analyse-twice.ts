@@ -12,8 +12,6 @@
 import { analyse, orderFlags, type AnalysisDeps, type AnalysisDiagnostics, type AnalysisInput, type AnalysisResult, type Flag, type ReceiptLine } from "./analyse.ts";
 import { plain, type Sides } from "./sides.ts";
 
-type Analysed = Extract<AnalysisResult, { ok: true }>;
-
 /** Two quotes under the same red line that share any text: the same clause, quoted at different lengths. */
 function sameClause(a: Flag, b: Flag): boolean {
   return (
@@ -45,11 +43,7 @@ export async function analyseTwice(input: AnalysisInput, deps: AnalysisDeps): Pr
   const [first, second] = await Promise.all([analyse(input, deps), analyse(input, deps)]);
   if (!first.ok) return first;
   if (!second.ok) return second;
-  return mergeAnalyses(first, second);
-}
 
-/** Joins two finished analyses of the same contract. Where both have something, the first one's is kept. */
-export function mergeAnalyses(first: Analysed, second: Analysed): Analysed {
   const added = second.flags.filter((flag) => !first.flags.some((kept) => sameClause(kept, flag)));
   const { flags } = orderFlags([...first.flags, ...added], first.checkedRedLineIds);
 

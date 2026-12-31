@@ -321,18 +321,6 @@ function userPrompt(input: AnalysisInput, redLines: RedLine[]): string {
   ].join("\n");
 }
 
-/** Added after the document when earlier checks have already flagged something. */
-function gapsPrompt(alreadyFlagged: readonly Flag[]): string[] {
-  if (alreadyFlagged.length === 0) return [];
-  return [
-    "",
-    "Earlier readings of this document already found these sentences:",
-    ...alreadyFlagged.map((flag) => `- ${flag.redLineId}: ${JSON.stringify(flag.sourceSentence)}`),
-    "",
-    "Your task now is to find the matches they missed. Read the document again from its first sentence to its last, and check each sentence against every red line. Look at short sentences, items in a list, and the sentences beside one already found, as well as red lines with nothing found yet. In matches, give only sentences that are not in the list above. Every rule for a match still applies, and an empty matches list is the right answer when nothing was missed.",
-  ];
-}
-
 function swappedSidesPrompt(input: AnalysisInput, redLines: RedLine[], sides: Sides): string {
   return [
     userPrompt(input, redLines),
@@ -594,14 +582,8 @@ function emptyDiagnostics(): AnalysisDiagnostics {
  * Runs one analysis. Returns verified flags ordered Severe, Moderate, Minor, then by position in
  * the document, and one receipt line for each enabled red line with no flag, in the order of the
  * enabled list. Returns an error with neither when the model fails or returns malformed output.
- *
- * With `alreadyFlagged`, the model is told what earlier checks found and asked for what they missed.
  */
-export async function analyse(
-  input: AnalysisInput,
-  deps: AnalysisDeps,
-  alreadyFlagged: readonly Flag[] = [],
-): Promise<AnalysisResult> {
+export async function analyse(input: AnalysisInput, deps: AnalysisDeps): Promise<AnalysisResult> {
   const enabled = new Map<string, RedLine>();
   for (const redLine of input.redLines) {
     if (!enabled.has(redLine.id)) enabled.set(redLine.id, redLine);
@@ -625,7 +607,7 @@ export async function analyse(
       },
       parseOutput,
     );
-  let first = await ask([userPrompt(input, redLines), ...gapsPrompt(alreadyFlagged)].join("\n"));
+  let first = await ask(userPrompt(input, redLines));
   if (first.ok && sidesLookSwapped(input.party, first.value.sides)) {
     // Every match in that answer was judged for the wrong side, so ask once more and use the new one.
     diagnostics.sidesAskedAgain = 1;
