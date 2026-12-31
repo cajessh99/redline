@@ -66,7 +66,7 @@ describe("runAnalysis", () => {
     expect(record.receipt).toEqual(outcome.receipt);
     expect(record.redLinesSnapshot.map((r) => r.id)).toEqual([...DEFAULT_RED_LINE_IDS]);
     expect(record.redLinesSnapshot[0].tiers.Severe).toBeTruthy();
-    expect(model.calls).toHaveLength(4);
+    expect(model.calls).toHaveLength(3);
   });
 
   it("stores the party trimmed, as the reader typed it", async () => {

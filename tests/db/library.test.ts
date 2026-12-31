@@ -254,7 +254,7 @@ describe("the library under row-level security", () => {
       // The fake answers with every planted flag, IP assignment included; analysis drops those.
       const model = fakeFullCheck(sidecarPayload(oneSided.sidecar, currentIds));
       const outcome = okOf(await rerunWithCurrentRedLines(id, { model, store: pgDocumentStore(t, reader), redLines }));
-      expect(model.calls).toHaveLength(4);
+      expect(model.calls).toHaveLength(3);
       expect(model.calls[0].metadata?.party).toBe("Contractor");
       expect(outcome.party).toBe("Contractor");
       expect(outcome.checkedRedLines.map((r) => r.id)).toEqual(currentIds);

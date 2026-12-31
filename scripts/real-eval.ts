@@ -66,16 +66,16 @@ if (mode === "--estimate") {
   for (const job of jobs) {
     const measure = new Measure();
     await fullCheck({ text: texts.get(job.contract)!, party: job.party, redLines }, { model: measure }).catch(() => {});
-    chars += measure.chars * 2;
+    chars += measure.chars * 1.5;
   }
   for (const q of questions) {
     const measure = new Measure();
     await answer({ text: texts.get(q.contract)!, party: partyOf.get(q.contract)!, question: q.question }, { model: measure }).catch(() => {});
     chars += measure.chars;
   }
-  // Each analysis is four calls (lib/analysis/full-check.ts): two checks, a look for gaps, and who
-  // loses. Measure stops at the first two, and the other two send about as much again.
-  const requests = jobs.length * 4 + questions.length;
+  // Each analysis is three calls (lib/analysis/full-check.ts): two checks, then who loses. Measure
+  // stops at the first two, and the third sends about half as much again.
+  const requests = jobs.length * 3 + questions.length;
   const response = await fetch(`https://openrouter.ai/api/v1/models/${model}/endpoints`);
   const body = (await response.json()) as {
     data?: { endpoints?: { provider_name: string; pricing: { prompt: string; completion: string } }[] };

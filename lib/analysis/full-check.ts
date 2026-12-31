@@ -1,27 +1,18 @@
-// The check a reader gets (CONTEXT.md D26). Three steps, each building on the last:
+// The check a reader gets (CONTEXT.md D26). First analyseTwice(): the whole analysis, run twice and
+// merged (D25). Then whoLoses(): which side each flagged sentence costs, asked without saying which
+// side is checking. A flag that costs only the other side is taken out.
 //
-// 1. analyseTwice(): the whole analysis, run twice and merged (D25).
-// 2. A look for gaps: the analysis once more, told what is already flagged and asked for the rest.
-//    It goes through the same source, wording and side checks as any other analysis.
-// 3. whoLoses(): which side each flagged sentence costs, asked without saying which side is
-//    checking. A flag that costs only the other side is taken out.
-//
-// Steps 2 and 3 run only when step 1 found something, so a contract both checks found nothing in
-// costs no more than before. If any step fails the whole check fails, because a result with a step
-// missing would look the same to the reader.
+// The question is not asked when nothing was flagged. If it fails, the whole check fails, because a
+// result with a step missing would look the same to the reader.
 
-import { analyseTwice, mergeAnalyses } from "./analyse-twice.ts";
-import { analyse, type AnalysisDeps, type AnalysisInput, type AnalysisResult, type ReceiptLine } from "./analyse.ts";
+import { analyseTwice } from "./analyse-twice.ts";
+import type { AnalysisDeps, AnalysisInput, AnalysisResult, ReceiptLine } from "./analyse.ts";
 import { sidesLookSwapped } from "./sides.ts";
 import { whoLoses } from "./who-loses.ts";
 
 export async function fullCheck(input: AnalysisInput, deps: AnalysisDeps): Promise<AnalysisResult> {
-  const twice = await analyseTwice(input, deps);
-  if (!twice.ok || twice.flags.length === 0) return twice;
-
-  const gaps = await analyse(input, deps, twice.flags);
-  if (!gaps.ok) return gaps;
-  const merged = mergeAnalyses(twice, gaps);
+  const merged = await analyseTwice(input, deps);
+  if (!merged.ok || merged.flags.length === 0) return merged;
 
   // Without two names that hold together, an answer could take out the reader's own flags.
   const { sides } = merged;

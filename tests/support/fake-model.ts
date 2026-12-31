@@ -207,11 +207,10 @@ export function fakeModel(...payloads: unknown[]): FakeModel {
 }
 
 /**
- * A fake for a full check (fullCheck): both checks give the same first answer, the look for gaps
- * finds nothing, and no side is named as the loser, so every flag stays.
+ * A fake for a full check (fullCheck): both checks give the same first answer, and no side is named as the loser, so every flag stays.
  */
 export function fakeFullCheck(payload: unknown): FakeModel {
-  return fakeModel(payload, payload, analysisPayload([], []), { answers: [] });
+  return fakeModel(payload, payload, { answers: [] });
 }
 
 /**
