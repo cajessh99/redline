@@ -1,5 +1,9 @@
 # Redline: work and testing record
 
+**This is a record of the project as of 2026-12-19.** Since then, PRs #23 to #29 tested Redline on 22
+real contracts, fixed what that found, and compared it with a chatbot. `eval/REPORT.md` has the current
+results. Notes marked "Updated" below were added later.
+
 As of 2026-12-19. **Status: finished as a portfolio piece** (`CONTEXT.md` D22). Main was at
 commit `aebe724` (merge of PR #21) when this was written. Production runs at
 https://redline-seven-beta.vercel.app and is behind a site password. Every figure below comes from
@@ -24,8 +28,8 @@ Files are parsed in the browser, and only the extracted text is stored.
 - **First version:** 14 tickets, all built (`BUILD-REPORT.md`). At that point there were 473
   tests in 36 files, the typecheck and build passed, and a real-model smoke run returned 6 verified
   flags.
-- **20 pull requests merged**, #1 to #21 except #14. **PR #14 is still open and not merged**
-  ("Check every contract against the same eleven redlines", opened 2026-12-18). It would remove
+- **20 pull requests merged**, #1 to #21 except #14. **PR #14 was closed on 2026-12-19
+  without being merged** ("Check every contract against the same eleven redlines"). It would have removed
   reader-editable red lines, so none of it is in main or on production. Merged PRs:
   - #1 refuse terms-of-service and non-contract text
   - #2 to #4 review-panel fixes, and stopping counter-offers from making concessions
@@ -43,7 +47,8 @@ Files are parsed in the browser, and only the extracted text is stored.
 
 ## Automated tests
 
-- `npm test` (vitest): **617 tests in 49 files, all passing** on 2026-12-19. `npm run typecheck` and
+- `npm test` (vitest): **617 tests in 49 files, all passing** on 2026-12-19.
+  Updated 2026-12-31: 683 tests in 55 files, all passing. `npm run typecheck` and
   `npm run build` pass too.
 - **T1, citation integrity (the PRD's hard gate), is met in code.** Every flag's sentence is checked
   against the stored text as an exact match before it is shown. Tests feed a deliberately

@@ -23,6 +23,11 @@ which says the same thing at more length.
 
 | Path | What it is |
 |---|---|
+| `REPORT.md` | The results, in short. Start here. |
+| `REPORT-DETAILS.md` | The full record: every run, label set and change. |
+| `labels/`, `judge/` | The owner's hand labels, and the model judge with its rubric and runs. |
+| `real-contracts/`, `real-score.ts` | 22 real contracts: marks, questions, judgements and scoring. The contract texts are not published. |
+| `t8.ts` | Scoring for the comparison with a general chatbot. |
 | `gold-set/corpus/`, `gold-set/fixtures/` | The instructor's gold set, copied byte for byte. Do not edit. |
 | `gold-set.ts` | Loads the manifest, documents and sidecars, and locates each planted sentence. |
 | `config.ts` | The clause type mapping, which gold types are in scope, and the party for each document. |
@@ -37,23 +42,24 @@ The gold set uses seven clause types. Redline uses its own eleven red lines (`PR
 `lib/red-lines/defaults.ts`). A flag names a red line, and the red line maps onto a gold type as
 follows:
 
-| Redline red line | On by default | Gold type | In scope |
+| Redline red line | Gold type | In scope for `eval:all` | In scope for `eval` |
 |---|---|---|---|
-| `non-compete` (3) | yes | `non-compete` | yes |
-| `uncapped-indemnity` (2) | yes | `indemnification` | yes |
-| `ip-assignment` (1) | yes | none | no gold type |
-| `discretionary-payment` (4) | yes | none | no gold type |
-| `termination-without-pay` (5) | yes | none | no gold type |
-| `arbitration` (7) | no | `arbitration-and-class-action-waiver` | out of scope |
-| `unilateral-changes` (8) | no | `unilateral-modification` | out of scope |
-| `auto-renewal` (6) | no | `auto-renewal` | out of scope |
-| `client-liability-cap` (11) | no | `limitation-of-liability` | out of scope |
-| `late-fees` (9) | no | `fee-escalators-and-late-fees` | out of scope |
-| `fee-escalators` (10) | no | `fee-escalators-and-late-fees` | out of scope |
+| `ip-assignment` (1) | none | no gold type | no gold type |
+| `uncapped-indemnity` (2) | `indemnification` | yes | yes |
+| `non-compete` (3) | `non-compete` | yes | yes |
+| `discretionary-payment` (4) | none | no gold type | no gold type |
+| `termination-without-pay` (5) | none | no gold type | no gold type |
+| `auto-renewal` (6) | `auto-renewal` | yes | no |
+| `arbitration` (7) | `arbitration-and-class-action-waiver` | yes | no |
+| `unilateral-changes` (8) | `unilateral-modification` | yes | no |
+| `late-fees` (9) | `fee-escalators-and-late-fees` | yes | no |
+| `fee-escalators` (10) | `fee-escalators-and-late-fees` | yes | no |
+| `client-liability-cap` (11) | `limitation-of-liability` | yes | no |
 
-**In scope: `non-compete` and `indemnification`, 10 of the 40 planted clauses.**
-**Out of scope: `arbitration-and-class-action-waiver`, `unilateral-modification`, `auto-renewal`,
-`limitation-of-liability`, `fee-escalators-and-late-fees`, 30 planted clauses.**
+All eleven red lines have been on by default since 2026-12-16, so `eval:all` measures what a reader
+gets, and **all 40 planted clauses are in scope**. `npm run eval` checks only the first five, which
+leaves **10 of the 40 in scope** (`non-compete` and `indemnification`). The other 30 are listed as out
+of scope for that run and never counted as misses.
 
 ## The all-eleven run
 
@@ -74,7 +80,9 @@ what the model receives. Compare runs from either side of that date with this in
 
 ## Decisions, with reasons
 
-I made these without the owner, as the brief asked. Each one can be revisited.
+I made these without the owner, as the brief asked. Each one can be revisited. They date from
+2026-12-15, when only the first five red lines were on by default, so "default" and "switched off"
+below describe that time.
 
 1. **No eval existed before this one.** I checked package.json for an `eval` script, looked for
    an eval ticket under `.scratch/`, looked for a folder of run records, and searched the repo for
