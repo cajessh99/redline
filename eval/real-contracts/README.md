@@ -71,6 +71,11 @@ The targets are the ones in `PRD.md` section 4.
 - `judgements-double-check.json` holds the owner's judgements of the run made after the double check
   (`CONTEXT.md` D25). Eleven flags and two sentences in it were already judged and carry the same
   answer. Two severities, in contracts 7 and 13, were changed on 2026-12-31 after Claude asked about them.
+- `judgements-full-check.json` holds the owner's judgements of the run made after the look for gaps
+  and the who-loses question (`CONTEXT.md` D26). Fifteen flags and one sentence in it were already
+  judged and carry the same answer. The owner judged the other six on 2026-12-31 after talking them
+  through with Claude, who suggested not a match for the Exhibit B sentence in contract 9, which the
+  owner judged a match and Severe, and Moderate for the last two.
 - `judgements-counter-offers.json` holds the owner's reading of all 71 counter-offers in that same run
   (`PRD.md` T7).
 - Added after the run, before the owner judged anything: when the owner agrees with a flag they had
