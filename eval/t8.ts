@@ -11,9 +11,48 @@ export type Claim = { text: string; quotes: Quote[]; traceable: boolean };
 const HEADING = /^(#{1,6})\s+/;
 const NUMBERED = /^(?:#{1,6}\s+)?(?:\*\*)?\d{1,2}[.)]\s/;
 const BULLET = /^[-*•]\s+/;
-/** Parts of an answer that give advice or repeat it, so nothing in them is a claim about the contract. */
-const NOT_CLAIMS =
-  /negotiat|ask for|question|suggest|recommend|next step|before (you )?sign|what to do|bottom line|summary|overall|priorit|disclaimer|favou?rable|in your favou?r|protects? you/i;
+/** Titles of parts that give advice or sum up, so nothing in them is a claim about the contract. */
+const NOT_CLAIMS = [
+  /^(top|\d+|ten|my|the|final|priority|key|suggested|recommended)?\s*(\d+ |ten )?(suggest|recommend|negotiat|question|next step|bottom line|summary|disclaimer|(review )?limitation|amendments? )/i,
+  /\b(i|we)( would|['’]d) (\w+ )?(insist|negotiate|ask|request|prioriti[sz]e|change|recommend|do)\b/i,
+  /\byou (should|could) (\w+ )?(negotiate|ask|review|request|change|do)\b|\b(should|would) (you|i) (recommend|sign|negotiate)\b|^what to (negotiate|ask|change|do)\b/i,
+  /\boverall\b.*\b(assessment|risk|problem|recommendation|view)|\b(contract|customer|this|risk) (risk )?review\b|\bexample of\b/i,
+  /^(provisions|terms|clauses|what)\b.*\bfavou?rable\b|^favou?rable (provisions|terms|clauses)|\bin your favou?r\b|^(provisions|terms|clauses) that (\w+ )?protect you$/i,
+  /^(summary|overall)\b|\bnegotiation priorities\b/i,
+];
+/** Sub-headings that label a part of one point. */
+const LABEL = /^(why|how) (it|this|that) |^(exact|recommended|suggested) (\w+ )?(change|wording|language|quote|amendment|addition)s?:?$/i;
+/** The title without its marks and its number: "## 2.1. **Late fees**" is "Late fees". */
+const titleOf = (line: string) =>
+  line.replace(HEADING, "").replace(/\*\*/g, "").replace(/^(part )?([ivxlc]+|\d+(\.\d+)*)\s*[.)—–-]\s*/i, "").trim();
+const notAClaim = (line: string) => NOT_CLAIMS.some((pattern) => pattern.test(titleOf(line)));
+
+/**
+ * The lowest-level sections of an answer laid out with # headings. A heading used more than once
+ * ("### Recommended change") is a label inside a point, not a title. A part whose own title or a
+ * title above it gives advice or sums up is left out. Text between a title and its first sub-title
+ * goes with the first point under it, so no quote is lost.
+ */
+function sections(lines: readonly string[]): string[] {
+  const all = lines.flatMap((line, at) => (HEADING.test(line) ? [{ at, rank: rank(line), title: titleOf(line).toLowerCase(), line }] : []));
+  const titles = all.filter((h) => all.filter((other) => other.title === h.title).length === 1 && !LABEL.test(h.title));
+  let above: typeof titles = [];
+  let intro: string[] = [];
+  return titles.flatMap((h, i) => {
+    above = [...above.filter((a) => a.rank < h.rank), h];
+    const next = titles[i + 1];
+    const own = lines.slice(h.at + 1, next?.at);
+    const skipped = above.some((a) => notAClaim(a.line));
+    if (!skipped && next && next.rank > h.rank) {
+      if (own.some((l) => l.trim())) intro.push(...own);
+      return [];
+    }
+    const body = [...intro, ...own];
+    intro = [];
+    if (skipped) return [];
+    return body.some((l) => l.trim() && !/^-{3,}$/.test(l.trim())) ? [[h.line, ...body].join("\n").trim()] : [];
+  });
+}
 
 /**
  * A line's rank as a title: the number of # marks, 7 for a line that is only bold, or 0 for ordinary
@@ -26,12 +65,17 @@ function rank(line: string): number {
 }
 
 /**
- * The separate points in an answer. Numbered points are used when there are at least two, then
+ * The separate points in an answer. With three or more # headings, each lowest-level section is a
+ * point. Otherwise numbered points are used when there are at least two, then
  * top-level bullets, then headed sections, then paragraphs. A point runs until the next one, or
  * until a title of the same or a higher rank than its own, so sub-headings stay inside their point.
  */
 export function splitClaims(answer: string): string[] {
   const lines = answer.replace(/\r/g, "").split("\n");
+  if (lines.filter((line) => HEADING.test(line)).length >= 3) {
+    const found = sections(lines);
+    if (found.length >= 2) return found;
+  }
   const pointsFrom = (starts: (line: string) => boolean) => {
     const points: string[][] = [];
     let open: { rank: number } | null = null;
@@ -40,7 +84,7 @@ export function splitClaims(answer: string): string[] {
     for (const line of lines) {
       const own = rank(line);
       if (skipping && own && own <= skipping) skipping = 0;
-      if (own && !skipping && NOT_CLAIMS.test(line) && !(open && open.rank && own > open.rank)) {
+      if (own && !skipping && notAClaim(line) && !(open && open.rank && own > open.rank)) {
         skipping = own;
         open = null;
       }
@@ -67,15 +111,23 @@ export function splitClaims(answer: string): string[] {
 
 const wordCount = (text: string) => text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 
-/** Quoted passages of at least four words, and block quotes. A quote with "..." in it is checked piece by piece. */
+/** Where one sentence ends and the next begins. */
+const SENTENCE_BREAK = /\n+|(?<=[.!?;:]["”’)]*)\s+(?=["“‘(]*[\p{Lu}\d])/u;
+
+/**
+ * The sentences in quoted passages and block quotes, of at least four words each. They are checked
+ * one by one, because an answer often puts two sentences from different places in one quote. A
+ * quote with "..." in it is also checked piece by piece.
+ */
 export function quotesIn(claim: string): string[] {
   const block = claim
     .split(/\n(?!\s*>)/)
-    .flatMap((part) => part.split("\n").filter((l) => /^\s*>/.test(l)).map((l) => l.replace(/^\s*>\s?/, "")).join(" "));
+    .flatMap((part) => part.split("\n").filter((l) => /^\s*>/.test(l)).map((l) => l.replace(/^\s*>\s?/, "")).join("\n"));
   const rest = claim.split("\n").filter((l) => !/^\s*>/.test(l)).join("\n");
   const inline = [...rest.matchAll(/“([^”]+)”|"([^"]+)"/g)].map((m) => m[1] ?? m[2]!);
   return [...block, ...inline]
     .flatMap((q) => q.replace(/[*_]/g, "").split(/\s*(?:\[\s*(?:\.{3}|…)\s*\]|\.{3,}|…)\s*/))
+    .flatMap((q) => q.split(SENTENCE_BREAK))
     .map((q) => q.trim().replace(/^["“]|["”]$/g, ""))
     .filter((q) => wordCount(q) >= 4);
 }

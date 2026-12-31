@@ -91,3 +91,16 @@ what each result means are unchanged.
 - **The chatbot's answers are not published.** They quote most of each contract, and those texts belong to
   other people. The published file has the counts and where each quote sits.
 - **The run stops at $7.00, not $7.50,** which leaves room for the last two answers under the $8 the owner approved.
+
+Made later the same day, after all the chatbot's answers were in, and approved by the owner before the
+recount. The script had been miscounting the answers in ways that made the chatbot look worse.
+
+- **What counts as one point.** Many answers group their points under numbered headings, and the script
+  counted the group instead of the points in it. One answer with about 35 risks was counted as 3. With three
+  or more headings in an answer, each lowest-level heading is now one point.
+- **What is skipped.** The word list for advice and summaries also matched real risks, such as "high-priority
+  risks" or "prior negotiations may not protect you". It now matches only titles that introduce advice, a
+  summary or terms in the reader's favour.
+- **How a quote is looked up.** A quote that joined two sentences from different places was searched for as
+  one passage and reported missing. Each sentence is now looked up separately, and one found sentence makes the
+  claim traceable, as was already the rule for quotes with "...".
