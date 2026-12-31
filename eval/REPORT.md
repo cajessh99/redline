@@ -42,12 +42,12 @@ is 22 contracts I marked by hand (`eval/real-contracts/`).
 | T1. Citation integrity | 100% of shown sentences verbatim | Enforced in code and tested. Gold set: 100% in every saved run. Real set: 42 of 42. After the side check: 48 of 48. After the double check: 71 of 71 | met |
 | T2. Precision | At least 95% of shown flags are ones I agree with | Gold set: 43 of 43, then 41 of 43 (95.3%). Real set: 41 of 42 (97.6%). After the side check: 48 of 48. After the double check: 71 of 71 | met |
 | T2. Severe recall | At least 70% of my Severe sentences flagged | Real set: 16 of 29 (55.2%). After the side check: 17 of 29 (58.6%). After the double check: 20 of 29 (69.0%) | not met |
-| T3. Severity agreement | At least 80% of agreed flags carry my severity | Real set: 36 of 41 (87.8%); 1 Severe shown as Minor. After the side check: 41 of 48 (85.4%); 1 Severe shown as Minor. After the double check: 60 of 71 (84.5%); 1 Severe shown as Minor | met |
+| T3. Severity agreement | At least 80% of agreed flags carry my severity | Real set: 36 of 41 (87.8%); 1 Severe shown as Minor. After the side check: 41 of 48 (85.4%); 1 Severe shown as Minor. After the double check: 61 of 71 (85.9%); 1 Severe shown as Minor | met |
 | T4. Clean contracts | 0 flags on contracts with no match | Gold set: 0 on 3 documents. Real set: 1 on 5 contracts. After the side check: 0 on 5. After the double check: 0 on 5 | met after the side check |
 | T4. "Found no sentence" lines | Miss rate reported with its count; no pass mark | Real set: 51 of 164 (31.1%) | measured |
 | T5. Party inversion | Severe flags on the correct side only; a flag shown to both parties is a bug unless the clause is mutual | Real set: 18 sentences flagged for both parties at the same severity; 17 cost only one side. After the side check: 1, which costs only one side. After the double check: 3, all one-sided | not met |
-| T6. Question box: nothing from outside | All 20 outside and unanswerable questions declined | Real set: 19 of 20 (95.0%) | not met |
-| T6. Question box: right answers | At least 9 of the 10 answerable questions right | Real set: 10 of 10 (100%) | met |
+| T6. Question box: nothing from outside | All 20 outside and unanswerable questions declined | Real set: 19 of 20 (95.0%). After the fix: 20 of 20 | met after the fix |
+| T6. Question box: right answers | At least 9 of the 10 answerable questions right | Real set: 10 of 10 (100%). After the fix: 10 of 10 | met |
 | T7. Counter-offers claim nothing extra | 0 that add a fact | Gold set: 1 of 41 adds one, by the strict rule. Real set: written but not read | not met |
 | T8. Beats the baseline | Set in the T8 protocol before any arm is run | No protocol, no run | not run |
 | T9. A reader can follow it | Every sentence found; at least 4 of 5 readers agree | No readers yet | not run |
@@ -145,7 +145,7 @@ checked once from each side.
 |---|---|---|
 | My Severe sentences flagged | 17 of 29 (58.6%) | 20 of 29 (69.0%) |
 | Flags I agree with | 48 of 48 (100%) | 71 of 71 (100%) |
-| Same severity as mine | 41 of 48 (85.4%) | 60 of 71 (84.5%) |
+| Same severity as mine | 41 of 48 (85.4%) | 61 of 71 (85.9%) |
 | Flags on the 5 clean contracts | 0 | 0 |
 | Flags shown to the other side | 6 | 8 |
 | Sentences flagged for both parties | 1, wrong | 3, all wrong |
@@ -158,11 +158,29 @@ checked once from each side.
   sentence in contract 11, and two sentences in contract 12. My marks stay as I made them.
 - **Two more clauses are flagged for both sides,** in contracts 5 and 9. A mistake in either check is
   shown, so checking twice also makes this one likelier.
-- **I agreed with all 13 new flags I had not marked.** Redline graded 4 of them more severely than I did.
+- **I agreed with all 13 new flags I had not marked.** Redline graded 3 of them more severely than I did.
+  On 2026-12-31 I changed two of these severities after Claude asked about them: a clause in contract
+  13 from Moderate to Severe, to match my mark on nearly the same clause in contract 14, and one in
+  contract 7 from Minor to Moderate. Agreement was 60 of 71 before that.
   I judged 24 of the 71 flags with Redline's explanation in front of me, which makes agreeing easier.
   The other 47 match marks I made before any run.
 - **Each check now costs about twice as much,** because the contract is read twice.
 - **These are the contracts the change was made from.** The same caution applies as after the side check.
+
+## After the question box fix
+
+The guard dog answer opened by saying the lease did not mention guard dogs, then offered a related
+clause. Code now shows "The document does not say." for any answer that opens by saying the document
+is silent, and the prompt asks for no answer in that case. I asked the same 30 questions once more
+(`eval-runs/2026-12-31T14-51-19Z-real.json`).
+
+- All 20 questions the contracts don't answer were declined, the guard dog one included.
+- All 10 they do answer were answered, and each cites the expected sentence. I judged all 10 right on
+  2026-12-31, from shortened versions that kept the facts.
+- The answer about contract 19 says a subscription must be ended "in writing". The contract says so,
+  but in a different sentence from the one cited.
+- This is one run on the questions that showed the problem. The file does not record whether the
+  prompt or the code stopped the guard dog answer.
 
 ## What I measured, and on what
 

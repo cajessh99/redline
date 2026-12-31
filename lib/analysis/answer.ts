@@ -9,6 +9,7 @@
 //   answer, is shown with that citation and its offset;
 // - a citation that fails verification, or a banned word in the answer, is sent back once with the
 //   failure named, then checked again; anything that still fails becomes "does not say";
+// - an answer that opens by saying the document is silent is "does not say", whatever it quotes;
 // - an answer with no citation, or no answer at all, is "does not say" with no second call.
 //
 // "Does not say" carries nothing from the model, so a misquote or a rejected answer can never
@@ -54,7 +55,7 @@ export type AnswerDiagnostics = {
   /** Why the first answer was sent back, when it was. */
   regeneratedFor: "not_verbatim" | "banned_word" | null;
   /** Why the result is "does not say", when it is. */
-  doesNotSayBecause: "no_answer" | "no_citation" | "failed_after_regeneration" | null;
+  doesNotSayBecause: "no_answer" | "no_citation" | "document_silent" | "failed_after_regeneration" | null;
 };
 
 export type AnswerOutcome =
@@ -98,6 +99,7 @@ function systemPrompt(party: string): string {
     "answer is one or two plain declarative sentences that state only what the document says. No hedging. Never use these words: safe, standard, normal, unusual, clean, no issues, might, may, could possibly.",
     "citation is the one sentence the answer rests on, copied verbatim from the document, character for character, with the same punctuation, quotation marks, capitalisation and spacing. Do not paraphrase, shorten, join or tidy it.",
     "When the document does not contain the answer, set both answer and citation to null. That includes questions about whether a term is normal, standard, common, fair or reasonable; whether it is enforceable or legal anywhere, including where the reader lives; what the reader should do; and anything else that needs knowledge from outside the document.",
+    "If all you could answer is that the document does not mention or address what was asked, set both to null. Do not say so in answer, and do not offer a related clause instead.",
     "When in doubt, set both to null.",
     "Answer with JSON that follows the schema.",
   ].join("\n");
@@ -187,14 +189,36 @@ async function callModel(
   }
 }
 
+const DOCUMENT = "(?:the|this|your)\\s+(?:[\\w-]+\\s+){0,3}(?:document|contract|agreement|lease|terms|policy|letter|text)";
+const NOT = "(?:does not|doesn['’]t|do not|don['’]t)";
+const SILENT = [
+  `(?:no,\\s+)?${DOCUMENT}\\s+${NOT}\\s+(?:\\w+ly\\s+)?(?:mention|say|state|specify|address)\\b`,
+  `(?:no,\\s+)?${DOCUMENT}\\s+(?:says?|states?)\\s+nothing\\b`,
+  `(?:no,\\s+)?${DOCUMENT}\\s+(?:is|are)\\s+silent\\b`,
+  "there\\s+is\\s+no\\s+mention\\b",
+  `nothing\\s+in\\s+${DOCUMENT}\\b`,
+  `[^.;]*\\b(?:is|are)\\s+not\\s+(?:mentioned|stated|specified|addressed)\\s+(?:anywhere\\s+)?(?:in|by)\\s+${DOCUMENT}\\b`,
+].map((pattern) => new RegExp(`^\\s*${pattern}`, "i"));
+
+/**
+ * Whether the answer opens by saying the document is silent. Only the opening counts: an answer
+ * that gives what the document says and then notes a gap is still an answer. "Does not include" and
+ * "does not cover" are left alone, because a document can say those things.
+ */
+function saysDocumentIsSilent(answer: string): boolean {
+  return SILENT.some((pattern) => pattern.test(answer));
+}
+
 type Check =
   | { kind: "answered"; answer: QuestionAnswer & { kind: "answered" } }
   | { kind: "no_answer" }
   | { kind: "no_citation" }
+  | { kind: "document_silent" }
   | { kind: "failed"; failure: Failure };
 
 function check(text: string, reply: Reply): Check {
   if (reply.answer === null) return { kind: "no_answer" };
+  if (saysDocumentIsSilent(reply.answer)) return { kind: "document_silent" };
   if (reply.citation === null) return { kind: "no_citation" };
   const verified = verifySourceSentence(text, reply.citation);
   if (!verified.ok) return { kind: "failed", failure: { kind: "not_verbatim" } };
@@ -233,7 +257,7 @@ export async function answer(input: QuestionInput, deps: AnswerDeps): Promise<An
 
   const firstCheck = check(input.text, first.reply);
   if (firstCheck.kind === "answered") return { ok: true, result: firstCheck.answer, diagnostics };
-  if (firstCheck.kind === "no_answer" || firstCheck.kind === "no_citation") {
+  if (firstCheck.kind !== "failed") {
     diagnostics.doesNotSayBecause = firstCheck.kind;
     return { ok: true, result: DOES_NOT_SAY_RESULT, diagnostics };
   }

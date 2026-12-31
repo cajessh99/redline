@@ -3,7 +3,8 @@
 //   node --env-file-if-exists=.env.local scripts/real-eval.ts --estimate   price only, no model call
 //   node --env-file-if-exists=.env.local scripts/real-eval.ts --run        the paid run
 //
-// Add --sides to check each contract once as each party and ask no questions (PRD T5).
+// Add --sides to check each contract once as each party and ask no questions (PRD T5), or
+// --questions to ask the thirty questions once and check no contract (PRD T6).
 //
 // Collect the texts first (scripts/real-collect.ts). Each contract is checked three times as the
 // owner's party and once as the other party, with all eleven red lines, as a reader gets by
@@ -23,8 +24,9 @@ import { shownFlagsFrom } from "../eval/score.ts";
 
 const mode = process.argv[2];
 const sidesOnly = process.argv[3] === "--sides";
-if (process.argv.length !== (sidesOnly ? 4 : 3) || (mode !== "--estimate" && mode !== "--run")) {
-  console.error("Say which: --estimate (no model call) or --run (paid), then --sides for one check per party.");
+const questionsOnly = process.argv[3] === "--questions";
+if (process.argv.length !== (sidesOnly || questionsOnly ? 4 : 3) || (mode !== "--estimate" && mode !== "--run")) {
+  console.error("Say which: --estimate (no model call) or --run (paid), then --sides for one check per party or --questions for the questions alone.");
   process.exit(1);
 }
 const contracts = loadContracts();
@@ -42,7 +44,7 @@ if (!model) {
   process.exit(1);
 }
 const redLines = [...PRODUCT_RED_LINES];
-const jobs = contracts
+const jobs = (questionsOnly ? [] : contracts)
   .filter((c) => texts.has(c.number))
   .flatMap((c) => [
     ...(sidesOnly ? [1] : [1, 2, 3]).map((run) => ({ contract: c.number, run: `run-${run}`, party: c.party })),
@@ -155,6 +157,10 @@ for (const q of questions) {
   console.log(`${q.contract} ${q.kind} "${q.question}": ${outcome.ok ? (outcome.result.kind === "answered" ? outcome.result.answer : "does not say") : `FAILED, ${outcome.error.message}`}`);
 }
 const questionScore = sidesOnly ? null : scoreQuestions(asked, texts);
+if (questionsOnly && questionScore) {
+  const { declined, answered, citesExpected, failed } = questionScore;
+  console.log(`\nDeclined ${declined.count} of ${declined.of} questions the contracts do not answer. Answered ${answered.count} of ${answered.of} they do, ${citesExpected} citing the expected sentence. ${failed} failed.`);
+}
 const runNames = [...new Set(saved.map((s) => s.run))].filter((run) => run !== "other-party");
 const outcomesOf = (run: string) => new Map(saved.filter((s) => s.run === run).map((s) => [s.contract, s.outcome]));
 const runs = compareRuns(contracts, runNames.map(outcomesOf), outcomesOf("other-party"));

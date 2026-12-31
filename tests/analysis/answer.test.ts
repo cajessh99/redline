@@ -53,6 +53,34 @@ describe("answer()", () => {
     expect(model.calls).toHaveLength(1);
   });
 
+  it.each([
+    "The Lease does not mention guard dogs, and it restricts use of the Premises to an impound yard.",
+    "No, this Agreement doesn't specify a dress code.",
+    "The document does not explicitly say who pays for parking.",
+    "The independent contractor agreement says nothing about parental leave.",
+    "The terms are silent on refunds.",
+    "There is no mention of a shower in the contract.",
+    "Nothing in the document addresses parking.",
+    "Guard dogs are not mentioned in the Lease.",
+  ])("an answer that says the document is silent is 'does not say', with no second call: %s", async (silent) => {
+    const model = fakeModel({ answer: silent, citation: PAY_SENTENCE });
+    const outcome = await ask(model);
+    expect(outcome).toMatchObject({ ok: true, result: { kind: "does_not_say" }, diagnostics: { doesNotSayBecause: "document_silent" } });
+    expect(JSON.stringify(outcome)).not.toContain(silent);
+    expect(model.calls).toHaveLength(1);
+  });
+
+  it.each([
+    "The Lease does not include utilities.",
+    "The Agreement does not cover travel costs, so Contractor pays them.",
+    "The Company does not specify the hours; Contractor sets them.",
+    "Client has 75 days to pay. The Agreement does not mention interest.",
+    "The contract states that Client has 75 days to pay.",
+  ])("keeps an answer the document does give: %s", async (given) => {
+    const result = resultOf(await ask(fakeModel({ answer: given, citation: PAY_SENTENCE })));
+    expect(result).toMatchObject({ kind: "answered", answer: given });
+  });
+
   it("a blank citation counts as no citation", async () => {
     const model = fakeModel({ answer: ANSWER, citation: "   " });
     expect(resultOf(await ask(model))).toEqual({ kind: "does_not_say" });

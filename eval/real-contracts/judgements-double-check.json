@@ -77,7 +77,7 @@
       "redLine": "non-compete",
       "sentence": "Contractor agrees not to enter into any agreement, either written or oral, in conflict with this Agreement.",
       "agrees": true,
-      "severity": "Minor"
+      "severity": "Moderate"
     },
     {
       "contract": 7,
@@ -133,7 +133,7 @@
       "redLine": "uncapped-indemnity",
       "sentence": "Vendor is solely responsible for any injury to persons or property caused by Vendor’s equipment.",
       "agrees": true,
-      "severity": "Moderate"
+      "severity": "Severe"
     },
     {
       "contract": 14,
