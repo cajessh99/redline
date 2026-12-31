@@ -12,7 +12,7 @@ import { runAnalysis, type AnalysisRecord } from "../../lib/analysis/run.ts";
 import { deleteDocument, listLibrary, openStoredResult } from "../../lib/documents/library.ts";
 import { PRODUCT_RED_LINES } from "../../lib/red-lines/defaults.ts";
 import { enabledRedLines, redLineStore } from "../../lib/red-lines/store.ts";
-import { FakeModel, fakeModel, favouredSidePayload, loadContract, sidecarPayload } from "../support/fake-model.ts";
+import { FakeModel, fakeModelTwice, favouredSidePayload, loadContract, sidecarPayload } from "../support/fake-model.ts";
 import { createTestDb, type TestDb } from "./harness.ts";
 import { pgDocumentStore, pgLibraryTransport, saveDocument } from "./library-transport.ts";
 import { pgTransport } from "./red-line-transport.ts";
@@ -47,7 +47,7 @@ describe("the library under row-level security", () => {
   /** Checks a fixture as `reader` with the fake model and saves it through the real RPC. */
   async function check(reader: string, fixture = oneSided, party = "Contractor", title?: string): Promise<string> {
     const redLines = await currentRedLines(reader);
-    const model = fakeModel(sidecarPayload(fixture.sidecar, redLines.map((r) => r.id)));
+    const model = fakeModelTwice(sidecarPayload(fixture.sidecar, redLines.map((r) => r.id)));
     const store = {
       save: (record: AnalysisRecord) =>
         saveDocument(t, reader, {
@@ -114,7 +114,7 @@ describe("the library under row-level security", () => {
     it("counts flags from the latest analysis only", async () => {
       const id = await check(reader);
       // A rerun as the favoured side: a full receipt, no flags.
-      const model = fakeModel(favouredSidePayload(oneSided.sidecar));
+      const model = fakeModelTwice(favouredSidePayload(oneSided.sidecar));
       const { rerunWithParty } = await import("../../lib/analysis/rerun.ts");
       okOf(await rerunWithParty(id, { party: "Client" }, { model, store: pgDocumentStore(t, reader), redLines: await currentRedLines(reader) }));
       expect(await analysesOf(id)).toHaveLength(2);
@@ -199,7 +199,7 @@ describe("the library under row-level security", () => {
       const { rerunWithParty } = await import("../../lib/analysis/rerun.ts");
       okOf(
         await rerunWithParty(id, { party: "Client" }, {
-          model: fakeModel(favouredSidePayload(oneSided.sidecar)),
+          model: fakeModelTwice(favouredSidePayload(oneSided.sidecar)),
           store: pgDocumentStore(t, alice),
           redLines: await currentRedLines(alice),
         }),
@@ -252,9 +252,9 @@ describe("the library under row-level security", () => {
       expect(currentIds).toContain("arbitration");
 
       // The fake answers with every planted flag, IP assignment included; analysis drops those.
-      const model = fakeModel(sidecarPayload(oneSided.sidecar, currentIds));
+      const model = fakeModelTwice(sidecarPayload(oneSided.sidecar, currentIds));
       const outcome = okOf(await rerunWithCurrentRedLines(id, { model, store: pgDocumentStore(t, reader), redLines }));
-      expect(model.calls).toHaveLength(1);
+      expect(model.calls).toHaveLength(2);
       expect(model.calls[0].metadata?.party).toBe("Contractor");
       expect(outcome.party).toBe("Contractor");
       expect(outcome.checkedRedLines.map((r) => r.id)).toEqual(currentIds);

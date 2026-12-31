@@ -206,6 +206,11 @@ export function fakeModel(...payloads: unknown[]): FakeModel {
   return new FakeModel(payloads.map((json) => ({ json })));
 }
 
+/** A fake for a run that checks twice (analyseTwice), giving both checks the same first answer. */
+export function fakeModelTwice(payload: unknown): FakeModel {
+  return fakeModel(payload, payload);
+}
+
 /**
  * A fake tuned per party (T5). It answers from the structured party on the request
  * (`request.metadata.party`), never from prompt wording, and fails a call for a party it has no

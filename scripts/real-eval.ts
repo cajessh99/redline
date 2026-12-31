@@ -10,7 +10,7 @@
 // default. The thirty questions for PRD T6 are then asked once each. Results go to eval-runs/<start>-real.json after every analysis, so a stopped run keeps
 // what it paid for. Contract texts are never written there, only the quoted sentences.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { analyse } from "../lib/analysis/analyse.ts";
+import { analyseTwice } from "../lib/analysis/analyse-twice.ts";
 import { answer } from "../lib/analysis/answer.ts";
 import type { ModelClient, ModelRequest } from "../lib/analysis/model.ts";
 import { OpenRouterClient } from "../lib/analysis/openrouter-client.ts";
@@ -63,7 +63,7 @@ if (mode === "--estimate") {
   let chars = 0;
   for (const job of jobs) {
     const measure = new Measure();
-    await analyse({ text: texts.get(job.contract)!, party: job.party, redLines }, { model: measure }).catch(() => {});
+    await analyseTwice({ text: texts.get(job.contract)!, party: job.party, redLines }, { model: measure }).catch(() => {});
     chars += measure.chars;
   }
   for (const q of questions) {
@@ -71,14 +71,15 @@ if (mode === "--estimate") {
     await answer({ text: texts.get(q.contract)!, party: partyOf.get(q.contract)!, question: q.question }, { model: measure }).catch(() => {});
     chars += measure.chars;
   }
-  const requests = jobs.length + questions.length;
+  // Each analysis is two checks (lib/analysis/analyse-twice.ts); Measure has counted both inputs.
+  const requests = jobs.length * 2 + questions.length;
   const response = await fetch(`https://openrouter.ai/api/v1/models/${model}/endpoints`);
   const body = (await response.json()) as {
     data?: { endpoints?: { provider_name: string; pricing: { prompt: string; completion: string } }[] };
   };
   const endpoint = body.data?.endpoints?.find((e) => /fireworks/i.test(e.provider_name));
   const input = chars / 4;
-  // Each analysis or question makes one call, and a second when a quote has to be corrected.
+  // Each check or question makes one call, and a second when a quote has to be corrected.
   // Output, reasoning included, is a guess: 3,000 tokens a call expected, 12,000 at the high end.
   console.log(`${jobs.length} analyses of ${texts.size} contracts and ${questions.length} questions, about ${Math.round(input).toLocaleString("en-US")} input tokens on the first calls.`);
   if (!endpoint) {
@@ -132,7 +133,7 @@ for (const job of jobs) {
   proposed = [];
   let outcome: RealOutcome;
   try {
-    const result = await analyse({ text: texts.get(job.contract)!, party: job.party, redLines }, { model: client });
+    const result = await analyseTwice({ text: texts.get(job.contract)!, party: job.party, redLines }, { model: client });
     outcome = result.ok
       ? {
           ok: true,

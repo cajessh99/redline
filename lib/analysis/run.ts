@@ -11,7 +11,8 @@ import { checkTitle, MAX_TITLE_CHARS, suggestTitle } from "../intake/title.ts";
 import type { RedLine } from "../red-lines/defaults.ts";
 import { NO_RED_LINES_MESSAGE } from "../red-lines/messages.ts";
 import { toRedLine } from "../red-lines/store.ts";
-import { analyse, type AnalysisDiagnostics, type Flag, type ReceiptLine } from "./analyse.ts";
+import { analyseTwice } from "./analyse-twice.ts";
+import type { AnalysisDiagnostics, Flag, ReceiptLine } from "./analyse.ts";
 import type { ModelClient } from "./model.ts";
 
 /** The longest party name accepted, in characters. A role is a word or two. */
@@ -186,7 +187,7 @@ export async function runAnalysis(body: unknown, deps: RunDeps): Promise<RunOutc
 
   if (!deps.model) return refuse(503, "model_unavailable");
 
-  const result = await analyse({ text, party: readerParty, redLines: snapshot }, { model: deps.model });
+  const result = await analyseTwice({ text, party: readerParty, redLines: snapshot }, { model: deps.model });
   if (!result.ok) {
     deps.log?.(`analysis failed (${result.error.kind}): ${result.error.message}`);
     return refuse(502, "analysis_failed");

@@ -1,0 +1,195 @@
+{
+  "run": "2026-12-24T19-45-48Z-real",
+  "judgedOn": "2026-12-24",
+  "flags": [
+    {
+      "contract": 1,
+      "redLine": "uncapped-indemnity",
+      "sentence": "Should Lessor at any time terminate this Lease for any breach, in addition to any other remedy it may have, it may recover from Lessee all damages it may incur by reason of such breach.",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 2,
+      "redLine": "client-liability-cap",
+      "sentence": "Company shall not reimburse Contractor for any loss that Contractor may sustain in fulfilling Contractor’s obligations.",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 4,
+      "redLine": "uncapped-indemnity",
+      "sentence": "Landlord shall not in any way be liable for any loss, expenses or damage to Tenant's property, property of others, personal injury or any other type of liability of any kind or nature occurring in, on or about the Premises, Building or Summit County Parking Deck or related to Tenant's use or occupancy of the Premises, Building or Summit County Parking Deck no matter what the cause including but not limited to any damage caused by any structural failure or collapses, bursting or leaking plumbing, gas, water, steam, pipes or conduits, water outlets, sewers, electrical and the roof.",
+      "agrees": true,
+      "severity": "Severe"
+    },
+    {
+      "contract": 4,
+      "redLine": "uncapped-indemnity",
+      "sentence": "All personal property belonging to the Tenant or to any other person, located in or about the Premises, shall be there at the sole risk of the Tenant or such other person, and Landlord shall not be liable therefore.",
+      "agrees": true,
+      "severity": "Severe"
+    },
+    {
+      "contract": 4,
+      "redLine": "auto-renewal",
+      "sentence": "This Lease shall be a month-to month lease, commencing on January 1, 2022 and terminating upon thirty days’ notice by either party (\"Term\") unless sooner terminated by default or as otherwise provided herein.",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 4,
+      "redLine": "unilateral-changes",
+      "sentence": "Landlord reserves the right to alter the public hours of the Building and Summit County Parking Deck.",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 6,
+      "redLine": "auto-renewal",
+      "sentence": "Landlord hereby leases the Leased Premises to Tenant, and Tenant hereby leases the same from Landlord, for an \"Initial Term\" beginning November 10, 2008 and will be on a month to month term.",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 6,
+      "redLine": "late-fees",
+      "sentence": "Late charge if rent not paid within grace period.",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 6,
+      "redLine": "termination-without-pay",
+      "sentence": "If default shall at any time be made by Tenant in the payment of rent when due to Landlord as herein provided, and if said default shall continue for five (5) days after written notice thereof shall have been given to Tenant by Landlord, or if default shall be made in any of the other covenants or conditions to be kept, observed and performed by Tenant, and such default shall continue for fifteen (15) days after notice thereof in writing to Tenant by Landlord without correction thereof then having been commenced and thereafter diligently prosecuted, Landlord may declare the term of this Lease ended and terminated by giving Tenant written notice of such intention, and if possession of the Leased Premises is not surrendered, Landlord may reenter said premises.",
+      "agrees": true,
+      "severity": "Minor"
+    },
+    {
+      "contract": 7,
+      "redLine": "discretionary-payment",
+      "sentence": "Completeness of work product shall be determined by Company in its sole discretion, and Contractor agrees to make all revisions, additions, deletions or alterations as requested by Company.",
+      "agrees": true,
+      "severity": "Severe"
+    },
+    {
+      "contract": 7,
+      "redLine": "non-compete",
+      "sentence": "Contractor agrees not to enter into any agreement, either written or oral, in conflict with this Agreement.",
+      "agrees": true,
+      "severity": "Minor"
+    },
+    {
+      "contract": 7,
+      "redLine": "ip-assignment",
+      "sentence": "Contractor will promptly disclose in writing to Company all works, products, discoveries, developments, designs, innovations, improvements, inventions, formulas, processes, techniques, know-how and data (whether or not patentable, and whether or not at a commercial stage, or registrable under copyright or similar statutes) which are authored, made, conceived, reduced to practice or learned by Contractor (either alone or jointly with others) during the period Contractor provides the Services as a result of performing the Services including any concepts, ideas, suggestions and approaches related thereto or contained therein (collectively, the “Innovations”).",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 7,
+      "redLine": "ip-assignment",
+      "sentence": "To the extent any Moral Rights are not assignable, Contractor waives, disclaims and agrees that Contractor will not enforce such Moral Rights.",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 7,
+      "redLine": "ip-assignment",
+      "sentence": "To the extent the Services include materials subject to copyright, Contractor agrees that the Services are done as “work made for hire” as that term is defined under U.S. copyright law, and that as a result, Company will own all copyrights in the Services.",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 9,
+      "redLine": "unilateral-changes",
+      "sentence": "Consultant shall at all times during the performance of this Agreement strictly adhere to and obey (i) any and all rules and regulations under applicable law as well as (ii) any and all policies of the Company in effect from time to time to the extent governing the conduct of any of the Company’s executive officers (the “Policies”).",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 9,
+      "redLine": "non-compete",
+      "sentence": "Consultant agrees that he will continue to abide by all provisions of the Invitae Corporation At-Will Employment, Confidential Information, Invention Assignment and Arbitration Agreement, which was executed in connection with Consultant’s employment with the Company.",
+      "agrees": true,
+      "severity": "Severe"
+    },
+    {
+      "contract": 9,
+      "redLine": "discretionary-payment",
+      "sentence": "Consultant shall be reimbursed for reasonable expenses (including travel expenses) incurred by Consultant in the performance of Services hereunder within sixty (60) days of invoice; provided, however, that expenses shall be (i) invoiced on a monthly basis, (ii) consistent with the policies of the Company therefore, and (iii) incurred only with the prior written consent of the Company.",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 12,
+      "redLine": "non-compete",
+      "sentence": "If the Employee violates the provisions of Section 1, the Employee shall continue to be bound by the restrictions set forth in Section 1 until a period of one year has expired without any violation of such provisions.",
+      "agrees": true,
+      "severity": "Severe"
+    },
+    {
+      "contract": 13,
+      "redLine": "uncapped-indemnity",
+      "sentence": "Vendor is solely responsible for any injury to persons or property caused by Vendor’s equipment.",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 14,
+      "redLine": "uncapped-indemnity",
+      "sentence": "VENDOR voluntarily assumes the risk of any and all damage to or loss of any personal property belonging to or brought on the premises of the CITY of Fairfield property, its agents, employees, licensees, invitees, or VENDOR.",
+      "agrees": true,
+      "severity": "Severe"
+    },
+    {
+      "contract": 14,
+      "redLine": "client-liability-cap",
+      "sentence": "The Agreement may be cancelled by either party without liability, damages, fees, or penalty.",
+      "agrees": true,
+      "severity": "Moderate"
+    },
+    {
+      "contract": 16,
+      "redLine": "uncapped-indemnity",
+      "sentence": "Further release the City and each of its elected officials, employees, officers, servants, and agents from all rights of subrogation by ourselves, our organization, or our insurer(s) covering the activities, services, or associated activities and services in connection with this Agreement; and",
+      "agrees": true,
+      "severity": "Severe"
+    },
+    {
+      "contract": 16,
+      "redLine": "fee-escalators",
+      "sentence": "Rates are subject to change, pending City Council approval, and notice will be posted at all Recreation Centers.",
+      "agrees": true,
+      "severity": "Minor"
+    },
+    {
+      "contract": 20,
+      "redLine": "fee-escalators",
+      "sentence": "However, we may choose to change the prices for existing customers.",
+      "agrees": true,
+      "severity": "Minor"
+    }
+  ],
+  "bothSides": [
+    {
+      "contract": 5,
+      "redLine": "auto-renewal",
+      "sentence": "This Agreement will begin on January 1, 2019 (the “Start Date”) and will terminate on December 31, 2020 (the “Termination Date”), and thereafter will be month-to-month on the same terms and conditions as stated herein, save any changes made pursuant to law, until terminated.",
+      "costsBothSides": false
+    },
+    {
+      "contract": 8,
+      "redLine": "arbitration",
+      "sentence": "Consultant and the Company further agree that such claims shall be resolved on an individual basis only, and not on a class, collective, representative, or private attorney general act representative basis on behalf of others (“Class Waiver”), to the fullest extent permitted by applicable law.",
+      "costsBothSides": false
+    },
+    {
+      "contract": 9,
+      "redLine": "discretionary-payment",
+      "sentence": "Consultant shall submit invoices on or about the 10th day of each month, which Company shall pay within sixty (60) days after receipt.",
+      "costsBothSides": false
+    }
+  ],
+  "answers": []
+}

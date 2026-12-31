@@ -313,7 +313,8 @@ it in your portfolio." Employees with offer letters meet the same clause.
 
 **2. Uncapped indemnity or unlimited liability on me.**
 Matches when: A clause makes the reader pay for the other party's losses, claims or legal costs,
-or leaves the reader's liability with no limit or a higher limit than the other party's.
+makes the reader responsible for injuries or for someone else breaking the agreement, or leaves
+the reader's liability with no limit or a higher limit than the other party's.
 Severe when the reader indemnifies the other party without a cap, or for the other party's own
 acts. Moderate when the reader's liability is capped but the other party's is not, or the
 reader's cap exceeds what the agreement is worth. Minor when indemnity is mutual with narrow
@@ -332,9 +333,9 @@ Why: the FTC estimates about 30 million workers are bound by non-competes. Someo
 has lost an income, not one job.
 
 **4. Payment that depends on the other party's discretion or on a third party paying first.**
-Matches when: A clause lets the other party decide whether or when the reader is paid, makes the
-reader's payment wait on someone else paying first, or sets a late due date for the reader's
-payment.
+Matches when: A clause lets the other party decide whether or when the reader is paid, or whether
+the reader's work is good enough to accept, makes the reader's payment wait on someone else paying
+first, or sets a late due date for the reader's payment.
 Severe when payment to the reader depends on acceptance at the other party's sole discretion, or
 on the other party being paid by someone else first ("pay when paid"). Moderate when payment is
 due more than 30 days after the reader invoices. Minor when paperwork rules delay payment, such as

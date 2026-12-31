@@ -85,6 +85,7 @@ describe("the owner's judgements", () => {
   it.each([
     ["judgements.json", { flagsAgreed: 6, sameSeverity: 6, costBothSides: 1, answersRight: 10 }],
     ["judgements-side-check.json", { flagsAgreed: 11, sameSeverity: 10, costBothSides: 0, answersRight: 0 }],
+    ["judgements-double-check.json", { flagsAgreed: 24, sameSeverity: 19, costBothSides: 0, answersRight: 0 }],
   ])("in %s match the run they were made on", (file, counts) => {
     const judged: Judgements = read(`../../eval/real-contracts/${file}`);
     const saved = read(`../../eval-runs/${judged.run}.json`);
