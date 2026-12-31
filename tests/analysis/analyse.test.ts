@@ -180,6 +180,7 @@ describe("analyse: misquotes are regenerated once, then dropped", () => {
       wrongSide: 0,
       extrasIgnored: 0,
       duplicates: 0,
+      judgedOtherSide: 0,
       flags: 6,
       addressing: 0,
       addressingVerifiedFirstPass: 0,

@@ -16,7 +16,7 @@ import {
   seedRows,
   type RedLineRow,
 } from "../../lib/red-lines/store.ts";
-import { fakeModelTwice, loadContract, sidecarPayload } from "../support/fake-model.ts";
+import { fakeFullCheck, loadContract, sidecarPayload } from "../support/fake-model.ts";
 import { createTestDb, type TestDb } from "./harness.ts";
 import { pgTransport } from "./red-line-transport.ts";
 
@@ -138,7 +138,7 @@ describe("red lines under row-level security", () => {
     const outcome = await runAnalysis(
       { text, party: "Contractor" },
       {
-        model: fakeModelTwice(sidecarPayload(sidecar)),
+        model: fakeFullCheck(sidecarPayload(sidecar)),
         redLines,
         store: {
           async save(record) {

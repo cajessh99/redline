@@ -326,6 +326,20 @@ enough (red line 4). Readers who already have a saved list keep their old wordin
 Given up: twice the model cost, and a false alarm from either check is shown. Not chosen: widening
 the rules to repairs, commission and shared at-will endings, which D7 argues against.
 
+### D26. After two checks, ask neutrally which side each flag costs (2026-12-31)
+After D25, 3 clauses on the real contracts were still flagged for the side they do not hurt. The
+check that finds a clause can also name the wrong loser, and D25 shows what either check finds. One
+more question now asks which side each flagged sentence costs. It names the sides in alphabetical
+order and does not say which one is checking, and code drops a flag that costs only the other side.
+In the paid run it took out 7 wrong flags and none of the owner's.
+When the model gives no answer for a flag, or the two checks disagree about which side is which, the
+flag stays. If the question fails, the whole check fails. It is not asked when nothing was flagged.
+Given up: one more model call for each check, and the wait for it. A real flag is lost if the answer
+names the wrong side. This is the second model call D24 chose not to make.
+Tried and not kept: a third look for sentences both checks missed. It added 10 flags, and the owner
+agreed with all 10, but Redline's severity matched the owner's on 6. That took severity agreement to
+53 of 67, below its 80% target, while Severe sentences caught still missed theirs (19 of 29).
+
 ## Round 1: who this is for (settled: D1, D2, D3)
 
 Segments the research surfaced:

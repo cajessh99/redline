@@ -1,4 +1,5 @@
-// The check a reader gets: the whole analysis run twice, side by side, and merged (CONTEXT.md D25).
+// The first step of the check a reader gets (full-check.ts): the whole analysis run twice, side by
+// side, and merged (CONTEXT.md D25).
 //
 // The model finds a slightly different set of clauses each time it reads the same contract. Each
 // check is a full analyse() with its own source check, so nothing unverified can enter here, and a
@@ -9,6 +10,7 @@
 // that looks the same to the reader.
 
 import { analyse, orderFlags, type AnalysisDeps, type AnalysisDiagnostics, type AnalysisInput, type AnalysisResult, type Flag, type ReceiptLine } from "./analyse.ts";
+import { plain, type Sides } from "./sides.ts";
 
 /** Two quotes under the same red line that share any text: the same clause, quoted at different lengths. */
 function sameClause(a: Flag, b: Flag): boolean {
@@ -17,6 +19,14 @@ function sameClause(a: Flag, b: Flag): boolean {
     a.offset < b.offset + b.sourceSentence.length &&
     b.offset < a.offset + a.sourceSentence.length
   );
+}
+
+/** The first answer's names, or null when the second gave one of them to the opposite side or either has none. */
+function agreedSides(first: Sides | null, second: Sides | null): Sides | null {
+  if (!first || !second) return null;
+  const same = (a: string, b: string) => plain(a) === plain(b);
+  const clash = same(first.reader, second.other) || same(first.other, second.reader) || same(first.reader, first.other);
+  return clash ? null : first;
 }
 
 function addCounts(a: AnalysisDiagnostics, b: AnalysisDiagnostics): AnalysisDiagnostics {
@@ -52,6 +62,7 @@ export async function analyseTwice(input: AnalysisInput, deps: AnalysisDeps): Pr
     flags,
     receipt,
     checkedRedLineIds: first.checkedRedLineIds,
+    sides: agreedSides(first.sides, second.sides),
     diagnostics: {
       ...counts,
       duplicates: counts.duplicates + second.flags.length - added.length,

@@ -8,7 +8,7 @@
 // uses a fake built from the fixture sidecar, labelled FAKE MODEL. It prints the model name, never
 // the key. Exit code 1 when the analysis returns an error.
 import { readFileSync } from "node:fs";
-import { analyseTwice } from "../lib/analysis/analyse-twice.ts";
+import { fullCheck } from "../lib/analysis/full-check.ts";
 import { answer, DOES_NOT_SAY } from "../lib/analysis/answer.ts";
 import type { ModelClient } from "../lib/analysis/model.ts";
 import { OpenRouterClient } from "../lib/analysis/openrouter-client.ts";
@@ -42,6 +42,7 @@ if (apiKey && modelName) {
   const paySentence = sidecar.flags.find((flag) => flag.sentence.includes("seventy-five"))?.sentence ?? null;
   model = {
     async completeJson(request) {
+      if (request.schemaName === "redline_who_loses") return { answers: [] };
       if (request.metadata?.question === undefined) return sidecarPayload(sidecar);
       if (request.metadata.question === QUESTIONS[0]) {
         return { answer: "Client has 75 days after receiving an approved invoice to pay it.", citation: paySentence };
@@ -62,7 +63,7 @@ console.log(`Red lines: ${redLines.map((r) => r.id).join(", ")}`);
 console.log("");
 
 const started = Date.now();
-const result = await analyseTwice({ text, party: PARTY, redLines }, { model });
+const result = await fullCheck({ text, party: PARTY, redLines }, { model });
 const seconds = ((Date.now() - started) / 1000).toFixed(1);
 
 if (!result.ok) {

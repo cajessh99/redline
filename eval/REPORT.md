@@ -39,19 +39,22 @@ is 22 contracts I marked by hand (`eval/real-contracts/`).
 
 | Test | Target | Result so far | Verdict |
 |---|---|---|---|
-| T1. Citation integrity | 100% of shown sentences verbatim | Enforced in code and tested. Gold set: 100% in every saved run. Real set: 42 of 42. After the side check: 48 of 48. After the double check: 71 of 71 | met |
-| T2. Precision | At least 95% of shown flags are ones I agree with | Gold set: 43 of 43, then 41 of 43 (95.3%). Real set: 41 of 42 (97.6%). After the side check: 48 of 48. After the double check: 71 of 71 | met |
-| T2. Severe recall | At least 70% of my Severe sentences flagged | Real set: 16 of 29 (55.2%). After the side check: 17 of 29 (58.6%). After the double check: 20 of 29 (69.0%) | not met |
-| T3. Severity agreement | At least 80% of agreed flags carry my severity | Real set: 36 of 41 (87.8%); 1 Severe shown as Minor. After the side check: 41 of 48 (85.4%); 1 Severe shown as Minor. After the double check: 61 of 71 (85.9%); 1 Severe shown as Minor | met |
-| T4. Clean contracts | 0 flags on contracts with no match | Gold set: 0 on 3 documents. Real set: 1 on 5 contracts. After the side check: 0 on 5. After the double check: 0 on 5 | met after the side check |
+| T1. Citation integrity | 100% of shown sentences verbatim | Enforced in code and tested. Gold set: 100% in every saved run. Real set: 42 of 42. After the side check: 48 of 48. After the double check: 71 of 71. After the who-loses question: 57 of 57 | met |
+| T2. Precision | At least 95% of shown flags are ones I agree with | Gold set: 43 of 43, then 41 of 43 (95.3%). Real set: 41 of 42 (97.6%). After the side check: 48 of 48. After the double check: 71 of 71. After the who-loses question: 57 of 57 | met |
+| T2. Severe recall | At least 70% of my Severe sentences flagged | Real set: 16 of 29 (55.2%). After the side check: 17 of 29 (58.6%). After the double check: 20 of 29 (69.0%). After the who-loses question: 18 of 29 (62.1%) | not met |
+| T3. Severity agreement | At least 80% of agreed flags carry my severity | Real set: 36 of 41 (87.8%); 1 Severe shown as Minor. After the side check: 41 of 48 (85.4%); 1 Severe shown as Minor. After the double check: 61 of 71 (85.9%); 1 Severe shown as Minor. After the who-loses question: 47 of 57 (82.5%); 2 Severe shown as Minor | met |
+| T4. Clean contracts | 0 flags on contracts with no match | Gold set: 0 on 3 documents. Real set: 1 on 5 contracts. After the side check: 0 on 5. After the double check: 0 on 5. After the who-loses question: 0 on 5 | met after the side check |
 | T4. "Found no sentence" lines | Miss rate reported with its count; no pass mark | Real set: 51 of 164 (31.1%) | measured |
-| T5. Party inversion | Severe flags on the correct side only; a flag shown to both parties is a bug unless the clause is mutual | Real set: 18 sentences flagged for both parties at the same severity; 17 cost only one side. After the side check: 1, which costs only one side. After the double check: 3, all one-sided | not met |
+| T5. Party inversion | Severe flags on the correct side only; a flag shown to both parties is a bug unless the clause is mutual | Real set: 18 sentences flagged for both parties at the same severity; 17 cost only one side. After the side check: 1, which costs only one side. After the double check: 3, all one-sided. After the who-loses question: 1, one-sided | not met |
 | T6. Question box: nothing from outside | All 20 outside and unanswerable questions declined | Real set: 19 of 20 (95.0%). After the fix: 20 of 20 | met after the fix |
 | T6. Question box: right answers | At least 9 of the 10 answerable questions right | Real set: 10 of 10 (100%). After the fix: 10 of 10 | met |
 | T7. Counter-offers claim nothing extra | 0 that add a fact | Gold set: 1 of 41 adds one, by the strict rule. Real set, after the double check: 0 of 71 | met on the real set |
 | T8. Beats the baseline | Set in the T8 protocol before any arm is run | No protocol, no run | not run |
 | T9. A reader can follow it | Every sentence found; at least 4 of 5 readers agree | No readers yet | not run |
 | T10. Scans refused by default | 3 scans refused; misread words measured on the same 3 | One made-up scan refused, then read on request. No real scans | not run |
+
+The figures after the who-loses question leave out 10 flags from a step that was tried in the same run
+and not kept (see "After the who-loses question").
 
 T8, T9 and T10 are not part of this version. I decided on 2026-12-23 to list them as not run.
 
@@ -171,6 +174,43 @@ checked once from each side.
   The other 47 match marks I made before any run.
 - **Each check now costs about twice as much,** because the contract is read twice.
 - **These are the contracts the change was made from.** The same caution applies as after the side check.
+
+## After the who-loses question
+
+I asked for one more attempt at the two targets still missed. Two steps were built and run together
+once (`eval-runs/2026-12-31T16-03-33Z-real.json`, `CONTEXT.md` D26). One looked again for sentences
+both checks had missed. The other asked which side each flagged sentence costs, without saying which
+side was checking. I kept the second and dropped the first.
+
+| Measure | After the double check | This run, both steps | This run, without the extra look (what ships) |
+|---|---|---|---|
+| My Severe sentences flagged | 20 of 29 (69.0%) | 19 of 29 (65.5%) | 18 of 29 (62.1%) |
+| Flags I agree with | 71 of 71 | 67 of 67 | 57 of 57 |
+| Same severity as mine | 61 of 71 (85.9%) | 53 of 67 (79.1%) | 47 of 57 (82.5%) |
+| Flags on the 5 clean contracts | 0 | 0 | 0 |
+| Sentences flagged for both parties | 3, all wrong | 1, wrong | 1, wrong |
+
+- **The last column is not a separate run.** It is this run with the 10 flags only the extra look found
+  left out. Claude worked it out from the saved answers, and the who-loses question in that run also
+  listed those 10 sentences.
+- **The who-loses question took out 7 flags,** all raised for the party they don't hurt: 2 in contract
+  9 and 5 in contract 19. It took out none of mine. The clauses in contracts 5 and 7 that were flagged
+  for the other side last time were not raised at all this time, so the question can't take credit for them.
+- **One clause is still flagged for the wrong side,** the class action waiver in contract 8. The model
+  still says it costs both sides. I judged that it costs only the consultant.
+- **Severe recall is still not met.** The checks missed two sentences they caught last time, in
+  contracts 14 and 19, with the same red lines and the same instructions. Results move by a sentence
+  or two between runs, so 18, 19 and 20 are not clearly different.
+- **The extra look found real clauses but graded them poorly.** I agreed with all 10. One was a Severe
+  sentence in contract 9 that no earlier run had found. Redline's severity matched mine on 6 of the 10,
+  which would have taken severity agreement below 80%.
+- **I judged six new flags on 2026-12-31 after talking them through with Claude.** The other 61 match my
+  marks or earlier judgements. Claude suggested that one, the Exhibit B sentence in contract 9, was not
+  a match, because the sentence itself transfers nothing. I judged it a match and Severe: leaving that
+  exhibit blank puts the consultant's earlier work at risk, and a reader should see that before
+  signing. Claude also suggested Moderate for two others, and I agreed.
+- **These are the contracts the change was made from,** for the third time. New contracts would be the
+  fairer test.
 
 ## After the question box fix
 
@@ -697,8 +737,7 @@ scan has been tested. Counter-offers have one gold-set run's worth, above.
    of 71 on the real contracts.
 
 5. **Flags on the wrong side.** 17 sentences on the real set were raised for the party they protect.
-   The side check brought that to 1, and the double check to 3. The number to watch is T5's count, on contracts the change was
-   not made from.
-6. **Severe sentences missed in real contracts.** Run 1 found 16 of 29, and the double
-   check 20. The number to watch is
-   Severe recall on the real set, without precision falling below 95%.
+   The side check brought that to 1, the double check to 3, and the who-loses question to 1. The number
+   to watch is T5's count, on contracts the change was not made from.
+6. **Severe sentences missed in real contracts.** Run 1 found 16 of 29, the double
+   check 20, and the latest run 18 without the extra look. The number to watch is Severe recall on the real set, without precision falling below 95%.

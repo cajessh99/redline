@@ -10,7 +10,7 @@
 // in-memory store. It must not import server-only code.
 
 import type { RedLine } from "../red-lines/defaults.ts";
-import { analyseTwice } from "./analyse-twice.ts";
+import { fullCheck } from "./full-check.ts";
 import type { AnalysisDiagnostics, Flag, ReceiptLine } from "./analyse.ts";
 import type { ModelClient } from "./model.ts";
 import { checkParty, redLinesSnapshot, RUN_ERROR_MESSAGES, type CheckedRedLine } from "./run.ts";
@@ -129,7 +129,7 @@ async function rerunStored(documentId: string, newParty: string | null, deps: Re
 
   if (!deps.model) return refuse(503, "model_unavailable");
 
-  const result = await analyseTwice({ text: document.storedText, party, redLines: snapshot }, { model: deps.model });
+  const result = await fullCheck({ text: document.storedText, party, redLines: snapshot }, { model: deps.model });
   if (!result.ok) {
     deps.log?.(`rerun failed (${result.error.kind}): ${result.error.message}`);
     return refuse(502, "analysis_failed");

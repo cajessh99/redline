@@ -81,7 +81,9 @@ export type AnalysisError = { kind: AnalysisErrorKind; message: string };
  *   regenerated = verifiedAfterRegeneration + dropped
  * - extrasIgnored: extra matches returned for one correction; never checked, never shown.
  * - duplicates: verified candidates that repeat a flag already kept (same red line and offset).
- * - flags: flags returned. flags = verifiedFirstPass + verifiedAfterRegeneration - duplicates
+ * - judgedOtherSide: flags fullCheck() took out because they cost only the other side; 0 from analyse().
+ * - flags: flags returned.
+ *   flags = verifiedFirstPass + verifiedAfterRegeneration - duplicates - judgedOtherSide
  *
  * Addressing sentences (only for red lines with no first-pass flag; same accounting):
  * - addressing: non-null addressing sentences checked.
@@ -100,6 +102,7 @@ export type AnalysisDiagnostics = {
   wrongSide: number;
   extrasIgnored: number;
   duplicates: number;
+  judgedOtherSide: number;
   flags: number;
   addressing: number;
   addressingVerifiedFirstPass: number;
@@ -116,6 +119,8 @@ export type AnalysisResult =
       flags: Flag[];
       receipt: ReceiptLine[];
       checkedRedLineIds: string[];
+      /** What the document calls each side. Null when the model was not asked, or merged answers disagree. */
+      sides: Sides | null;
       diagnostics: AnalysisDiagnostics;
     }
   | { ok: false; error: AnalysisError };
@@ -172,7 +177,7 @@ type Regeneration = {
   addressing: Map<string, string | null>;
 };
 
-class OutputShapeError extends Error {}
+export class OutputShapeError extends Error {}
 
 // ---------------------------------------------------------------------------------------------
 // Schemas
@@ -378,7 +383,7 @@ function regenerationPrompt(
 // ---------------------------------------------------------------------------------------------
 // Output validation (hand-written; BUILD-REPORT.md B1 adds no schema validator)
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
@@ -484,7 +489,7 @@ function parseRegeneration(value: unknown, askedCorrections: boolean, askedAddre
 
 type CallResult<T> = { ok: true; value: T } | { ok: false; error: AnalysisError };
 
-async function callModel<T>(
+export async function callModel<T>(
   model: ModelClient,
   request: Parameters<ModelClient["completeJson"]>[0],
   parse: (raw: unknown) => T,
@@ -561,6 +566,7 @@ function emptyDiagnostics(): AnalysisDiagnostics {
     wrongSide: 0,
     extrasIgnored: 0,
     duplicates: 0,
+    judgedOtherSide: 0,
     flags: 0,
     addressing: 0,
     addressingVerifiedFirstPass: 0,
@@ -586,7 +592,7 @@ export async function analyse(input: AnalysisInput, deps: AnalysisDeps): Promise
   const checkedRedLineIds = redLines.map((redLine) => redLine.id);
   const diagnostics = emptyDiagnostics();
   if (redLines.length === 0) {
-    return { ok: true, flags: [], receipt: [], checkedRedLineIds, diagnostics };
+    return { ok: true, flags: [], receipt: [], checkedRedLineIds, sides: null, diagnostics };
   }
 
   const ask = (user: string) =>
@@ -729,5 +735,5 @@ export async function analyse(input: AnalysisInput, deps: AnalysisDeps): Promise
       return { redLineId: redLine.id, redLineTitle: redLine.title, kind: "not_mentioned" };
     });
 
-  return { ok: true, flags: ordered.flags, receipt, checkedRedLineIds, diagnostics };
+  return { ok: true, flags: ordered.flags, receipt, checkedRedLineIds, sides, diagnostics };
 }

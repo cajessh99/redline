@@ -6,8 +6,9 @@ import { serverModelClient } from "../../../../../lib/server/model.ts";
 import { takeModelCall } from "../../../../../lib/server/rate-limit.ts";
 import { createSupabaseServerClient } from "../../../../../lib/supabase/server.ts";
 
-// Two checks run side by side. In each, one model call can take up to 120 s and a regeneration adds
-// a second, so allow both.
+// Two checks run side by side, then a question about who loses
+// (lib/analysis/full-check.ts). Each model call usually takes seconds and is given up after 120 s.
+// This is the longest the whole check may take, whatever its calls add up to.
 export const maxDuration = 300;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
