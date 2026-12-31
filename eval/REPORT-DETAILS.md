@@ -772,6 +772,21 @@ I labelled the 7 distinct flags the gold set cannot score (`eval/labels/quote-ru
 The one I failed is the software subscription's temporary licence to store and show my content, flagged
 as an assignment of IP. It appeared in `20-05-12Z` only. The judge has not been run on these seven.
 
+## The gold set on the live version (2026-12-31)
+
+The three changes made for the real contracts (`CONTEXT.md` D24 to D26) came after the last gold set run,
+so I ran it again on the live version: `eval-runs/2026-12-31T20-08-40Z-all-red-lines`.
+
+- Recall: 40 of 40, and the right type for 40 of 40.
+- Planted sentences with a retyped character: 10 of 10. With none: 30 of 30.
+- Groundedness: 90 of 90 returned quotes. Each document is now read twice, so there are about twice as many.
+- Flags on the 3 clean documents: 0.
+- Shown flags: 44, all verbatim at their offset. Four match no planted clause: the late cancellation
+  notice, the frozen membership and the member non-solicit in the gym contract, and the discretionary
+  bonus in the offer letter. I passed the same four sentences under the same red lines in
+  `eval/labels/quote-rule-fix/`. I have not labelled the other 40 by hand, and the judge has not been
+  run on this run.
+
 ## The limits
 
 - **A model wrote the gold set**, so every number above is an upper bound for this product on these
@@ -813,8 +828,7 @@ been read for one gold set run and one run on the real contracts, both above.
    clauses planted for each.
 3. **Auto-renewal, missed once in each run that passed the gate.** A different clause each time (the phone
    plan's P-03 in `21-44-52Z`, the software subscription's P-03 in `21-46-39Z`). The number to
-   watch is auto-renewal recall, which was 6 of 6 in the two newest runs, `20-10-43Z` and
-   `20-12-28Z`.
+   watch is auto-renewal recall, which was 6 of 6 in the last three runs.
 4. **Counter-offers that add a fact.** One of 41 (#12 in `eval/labels/counter-offers/`) invents an
    account settings page. The number to watch is T7 failures: 1 of 41 there by the strict rule, and 0
    of 71 on the real contracts.

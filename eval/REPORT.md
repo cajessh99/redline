@@ -52,16 +52,20 @@ Every run used the model `z-ai/glm-5.3-flash`.
 
 ## Results on the gold set
 
-The newest two runs are from 2026-12-17 (`20-10-43Z` and `20-12-28Z`), with all eleven red lines on.
-They were made before the changes of 2026-12-24 and 2026-12-31, so they describe an earlier version.
+I ran the live version on 2026-12-31 (`2026-12-31T20-08-40Z`), with all eleven red lines on. The two runs
+of 2026-12-17 are from an earlier version, before the changes made for real contracts.
 
-| | Run 1 | Run 2 |
-|---|---|---|
-| Recall: planted clauses found | 40 of 40 | 40 of 40 |
-| Groundedness: quotes the model gave that are really in the document | 47 of 47 | 43 of 43 |
-| Clean documents: flags on the three with nothing to find | 0 | 0 |
-| Character split: found, of sentences with curly quotes, odd spaces and similar | 10 of 10 | 10 of 10 |
-| Character split: found, of plain sentences | 30 of 30 | 30 of 30 |
+| | 2026-12-17, run 1 | 2026-12-17, run 2 | 2026-12-31, live |
+|---|---|---|---|
+| Recall: planted clauses found | 40 of 40 | 40 of 40 | **40 of 40** |
+| Groundedness: quotes the model gave that are really in the document | 47 of 47 | 43 of 43 | **90 of 90** |
+| Clean documents: flags on the three with nothing to find | 0 | 0 | **0** |
+| Character split: found, of sentences with curly quotes, odd spaces and similar | 10 of 10 | 10 of 10 | **10 of 10** |
+| Character split: found, of plain sentences | 30 of 30 | 30 of 30 | **30 of 30** |
+
+The live version reads each document twice, which is why it returned about twice as many quotes. It showed
+44 flags. Four are on sentences nobody planted, and I had already passed all four sentences, under the
+same red lines, in an earlier label set (`eval/labels/quote-rule-fix/`).
 
 **My ten hand labels.** I labelled ten flags from an early run (`2026-12-15T16-06-14Z`). A flag passes if
 the sentence really is the kind of clause it names and really costs the reader something. I passed
