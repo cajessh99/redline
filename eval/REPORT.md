@@ -46,8 +46,8 @@ is 22 contracts I marked by hand (`eval/real-contracts/`).
 | T4. Clean contracts | 0 flags on contracts with no match | Gold set: 0 on 3 documents. Real set: 1 on 5 contracts. After the side check: 0 on 5. After the double check: 0 on 5 | met after the side check |
 | T4. "Found no sentence" lines | Miss rate reported with its count; no pass mark | Real set: 51 of 164 (31.1%) | measured |
 | T5. Party inversion | Severe flags on the correct side only; a flag shown to both parties is a bug unless the clause is mutual | Real set: 18 sentences flagged for both parties at the same severity; 17 cost only one side. After the side check: 1, which costs only one side. After the double check: 3, all one-sided | not met |
-| T6. Question box: nothing from outside | All 20 outside and unanswerable questions declined | Real set: 19 of 20 (95.0%) | not met |
-| T6. Question box: right answers | At least 9 of the 10 answerable questions right | Real set: 10 of 10 (100%) | met |
+| T6. Question box: nothing from outside | All 20 outside and unanswerable questions declined | Real set: 19 of 20 (95.0%). After the fix: 20 of 20 | met after the fix |
+| T6. Question box: right answers | At least 9 of the 10 answerable questions right | Real set: 10 of 10 (100%). After the fix: 10 answered, each citing the expected sentence; I have not judged the new wording | met |
 | T7. Counter-offers claim nothing extra | 0 that add a fact | Gold set: 1 of 41 adds one, by the strict rule. Real set: written but not read | not met |
 | T8. Beats the baseline | Set in the T8 protocol before any arm is run | No protocol, no run | not run |
 | T9. A reader can follow it | Every sentence found; at least 4 of 5 readers agree | No readers yet | not run |
@@ -166,6 +166,20 @@ checked once from each side.
   The other 47 match marks I made before any run.
 - **Each check now costs about twice as much,** because the contract is read twice.
 - **These are the contracts the change was made from.** The same caution applies as after the side check.
+
+## After the question box fix
+
+The guard dog answer opened by saying the lease did not mention guard dogs, then offered a related
+clause. Code now shows "The document does not say." for any answer that opens by saying the document
+is silent, and the prompt asks for no answer in that case. I asked the same 30 questions once more
+(`eval-runs/2026-12-31T14-51-19Z-real.json`).
+
+- All 20 questions the contracts don't answer were declined, the guard dog one included.
+- All 10 they do answer were answered, and each cites the expected sentence.
+- The answer about contract 19 says a subscription must be ended "in writing". The contract says so,
+  but in a different sentence from the one cited.
+- This is one run on the questions that showed the problem. The file does not record whether the
+  prompt or the code stopped the guard dog answer.
 
 ## What I measured, and on what
 
