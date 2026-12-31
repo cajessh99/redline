@@ -12,6 +12,11 @@ describe("splitting an answer into claims", () => {
   it("takes top-level bullets when nothing is numbered, and keeps indented ones with their point", () => {
     expect(splitClaims("Risks:\n- Legal costs\n  - no cap\n- Entry")).toEqual(["- Legal costs\n  - no cap", "- Entry"]);
   });
+  it("keeps labels and sub-headings, and the quotes under them, inside their point", () => {
+    const answer = '## 1. Costs\n\n**Exact contractual language:**\n\n> "The Tenant shall pay all legal costs of the Landlord."\n\n### Why it hurts\nNo cap.\n\n## 2. Entry\n\n**Exact wording**\n"The Landlord may enter at any time without notice."\n\n## Overall\n1. Be careful\n2. Read it';
+    expect(splitClaims(answer)).toHaveLength(2);
+    expect(scoreAnswer(text, answer).map((c) => c.traceable)).toEqual([true, true]);
+  });
   it("falls back to headed sections, then paragraphs", () => {
     expect(splitClaims("## Costs\nYou pay.\n\n## Entry\nAny time.\n\n## Bottom line\nCareful.")).toHaveLength(2);
     expect(splitClaims("You pay costs.\n\nThey can enter.")).toHaveLength(2);

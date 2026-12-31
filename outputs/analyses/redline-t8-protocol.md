@@ -64,7 +64,7 @@ Wrong claims are reported beside whichever row applies, and do not change it.
 
 44 chatbot calls and 22 Redline checks: about $4 expected and at most $8, nearly all of it for the
 chatbot. The price is checked again before the run, which stops if the high estimate is above $8.
-Results go to `eval-runs/`, without the contract texts. The chatbot's answers are saved in full.
+Results go to `eval-runs/`, without the contract texts.
 
 ## Spelled out for the script (`eval/t8.ts`)
 
@@ -77,4 +77,17 @@ Results go to `eval-runs/`, without the contract texts. The chatbot's answers ar
 
 ## Changes after approval
 
-None.
+Made on 2026-12-31, after the first part of the run. The questions, the three counts and the table of
+what each result means are unchanged.
+
+- **The run stopped partway.** The chatbot answered contracts 1 to 7, then hit the OpenRouter key's spending
+  limit. Its answers were about four times as long as the estimate assumed. Redline's 22 checks finished.
+- **The splitter had a bug.** It treated a bold label such as "Exact contractual language:" as the start of
+  a new section, which cut the quote off from its claim and counted almost every claim as untraceable.
+  The rule now keeps labels and sub-headings inside their point. It was fixed from a description of the
+  fault, and the same rule is used for both chatbot arms.
+- **Answers are capped at 16,000 tokens,** because OpenRouter otherwise asks for credit to cover the
+  longest possible answer. An answer cut short by the cap is reported.
+- **The chatbot's answers are not published.** They quote most of each contract, and those texts belong to
+  other people. The published file has the counts and where each quote sits.
+- **The run stops at $7.00, not $7.50,** which leaves room for the last two answers under the $8 the owner approved.
