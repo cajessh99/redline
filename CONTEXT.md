@@ -340,6 +340,13 @@ Tried and not kept: a third look for sentences both checks missed. It added 10 f
 agreed with all 10, but Redline's severity matched the owner's on 6. That took severity agreement to
 53 of 67, below its 80% target, while Severe sentences caught still missed theirs (19 of 29).
 
+### D27. Redline was compared with a general chatbot after all (2026-12-31)
+D23 left T8 as not run. The owner had it run before presenting the project, because the first question
+anyone would ask is why a reader shouldn't use a chatbot. The rules were fixed first. A chatbot asked to
+quote its sources surfaced all 29 Severe sentences and Redline 20, so T8 is not met.
+Given up: the claim that Redline finds more than a chatbot, or that only Redline can be checked. What it
+can still claim is that code checks every quote, and that it reports only on the reader's own red lines.
+
 ## Round 1: who this is for (settled: D1, D2, D3)
 
 Segments the research surfaced:

@@ -161,8 +161,8 @@ thresholds, set on 2026-11-13, to be revised against the first test set.
 **Status for this version (2026-12-24, `CONTEXT.md` D23).** The owner marked 22 real contracts, and
 T1 to T6 were run on them. In the first run T2's Severe recall, T4's clean contracts, T5 and T6's
 declined questions did not meet their targets. After fixes, T2's Severe recall and T5 still do not. T7 met its target on the real contracts
-(0 of 71) and missed it on the gold set (1 of 41). T8, T9 and T10 are not run and stay here as the
-plan for a public release. `eval/REPORT.md` lists every test with its target and result. T1 is enforced and tested in
+(0 of 71) and missed it on the gold set (1 of 41). T8 was run on 2026-12-31 and not met.
+T9 and T10 are not run and stay here as the plan for a public release. `eval/REPORT.md` lists every test with its target and result. T1 is enforced and tested in
 code. The earlier evidence is the gold-set eval below, with the owner's hand labels on every shown
 flag in two full runs (precision, T2's first half) and on all 41 counter-offers in one run (T7),
 plus `FINDINGS.md` and the owner's unscored check of a few real contracts on production on
@@ -224,7 +224,10 @@ construction (T1), so it shows a design property, not a user benefit. The result
 whether the quote-every-claim arm closes the gap, and what recall Redline gives up to get it.
 Success criteria are fixed in `outputs/analyses/redline-t8-protocol.md` before any arm is run.
 If the quote-every-claim arm matches Redline on (1) and beats it on (2), the finding is that the
-product is mainly an interface, and the brief says so. Not yet run.
+product is mainly an interface, and the brief says so.
+**Run on 2026-12-31, not met.** The quote-every-claim arm surfaced all 29 Severe sentences and Redline 20. It
+left 7 of 527 points with no traceable sentence, against Redline's 0 of 72. That is nearly the "mainly an
+interface" result. See "Against a general chatbot" in `eval/REPORT.md`.
 
 **T9. A reader can follow it.** Five members of the public with no legal training, each holding
 one of the test set's types (a client contract, a lease, an offer letter, a membership or terms
@@ -499,7 +502,8 @@ project.
   in the research is by complaint volume and "is not a measured league table." Section 5 is the
   owner's judgment.
 - **How well the baseline already works.** The research did not test pasting a contract into a
-  chatbot. T8 in Section 4 is the first time that gets measured.
+  chatbot. T8 in Section 4 measured it on 2026-12-31: a chatbot asked to quote its sources found more
+  of the owner's Severe sentences than Redline did, and nearly every point could be traced.
 - **Whether the free incumbents quote the source text.** Rocket Lawyer and LegalZoom do not
   advertise it. Neither was tested on a document.
 - **Current law.** The status of the FTC click-to-cancel rule and the non-compete ban was not

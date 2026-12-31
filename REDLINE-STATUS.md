@@ -115,7 +115,8 @@ three clean) through the real pipeline with all eleven red lines on.
 
 **Updated 2026-12-24:** the owner has since marked 22 real contracts and T1 to T6 were run on them
 (`CONTEXT.md` D23). By 2026-12-31 T7 had been read on them too, and Severe recall (T2) and T5 were
-the two tests run that did not meet their targets. `eval/REPORT.md` has the current results. The rest of this section is the record
+the two tests run that did not meet their targets. T8, the comparison with a chatbot, was run the same
+day and is also not met. `eval/REPORT.md` has the current results. The rest of this section is the record
 as of 2026-12-19.
 
 PRD section 4 defines T1 to T10 against a test set of **twenty real contracts hand-marked by the

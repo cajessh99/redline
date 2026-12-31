@@ -98,6 +98,19 @@ describe("the owner's judgements", () => {
   });
 });
 
+it("the owner's T8 judgements match the comparison run", () => {
+  const read = (path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
+  const judged = read("../../eval/real-contracts/judgements-t8.json");
+  const saved = read(`../../eval-runs/${judged.run}.json`);
+  const outcomes = new Map<number, RealOutcome>(saved.results.map((r: { contract: number; redline: RealOutcome }) => [r.contract, r.redline]));
+  expect(ownerCounts(judged, outcomes)).toEqual({ flagsAgreed: 20, sameSeverity: 17, costBothSides: 0, answersRight: 0 });
+  const verdicts = (arm: string) => judged.claims.filter((c: { arm: string; right: boolean }) => c.arm === arm).map((c: { right: boolean }) => c.right);
+  for (const [arm, right] of [["redline", 18], ["plain", 20], ["quoting", 20]] as const) {
+    expect(verdicts(arm)).toHaveLength(20);
+    expect(verdicts(arm).filter(Boolean)).toHaveLength(right);
+  }
+});
+
 describe("collected texts", () => {
   it("reads a page's visible text by paragraph", () => {
     const html = "<head><title>x</title></head><p>The &#147;Fee&#148; is<br>due\n now.</p><script>no()</script><div>Tenant&rsquo;s <b>rent</b></div>";
