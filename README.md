@@ -1,5 +1,9 @@
 # Redline
 
+[![Play the one-minute Redline walkthrough](docs/walkthrough/poster.jpg)](docs/walkthrough/redline-walkthrough.mp4)
+
+[Watch the one-minute walkthrough](docs/walkthrough/redline-walkthrough.mp4), narrated by an AI voice.
+
 Redline reads a contract you haven't signed yet and flags the clauses that could hurt you. Each flag shows
 the exact sentence it came from, how severe it is, what it means in plain English, and a counter-offer you
 could send back.
@@ -80,7 +84,14 @@ Each run is saved in `eval-runs/`. [eval/README.md](eval/README.md) explains how
 | [PRD.md](PRD.md) | The brief: who it's for, the red lines, and the tests it has to pass |
 | [CONTEXT.md](CONTEXT.md) | Every decision, with what was given up |
 | [research/summary.md](research/summary.md) | The user research |
-| [SECURITY_REVIEW.md](SECURITY_REVIEW.md) | The security review |
-| [REDLINE-STATUS.md](REDLINE-STATUS.md) | What was built and tested, up to 2026-12-19 |
+| [docs/SECURITY_REVIEW.md](docs/SECURITY_REVIEW.md) | The security review |
+| [docs/REDLINE-STATUS.md](docs/REDLINE-STATUS.md) | What was built and tested, up to 2026-12-19 |
+| [docs/BUILD-REPORT.md](docs/BUILD-REPORT.md) | The choices made during the first build |
+| [docs/FINDINGS.md](docs/FINDINGS.md) | What a skeptical-reader test found |
 | `eval/` | The gold set, hand labels, judge and scoring |
 | `lib/analysis/` | The analysis itself |
+
+## Copyright
+
+© 2026 Jessica Hill. All rights reserved. You're welcome to read the code as part of my portfolio, but please
+don't reuse it. The sample documents in `eval/gold-set/` came with a course and belong to their authors.
