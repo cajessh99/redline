@@ -62,6 +62,14 @@ export const ACKNOWLEDGE_COPY = {
   problem: "Tick the box first. redline won't check the contract until you do.",
 } as const;
 
+/**
+ * The words beside a tick box. The label is a flex row, so the text needs one element of its own:
+ * without it, each styled "redline" splits the sentence into separate columns.
+ */
+export function AcknowledgeText({ text }: { text: string }) {
+  return <span>{brand(text)}</span>;
+}
+
 export const TITLE_FIELD_COPY = {
   label: "Title",
   hint: "Your library lists the contract under this title.",
@@ -383,7 +391,7 @@ export function CheckFlow({ accountsOpen, signedIn = false, redLines = null }: P
                       if (e.target.checked) setOcrCheckError(false);
                     }}
                   />{" "}
-                  {brand(OCR_COPY.acknowledge)}
+                  <AcknowledgeText text={OCR_COPY.acknowledge} />
                 </label>
                 {ocrCheckError ? (
                   <p id={`${ids.ocr}-error`} className="field-error">
@@ -409,7 +417,7 @@ export function CheckFlow({ accountsOpen, signedIn = false, redLines = null }: P
                       if (e.target.checked) setAcknowledgeError(false);
                     }}
                   />{" "}
-                  {brand(ACKNOWLEDGE_COPY.label)}
+                  <AcknowledgeText text={ACKNOWLEDGE_COPY.label} />
                 </label>
                 {acknowledgeError ? (
                   <p id={`${ids.ack}-error`} className="field-error">
